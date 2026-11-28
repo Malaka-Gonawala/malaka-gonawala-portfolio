@@ -394,3 +394,39 @@ Key strict rules: no site code until Malaka says go, never commit secrets, only 
 - **Housekeeping:** the finished threads "Run the React code challenges" and "Rebuild the site from the prototype" were resolved, the two logo threads were closed in the afternoon with no pick recorded
 
 **Open items:** Malaka's pick for the About timeline and the logo, the Resume page, Contact, Privacy, Accessibility and 404 pages still to design, placeholders (footer invitation line, dummy P.IVA number, Accessibilità, Torna su and skip-link wording, hero and resume button labels, contact labels, Lab symbols and legend, new Lab and About wording), the approved Bendata pitch is four lines so a shorter line needs Malaka's approval, Codecademy certificate links, restarting the build on the new design, contact email setup (5.8), Namecheap email forwarding (around 24 November).
+
+## Thursday, 26 November 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** A design day. Malaka picked the About timeline and the Resume page got its first set of layouts, and the diary for 24 November went up as a pull request.
+
+- **Decided:** About timeline K7 (git log graph), which locks the About page
+- **Designed:** Resume page round 1 in three layouts: R-a, a printed A4 sheet with a sticky "Scarica il PDF" bar, R-b, rail-style cells lettered A to F, and R-c, a quiet timeline with a skills type wall (ranked R-a, R-c, R-b); the diploma is shown as "Previsto 2027" and the email as "non ancora attiva"
+- **Housekeeping:** diary entry for 24 November written and opened as PR #53, checklist gained item 9.34 (merge PR #53), no checklist ticks
+
+**Open items:** Malaka's pick for the Resume layout, Contact, Privacy, Accessibility and 404 pages still to design, merging PR #53, site email setup (5.8), restarting the build on the new design.
+
+## Friday, 27 November 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** The biggest design day so far. Every page of the redesign was locked, the logo set and the full prototype were approved, the launch moved to Christmas, and Malaka started a new round of custom UI elements before the build.
+
+- **Decided:** Resume page Mix-1 (R-a's sheet plus a sticky lettered A to F side index) with A4 option A (cream sidebar), Contact page T-c (the chat, with its wording approved), Privacy and Accessibility layout b (numbered sections with a side index), the 404 (desktop from 768px is B-2 with B-3's sliced red 0, phone is B-3), the home page contact section without a second form (big email, GitHub and LinkedIn cells and a "Scrivimi un messaggio" button to the chat), launch moved from Saturday 28 November to Friday 25 December 2026, Release 2 to Friday 1 January 2027, kept from the element lab round 1 only scroll C, scrollbar C, selection C, toggles C and loader C (enters from the left, leaves to the right), and a standing approach for custom elements (references from sites and libraries, custom results, critic loops, three survivors per element)
+- **Designed:** Resume layouts Mix-1 and Mix-2 with A4 options A and B, Contact rounds P-a to P-c, Q-a to Q-e (envelope, postcard, telegram, notebook, parcel label) and T-a to T-e (receipt, boarding pass, chat, technical drawing, take-a-number), Privacy and Accessibility layouts, 404 rounds a to c, B-1 to B-5, E-M1 and E-M2 and N-1 to N-3, the final logo set (dark, cream, one-colour black with PDF, white, optional glow, side rail versions, favicons, apple-touch and 512 icon, PNG exports, plus a transparent tab favicon whose letters switch with the browser theme and a sharper mitre fix for the 512 icon), the full redesign prototype of all locked pages in Italian and English with dark and light and the final logo (approved, then updated so the home page has no second form), element lab round 1 (14 elements, three options each) and round 2
+- **Housekeeping:** skills copy fixed ("(InnoDB)" dropped, MariaDB and MySQL moved under "A scuola" with C and C++, Java reads "programmazione a oggetti, metodi, basi di networking", "In apprendimento" is only React and accessibilità) and the locked previews re-rendered, copy approved for the logo set, Privacy, Accessibility (motion line still draft), 404, contact form messages, footer line and photo-owner note, Codecademy links received, the build handoff written (plan/redesign/HANDOFF.md), the "part 2" redesign thread resolved and part 3 took over, checklist dates updated for 3.3, Phase 8 and Phase 11, no ticks
+
+**Open items:** Malaka's picks for the rest of the element lab, project pages for the other five projects (only Bendata has one), the English chat lines are an unapproved translation, Lab "provisional" marks, the Phase 10 launch video needs a new plan, site email setup (5.8 and 3.13) and Namecheap forwarding, Accessibility motion line, restarting the build from the handoff on the new design.
+
+## Saturday, 28 November 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Research and experiments on transitions and the cursor. Malaka chose the dark/light transition and the cursor system was added to the full prototype across all pages, with several fixes.
+
+- **Decided:** dark/light transition "Crescent field, 3B Moon phases" (not built yet), nothing goes into the site until Malaka says go
+- **Designed:** the Ink Spread Lab prototype and its research report (recommended Canvas 2D at quarter resolution run by GSAP, 0.9 s, a 150 ms fade under reduced motion), ink growing from the centre on the light/dark toggle (0.7 s), five page transitions Eclipse, Seam, Tear, Turn and Brush with critic loops (Eclipse recommended for page changes, not picked yet), element lab round 3 (ten elements, three options each, picks one element at a time starting with buttons), and the cursor system in the full prototype (a 36px inverting circle that snaps to links, buttons and fields, a thin text bar, a keyboard focus ring in yellow on dark and blue on light with an orbiting red arc, squircle corners, hidden on touch), fixed over versions 4 to 10: the original "Apri i progetti" button and "Vedi il curriculum" link put back, clicks go to the snapped element, photos and large cards get an outline ring, a real theme swap with a soft halo instead of colour inversion, the halo pinned to the element's edges, and the nav logo and circular buttons fixed
+- **Housekeeping:** checklist had no changes, open pull requests as known are #53 (diary), #47 (S32 rules, 9.30) and draft #45 (Phase 6 build)
+
+**Open items:** Malaka's choices on the ink (brand red or theme ink, sweep or drop, duration), the page transition and the button picks, building the theme switch, rest of the element lab, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, merging PR #53 and the new diary pull request.
