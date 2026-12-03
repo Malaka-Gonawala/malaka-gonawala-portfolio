@@ -456,3 +456,29 @@ Key strict rules: no site code until Malaka says go, never commit secrets, only 
 - **Housekeeping:** the welcome package (W2, L6, S5) was handed to the redesign planner for the prototype build, the tester threads and critic threads were resolved as they finished
 
 **Open items:** Malaka's pick for the page transition (T1 Rail to title is recommended, T4 on phones, or none), his choices on the other motion lab animations, the welcome screen, exit and scrollbar still to be built into the prototype and tested, the Clienti year, true pill ends, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, restarting the build from the handoff, PR #45 (draft build) and #47 (S32 rules).
+
+## Wednesday, 2 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Audits and motion. Malaka asked for a full check of the home page against the other pages and built nearly all of it, picked the ink rain page transition, and the new motion lab reached its fourth set. The full prototype went from v52 to v60.
+
+- **Decided:** build all 12 findings of the home page audit (the welcome plays only on the home page, the footer's "Hai un'idea?" block is hidden on home, home Curriculum cut to the red card with three one-line highlights and the full list stays on the Curriculum page, matching heading sizes and spacing, 404 links, Lab with one main heading), the home certificates line shortened to "3 certificati Codecademy (HTML, JavaScript, CSS)", the page transition P3 Ink rain (solid ink in the other theme's colour with a thin red lip, about 0.5 s, no ink for new-tab clicks, the PDF resume or reduced motion), clicking the logo goes to the top of the home page, the home photo runs full bleed to the screen edge (option B), the text selection uses the opposite theme's colours, the 404 uses React Bits GlitchText, and from now on every approval request comes with before and after previews
+- **Designed:** fixes to the S5 moon scrollbar after its audit (a track click no longer opens a project, the moon is round, a brighter red on dark, the normal scrollbar returns in high contrast mode, the thumb now stays under the cursor to the end of the page), the Ink rain page transition built into every page (v59), a home page audit with 12 findings (v53) and a re-audit (v56) with three new ones (footer height, carousel ring, scrollbar line over the 404 "4"), motion lab sets 2 to 4 with critic rounds, text selection options (the critic cut solid red), and three 404 glitch setups (two always-on versions failed the critic for never stopping)
+- **Merged pull requests:** none
+- **Housekeeping:** the tester passed v55, v56, v59 and v60, a report priced all the project's threads at API list prices (about €1,126 since 30 October), the "Map where motion fits on the site" thread ran, several motion and flagged-element threads were resolved
+
+**Open items:** Malaka's choices on the rest of the motion lab, the hero intro, the theme switch transition, merging PR #56 and #45, the Clienti year, true pill ends, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, restarting the build from the handoff.
+
+## Thursday, 3 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Malaka approved a long list of motion picks and sent the theme switch back for new ink splash patterns. The re-audit fixes are built as v61 and wait for his yes before they are published.
+
+- **Decided:** the motion picks (G1, G3 and G5 from set 2, K2 from set 3, the About timeline with words at the tip, work devices that settle, results where "before becomes after", the home statement that sharpens word by word without pinning, the home path, and a chip on "sull'accessibilità" in the opposite theme's colours), the 404 glitch with the slices mode that runs for 1400 ms on load and on each click, the text selection in the opposite theme's colours, the hero intro is still open (M2 and M3 were rejected), the theme switch is not decided yet
+- **Designed:** the theme switch as a slow ink seep from the toggle: venom-style versions (Malaka: "not really fitting, use ink splash style"), then a round of five ink splash seeps, then a round of five new splash patterns where the critic cut three, leaving X4 Brush flick (recommended) and X1 Crown splash with the red edge off by default, and the re-audit fixes built into v61 (equal footer height, carousel ring, no line ending in a skills slash, scrollbar line off the 404 "4", full bleed home photo)
+- **Merged pull requests:** none
+- **Housekeeping:** the motion picks were sent to the redesign planner for the prototype build, the loader exit critic thread and the audit tester thread are waiting for the next round
+
+**Open items:** Malaka's pick between X4 Brush flick and X1 Crown for the theme switch, his yes to publish v61 and the tester on it, building the motion picks into the prototype with before and after previews, the hero intro, merging PR #56 (diary 30 November and 1 December) and #45, the Clienti year, true pill ends, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, restarting the build from the handoff.
