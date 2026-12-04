@@ -430,3 +430,55 @@ Key strict rules: no site code until Malaka says go, never commit secrets, only 
 - **Housekeeping:** checklist had no changes, open pull requests as known are #53 (diary), #47 (S32 rules, 9.30) and draft #45 (Phase 6 build)
 
 **Open items:** Malaka's choices on the ink (brand red or theme ink, sweep or drop, duration), the page transition and the button picks, building the theme switch, rest of the element lab, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, merging PR #53 and the new diary pull request.
+
+## Monday, 30 November 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** A long polish day on the full prototype (versions 24 to 40). Malaka tightened the corner and padding rules, the About timeline was rebuilt as a growing line, and he asked for a big batch of new work to be ready by the next day. The old files were cleaned out, and the diary and two small pull requests were merged.
+
+- **Decided:** corners inside cards follow one rule (inner = outer − 1.75 × padding) with four padding levels (0.375, 0.5, 1 and 1.5rem), device mockups keep round corners and everything else becomes a squircle, rem and em instead of px except for hairlines, the About timeline stays a straight line with the git branch kept, years on the timeline (Terza 2024/25, Quarta 2025/26, Oggi 2026/27), delete the old files and artifacts from the cleanup report except two threads, and five redesigns of each flagged element, welcome screens, scrollbars and a site audit, each checked by a critic on Opus 5.5 medium
+- **Designed:** the resize cursor options (Rail recommended, Twin beads second, no pick yet), the menu hover tile so every item gets an equal, centred frame, the logo given the same tile, the same tile for every hover frame that was clipped (EN/IT switch, PDF switch, resume tabs, side index links, contact chips) with a critic round, a squircle sweep over every box that still had square corners, a report on nested corners with before and after sheets, and the About timeline rebuilt as a line that grows as you scroll (the first dot pops in, the pen bead stays centred, text stays until the next node, photos, tech tags, a merge label and a counter, the final HEAD line was dropped, all stages stay shown after the last one, even spacing between dots)
+- **Merged pull requests:** #53 diary (24 and 26 to 28 November), #54 rules palette pointers (S6 and N9 now point to the redesign palette), #55 Lenis 1.3.29 added as a dependency on the rebuild branch (not used yet)
+- **Housekeeping:** the project folder went from 875 MB to 135 MB and 33 old artifacts were deleted, four idle threads were resolved (custom UI elements, ink-spread research, redesign part 3, previews part 2), the Invia button was changed to a rounder corner level, the home page phone overflow was found by the audit, the full prototype went to v40, checklist item 9.34 ticked
+
+**Open items:** the year for the Clienti stage, a decision on true pill ends for pill buttons, Malaka's picks for the resize cursor, the audit, the flagged element redesigns, welcome screens and scrollbars (all started that night), the page transition and the rest of the motion choices, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, restarting the build from the handoff.
+
+## Tuesday, 1 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Everything Malaka asked for the night before came back and was tested: the visual audit and its fixes, the new language, theme and resume index elements, the welcome screen, the loader exit and the scrollbar, and a motion lab with seven animations that passed the critic. The full prototype went from v41 to v50.
+
+- **Decided:** the cursor waits 300 ms on a button or link before it morphs (180, 250 and 280 were tried first), fix every finding of the v37 audit (sentence case for the Privacy, Accessibilità and 404 titles, keep the chat bubbles, keep the white A4 page), the English Contact, Privacy, Accessibility and 404 pages get the full footer, elements: theme tile T2 (moon phases), resume index R5 (git line) and language switch S6 (a "→ EN" / "→ IT" arrow tile, a mix of S1 and S3), welcome screen W2 Moon phases, loader exit L6 "Rain in stop-motion" (a mix of L3 and L5, chosen after a tie), and the scrollbar goes back to the original S5 Moon progress from round 1
+- **Designed:** the flagged-elements round (15 options, 9 passed the critic in two families), the visual audit v37 (18 findings plus five small ones on the re-audit of v41, all fixed in v41 to v49, then passed by an independent tester on 18 pages at 15 widths), the welcome screen and scrollbar lab, loader exit rounds I to L with critic loops (Malaka rejected circular reveals and asked for five completely different ink splashes, the final five were Flick, Brush sweep, Ink rain, Seam splash and Stop-motion splat), the site motion lab (14 animations, 7 survived two critic rounds: T1 Rail to title, T4 Quiet lift, R1 Line rise, R2 Hairline first, H2 Tile roll, H4 Arrow pass, S2 Rail progress), and the theme toggle icon fixed on Lab (v50)
+- **Merged pull requests:** none
+- **Housekeeping:** the welcome package (W2, L6, S5) was handed to the redesign planner for the prototype build, the tester threads and critic threads were resolved as they finished
+
+**Open items:** Malaka's pick for the page transition (T1 Rail to title is recommended, T4 on phones, or none), his choices on the other motion lab animations, the welcome screen, exit and scrollbar still to be built into the prototype and tested, the Clienti year, true pill ends, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, restarting the build from the handoff, PR #45 (draft build) and #47 (S32 rules).
+
+## Wednesday, 2 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Audits and motion. Malaka asked for a full check of the home page against the other pages and built nearly all of it, picked the ink rain page transition, and the new motion lab reached its fourth set. The full prototype went from v52 to v60.
+
+- **Decided:** build all 12 findings of the home page audit (the welcome plays only on the home page, the footer's "Hai un'idea?" block is hidden on home, home Curriculum cut to the red card with three one-line highlights and the full list stays on the Curriculum page, matching heading sizes and spacing, 404 links, Lab with one main heading), the home certificates line shortened to "3 certificati Codecademy (HTML, JavaScript, CSS)", the page transition P3 Ink rain (solid ink in the other theme's colour with a thin red lip, about 0.5 s, no ink for new-tab clicks, the PDF resume or reduced motion), clicking the logo goes to the top of the home page, the home photo runs full bleed to the screen edge (option B), the text selection uses the opposite theme's colours, the 404 uses React Bits GlitchText, and from now on every approval request comes with before and after previews
+- **Designed:** fixes to the S5 moon scrollbar after its audit (a track click no longer opens a project, the moon is round, a brighter red on dark, the normal scrollbar returns in high contrast mode, the thumb now stays under the cursor to the end of the page), the Ink rain page transition built into every page (v59), a home page audit with 12 findings (v53) and a re-audit (v56) with three new ones (footer height, carousel ring, scrollbar line over the 404 "4"), motion lab sets 2 to 4 with critic rounds, text selection options (the critic cut solid red), and three 404 glitch setups (two always-on versions failed the critic for never stopping)
+- **Merged pull requests:** none
+- **Housekeeping:** the tester passed v55, v56, v59 and v60, a report priced all the project's threads at API list prices (about €1,126 since 30 October), the "Map where motion fits on the site" thread ran, several motion and flagged-element threads were resolved
+
+**Open items:** Malaka's choices on the rest of the motion lab, the hero intro, the theme switch transition, merging PR #56 and #45, the Clienti year, true pill ends, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, restarting the build from the handoff.
+
+## Thursday, 3 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Malaka approved a long list of motion picks and sent the theme switch back for new ink splash patterns. The re-audit fixes are built as v61 and wait for his yes before they are published.
+
+- **Decided:** the motion picks (G1, G3 and G5 from set 2, K2 from set 3, the About timeline with words at the tip, work devices that settle, results where "before becomes after", the home statement that sharpens word by word without pinning, the home path, and a chip on "sull'accessibilità" in the opposite theme's colours), the 404 glitch with the slices mode that runs for 1400 ms on load and on each click, the text selection in the opposite theme's colours, the hero intro is still open (M2 and M3 were rejected), the theme switch is not decided yet
+- **Designed:** the theme switch as a slow ink seep from the toggle: venom-style versions (Malaka: "not really fitting, use ink splash style"), then a round of five ink splash seeps, then a round of five new splash patterns where the critic cut three, leaving X4 Brush flick (recommended) and X1 Crown splash with the red edge off by default, and the re-audit fixes built into v61 (equal footer height, carousel ring, no line ending in a skills slash, scrollbar line off the 404 "4", full bleed home photo)
+- **Merged pull requests:** none
+- **Housekeeping:** the motion picks were sent to the redesign planner for the prototype build, the loader exit critic thread and the audit tester thread are waiting for the next round
+
+**Open items:** Malaka's pick between X4 Brush flick and X1 Crown for the theme switch, his yes to publish v61 and the tester on it, building the motion picks into the prototype with before and after previews, the hero intro, merging PR #56 (diary 30 November and 1 December) and #45, the Clienti year, true pill ends, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, restarting the build from the handoff.
