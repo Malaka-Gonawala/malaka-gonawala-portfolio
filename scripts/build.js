@@ -1,0 +1,48 @@
+/* npm run build: client bundle -> render every route to static HTML -> sitemap. Output in dist/. */
+import { build } from "vite";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+
+await build();
+await build({
+  build: {
+    ssr: "src/render.jsx",
+    outDir: ".ssr",
+    emptyOutDir: true,
+    manifest: false,
+  },
+});
+
+const manifest = JSON.parse(await readFile("dist/.vite/manifest.json", "utf8"));
+const entry = manifest["src/client/main.js"];
+const assets = {
+  js: "/" + entry.file,
+  css: (entry.css ?? []).map((f) => "/" + f),
+};
+const { render } = await import("../.ssr/render.js");
+
+const SITE = "https://malakagonawala.dev";
+const urls = [];
+for (const { path, html } of render(assets)) {
+  /* GitHub Pages serves /chi-sono from chi-sono.html and /en/ from en/index.html, so no redirects */
+  const file =
+    "dist" + (path.endsWith("/") ? path + "index.html" : path + ".html");
+  await mkdir(dirname(file), { recursive: true });
+  /* React adds image preload hints; the approved pages load images in document order, so drop them */
+  await writeFile(
+    file,
+    html.replace(/<link rel="preload"[^>]* as="image"[^>]*\/>/g, ""),
+  );
+  if (!path.endsWith("404")) urls.push(SITE + path);
+}
+await writeFile(
+  "dist/sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`,
+);
+await writeFile(
+  "dist/robots.txt",
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+);
+await rm(".ssr", { recursive: true });
+await rm("dist/.vite", { recursive: true });
+console.log(`${urls.length + 2} pages written to dist/`);
