@@ -376,7 +376,6 @@
   /* fixed menu: compact state + reading progress */
   const hd = d.querySelector(".hd");
   const onScroll = () => {
-    const max = d.documentElement.scrollHeight - innerHeight;
     hd.classList.toggle("sc", scrollY > 8);
   };
   addEventListener("scroll", onScroll, { passive: true });
@@ -1410,7 +1409,7 @@
           base[j * cols + i] + Math.exp(-q / (2 * 120 * 120)) * 1.1;
       }
     const lvl = [0.2, 0.3, 0.4, 0.5, 0.6, 0.72, 0.86, 1, 1.14, 1.28];
-    lvl.forEach((t, k) => {
+    lvl.forEach((t) => {
       const top = t > 0.9;
       cx.strokeStyle = top ? red : col;
       cx.globalAlpha = top ? 0.85 : 0.26;
@@ -2156,7 +2155,7 @@ document.querySelectorAll("[data-tk]").forEach((c) => {
   const f = document.getElementById("acf");
   if (!f) return;
   const pg = f.querySelector("#pg"),
-    [one, many, yr] = f.dataset.w.split("|"),
+    [one, many] = f.dataset.w.split("|"),
     free = +f.dataset.free,
     $ = (id) => document.getElementById(id);
   let tot = 0;
@@ -2753,8 +2752,7 @@ addEventListener("load", () => {
     return e;
   };
   let px = -1e4,
-    py = -1e4,
-    lastInput = Date.now();
+    py = -1e4;
 
   /* ---- 1. margin slip: where the notes appear (bottom-right corner, never on the pointer) ---- */
   const L = it
@@ -2912,7 +2910,6 @@ addEventListener("load", () => {
       (e) => {
         px = e.clientX;
         py = e.clientY;
-        lastInput = Date.now();
         if (Math.hypot(px - ax, py - ay) < 12) return;
         ax = px;
         ay = py;

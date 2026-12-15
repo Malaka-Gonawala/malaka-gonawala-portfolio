@@ -2,18 +2,30 @@
 
 This is the repository for [malakagonawala.dev](https://malakagonawala.dev), my personal portfolio.
 
-> **Temporary README.** The site is being rebuilt from scratch, so this file is a placeholder. A proper one will replace it once the new version is ready.
+## Stack
 
-## Status
+- React + Vite. Every page is rendered to static HTML at build time, in Italian (`/`) and English (`/en/`). No React runs in the browser.
+- Tailwind CSS v4 (theme tokens), GSAP + ScrollTrigger, Lenis.
+- Hosted on GitHub Pages at malakagonawala.dev.
 
-The rebuild is in the design and prototype phase. The version currently on `main` is the old site and will be swapped out when the new one is ready. The target launch is late November 2026.
+## Working on it
 
-## Planned stack
+```
+npm install
+npm run build      # writes dist/: one HTML file per page, sitemap.xml, robots.txt
+npm run preview    # serves dist/ at http://localhost:4173
+npm run lint
+node tests/check.cjs   # full check suite against the preview (axe, overflow, links, keyboard, contact chat)
+```
 
-- React and Vite, prerendered to static HTML in English and Italian
-- Tailwind CSS v4
-- GSAP for animation
-- Hosted on GitHub Pages
+- Pages: `src/pages/it/` and `src/pages/en/`. URLs, titles and descriptions: `src/routes.js`.
+- Header, menu, footer, head tags and the welcome loader: `src/components/Layout.jsx`.
+- Styles: `src/styles/site.css`. Behaviour (cursor, transitions, chat, easter eggs): `src/client/site.js`.
+- Images, fonts and the CV PDFs: `public/`. The old site is kept in `archive/old-site/`.
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`. Pages must be set to deploy from GitHub Actions (Settings > Pages > Source).
 
 ## Ownership
 
