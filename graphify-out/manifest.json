@@ -1782,9 +1782,9 @@
     "semantic_hash": ""
   },
   "scripts/build.js": {
-    "mtime": 1797449097.539845,
-    "seen": 1797449208.096576,
-    "ast_hash": "b0a85e59cd43f2621ae7e15f9b1ad8c3",
+    "mtime": 1797450021.2268524,
+    "seen": 1797450321.1349013,
+    "ast_hash": "8b3d7b204babd21d0349a20b9dbcde62",
     "semantic_hash": ""
   },
   "src/client/globals.js": {
@@ -5025,6 +5025,72 @@
     "mtime": 1797449568.819298,
     "seen": 1797449574.6953106,
     "ast_hash": "58e0494c51d30eb3494f7c9198986bb9",
+    "semantic_hash": ""
+  },
+  "scripts/v1-pages.js": {
+    "mtime": 1797450021.4873142,
+    "seen": 1797450321.1349041,
+    "ast_hash": "d462b357210a323f221d7302701e83b1",
+    "semantic_hash": ""
+  },
+  "v1/css/melodrama.css": {
+    "mtime": 1797449687.374306,
+    "seen": 1797450321.135604,
+    "ast_hash": "032b74e513406b4cb1b466d208cdfe38",
+    "semantic_hash": ""
+  },
+  "v1/css/nunito.css": {
+    "mtime": 1797449687.3762293,
+    "seen": 1797450321.1356056,
+    "ast_hash": "2e868d354d113bdc2d4d650820cb8ff2",
+    "semantic_hash": ""
+  },
+  "v1/css/preload.css": {
+    "mtime": 1797449682.140212,
+    "seen": 1797450321.1356068,
+    "ast_hash": "c4a0b82ff909a22f67db8c9c49fcd760",
+    "semantic_hash": ""
+  },
+  "v1/css/style.css": {
+    "mtime": 1797450203.2307608,
+    "seen": 1797450321.135608,
+    "ast_hash": "9dc8b47d127b54f653f61c1552a614b4",
+    "semantic_hash": ""
+  },
+  "v1/js/lenis.min.js": {
+    "mtime": 1797449682.1429799,
+    "seen": 1797450321.1356096,
+    "ast_hash": "3c768f84a0da13fffa34076e2efe1499",
+    "semantic_hash": ""
+  },
+  "v1/js/page.js": {
+    "mtime": 1797450004.3984563,
+    "seen": 1797450321.1356108,
+    "ast_hash": "dc115ddb021b3227c773f2e628f3a863",
+    "semantic_hash": ""
+  },
+  "v1/js/script.js": {
+    "mtime": 1797449736.9553041,
+    "seen": 1797450321.135612,
+    "ast_hash": "64cbb5977bbf786bf89a901c910d40d8",
+    "semantic_hash": ""
+  },
+  "v1/index.html": {
+    "mtime": 1797450004.3923235,
+    "seen": 1797450321.142919,
+    "ast_hash": "59dab1b2e6a89ba72a6b4f998df61117",
+    "semantic_hash": ""
+  },
+  "v1/public/img/favicon.png": {
+    "mtime": 1797449682.3541963,
+    "seen": 1797450321.1453538,
+    "ast_hash": "5a47eb0af6949faf83fbf78e5a4a3c99",
+    "semantic_hash": ""
+  },
+  "v1/public/img/me.webp": {
+    "mtime": 1797449682.3273022,
+    "seen": 1797450321.1453555,
+    "ast_hash": "b6e19390c7a2dc84c7caf6708368c733",
     "semantic_hash": ""
   },
   "package-lock.json": {
