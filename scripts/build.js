@@ -2,6 +2,7 @@
 import { build } from "vite";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import { v1Pages } from "./v1-pages.js";
 
 await build();
 await build({
@@ -44,8 +45,8 @@ await writeFile(
   "dist/robots.txt",
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
 );
-/* Release 2: the archived v1 site at /v1/, kept out of search (noindex here and in _headers, not in the sitemap) */
-await cp("archive/old-site", "dist/v1", { recursive: true });
+/* Release 2: the finished v1 site (v1/, a working copy of archive/old-site) at /v1/, kept out of search (noindex here and in _headers, not in the sitemap) */
+await cp("v1", "dist/v1", { recursive: true });
 await writeFile(
   "dist/v1/index.html",
   (await readFile("dist/v1/index.html", "utf8")).replace(
@@ -53,6 +54,10 @@ await writeFile(
     '<head>\n    <meta name="robots" content="noindex" />',
   ),
 );
+for (const [file, html] of v1Pages()) {
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, html);
+}
 await rm(".ssr", { recursive: true });
 await rm("dist/.vite", { recursive: true });
 console.log(`${urls.length + 2} pages written to dist/`);
