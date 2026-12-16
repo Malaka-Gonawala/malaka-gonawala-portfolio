@@ -63,7 +63,7 @@ export default function Page() {
             data-msgs={
               '{"err1": "1 campo da correggere.", "errn": "Ci sono {n} campi da correggere.", "e_name": "Scrivi il tuo nome.", "e_msg": "Scrivi un messaggio.", "e_mail": "Inserisci un\'email valida.", "sending": "Invio in corso…", "tick": "✓✓ Consegnato", "sent": "Messaggio inviato. Grazie! Rispondo entro 2-3 giorni lavorativi.", "fail": "Non sono riuscito a inviare il messaggio. Riprova, oppure scrivimi a malaka@malakagonawala.dev.", "again": "Scrivi un altro messaggio", "no": "Non inviato", "retry": "Riprova", "out": "Messaggio per Malaka"}'
             }
-            action="https://api.web3forms.com/submit"
+            action="/api/contact"
             method="post"
           >
             <input
@@ -332,7 +332,7 @@ export default function Page() {
               <div className="send">
                 <p className="lbl priv">
                   {
-                    "Uso i tuoi dati solo per risponderti. Il modulo passa da Web3Forms. "
+                    "Uso i tuoi dati solo per risponderti. Il modulo passa da Cloudflare. "
                   }
                   <a className="tl" href="/privacy">
                     Privacy
@@ -362,7 +362,7 @@ export default function Page() {
               />
               <p className="ct3-pv lbl" hidden>
                 {
-                  "Uso i tuoi dati solo per risponderti. Il modulo passa da Web3Forms. "
+                  "Uso i tuoi dati solo per risponderti. Il modulo passa da Cloudflare. "
                 }
                 <a className="tl" href="/privacy">
                   Privacy

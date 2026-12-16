@@ -194,7 +194,6 @@
       f.setAttribute("aria-busy", "true");
       try {
         const data = new FormData(f);
-        data.append("access_key", f.dataset.key || "");
         const r = await fetch(f.action, {
           method: "POST",
           body: data,
@@ -2020,7 +2019,6 @@ addEventListener("load", () => {
       let good = 0;
       try {
         const data = new FormData(f);
-        data.append("access_key", f.dataset.key || "");
         const r = await fetch(f.action, {
           method: "POST",
           body: data,

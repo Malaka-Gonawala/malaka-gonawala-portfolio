@@ -3,3 +3,4 @@ dist
 .ssr
 graphify-out/cache
 .wrangler
+.dev.vars

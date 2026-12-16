@@ -25,7 +25,7 @@ node tests/check.cjs   # full check suite against the preview (axe, overflow, li
 
 ## Deploy
 
-Cloudflare Workers Builds builds and deploys on every push to `main` (build command `npm run build`, deploy command `npx wrangler deploy`). `wrangler.jsonc` serves `dist/` as static assets: clean URLs (`/chi-sono` serves `chi-sono.html`), and a missing page gets the nearest `404.html` with status 404. Security and cache headers are in `public/_headers`. Test locally with `npm run build` then `npx wrangler dev`.
+Cloudflare Workers Builds builds and deploys on every push to `main` (build command `npm run build`, deploy command `npx wrangler deploy`). `wrangler.jsonc` serves `dist/` as static assets: clean URLs (`/chi-sono` serves `chi-sono.html`), and a missing page gets the nearest `404.html` with status 404. Security and cache headers are in `public/_headers`. `src/worker.js` answers only `/api/contact`: it emails each contact message to the `MAIL_TO` secret (a verified Email Routing destination) through the `send_email` binding. Test locally with `npm run build` then `npx wrangler dev`.
 
 ## Ownership
 

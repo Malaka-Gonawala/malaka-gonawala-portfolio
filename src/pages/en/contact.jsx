@@ -60,7 +60,7 @@ export default function Page() {
             data-msgs={
               '{"err1": "1 field needs fixing.", "errn": "{n} fields need fixing.", "e_name": "Write your name.", "e_msg": "Write a message.", "e_mail": "Enter a valid email.", "sending": "Sending…", "tick": "✓✓ Delivered", "sent": "Message sent. Thanks! I reply within 2-3 working days.", "fail": "I couldn\'t send your message. Try again, or email me at malaka@malakagonawala.dev.", "again": "Write another message", "no": "Not sent", "retry": "Try again", "out": "Message to Malaka"}'
             }
-            action="https://api.web3forms.com/submit"
+            action="/api/contact"
             method="post"
           >
             <input
@@ -328,7 +328,7 @@ export default function Page() {
               <div className="send">
                 <p className="lbl priv">
                   {
-                    "I use your details only to reply. The form goes through Web3Forms. "
+                    "I use your details only to reply. The form goes through Cloudflare. "
                   }
                   <a className="tl" href="/en/privacy">
                     Privacy
@@ -354,7 +354,7 @@ export default function Page() {
               <div className="ct3-qr" role="group" aria-label="Quick replies" />
               <p className="ct3-pv lbl" hidden>
                 {
-                  "I use your details only to reply. The form goes through Web3Forms. "
+                  "I use your details only to reply. The form goes through Cloudflare. "
                 }
                 <a className="tl" href="/en/privacy">
                   Privacy

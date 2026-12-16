@@ -125,7 +125,7 @@ export default function Page() {
                     Contatti
                   </a>
                   {
-                    " passa da Web3Forms. Quello che scrivi (nome, email, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti."
+                    " passa da Cloudflare. Quello che scrivi (nome, email, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti."
                   }
                 </p>
               </div>
