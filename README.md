@@ -6,7 +6,7 @@ This is the repository for [malakagonawala.dev](https://malakagonawala.dev), my 
 
 - React + Vite. Every page is rendered to static HTML at build time, in Italian (`/`) and English (`/en/`). No React runs in the browser.
 - Tailwind CSS v4 (theme tokens), GSAP + ScrollTrigger, Lenis.
-- Hosted on GitHub Pages at malakagonawala.dev.
+- Hosted on Cloudflare (Workers static assets) at malakagonawala.dev.
 
 ## Working on it
 
@@ -25,7 +25,7 @@ node tests/check.cjs   # full check suite against the preview (axe, overflow, li
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`. Pages must be set to deploy from GitHub Actions (Settings > Pages > Source).
+Cloudflare Workers Builds builds and deploys on every push to `main` (build command `npm run build`, deploy command `npx wrangler deploy`). `wrangler.jsonc` serves `dist/` as static assets: clean URLs (`/chi-sono` serves `chi-sono.html`), and a missing page gets the nearest `404.html` with status 404. Security and cache headers are in `public/_headers`. Test locally with `npm run build` then `npx wrangler dev`.
 
 ## Ownership
 

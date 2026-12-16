@@ -10,6 +10,7 @@ export default defineConfig([
     "archive",
     "components.js",
     "graphify-out",
+    ".wrangler",
   ]),
   {
     files: ["**/*.{js,jsx,cjs}"],
