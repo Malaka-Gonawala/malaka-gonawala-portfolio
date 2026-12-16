@@ -8,8 +8,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname !== "/api/contact") return ok(404);
     if (req.method !== "POST") return ok(405);
-    const origin = req.headers.get("Origin");
-    if (origin && new URL(origin).host !== url.host) return ok(403);
+    if (req.headers.get("Origin") !== url.origin) return ok(403);
 
     let f;
     try {
@@ -22,7 +21,7 @@ export default {
         .trim()
         .slice(0, max);
     if (f.get("botcheck")) return ok(); // honeypot: pretend it worked
-    const name = v("name", 100),
+    const name = v("name", 100).replace(/\s+/g, " "),
       email = v("email", 200),
       message = v("message", 5000);
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
