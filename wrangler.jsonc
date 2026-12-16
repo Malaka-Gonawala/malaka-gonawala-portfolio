@@ -13,6 +13,14 @@
   },
   // MAIL_TO: secret set in the dashboard (Settings > Variables and Secrets)
   "send_email": [{ "name": "EMAIL" }],
+  // Admin (src/admin.js): Cloudflare Access team domain + application AUD, and the repo branch new projects are committed to.
+  // GITHUB_TOKEN is a secret (dashboard, or .dev.vars locally). DEV_ADMIN=1 only ever in .dev.vars, and only works on localhost.
+  "vars": {
+    "ACCESS_TEAM": "",
+    "ACCESS_AUD": "",
+    "GH_REPO": "Malaka-Gonawala/malaka-gonawala-portfolio",
+    "GH_BRANCH": "main",
+  },
   // Visit count (migrations/). LOCAL ONLY for now: replace database_id once Malaka OKs creating the real D1.
   "d1_databases": [
     {

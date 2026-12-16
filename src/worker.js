@@ -1,5 +1,7 @@
-// /api/contact (contact form) and /api/hit (first-party visit count). Every other path is served from dist/ as static assets.
+// /api/contact (contact form), /api/hit (first-party visit count), /api/admin/* (admin.js). Every other path is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
+import { admin } from "./admin.js";
+
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
 
@@ -43,6 +45,7 @@ async function hit(req, env) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith("/api/admin/")) return admin(req, env, url);
     if (!["/api/contact", "/api/hit"].includes(url.pathname)) return ok(404);
     if (req.method !== "POST") return ok(405);
     if (req.headers.get("Origin") !== url.origin) return ok(403);

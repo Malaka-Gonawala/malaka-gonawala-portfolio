@@ -1,3 +1,5 @@
+import ADDED from "./added.json" with { type: "json" };
+
 /* Project pages other than Bendata. Copy approved by Malaka 2026-11-08 (plan/phase5/*-page.md), links 2026-11-09 (links.md).
    shots: [file, width, height, IT label, EN label]; phone shots first, like the Bendata page. */
 export const SIZE = {
@@ -329,4 +331,8 @@ export const PROJECTS = [
         "HTML, CSS and JavaScript, no framework. Interactive map with Leaflet and OpenStreetMap. Hosted on Netlify.",
     },
   },
+  /* projects added from /admin (Release 2): same shape, shots carry [file, IT, EN, width, height], images are webp only */
+  ...ADDED,
 ];
+for (const p of ADDED)
+  for (const [f, , , w, h] of p.shots) SIZE[f] = [w, h, "webp"];

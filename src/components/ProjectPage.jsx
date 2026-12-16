@@ -76,7 +76,7 @@ const Text = ({ v, t }) =>
       );
 const Img = ({ file, ...props }) => (
   <img
-    src={`/img/${file}.jpg`}
+    src={`/img/${file}.${SIZE[file][2] ?? "jpg"}`}
     srcSet={`/img/${file}-640.webp 640w, /img/${file}.webp ${SIZE[file][0]}w`}
     sizes="(max-width: 53.75em) 100vw, 50vw"
     width={SIZE[file][0]}
