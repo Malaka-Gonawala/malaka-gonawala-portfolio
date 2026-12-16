@@ -58,8 +58,7 @@ export default function Page() {
                   <dd>
                     malaka@
                     <wbr />
-                    {"malakagonawala.dev "}
-                    <span className="chip">not live yet</span>
+                    {"malakagonawala.dev"}
                   </dd>
                 </div>{" "}
                 <div>
