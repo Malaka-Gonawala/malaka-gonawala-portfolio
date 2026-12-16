@@ -189,6 +189,16 @@ export default function Page() {
                 <ul className="rs-i">
                   <li>
                     <div className="ri-h">
+                      <h3>Bendata</h3>
+                      <span className="lbl">Progetto per un cliente</span>
+                    </div>
+                    <p>
+                      Redesign mobile del negozio Shopify di un brand streetwear
+                      milanese.
+                    </p>
+                  </li>
+                  <li>
+                    <div className="ri-h">
                       <h3>ForValue</h3>
                       <span className="lbl">Progetto scolastico di quinta</span>
                     </div>

@@ -502,7 +502,9 @@ export default function Page() {
       <nav className="nextp3" aria-label="Next project">
         <div className="wrap">
           <p className="lbl">Next project</p>
-          <p className="disp nextp3-h ch">ForValue</p>
+          <p className="disp nextp3-h ch">
+            <a href="/en/work/forvalue">ForValue</a>
+          </p>
           <p>
             A working demo of a wood supply chain, from forest to buyer, where
             every batch carries a QR code with its full history.

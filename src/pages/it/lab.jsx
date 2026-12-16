@@ -3,12 +3,7 @@ export default function Page() {
     <main id="main" tabIndex="-1">
       <section className="wrap lab" aria-labelledby="h1">
         <div className="page-h">
-          <p className="lbl rl">
-            {"08 voci · "}
-            <span className="draft">
-              Testo, simboli ed etichette provvisori
-            </span>
-          </p>{" "}
+          <p className="lbl rl">08 voci</p>{" "}
           <h1 id="h1" className="disp page-t">
             Lab
           </h1>{" "}
@@ -95,8 +90,8 @@ export default function Page() {
             </ul>
             <div className="pv-t">
               <p className="lbl">
-                Simboli provvisori. Passa sopra un elemento per l'anteprima,
-                clicca per aprire la scheda.
+                Passa sopra un elemento per l'anteprima, clicca per aprire la
+                scheda.
               </p>
               <ul className="legend">
                 <li className="lg-web">
@@ -111,8 +106,7 @@ export default function Page() {
             </div>
           </div>{" "}
           <p className="lbl ph-only hint-p">
-            Simboli provvisori. Tocca un elemento per vedere l'anteprima e la
-            scheda.
+            Tocca un elemento per vedere l'anteprima e la scheda.
           </p>{" "}
           <ol className="els">
             <li className="el el-web" style={{ "--i": "1" }}>

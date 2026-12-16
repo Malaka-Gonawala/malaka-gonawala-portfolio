@@ -4,7 +4,7 @@ export default function Page() {
       <section className="wrap legal legal3" aria-labelledby="h1">
         <div className="page-h">
           <p className="lbl rl">
-            Documento · Ultimo aggiornamento: [giorno del lancio]
+            Documento · Ultimo aggiornamento: 25 dicembre 2026
           </p>
           <h1 id="h1" className="disp page-t">
             Accessibilità
@@ -95,9 +95,9 @@ export default function Page() {
                   }
                 </p>
                 <p>
-                  <span className="bz">bozza</span>
+                  <b>Movimento.</b>
                   {
-                    ' Movimento. Il sito ha pochissime animazioni e rispetta l\'impostazione "riduci movimento" del tuo dispositivo.'
+                    ' Il sito usa animazioni: una schermata di caricamento, le transizioni tra le pagine, un cursore personalizzato e uno sfondo che reagisce al puntatore. Se sul tuo dispositivo è attiva l\'impostazione "riduci movimento", le spengo tutte e la pagina resta ferma.'
                   }
                 </p>
               </div>
@@ -127,12 +127,6 @@ export default function Page() {
                   o vecchi lavori: potrebbero non essere accessibili come il
                   resto del sito.
                 </p>
-                <div className="pbx">
-                  <span className="bz">da inserire</span>
-                  {
-                    " Altri problemi trovati nei test prima del lancio, se ce ne sono."
-                  }
-                </div>
               </div>
             </section>
             <section id="s05" className="lgs rl" aria-labelledby="s05-h">
@@ -164,10 +158,7 @@ export default function Page() {
                 <h2 id="s06-h" className="h3">
                   Ultimo aggiornamento
                 </h2>
-                <div className="pbx">
-                  <span className="bz">da inserire</span>
-                  {" giorno del lancio"}
-                </div>
+                <p>25 dicembre 2026</p>
               </div>
             </section>
           </div>

@@ -1,4 +1,5 @@
 import { HEAD_JS, LOADER_CSS, LOADER_JS } from "./inline.js";
+import { PROJECTS as OTHERS } from "../content/projects.js";
 
 const SITE = "https://malakagonawala.dev";
 const GH = "https://github.com/Malaka-Gonawala";
@@ -23,7 +24,7 @@ const T = {
       ["/curriculum", "Curriculum"],
       ["/pacchetti", "Pacchetti"],
     ],
-    projects: ["/lavori/bendata", "/#p"],
+    projects: "/lavori/",
     contact: "/contatti",
     newTab: " (si apre in una nuova scheda)",
     footer: "Piè di pagina",
@@ -55,7 +56,7 @@ const T = {
       ["/en/resume", "Resume"],
       ["/en/packages", "Packages"],
     ],
-    projects: ["/en/work/bendata", "/en/#p"],
+    projects: "/en/work/",
     contact: "/en/contact",
     newTab: " (opens in a new tab)",
     footer: "Footer",
@@ -72,14 +73,8 @@ const T = {
   },
 };
 const NAV_KEYS = ["work", "lab", "about", "resume", "packages"];
-const PROJECTS = [
-  "Bendata",
-  "ForValue",
-  "ForTheRoot",
-  "Holo Service",
-  "Antigravity Bikes",
-  "Shitos Barber",
-];
+const PROJECTS = ["Bendata", ...OTHERS.map((p) => p.name)];
+const SLUGS = ["bendata", ...OTHERS.map((p) => p.slug)];
 const home = (lang) => (lang === "it" ? "/" : "/en/");
 const n2 = (i) => String(i + 1).padStart(2, "0");
 
@@ -253,7 +248,7 @@ function Menu({ lang, page }) {
           <ul className="mn-pj">
             {PROJECTS.map((name, i) => (
               <li key={name}>
-                <a href={i ? t.projects[1] + (i + 1) : t.projects[0]}>
+                <a href={t.projects + SLUGS[i]}>
                   <span className="n">{n2(i)}</span>
                   {name}
                 </a>
@@ -360,7 +355,28 @@ export default function Layout({ route, assets, children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={desc} />
         <meta name="color-scheme" content="dark light" />
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {page === "home" && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: "Malaka Gonawala",
+                url: SITE + path,
+                jobTitle:
+                  lang === "it"
+                    ? "Sviluppatore front-end"
+                    : "Front-end developer",
+                image: SITE + "/img/portrait.jpg",
+                sameAs: [GH, LI],
+              }),
+            }}
+          />
+        )}
         <link
           rel="preload"
           href="/fonts/f0.woff2"
@@ -393,6 +409,12 @@ export default function Layout({ route, assets, children }) {
           <link key={href} rel="modulepreload" href={href} />
         ))}
         <script type="module" src={assets.js} />
+        {/* GoatCounter: cookieless visitor count (S18-approved), skips localhost */}
+        <script
+          data-goatcounter="https://malakagonawala.goatcounter.com/count"
+          async
+          src="https://gc.zgo.at/count.js"
+        />
       </head>
       <body data-page={page}>
         <a className="skip" href="#main">

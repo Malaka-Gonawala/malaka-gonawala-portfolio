@@ -506,7 +506,9 @@ export default function Page() {
       <nav className="nextp3" aria-label="Prossimo progetto">
         <div className="wrap">
           <p className="lbl">Prossimo progetto</p>
-          <p className="disp nextp3-h ch">ForValue</p>
+          <p className="disp nextp3-h ch">
+            <a href="/lavori/forvalue">ForValue</a>
+          </p>
           <p>
             Una demo funzionante di una filiera del legno, dal bosco
             all'acquirente, in cui ogni lotto ha un QR con tutta la sua storia.

@@ -200,6 +200,15 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
+                    <a className="tl" href="/en/work/forvalue">
+                      {"View project "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: ForValue</span>
+                    </a>
                   </div>
                 </div>
               </details>
@@ -248,6 +257,32 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
+                    <p className="muted">
+                      {"Made with "}
+                      <a
+                        className="tl"
+                        href="https://github.com/h9go"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        Hugo Batoon
+                        <span className="ar" aria-hidden="true">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M7 17 17 7M9 7h8v8" />
+                          </svg>
+                        </span>
+                        <span className="sr"> (opens in a new tab)</span>
+                      </a>
+                    </p>
+                    <a className="tl" href="/en/work/fortheroot">
+                      {"View project "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: ForTheRoot</span>
+                    </a>
                   </div>
                 </div>
               </details>
@@ -296,6 +331,15 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
+                    <a className="tl" href="/en/work/holo-service">
+                      {"View project "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: Holo Service</span>
+                    </a>
                   </div>
                 </div>
               </details>
@@ -343,6 +387,15 @@ export default function Page() {
                       <li>React</li>
                       <li>Vite</li>
                     </ul>
+                    <a className="tl" href="/en/work/antigravity-bikes">
+                      {"View project "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: Antigravity Bikes</span>
+                    </a>
                     <p className="note">
                       Photos belong to their owners. I'll remove them on
                       request.
@@ -394,6 +447,15 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
+                    <a className="tl" href="/en/work/shitos-barber">
+                      {"View project "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: Shitos Barber</span>
+                    </a>
                   </div>
                 </div>
               </details>

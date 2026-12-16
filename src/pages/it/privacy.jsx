@@ -4,7 +4,7 @@ export default function Page() {
       <section className="wrap legal legal3" aria-labelledby="h1">
         <div className="page-h">
           <p className="lbl rl">
-            Documento · Ultimo aggiornamento: [giorno del lancio]
+            Documento · Ultimo aggiornamento: 25 dicembre 2026
           </p>
           <h1 id="h1" className="disp page-t">
             Privacy
@@ -178,10 +178,7 @@ export default function Page() {
                 <h2 id="s07-h" className="h3">
                   Ultimo aggiornamento
                 </h2>
-                <div className="pbx">
-                  <span className="bz">da inserire</span>
-                  {" giorno del lancio"}
-                </div>
+                <p>25 dicembre 2026</p>
               </div>
             </section>
           </div>

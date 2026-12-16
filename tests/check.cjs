@@ -20,6 +20,8 @@ const fail = (ctx, msg) => { fails.push(`${ctx}: ${msg}`); };
     if (motion === 'no-preference' && h === 720) continue;
     const ctx = await b.newContext(w < 500 ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 3, reducedMotion: motion } : { viewport: { width: w, height: h }, reducedMotion: motion });
     await ctx.addInitScript(t => { try { localStorage.setItem('mg-theme', t) } catch (_) {} }, th);
+    // GoatCounter is external: stub it so tests never wait on (or count) a real visit
+    await ctx.route('https://gc.zgo.at/**', r => r.fulfill({ contentType: 'text/javascript', body: '' }));
     const p = await ctx.newPage();
     let errs = [];
     p.on('console', m => m.type() === 'error' && errs.push(m.text()));

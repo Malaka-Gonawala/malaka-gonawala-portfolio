@@ -201,6 +201,15 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
+                    <a className="tl" href="/lavori/forvalue">
+                      {"Vedi il progetto "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: ForValue</span>
+                    </a>
                   </div>
                 </div>
               </details>
@@ -249,6 +258,35 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
+                    <p className="muted">
+                      {"Realizzato con "}
+                      <a
+                        className="tl"
+                        href="https://github.com/h9go"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        Hugo Batoon
+                        <span className="ar" aria-hidden="true">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M7 17 17 7M9 7h8v8" />
+                          </svg>
+                        </span>
+                        <span className="sr">
+                          {" "}
+                          (si apre in una nuova scheda)
+                        </span>
+                      </a>
+                    </p>
+                    <a className="tl" href="/lavori/fortheroot">
+                      {"Vedi il progetto "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: ForTheRoot</span>
+                    </a>
                   </div>
                 </div>
               </details>
@@ -297,6 +335,15 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
+                    <a className="tl" href="/lavori/holo-service">
+                      {"Vedi il progetto "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: Holo Service</span>
+                    </a>
                   </div>
                 </div>
               </details>
@@ -344,6 +391,15 @@ export default function Page() {
                       <li>React</li>
                       <li>Vite</li>
                     </ul>
+                    <a className="tl" href="/lavori/antigravity-bikes">
+                      {"Vedi il progetto "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: Antigravity Bikes</span>
+                    </a>
                     <p className="note">
                       Le foto appartengono ai rispettivi proprietari. Le rimuovo
                       su richiesta.
@@ -396,6 +452,15 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
+                    <a className="tl" href="/lavori/shitos-barber">
+                      {"Vedi il progetto "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: Shitos Barber</span>
+                    </a>
                   </div>
                 </div>
               </details>

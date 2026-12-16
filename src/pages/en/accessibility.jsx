@@ -3,7 +3,7 @@ export default function Page() {
     <main id="main" tabIndex="-1">
       <section className="wrap legal legal3" aria-labelledby="h1">
         <div className="page-h">
-          <p className="lbl rl">Document · Last updated: [launch day]</p>
+          <p className="lbl rl">Document · Last updated: 25 December 2026</p>
           <h1 id="h1" className="disp page-t">
             Accessibility
           </h1>
@@ -91,9 +91,9 @@ export default function Page() {
                   }
                 </p>
                 <p>
-                  <span className="bz">draft</span>
+                  <b>Motion.</b>
                   {
-                    ' Motion. The site has very little animation and follows your device\'s "reduce motion" setting.'
+                    ' The site uses animation: a loading screen, page transitions, a custom cursor and a background that reacts to the pointer. If your device has "reduce motion" turned on, I switch all of it off and the page stays still.'
                   }
                 </p>
               </div>
@@ -123,10 +123,6 @@ export default function Page() {
                   older work, so they may not be as accessible as the rest of
                   the site.
                 </p>
-                <div className="pbx">
-                  <span className="bz">to fill in</span>
-                  {" Other issues found in pre-launch tests, if any."}
-                </div>
               </div>
             </section>
             <section id="s05" className="lgs rl" aria-labelledby="s05-h">
@@ -158,10 +154,7 @@ export default function Page() {
                 <h2 id="s06-h" className="h3">
                   Last updated
                 </h2>
-                <div className="pbx">
-                  <span className="bz">to fill in</span>
-                  {" launch day"}
-                </div>
+                <p>25 December 2026</p>
               </div>
             </section>
           </div>

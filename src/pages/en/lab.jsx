@@ -3,10 +3,7 @@ export default function Page() {
     <main id="main" tabIndex="-1">
       <section className="wrap lab" aria-labelledby="h1">
         <div className="page-h">
-          <p className="lbl rl">
-            {"08 entries · "}
-            <span className="draft">Draft text, symbols and labels</span>
-          </p>{" "}
+          <p className="lbl rl">08 entries</p>{" "}
           <h1 id="h1" className="disp page-t">
             Lab
           </h1>{" "}
@@ -93,8 +90,7 @@ export default function Page() {
             </ul>
             <div className="pv-t">
               <p className="lbl">
-                Placeholder symbols. Hover an element for its preview, click to
-                open its card.
+                Hover an element for its preview, click to open its card.
               </p>
               <ul className="legend">
                 <li className="lg-web">
@@ -109,7 +105,7 @@ export default function Page() {
             </div>
           </div>{" "}
           <p className="lbl ph-only hint-p">
-            Placeholder symbols. Tap an element for its preview and card.
+            Tap an element for its preview and card.
           </p>{" "}
           <ol className="els">
             <li className="el el-web" style={{ "--i": "1" }}>

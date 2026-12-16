@@ -3,7 +3,7 @@ export default function Page() {
     <main id="main" tabIndex="-1">
       <section className="wrap legal legal3" aria-labelledby="h1">
         <div className="page-h">
-          <p className="lbl rl">Document · Last updated: [launch day]</p>
+          <p className="lbl rl">Document · Last updated: 25 December 2026</p>
           <h1 id="h1" className="disp page-t">
             Privacy
           </h1>
@@ -175,10 +175,7 @@ export default function Page() {
                 <h2 id="s07-h" className="h3">
                   Last updated
                 </h2>
-                <div className="pbx">
-                  <span className="bz">to fill in</span>
-                  {" launch day"}
-                </div>
+                <p>25 December 2026</p>
               </div>
             </section>
           </div>

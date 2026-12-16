@@ -23,6 +23,7 @@ import en_packages from "./pages/en/packages.jsx";
 import en_privacy from "./pages/en/privacy.jsx";
 import en_resume from "./pages/en/resume.jsx";
 import en_work_bendata from "./pages/en/work-bendata.jsx";
+import { PROJECTS } from "./content/projects.js";
 
 export default [
   {
@@ -253,4 +254,21 @@ export default [
     label: ["01", "Work"],
     Page: en_work_bendata,
   },
+  /* the other project pages, in the Bendata layout (components/ProjectPage.jsx) */
+  ...PROJECTS.flatMap((p) =>
+    ["it", "en"].map((lang) => {
+      const [here, there] =
+        lang === "it" ? ["/lavori/", "/en/work/"] : ["/en/work/", "/lavori/"];
+      return {
+        path: here + p.slug,
+        lang,
+        alt: there + p.slug,
+        page: "work",
+        title: `${p.name} · Malaka Gonawala`,
+        desc: p[lang].pitch,
+        label: ["01", lang === "it" ? "Lavori" : "Work"],
+        project: p.slug,
+      };
+    }),
+  ),
 ];
