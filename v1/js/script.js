@@ -253,3 +253,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape" && active) closeActive();
   });
 });
+
+// Skill levels legend: opens on hover, keyboard focus, or a tap/click on the ⓘ button
+const infoBlock = document.getElementById("Skill-info-block");
+const infoBtn = document.getElementById("Info");
+infoBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  infoBtn.setAttribute("aria-expanded", infoBlock.classList.toggle("open"));
+});
+document.addEventListener("click", (e) => {
+  if (!infoBlock.contains(e.target)) {
+    infoBlock.classList.remove("open");
+    infoBtn.setAttribute("aria-expanded", "false");
+  }
+});

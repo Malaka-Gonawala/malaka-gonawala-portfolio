@@ -470,12 +470,16 @@ main .skills .skills-header #Skill-info-block {
   justify-content: center;
 }
 
-main .skills .skills-header #Skill-info-block:hover {
+main .skills .skills-header #Skill-info-block:is(:hover, :focus-within, .open) {
   width: 3rem;
   height: 3rem;
 }
 
 main .skills #Info {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
   font-size: 1.2rem;
   position: absolute;
   top: -5px;
@@ -486,7 +490,7 @@ main .skills #Info {
   transition: all 0.3s ease;
 }
 
-main .skills #Skill-info-block:hover #Info {
+main .skills #Skill-info-block:is(:hover, :focus-within, .open) #Info {
   animation-play-state: paused;
   color: var(--highlight-color);
   text-shadow: 0 0 5px var(--highlight-color);
@@ -560,7 +564,11 @@ main .skills .skills-header #Skill-info .info-proficiency-bar .info-progress {
 }
 
 /*--------------------Show Tooltip on Hover--------------------*/
-main .skills .skills-header #Skill-info-block:hover #Skill-info {
+main
+  .skills
+  .skills-header
+  #Skill-info-block:is(:hover, :focus-within, .open)
+  #Skill-info {
   opacity: 1;
   pointer-events: auto;
   transition: opacity 1ms ease 0.2s;
@@ -568,17 +576,32 @@ main .skills .skills-header #Skill-info-block:hover #Skill-info {
 
 /*-----------------Animate Proficiency Bars on Hover-----------------*/
 /* Novice Proficiency Bar */
-main .skills .skills-header #Skill-info-block:hover #Skill-info #Novice-bar {
+main
+  .skills
+  .skills-header
+  #Skill-info-block:is(:hover, :focus-within, .open)
+  #Skill-info
+  #Novice-bar {
   width: 20%;
 }
 
 /* Beginner Proficiency Bar */
-main .skills .skills-header #Skill-info-block:hover #Skill-info #Beginner-bar {
+main
+  .skills
+  .skills-header
+  #Skill-info-block:is(:hover, :focus-within, .open)
+  #Skill-info
+  #Beginner-bar {
   width: 40%;
 }
 
 /* Skillful Proficiency Bar */
-main .skills .skills-header #Skill-info-block:hover #Skill-info #Skillful-bar {
+main
+  .skills
+  .skills-header
+  #Skill-info-block:is(:hover, :focus-within, .open)
+  #Skill-info
+  #Skillful-bar {
   width: 60%;
 }
 
@@ -586,14 +609,19 @@ main .skills .skills-header #Skill-info-block:hover #Skill-info #Skillful-bar {
 main
   .skills
   .skills-header
-  #Skill-info-block:hover
+  #Skill-info-block:is(:hover, :focus-within, .open)
   #Skill-info
   #Experienced-bar {
   width: 80%;
 }
 
 /* Expert Proficiency Bar */
-main .skills .skills-header #Skill-info-block:hover #Skill-info #Expert-bar {
+main
+  .skills
+  .skills-header
+  #Skill-info-block:is(:hover, :focus-within, .open)
+  #Skill-info
+  #Expert-bar {
   width: 100%;
 }
 
@@ -1175,6 +1203,11 @@ main .project-page .links p {
     flex-direction: column;
     justify-content: center;
     gap: 0.5rem;
+  }
+  /* line the legend up with the "Skills" heading so it stays on screen */
+  main .skills .skills-header #Skill-info {
+    left: -5.5rem;
+    max-width: calc(100vw - 2.5rem);
   }
   header.header-intro,
   header.header-onscroll {
