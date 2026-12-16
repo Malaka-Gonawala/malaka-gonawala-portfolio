@@ -29,7 +29,7 @@ const T = {
     footer: "Piè di pagina",
     write: "Scrivimi",
     idea: "Hai un'idea? Costruiamola ",
-    together: "insieme. ",
+    together: "insieme.\u00a0",
     reach: "Altri contatti",
     legal: [
       ["/privacy", "Privacy"],
@@ -61,7 +61,7 @@ const T = {
     footer: "Footer",
     write: "Write to me",
     idea: "Got an idea? Let's build it ",
-    together: "together. ",
+    together: "together.\u00a0",
     reach: "Other ways to reach me",
     legal: [
       ["/en/privacy", "Privacy"],
@@ -336,6 +336,15 @@ export default function Layout({ route, assets, children }) {
     <html lang={lang} data-theme="dark">
       <head>
         <meta charSet="utf-8" />
+        {/* GitHub Pages serves only the root 404.html, so a missing /en/ page goes to the English one */}
+        {path === "/404" && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                'if(/^\\/en\\//.test(location.pathname))location.replace("/en/404")',
+            }}
+          />
+        )}
         <title>{title}</title>
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Malaka Gonawala" />
@@ -379,6 +388,9 @@ export default function Layout({ route, assets, children }) {
         <script dangerouslySetInnerHTML={{ __html: HEAD_JS }} />
         {assets.css.map((href) => (
           <link key={href} rel="stylesheet" href={href} />
+        ))}
+        {assets.preload.map((href) => (
+          <link key={href} rel="modulepreload" href={href} />
         ))}
         <script type="module" src={assets.js} />
       </head>

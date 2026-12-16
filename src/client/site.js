@@ -84,7 +84,7 @@
     const show = (b) => {
       pv.classList.add("on");
       const img = b.dataset.img;
-      pi.style.backgroundImage = img ? `url(img/${img})` : "none";
+      pi.style.backgroundImage = img ? `url(/img/${img})` : "none";
       pi.textContent = img ? "" : b.querySelector(".el-s").textContent;
       pt.innerHTML = `<p class="lbl">${b.querySelector(".el-n").textContent} · ${b.querySelector(".el-o").textContent}</p><p class="pv-name">${b.querySelector(".el-name").textContent}</p>`;
     };
@@ -236,32 +236,28 @@
       "beforeend",
       "<style>.rl::after{transform:scaleX(var(--draw,1))}</style>",
     );
-    g.utils
-      .toArray(".rl")
-      .forEach((el) =>
-        g.to(el, {
-          "--draw": 1,
-          duration: 0.6,
-          ease: "power2.inOut",
-          scrollTrigger: once(el, "top 92%"),
-        }),
-      );
+    g.utils.toArray(".rl").forEach((el) =>
+      g.to(el, {
+        "--draw": 1,
+        duration: 0.6,
+        ease: "power2.inOut",
+        scrollTrigger: once(el, "top 92%"),
+      }),
+    );
 
-    g.utils
-      .toArray(".iu")
-      .forEach((el) =>
-        g.fromTo(
-          el,
-          { clipPath: "inset(0 0 100% 0)" },
-          {
-            clipPath: "inset(0 0 0% 0)",
-            duration: 0.9,
-            ease,
-            scrollTrigger: once(el),
-            clearProps: "clipPath",
-          },
-        ),
-      );
+    g.utils.toArray(".iu").forEach((el) =>
+      g.fromTo(
+        el,
+        { clipPath: "inset(0 0 100% 0)" },
+        {
+          clipPath: "inset(0 0 0% 0)",
+          duration: 0.9,
+          ease,
+          scrollTrigger: once(el),
+          clearProps: "clipPath",
+        },
+      ),
+    );
     g.utils.toArray(".strip").forEach((s) =>
       g.fromTo(
         s.querySelectorAll(".frame"),

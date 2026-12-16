@@ -159,7 +159,7 @@ export default function Page() {
           <ol className="wx">
             <li className="wr" id="p2">
               <details>
-                <summary data-img="img/forvalue-d.jpg">
+                <summary data-img="/img/forvalue-d.jpg">
                   <span className="wr-n lbl">02</span>
                   <img
                     className="wr-th"
@@ -207,7 +207,7 @@ export default function Page() {
             </li>
             <li className="wr" id="p3">
               <details>
-                <summary data-img="img/fortheroot-d.jpg">
+                <summary data-img="/img/fortheroot-d.jpg">
                   <span className="wr-n lbl">03</span>
                   <img
                     className="wr-th"
@@ -255,7 +255,7 @@ export default function Page() {
             </li>
             <li className="wr" id="p4">
               <details>
-                <summary data-img="img/holo-d.jpg">
+                <summary data-img="/img/holo-d.jpg">
                   <span className="wr-n lbl">04</span>
                   <img
                     className="wr-th"
@@ -303,7 +303,7 @@ export default function Page() {
             </li>
             <li className="wr" id="p5">
               <details>
-                <summary data-img="img/antigravity-d.jpg">
+                <summary data-img="/img/antigravity-d.jpg">
                   <span className="wr-n lbl">05</span>
                   <img
                     className="wr-th"
@@ -354,7 +354,7 @@ export default function Page() {
             </li>
             <li className="wr" id="p6">
               <details>
-                <summary data-img="img/shitos-d.jpg">
+                <summary data-img="/img/shitos-d.jpg">
                   <span className="wr-n lbl">06</span>
                   <img
                     className="wr-th"

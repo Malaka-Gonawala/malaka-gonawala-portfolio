@@ -18,6 +18,7 @@ const entry = manifest["src/client/main.js"];
 const assets = {
   js: "/" + entry.file,
   css: (entry.css ?? []).map((f) => "/" + f),
+  preload: (entry.imports ?? []).map((k) => "/" + manifest[k].file),
 };
 const { render } = await import("../.ssr/render.js");
 
