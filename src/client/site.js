@@ -722,6 +722,7 @@
       const gh = d.createElement("span");
       gh.className = "pr-gh";
       gh.setAttribute("aria-hidden", "true");
+      gh.inert = true;
       gh.innerHTML = el.innerHTML;
       gh.querySelectorAll(".ft-go,.sr").forEach((n) => n.remove());
       const bar = d.createElement("span");
