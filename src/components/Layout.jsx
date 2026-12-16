@@ -415,12 +415,6 @@ export default function Layout({ route, assets, children }) {
           <link key={href} rel="modulepreload" href={href} />
         ))}
         <script type="module" src={assets.js} />
-        {/* GoatCounter: cookieless visitor count (S18-approved), skips localhost */}
-        <script
-          data-goatcounter="https://malakagonawala.goatcounter.com/count"
-          async
-          src="https://gc.zgo.at/count.js"
-        />
       </head>
       <body data-page={page}>
         <a className="skip" href="#main">

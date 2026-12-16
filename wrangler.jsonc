@@ -13,4 +13,12 @@
   },
   // MAIL_TO: secret set in the dashboard (Settings > Variables and Secrets)
   "send_email": [{ "name": "EMAIL" }],
+  // Visit count (migrations/). LOCAL ONLY for now: replace database_id once Malaka OKs creating the real D1.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-hits",
+      "database_id": "local-only",
+    },
+  ],
 }

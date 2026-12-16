@@ -1,14 +1,52 @@
-// Contact form endpoint. Every other path is served from dist/ as static assets.
+// /api/contact (contact form) and /api/hit (first-party visit count). Every other path is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
 
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|http|curl|wget|python/i;
+
+// One page view: no cookie, raw IP never stored; the visitor id changes every day with a salt kept only for that day.
+async function hit(req, env) {
+  const ua = req.headers.get("User-Agent") || "";
+  if (!ua || BOT.test(ua)) return ok();
+  let b;
+  try {
+    b = await req.json();
+  } catch {
+    return ok(400);
+  }
+  const day = new Date().toISOString().slice(0, 10),
+    db = env.DB;
+  const [, , salt] = await db.batch([
+    db.prepare("DELETE FROM salt WHERE day < ?").bind(day),
+    db
+      .prepare("INSERT OR IGNORE INTO salt VALUES (?, ?)")
+      .bind(day, crypto.randomUUID()),
+    db.prepare("SELECT s FROM salt WHERE day = ?").bind(day),
+  ]);
+  const ip = req.headers.get("CF-Connecting-IP") || "";
+  const hash = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(ip + ua + day + salt.results[0].s),
+  );
+  const vid = [...new Uint8Array(hash)]
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join("");
+  const v = (x, max) => String(x || "").slice(0, max);
+  await db
+    .prepare("INSERT INTO hits VALUES (?, ?, ?, ?, ?)")
+    .bind(day, v(b.p, 200), b.l === "en" ? "en" : "it", v(b.r, 100), vid)
+    .run();
+  return ok();
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/api/contact") return ok(404);
+    if (!["/api/contact", "/api/hit"].includes(url.pathname)) return ok(404);
     if (req.method !== "POST") return ok(405);
     if (req.headers.get("Origin") !== url.origin) return ok(403);
+    if (url.pathname === "/api/hit") return hit(req, env);
 
     let f;
     try {
