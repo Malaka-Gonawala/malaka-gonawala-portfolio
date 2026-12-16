@@ -1,6 +1,6 @@
 /* npm run build: client bundle -> render every route to static HTML -> sitemap. Output in dist/. */
 import { build } from "vite";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
 await build();
@@ -43,6 +43,15 @@ await writeFile(
 await writeFile(
   "dist/robots.txt",
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+);
+/* Release 2: the archived v1 site at /v1/, kept out of search (noindex here and in _headers, not in the sitemap) */
+await cp("archive/old-site", "dist/v1", { recursive: true });
+await writeFile(
+  "dist/v1/index.html",
+  (await readFile("dist/v1/index.html", "utf8")).replace(
+    "<head>",
+    '<head>\n    <meta name="robots" content="noindex" />',
+  ),
 );
 await rm(".ssr", { recursive: true });
 await rm("dist/.vite", { recursive: true });
