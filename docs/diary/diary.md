@@ -482,3 +482,146 @@ Key strict rules: no site code until Malaka says go, never commit secrets, only 
 - **Housekeeping:** the motion picks were sent to the redesign planner for the prototype build, the loader exit critic thread and the audit tester thread are waiting for the next round
 
 **Open items:** Malaka's pick between X4 Brush flick and X1 Crown for the theme switch, his yes to publish v61 and the tester on it, building the motion picks into the prototype with before and after previews, the hero intro, merging PR #56 (diary 30 November and 1 December) and #45, the Clienti year, true pill ends, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January, restarting the build from the handoff.
+
+## Friday, 4 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Malaka picked the ink soak for the theme switch, and the audit fixes were built as v66. PR #56 was merged.
+
+- **Decided:** the theme switch is S6 Soak through (ink soaking through the paper grain from the toggle, 1.5 s), replacing the Crescent field Moon phases switch, and its handoff went to the redesign planner
+- **Designed:** four critic-passed ink options for the theme switch (S6 Soak through, S7 Along the grain, S2 Feathered bleed, S1 Wet bloom), and the audit fixes built as v66 (links on one line, no flash before animations, scripts hosted on the site, the S5 scrollbar hidden below 768 px, "Chi sono" on one line at 320 px, one Tab stop per project, a Bendata GSAP warning fixed)
+- **Merged pull requests:** #56 (diary, 30 November to 3 December)
+- **Housekeeping:** the whole-prototype audit thread ran, and the motion lab research thread and several critic threads were resolved
+
+**Open items:** the tester on v66, the Soak through switch built into the prototype, the hero intro, merging PR #45, the Clienti year, true pill ends, project pages for the other five projects, site email setup (5.8 and 3.13), the Phase 10 launch video plan, launch about 25 December and Release 2 about 1 January.
+
+## Sunday, 6 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** A short check of what Cloudflare needs for Release 2. Nothing in the account was changed.
+
+- **Decided:** none
+- **Designed:** none
+- **Merged pull requests:** none
+- **Housekeeping:** the "Prepare Cloudflare for Release 2" thread listed what is needed (nothing was changed in the account)
+
+**Open items:** the Cloudflare preparation, Malaka's picks on the scroll lab, the tester on v66, merging PR #45, launch about 25 December and Release 2 about 1 January.
+
+## Monday, 7 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** A big day. The old prototype got shorter link texts, and Malaka asked for a completely new redesign with total freedom. It went from v1 to v4 in one day, each version audited and corrected.
+
+- **Decided:** shorter link texts (home GitHub "@Malaka-Gonawala", LinkedIn "in/malaka-gonawala", the certificate "CSS Transitions & Animations", built as v68), a whole new redesign artifact with total freedom (fonts and stack locked, the palette may change) built by one thread and audited by another, both on Opus 5.5 medium, two-factor sign-in on Cloudflare is done and the rest of the Cloudflare preparation waits for Release 2 week, and from his review of v1 and v2 (liked the hero, the new Lab, the top of About and "Guido un team di agenti IA"; disliked the unfixed menu and the site not filling the screen; wanted more animation, transitions, scroll effects and cursors)
+- **Designed:** the redesign "Recto / Verso" v1 and v2 (18 pages, audit rounds clean), v3 (fixed menu, full width, custom cursor, ink transitions), and v4 from Malaka's 14 points (new menu, held project cards, project index, timeline, loader, page transition, text reveal, Lenis smooth scroll, custom scrollbar, sun and moon toggle, bigger logo, citrine and Klein accent colours, background options), a re-assessment of webdevs.co.za (19 reuse items, five first picks and a skip list), and a scroll lab of four new effects (RL, EF, NR, IU)
+- **Merged pull requests:** none
+- **Housekeeping:** the end to end test of v67 passed, four small link wrap fixes went to the planner, the v4 audit closed clean, a rate limit was hit briefly
+
+**Open items:** Malaka's picks on the scroll lab, his feedback on v4, the Cloudflare preparation near Release 2, merging PR #45, launch about 25 December and Release 2 about 1 January.
+
+## Tuesday, 8 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** The redesign reached v5. Malaka picked the Contour background and the "Name drop" loader and tried the first easter eggs.
+
+- **Decided:** from his list for v5 (fix the off-centre elements, the cursor on the top layer and morphing only after 0.1 s still, word by word reveal only on wrapped headings, multi-line headings revealed one line at a time, a new loader, a new page transition, cursor-reactive backgrounds, a redesigned work section), the Contour background (made less prominent with a translucent veil after "still too prominent"), loader C "Name drop" (polished: iris removed, the name stays put), and the easter eggs so far (the console message, tab away and "Sei qui", the stamp, the behaviour eggs)
+- **Designed:** three backgrounds (Moons, Contour, Ink), counter loaders from 0 to 100 and five generic loaders (rejected), niche loaders after critic rounds (C Name drop, D Work deck, E Contour drain, F Station board, G Receipt), and four rounds of easter eggs
+- **Merged pull requests:** none
+- **Housekeeping:** the audit thread checked redesign v2 and v5 and closed clean
+
+**Open items:** the "Menu" label, the easter egg choices, a stress test of v5, merging PR #45, launch about 25 December and Release 2 about 1 January.
+
+## Wednesday, 9 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** A full stress test of the redesign found 3 critical, 6 moderate and 14 minor issues, and the builder fixed them over several retests. Malaka settled the launch easter eggs.
+
+- **Decided:** the About page opens with who Malaka is ("Sono Malaka Gonawala, sviluppatore front-end. Creo siti web per ristoranti, barbieri e piccoli negozi."), five easter eggs for launch (fast scroll note, copy email note, tab away, "Sei qui", the crescent stamp on double click), the sixth (a double click on the logo rewinds to the old site) kept for Release 2, links to other sites open in a new tab, school years written as "Terza superiore", "Quarta superiore" and "Quinta superiore" (3rd, 4th and 5th year high school in English), and pop-up notes are disliked
+- **Designed:** the stress test (about 1,100 checks and a second full pass, report published), the fixes and three retests, a button "Scopri di più su di me" on the home About, project previews that stay on screen and no longer jump near the right edge, and page transitions that name the page they go to
+- **Merged pull requests:** none
+- **Housekeeping:** the easter eggs thread was resolved, and the tester closed the stress test after the third retest
+
+**Open items:** the share image for link previews, the "Menu" label, merging PR #45, launch about 25 December and Release 2 about 1 January.
+
+## Thursday, 10 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** The packages got their own page and the last stress test items were fixed and retested.
+
+- **Decided:** the service packages are shown on one page and each card opens the contact form with that package already filled in, and the remaining stress test items were approved for fixing
+- **Designed:** a Pacchetti / Packages page (05 in the menu) with the contact page linking to it, and the leftover fixes (text spacing, the theme toggle queue, theme kept across pages, a menu without JavaScript, one font file, hover rules for pointer devices only, form limits and a spam trap, WebP images with phone sizes, share image tags)
+- **Merged pull requests:** none
+- **Housekeeping:** the full suite passed (280 runs, 0 failures), and the tester retested twice and closed the stress test
+
+**Open items:** the share image, the "Menu" label, merging PR #45, launch about 25 December and Release 2 about 1 January.
+
+## Friday, 11 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Prices and packages were agreed, and the share image was chosen. The build moved to a second builder thread.
+
+- **Decided:** the three packages with their prices (Vetrina, Sito completo with a recommended pick, and Negozio Shopify), an optional yearly maintenance, final prices shown without VAT (regime forfettario), two revision rounds then paid, half paid up front and half before go-live, and the share image is E "Wall of work" with the email on it
+- **Designed:** market research for the prices, three page transition options (Eclipse, Two sides, Turn), and share image options (portrait and work led versions, A to G)
+- **Merged pull requests:** none
+- **Housekeeping:** a second builder thread replaced the first one, which had hit its limit, and the tester reported and the builder fixed seven issues
+
+**Open items:** the page transition pick, card previews for the packages, the "Menu" label, setting up the site email (5.8), merging PR #45, launch about 25 December and Release 2 about 1 January.
+
+## Saturday, 12 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** The page transition became sharp red strips, the contact flow became two steps, and the home page was trimmed and then reopened because it felt too static.
+
+- **Decided:** the page transition is sharp solid red strips (rounded drips and two tone rejected), the Bendata screenshot strip uses the Moon cursor when dragged, the contact page is two steps ("Passo 1 di 2", packages first), the home logo does nothing on the home page, and the home gets 10 effects to choose from after Malaka said it was too static
+- **Designed:** a custom red scrollbar with drag and glide on the Bendata strip, phone layout fixes (L1 to L4), a fix for the "Torna su" button, a trimmed home (about 8,700 px down to about 6,100 px), and 10 critic-passed home effects (12 built, 2 cut over 3 critic rounds) with desktop and phone images in both themes
+- **Merged pull requests:** none
+- **Housekeeping:** seven versions were published, the tester now clicks all 660 controls in every retest, and the home engagement thread and its critic thread ran
+
+**Open items:** Malaka's picks on the 10 home effects, the larger email text fix, the "Menu" label, merging PR #45, launch about 25 December and Release 2 about 1 January.
+
+## Monday, 14 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Malaka picked five home effects and three fixes, and they were built and previewed.
+
+- **Decided:** five home effects (Bendata pinned build-up with the image expanding, Pretty Sri Lanka expanding on scroll, hero name letters that pop one at a time, a slim hero marquee, an inverted packages panel), a fix for the chat avatars (hidden), the page stepper reads "- 0 +", and the package card hover flicker
+- **Designed:** the five effects in a lab and then in the redesign, a letter effect that lights up and fades like on Coolors, and a second critic round on 10 new scroll effects
+- **Merged pull requests:** none
+- **Housekeeping:** two older threads were resolved
+
+**Open items:** Malaka's yes to publish the home effects, picks on the 10 new scroll effects, merging PR #45, launch about 25 December and Release 2 about 1 January.
+
+## Tuesday, 15 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** The home effects went live in the redesign, Malaka chose seven more scroll effects, and he said "go" to the production build.
+
+- **Decided:** seven more scroll effects (06, 07, 09, 10, 11, 13, 15, with 08, 12 and 14 dropped), the packages intro "Prezzi chiari, niente sorprese." ("Clear prices, no surprises."), deposit lines on the package cards, a scroll cue "Scorri" beside the word, and to go to production
+- **Designed:** the home effects 1 to 5 and fixes (hero buttons below the fold, aria labels, resize pin, hover bridge), then the new effects and the deposit lines, with the last tester pass all green, and a production handoff for the React build
+- **Merged pull requests:** none
+- **Housekeeping:** a thread "Build the production site for launch" (Opus 5.5 medium) started porting the redesign to React, and Malaka's own launch items were listed (the form key, email forwarding, the accountant on prices, the launch date)
+
+**Open items:** the production build, a content audit, email forwarding for the site address, the contact form service, merging PR #45 and #47, launch about 25 December and Release 2 about 1 January.
+
+## Wednesday, 16 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** The production build is a draft pull request and passed its tests. The domain moved to Cloudflare, site email forwarding is live, and the launch plan changed to Cloudflare hosting.
+
+- **Decided:** launch on 25 December 2026, the domain's DNS moves to Cloudflare, the launch site is hosted on Cloudflare (not GitHub Pages), the contact form goes through a Cloudflare Worker and Email Routing (no Web3Forms), the Motion line on Accessibility, the Bendata resume entry and the project screenshot captions, and after the launch a Gmail "Send mail as" for the site address and moving or renewing the domain before it expires
+- **Designed:** the production build PR #57 (draft, tester passed all, 4 fixes, 336 checks, 0 failures), every screenshot fitted to its device frame, and a content audit of PR #57 (blockers: no form key, no email, a statistics tool claimed but missing, placeholders on Privacy, Accessibility and Lab, no /v1 page, five projects without pages)
+- **Merged pull requests:** none
+- **Housekeeping:** an analytics account was created and its snippet sent to the builder, DNS moved (nameservers on Cloudflare, GitHub address records and the www name), email forwarding to Malaka's inbox is live and tested, the www certificate is still missing and gets fixed at launch, and the launch steps are in LAUNCH-cloudflare.md
+
+**Open items:** the Worker and its mail secret on launch day, confirming the address on the site (5.8), the missing pages and placeholders, the www certificate, merging PR #57, #45 and #47, Release 2 about 1 January.
