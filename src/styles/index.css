@@ -1,0 +1,12 @@
+/* Tailwind v4: theme tokens + utilities, no preflight, so the approved site.css renders unchanged.
+   The ported pages use site.css classes only. Utilities are generated only from folders listed with @source,
+   so add one when a new component uses Tailwind classes (scanning the ported pages would clash with words like "table"). */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./site.css";
+
+@theme {
+  --color-ink: #0a0000;
+  --color-paper: #ebe0c7;
+  --color-red: #b30000;
+}
