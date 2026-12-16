@@ -16,7 +16,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding: 90px;
+  scroll-padding-top: 130px; /* below the fixed header */
   container-type: scroll-state;
   container-name: page;
 }
@@ -891,9 +891,9 @@ main .projects .project-container {
   /* background-color: var(--secondary-color); */
   height: fit-content;
   padding: 2rem;
-  display: flex;
-  overflow-x: scroll;
-  gap: 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  gap: 3rem;
 }
 main .project-container::-webkit-scrollbar {
   display: none;
@@ -901,7 +901,6 @@ main .project-container::-webkit-scrollbar {
 
 .card {
   position: relative;
-  min-width: 800px;
   height: fit-content;
   background-color: var(--primary-color);
   border-radius: 7px;
@@ -1123,17 +1122,19 @@ main .project-page .pitch {
 }
 main .project-page .shots {
   display: flex;
-  overflow-x: auto;
+  flex-wrap: wrap;
   padding: 0 0 1rem;
   gap: 1.5rem;
 }
 main .project-page .shots figure {
-  flex: none;
+  max-width: 100%;
 }
 main .project-page .shots img {
   display: block;
-  height: 420px;
+  max-width: 100%;
   width: auto;
+  height: auto;
+  max-height: 420px;
   border-radius: 7px;
 }
 main .project-page .shots figcaption {
@@ -1237,14 +1238,11 @@ main .project-page .links p {
     padding: 1rem 0;
     gap: 1.5rem;
   }
-  .card {
-    min-width: 85vw;
-  }
   main .project-page {
     padding-top: 80px;
   }
-  main .project-page .shots img {
-    height: 300px;
+  main .project-page .shots figure {
+    flex: 1 1 40%;
   }
   footer {
     padding: 1.5rem 1.25rem;
@@ -1262,4 +1260,7 @@ main .project-page .links p {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+main .project-page p + p {
+  margin-top: 0.6rem;
 }

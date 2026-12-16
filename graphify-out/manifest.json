@@ -1782,9 +1782,9 @@
     "semantic_hash": ""
   },
   "scripts/build.js": {
-    "mtime": 1797450021.2268524,
-    "seen": 1797450321.1349013,
-    "ast_hash": "8b3d7b204babd21d0349a20b9dbcde62",
+    "mtime": 1797450556.008613,
+    "seen": 1797451044.6557531,
+    "ast_hash": "f970e70068d9c5a41b60844daa15b4fe",
     "semantic_hash": ""
   },
   "src/client/globals.js": {
@@ -5028,9 +5028,9 @@
     "semantic_hash": ""
   },
   "scripts/v1-pages.js": {
-    "mtime": 1797450021.4873142,
-    "seen": 1797450321.1349041,
-    "ast_hash": "d462b357210a323f221d7302701e83b1",
+    "mtime": 1797450566.2473338,
+    "seen": 1797451044.655756,
+    "ast_hash": "09f6b775fee738a028e87f982e4a342b",
     "semantic_hash": ""
   },
   "v1/css/melodrama.css": {
@@ -5052,33 +5052,33 @@
     "semantic_hash": ""
   },
   "v1/css/style.css": {
-    "mtime": 1797450203.2307608,
-    "seen": 1797450321.135608,
-    "ast_hash": "9dc8b47d127b54f653f61c1552a614b4",
+    "mtime": 1797450904.4433458,
+    "seen": 1797451044.6564646,
+    "ast_hash": "5741aa970c7bc98a8e5df4566ea35827",
     "semantic_hash": ""
   },
   "v1/js/lenis.min.js": {
-    "mtime": 1797449682.1429799,
-    "seen": 1797450321.1356096,
+    "mtime": 1797450570.1873338,
+    "seen": 1797451044.6564674,
     "ast_hash": "3c768f84a0da13fffa34076e2efe1499",
     "semantic_hash": ""
   },
   "v1/js/page.js": {
-    "mtime": 1797450004.3984563,
-    "seen": 1797450321.1356108,
-    "ast_hash": "dc115ddb021b3227c773f2e628f3a863",
+    "mtime": 1797450566.5273337,
+    "seen": 1797451044.6564698,
+    "ast_hash": "523faf73abbf06323e646fdea0661f1d",
     "semantic_hash": ""
   },
   "v1/js/script.js": {
-    "mtime": 1797449736.9553041,
-    "seen": 1797450321.135612,
-    "ast_hash": "64cbb5977bbf786bf89a901c910d40d8",
+    "mtime": 1797450566.5393338,
+    "seen": 1797451044.6564717,
+    "ast_hash": "759ab4b0ea38ed186db415269c4a424f",
     "semantic_hash": ""
   },
   "v1/index.html": {
-    "mtime": 1797450004.3923235,
-    "seen": 1797450321.142919,
-    "ast_hash": "59dab1b2e6a89ba72a6b4f998df61117",
+    "mtime": 1797450556.0082994,
+    "seen": 1797451044.663171,
+    "ast_hash": "e25738f09d77d8092ce37b999451d79a",
     "semantic_hash": ""
   },
   "v1/public/img/favicon.png": {

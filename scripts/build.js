@@ -2,7 +2,7 @@
 import { build } from "vite";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { v1Pages } from "./v1-pages.js";
+import { v1Cards, v1Pages } from "./v1-pages.js";
 
 await build();
 await build({
@@ -49,10 +49,9 @@ await writeFile(
 await cp("v1", "dist/v1", { recursive: true });
 await writeFile(
   "dist/v1/index.html",
-  (await readFile("dist/v1/index.html", "utf8")).replace(
-    "<head>",
-    '<head>\n    <meta name="robots" content="noindex" />',
-  ),
+  (await readFile("dist/v1/index.html", "utf8"))
+    .replace("<head>", '<head>\n    <meta name="robots" content="noindex" />')
+    .replace("<!-- v1 cards -->", v1Cards()),
 );
 for (const [file, html] of v1Pages()) {
   await mkdir(dirname(file), { recursive: true });

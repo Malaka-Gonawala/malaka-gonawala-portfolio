@@ -8,7 +8,9 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Smooth scroll (self-hosted Lenis; if it fails to load, the page still scrolls normally)
 const lenis =
-  !calm && window.Lenis ? new Lenis({ smooth: true, duration: 2 }) : null;
+  !calm && window.Lenis
+    ? new Lenis({ smooth: true, duration: 2, anchors: { offset: -130 } })
+    : null;
 
 function raf(time) {
   lenis.raf(time);
