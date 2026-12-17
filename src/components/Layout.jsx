@@ -1,4 +1,4 @@
-import { HEAD_JS, LOADER_CSS, LOADER_JS } from "./inline.js";
+import { HEAD_JS, LOADER_CSS, LOADER_JS, PT_JS } from "./inline.js";
 import { PROJECTS as OTHERS } from "../content/projects.js";
 
 const SITE = "https://malakagonawala.dev";
@@ -425,16 +425,8 @@ export default function Layout({ route, assets, children }) {
         <script dangerouslySetInnerHTML={{ __html: LOADER_JS }} />
         <Header lang={lang} page={page} alt={alt} label={label} />
         <Menu lang={lang} page={page} />
-        <div className="pt" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <p className="pt-n" />
-          <p className="pt-sub" />
-        </div>
+        <div className="pt" aria-hidden="true" data-n={label?.[0] ?? "00"} />
+        <script dangerouslySetInnerHTML={{ __html: PT_JS }} />
         <canvas className="bgc" aria-hidden="true" />
         <div className="mc" popover="manual" aria-hidden="true">
           <span className="cur-r" />
