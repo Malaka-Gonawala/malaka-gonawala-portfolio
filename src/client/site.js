@@ -1587,7 +1587,7 @@
     );
   const menuNum = (u) =>
     [...d.querySelectorAll(".mn-nav a")].find(
-      (x) => x.pathname === u.pathname && x.hash === u.hash,
+      (x) => x.pathname === u.pathname && (x.hash === u.hash || !x.hash),
     )?.firstChild.textContent ??
     (/^(\/en)?\/(lavori|work)\//.test(u.pathname) ? "01" : "00");
   const label = (a, u) => {
@@ -1596,8 +1596,7 @@
         ? "English"
         : "Italiano"; /* the language switch names the language, not its hidden label */
     const m = [...d.querySelectorAll(".mn-nav a, .mn-pj a")].find(
-      (x) =>
-        x.href === u.href || (x.pathname === u.pathname && !u.hash && !x.hash),
+      (x) => x.href === u.href || (x.pathname === u.pathname && !x.hash),
     );
     if (m)
       return (m.querySelector(".mn-t") || m).textContent
@@ -1656,15 +1655,16 @@
     const [name, sub = ""] = a.dataset.step?.split("|") ?? [
       label(a, u),
     ]; /* hire buttons: "Contattami" + step 1 of 2, not "Pacchetti" */
-    window.name =
-      "mg-pt|" + name + (sub && "~" + sub) + "|th=" + html.dataset.theme;
+    const n0 = pt.dataset.n,
+      n1 = a.lang
+        ? n0
+        : menuNum(u); /* the language switch keeps the page's number */
+    window.name = `mg-pt|${name}~${sub}~${n1}|th=${html.dataset.theme}`;
     d.querySelector(".mc")?.classList.add("off");
     if (mn?.open) {
       mn.append(pt);
       mn.classList.add("go");
     } /* the menu sits in the top layer: run the cover inside it */
-    const n0 = pt.dataset.n,
-      n1 = menuNum(u);
     window.ptBuild(n0, name, sub);
     const fs = parseFloat(pt.style.getPropertyValue("--fs")),
       blur = { v: 0 },

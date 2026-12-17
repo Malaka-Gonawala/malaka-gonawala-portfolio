@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "src/client/site.js": {
-    "mtime": 1797535598.1208403,
-    "seen": 1797535800.2837744,
-    "ast_hash": "ca1e31384e859bf14280300d16c95fa7",
+    "mtime": 1797542305.1514468,
+    "seen": 1797542438.1130447,
+    "ast_hash": "a0758fb65a75905bb2ef4eaeb035af3d",
     "semantic_hash": ""
   },
   "src/components/Layout.jsx": {
@@ -1818,9 +1818,9 @@
     "semantic_hash": ""
   },
   "src/components/inline.js": {
-    "mtime": 1797535561.4488392,
-    "seen": 1797535800.2837772,
-    "ast_hash": "a9d32a6a3d2ee1a1484895e443c48744",
+    "mtime": 1797542295.0420966,
+    "seen": 1797542438.1130488,
+    "ast_hash": "7d76f10909a6a03d86135aa6d80e76aa",
     "semantic_hash": ""
   },
   "src/content/projects.js": {
