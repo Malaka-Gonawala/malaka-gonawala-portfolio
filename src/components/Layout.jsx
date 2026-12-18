@@ -314,7 +314,15 @@ function Footer({ lang, page, alt }) {
           </div>
         </div>
         <p className="ft-sig disp" aria-hidden="true">
-          Malaka Gonawala
+          {["Malaka", "Gonawala"].map((w) => (
+            <span className="sl" key={w}>
+              {[1, 2, 3].map((i) => (
+                <span className={"b b" + i} key={i}>
+                  {w}
+                </span>
+              ))}
+            </span>
+          ))}
         </p>
         <p className="lbl ft-c">© 2026 Malaka Gonawala</p>
       </div>
