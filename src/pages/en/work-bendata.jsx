@@ -41,7 +41,7 @@ export default function Page() {
             <img
               fetchPriority="high"
               src="/img/pp-d1.jpg"
-              srcSet="/img/pp-d1-640.webp 640w, /img/pp-d1.webp 1280w"
+              srcSet="/img/pp-d1-320.webp 320w, /img/pp-d1-640.webp 640w, /img/pp-d1.webp 1280w"
               sizes="(max-width: 53.75em) 100vw, 50vw"
               alt=""
               width="1280"
@@ -77,7 +77,7 @@ export default function Page() {
                 <div className="frame">
                   <img
                     src="/img/bendata-p.jpg"
-                    srcSet="/img/bendata-p-640.webp 640w, /img/bendata-p.webp 780w"
+                    srcSet="/img/bendata-p-320.webp 320w, /img/bendata-p-640.webp 640w, /img/bendata-p.webp 780w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt="Home"
                     loading="lazy"
@@ -94,7 +94,7 @@ export default function Page() {
                 <div className="frame">
                   <img
                     src="/img/pp-p2.jpg"
-                    srcSet="/img/pp-p2-640.webp 640w, /img/pp-p2.webp 780w"
+                    srcSet="/img/pp-p2-320.webp 320w, /img/pp-p2-640.webp 640w, /img/pp-p2.webp 780w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt="Collection"
                     loading="lazy"
@@ -111,7 +111,7 @@ export default function Page() {
                 <div className="frame">
                   <img
                     src="/img/pp-p3.jpg"
-                    srcSet="/img/pp-p3-640.webp 640w, /img/pp-p3.webp 780w"
+                    srcSet="/img/pp-p3-320.webp 320w, /img/pp-p3-640.webp 640w, /img/pp-p3.webp 780w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt="Product"
                     loading="lazy"
@@ -128,7 +128,7 @@ export default function Page() {
                 <div className="frame">
                   <img
                     src="/img/pp-p4.jpg"
-                    srcSet="/img/pp-p4-640.webp 640w, /img/pp-p4.webp 780w"
+                    srcSet="/img/pp-p4-320.webp 320w, /img/pp-p4-640.webp 640w, /img/pp-p4.webp 780w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt="Drop"
                     loading="lazy"
@@ -145,7 +145,7 @@ export default function Page() {
                 <div className="frame">
                   <img
                     src="/img/pp-p5.jpg"
-                    srcSet="/img/pp-p5-640.webp 640w, /img/pp-p5.webp 780w"
+                    srcSet="/img/pp-p5-320.webp 320w, /img/pp-p5-640.webp 640w, /img/pp-p5.webp 780w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt="Cart"
                     loading="lazy"
@@ -162,7 +162,7 @@ export default function Page() {
                 <div className="frame">
                   <img
                     src="/img/pp-d1.jpg"
-                    srcSet="/img/pp-d1-640.webp 640w, /img/pp-d1.webp 1280w"
+                    srcSet="/img/pp-d1-320.webp 320w, /img/pp-d1-640.webp 640w, /img/pp-d1.webp 1280w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt="Home"
                     loading="lazy"
@@ -179,7 +179,7 @@ export default function Page() {
                 <div className="frame">
                   <img
                     src="/img/pp-d2.jpg"
-                    srcSet="/img/pp-d2-640.webp 640w, /img/pp-d2.webp 1280w"
+                    srcSet="/img/pp-d2-320.webp 320w, /img/pp-d2-640.webp 640w, /img/pp-d2.webp 1280w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt="Drop"
                     loading="lazy"
@@ -196,7 +196,7 @@ export default function Page() {
                 <div className="frame">
                   <img
                     src="/img/bendata-d.jpg"
-                    srcSet="/img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
+                    srcSet="/img/bendata-d-320.webp 320w, /img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt="Product"
                     loading="lazy"

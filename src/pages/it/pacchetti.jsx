@@ -109,7 +109,7 @@ export default function Page() {
                     <a className="pk-ex" href="/#p6">
                       <img
                         src="/img/shitos-d.jpg"
-                        srcSet="/img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
+                        srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
                         sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                         alt=""
                         width="1200"
@@ -126,7 +126,7 @@ export default function Page() {
                     <a className="pk-ex" href="/#p4">
                       <img
                         src="/img/holo-d.jpg"
-                        srcSet="/img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
+                        srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
                         sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                         alt=""
                         width="1200"
@@ -247,7 +247,7 @@ export default function Page() {
                     <a className="pk-ex" href="/#p5">
                       <img
                         src="/img/antigravity-d.jpg"
-                        srcSet="/img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
+                        srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
                         sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                         alt=""
                         width="1200"
@@ -264,7 +264,7 @@ export default function Page() {
                     <a className="pk-ex" href="/#p2">
                       <img
                         src="/img/forvalue-d.jpg"
-                        srcSet="/img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
+                        srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
                         sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                         alt=""
                         width="1200"
@@ -337,7 +337,7 @@ export default function Page() {
                     <a className="pk-ex" href="/lavori/bendata">
                       <img
                         src="/img/bendata-d.jpg"
-                        srcSet="/img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
+                        srcSet="/img/bendata-d-320.webp 320w, /img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
                         sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                         alt=""
                         width="1200"
@@ -407,7 +407,7 @@ export default function Page() {
                     <a className="pk-ex" href="/#p2">
                       <img
                         src="/img/forvalue-d.jpg"
-                        srcSet="/img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
+                        srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
                         sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                         alt=""
                         width="1200"

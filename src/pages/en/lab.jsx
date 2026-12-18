@@ -20,7 +20,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/cav.jpg"
-                  srcSet="/img/cav-640.webp 640w, /img/cav.webp 1200w"
+                  srcSet="/img/cav-320.webp 320w, /img/cav-640.webp 640w, /img/cav.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -32,7 +32,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/leet.jpg"
-                  srcSet="/img/leet-640.webp 640w, /img/leet.webp 1200w"
+                  srcSet="/img/leet-320.webp 320w, /img/leet-640.webp 640w, /img/leet.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -44,7 +44,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/man.jpg"
-                  srcSet="/img/man-640.webp 640w, /img/man.webp 1200w"
+                  srcSet="/img/man-320.webp 320w, /img/man-640.webp 640w, /img/man.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -56,7 +56,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/col.jpg"
-                  srcSet="/img/col-640.webp 640w, /img/col.webp 1200w"
+                  srcSet="/img/col-320.webp 320w, /img/col-640.webp 640w, /img/col.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -68,7 +68,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/msg.jpg"
-                  srcSet="/img/msg-640.webp 640w, /img/msg.webp 1200w"
+                  srcSet="/img/msg-320.webp 320w, /img/msg-640.webp 640w, /img/msg.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -80,7 +80,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/v1.jpg"
-                  srcSet="/img/v1-640.webp 640w, /img/v1.webp 1200w"
+                  srcSet="/img/v1-320.webp 320w, /img/v1-640.webp 640w, /img/v1.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -241,7 +241,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/cav.jpg"
-            srcSet="/img/cav-640.webp 640w, /img/cav.webp 1200w"
+            srcSet="/img/cav-320.webp 320w, /img/cav-640.webp 640w, /img/cav.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -386,7 +386,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/leet.jpg"
-            srcSet="/img/leet-640.webp 640w, /img/leet.webp 1200w"
+            srcSet="/img/leet-320.webp 320w, /img/leet-640.webp 640w, /img/leet.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -453,7 +453,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/man.jpg"
-            srcSet="/img/man-640.webp 640w, /img/man.webp 1200w"
+            srcSet="/img/man-320.webp 320w, /img/man-640.webp 640w, /img/man.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -521,7 +521,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/col.jpg"
-            srcSet="/img/col-640.webp 640w, /img/col.webp 1200w"
+            srcSet="/img/col-320.webp 320w, /img/col-640.webp 640w, /img/col.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -588,7 +588,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/msg.jpg"
-            srcSet="/img/msg-640.webp 640w, /img/msg.webp 1200w"
+            srcSet="/img/msg-320.webp 320w, /img/msg-640.webp 640w, /img/msg.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -711,7 +711,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/v1.jpg"
-            srcSet="/img/v1-640.webp 640w, /img/v1.webp 1200w"
+            srcSet="/img/v1-320.webp 320w, /img/v1-640.webp 640w, /img/v1.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"

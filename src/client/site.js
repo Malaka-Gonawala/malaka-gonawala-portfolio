@@ -1,4 +1,6 @@
 /* v2 redesign behaviour. Content is complete without this file; motion only starts from a set state when allowed. */
+/* GSAP set-up runs in its own task after load, so a phone is never blocked by one long task */
+const onLoad = (f) => addEventListener("load", () => setTimeout(f));
 (() => {
   const d = document,
     html = d.documentElement;
@@ -218,7 +220,7 @@
   }
 
   /* motion (GSAP): rules draw, images unveil, statement words focus, git line grows, results go before → after */
-  addEventListener("load", () => {
+  onLoad(() => {
     const g = window.gsap,
       ST = window.ScrollTrigger;
     if (calm || !g || !ST) return;
@@ -291,7 +293,10 @@
           n.replaceWith(frag);
         } else words.push(n);
       });
-      g.set(words, { opacity: 0.18, filter: "blur(6px)" });
+      g.set(words, {
+        opacity: 0.45,
+        filter: "blur(2px)",
+      }); /* 3:1 contrast before the reveal */
       if (he) he.classList.add("he-off");
       d.head.insertAdjacentHTML(
         "beforeend",
@@ -703,7 +708,7 @@
   }
 
   /* ---------- GSAP scroll layer ---------- */
-  addEventListener("load", () => {
+  onLoad(() => {
     const g = window.gsap,
       ST = window.ScrollTrigger;
     if (!g || !ST) return;
@@ -805,41 +810,46 @@
           : 0) -
         performance.now() / 1000,
     );
-    d.querySelectorAll(".ch, main h1:not(.hero-name), .ai-t, h2.lbl").forEach(
-      (el) => {
-        const tl = g.timeline({
+    /* split every heading first, then read all line breaks in one layout pass, then build (no read/write ping-pong) */
+    const hs = [
+      ...d.querySelectorAll(".ch, main h1:not(.hero-name), .ai-t, h2.lbl"),
+    ].map((el) => [el, words(el)]);
+    const rowsOf = hs.map(([, ws]) => {
+      /* one line presses in whole; a heading on several lines presses in one line at a time */
+      const rows = [];
+      ws.forEach((w) => {
+        const r = rows.at(-1);
+        r && w.offsetTop < r[0].offsetTop + r[0].offsetHeight / 2
+          ? r.push(w)
+          : rows.push([w]);
+      });
+      return rows;
+    });
+    hs.forEach(([el], i) => {
+      const rows = rowsOf[i],
+        tl = g.timeline({
           scrollTrigger: once(el, "top 90%"),
           delay: el.matches("h1") ? t0 : 0,
         });
-        /* one line presses in whole; a heading on several lines presses in one line at a time */
-        const ws = words(el),
-          rows = [];
-        ws.forEach((w) => {
-          const r = rows.at(-1);
-          r && w.offsetTop < r[0].offsetTop + r[0].offsetHeight / 2
-            ? r.push(w)
-            : rows.push([w]);
+      if (rows.length < 2) {
+        const t = press(el);
+        t && tl.add(t, 0);
+        return;
+      }
+      rows.forEach((r, i) => {
+        const rg = d.createRange();
+        rg.setStartBefore(r[0]);
+        rg.setEndAfter(r.at(-1));
+        const ln = d.createElement("span");
+        ln.className = "pl";
+        ln.append(rg.extractContents());
+        rg.insertNode(ln);
+        const t = press(ln, {
+          onComplete: () => ln.replaceWith(...ln.childNodes),
         });
-        if (rows.length < 2) {
-          const t = press(el);
-          t && tl.add(t, 0);
-          return;
-        }
-        rows.forEach((r, i) => {
-          const rg = d.createRange();
-          rg.setStartBefore(r[0]);
-          rg.setEndAfter(r.at(-1));
-          const ln = d.createElement("span");
-          ln.className = "pl";
-          ln.append(rg.extractContents());
-          rg.insertNode(ln);
-          const t = press(ln, {
-            onComplete: () => ln.replaceWith(...ln.childNodes),
-          });
-          t && tl.add(t, i * 0.5);
-        });
-      },
-    );
+        t && tl.add(t, i * 0.5);
+      });
+    });
 
     /* hero: letters rise on load, then the two lines drift apart as you scroll */
     const hn = d.querySelector(".hero-name");
@@ -1239,7 +1249,7 @@
 
   if (calm) return;
 
-  addEventListener("load", () => {
+  onLoad(() => {
     /* Lenis smooth scroll on fine pointers, driven by the GSAP ticker */
     const g = window.gsap,
       ST = window.ScrollTrigger;
@@ -2356,7 +2366,7 @@ document.querySelectorAll(".ac-l select").forEach((sel, n) => {
 });
 
 /* ===== home effects (Malaka 12-14, picked 1-5 from the home engagement lab); reduced motion keeps the plain page ===== */
-addEventListener("load", () => {
+onLoad(() => {
   const g = window.gsap,
     ST = window.ScrollTrigger,
     d = document,
@@ -2518,7 +2528,9 @@ addEventListener("load", () => {
     const t = s.firstChild;
     let v = 0,
       dir = 1,
-      x = 0;
+      x = 0,
+      W = 0; /* loop width, read once per refresh, not every frame */
+    ST.addEventListener("refreshInit", () => (W = 0));
     ST.create({
       onUpdate: (self) => {
         v = self.getVelocity() / 100;
@@ -2528,7 +2540,7 @@ addEventListener("load", () => {
     const f = () => {
       v = g.utils.interpolate(v, 0, 0.06);
       x -= dir * (0.6 + Math.abs(v) * 0.5);
-      const W = t.scrollWidth / 8;
+      W ||= t.scrollWidth / 8;
       if (x < -W) x += W;
       if (x > 0) x -= W;
       g.set(t, { x });
