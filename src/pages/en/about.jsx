@@ -10,7 +10,7 @@ export default function Page() {
         <figure className="ab-p">
           <img
             src="/img/portrait.jpg"
-            srcSet="/img/portrait-640.webp 640w, /img/portrait.webp 720w"
+            srcSet="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w, /img/portrait.webp 720w"
             sizes="(max-width: 53.75em) 100vw, 50vw"
             alt="Malaka Gonawala"
             width="720"
@@ -58,7 +58,7 @@ export default function Page() {
               <figure className="gn-i sq">
                 <img
                   src="/img/psl-d.jpg"
-                  srcSet="/img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
+                  srcSet="/img/psl-d-320.webp 320w, /img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   loading="lazy"
@@ -127,7 +127,7 @@ export default function Page() {
               <figure className="gn-i sq">
                 <img
                   src="/img/bendata-d.jpg"
-                  srcSet="/img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
+                  srcSet="/img/bendata-d-320.webp 320w, /img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   loading="lazy"

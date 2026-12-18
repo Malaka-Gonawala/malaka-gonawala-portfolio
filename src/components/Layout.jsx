@@ -405,6 +405,13 @@ export default function Layout({ route, assets, children }) {
           type="font/woff2"
           crossOrigin=""
         />
+        <link
+          rel="preload"
+          href="/fonts/jb.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin=""
+        />
         {noindex ? (
           <meta name="robots" content="noindex" />
         ) : (
@@ -423,11 +430,12 @@ export default function Layout({ route, assets, children }) {
           <link key={href} rel="modulepreload" href={href} />
         ))}
         <script type="module" src={assets.js} />
-        {/* GoatCounter: cookieless visitor count (S18-approved), skips localhost */}
+        {/* GoatCounter: cookieless visitor count (S18-approved), loaded on the live domain only */}
         <script
-          data-goatcounter="https://malakagonawala.goatcounter.com/count"
-          async
-          src="https://gc.zgo.at/count.js"
+          dangerouslySetInnerHTML={{
+            __html:
+              'if(location.hostname=="malakagonawala.dev"){var s=document.createElement("script");s.async=1;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://malakagonawala.goatcounter.com/count";document.head.append(s)}',
+          }}
         />
       </head>
       <body data-page={page}>
