@@ -4733,7 +4733,7 @@ body::after {
   overflow: hidden;
   border: 1px solid var(--line);
 }
-.wf-m > img {
+.wf-m img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -4741,7 +4741,7 @@ body::after {
   transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
-  .wf-m:hover > img {
+  .wf-m:hover img {
     transform: scale(1.03);
   }
 }
@@ -7066,4 +7066,11 @@ label.ac-o {
   pointer-events: none;
   color: var(--red-t);
   mix-blend-mode: normal;
+}
+/* the AVIF wrapper takes no box, so img keeps its place in grids and flex rows */
+picture {
+  display: contents;
+}
+picture > source {
+  display: none;
 }

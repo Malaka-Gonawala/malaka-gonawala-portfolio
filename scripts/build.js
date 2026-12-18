@@ -33,7 +33,13 @@ for (const { path, html } of render(assets)) {
   /* React adds image preload hints; the approved pages load images in document order, so drop them */
   await writeFile(
     file,
-    html.replace(/<link rel="preload"[^>]* as="image"[^>]*\/>/g, ""),
+    html
+      .replace(/<link rel="preload"[^>]* as="image"[^>]*\/>/g, "")
+      /* every WebP srcset gets an AVIF twin in a <picture>; browsers without AVIF keep the WebP */
+      .replace(/<img [^>]*srcSet="([^"]+)"[^>]*>/g, (img, set) => {
+        const sizes = / sizes="[^"]*"/.exec(img)?.[0] ?? "";
+        return `<picture><source type="image/avif" srcset="${set.replaceAll(".webp", ".avif")}"${sizes}/>${img}</picture>`;
+      }),
   );
   if (!path.endsWith("404")) urls.push(SITE + path);
 }

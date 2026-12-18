@@ -16,6 +16,8 @@ export default function Page() {
           <img
             className="ct3-ph"
             src="/img/portrait-640.webp"
+            srcSet="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w"
+            sizes="(max-width: 53.75em) 80px, 352px"
             alt=""
             width="640"
             height="640"
@@ -38,7 +40,9 @@ export default function Page() {
           <div className="ct3-top">
             <img
               className="ct3-av"
-              src="/img/portrait-640.webp"
+              src="/img/portrait-320.webp"
+              srcSet="/img/portrait-320.webp 320w"
+              sizes="44px"
               alt=""
               width="44"
               height="44"
@@ -80,7 +84,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -134,7 +140,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -162,7 +170,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -215,7 +225,9 @@ export default function Page() {
                 <div className="ct3-r">
                   <img
                     className="ct3-av"
-                    src="/img/portrait-640.webp"
+                    src="/img/portrait-320.webp"
+                    srcSet="/img/portrait-320.webp 320w"
+                    sizes="44px"
                     alt=""
                     width="40"
                     height="40"
@@ -242,7 +254,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -272,7 +286,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -300,7 +316,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -392,7 +410,9 @@ export default function Page() {
             <div className="ct3-r ct3-typing" hidden>
               <img
                 className="ct3-av"
-                src="/img/portrait-640.webp"
+                src="/img/portrait-320.webp"
+                srcSet="/img/portrait-320.webp 320w"
+                sizes="44px"
                 alt=""
                 width="40"
                 height="40"
