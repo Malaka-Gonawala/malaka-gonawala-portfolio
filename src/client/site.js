@@ -2385,7 +2385,7 @@ onLoad(() => {
   const w = $(".wf");
   if (w) {
     const m = w.querySelector(".wf-m"),
-      mi = m.querySelector(":scope>img"),
+      mi = m.querySelector("img"),
       p = w.querySelector(".wf-ph"),
       t = w.querySelector(".wf-t");
     let ctx,
