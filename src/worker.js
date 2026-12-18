@@ -13,7 +13,9 @@ const page = async (req, env, url) => {
     res.status !== 200 ||
     !al ||
     /(^|;\s*)mg-lang=/.test(h.get("Cookie") || "") ||
-    /bot|crawl|spider|slurp|lighthouse|preview/i.test(h.get("User-Agent") || "")
+    /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp|inspectiontool/i.test(
+      h.get("User-Agent") || "",
+    )
   )
     return res;
   const tags = al
