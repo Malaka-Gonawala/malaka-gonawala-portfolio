@@ -13,6 +13,31 @@
   font-display: swap;
   src: url(/fonts/f1.woff2) format("woff2");
 }
+/* DM Sans digits 0-9 re-spaced to one equal width (DM Sans has no tabular figures) */
+@font-face {
+  font-family: "DM Sans Digits";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/dn4.woff2) format("woff2");
+  unicode-range: U+30-39;
+}
+@font-face {
+  font-family: "DM Sans Digits";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/dn5.woff2) format("woff2");
+  unicode-range: U+30-39;
+}
+@font-face {
+  font-family: "DM Sans Digits";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/dn6.woff2) format("woff2");
+  unicode-range: U+30-39;
+}
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
@@ -21,6 +46,12 @@
   src: url(/fonts/jb.woff2) format("woff2");
 }
 
+/* equal-width digits everywhere; the font: shorthand resets font-variant-numeric, hence !important */
+html *,
+html *::before,
+html *::after {
+  font-variant-numeric: tabular-nums !important;
+}
 :root {
   --bg: #0a0000;
   --card: #170000;
@@ -33,7 +64,7 @@
   --on-red: #f7f1ec;
   --shade: rgba(10, 0, 0, 0.72);
   --f-d: "Bricolage Grotesque", "Arial Narrow", sans-serif;
-  --f-b: "DM Sans", system-ui, sans-serif;
+  --f-b: "DM Sans Digits", "DM Sans", system-ui, sans-serif;
   --f-m: "JetBrains Mono", ui-monospace, monospace;
   --gut: clamp(1.125rem, 3.2vw, 2.75rem);
   --gap: clamp(1rem, 2vw, 2rem);
