@@ -2980,3 +2980,10 @@ onLoad(() => {
     } else lc = [t, e.clientX, e.clientY];
   });
 })();
+
+/* the language switch remembers the choice, so the first-visit language redirect (src/worker.js) never overrides it */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[lang]");
+  if (a)
+    document.cookie = `mg-lang=${a.lang}; path=/; max-age=31536000; samesite=lax; secure`;
+});
