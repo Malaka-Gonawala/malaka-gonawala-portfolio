@@ -8,8 +8,8 @@ export default function Page() {
           <span className="seal" aria-hidden="true">
             <img
               src="/img/portrait.jpg"
-              srcSet="/img/portrait-640.webp 640w, /img/portrait.webp 720w"
-              sizes="(max-width: 53.75em) 100vw, 50vw"
+              srcSet="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w, /img/portrait.webp 720w"
+              sizes="16vw"
               alt=""
               width="360"
               height="360"
@@ -112,7 +112,7 @@ export default function Page() {
                 loading="lazy"
                 decoding="async"
                 src="/img/bendata-d.jpg"
-                srcSet="/img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
+                srcSet="/img/bendata-d-320.webp 320w, /img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
                 sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                 alt=""
                 width="1200"
@@ -121,7 +121,7 @@ export default function Page() {
               <figure className="wf-ph">
                 <img
                   src="/img/bendata-p.jpg"
-                  srcSet="/img/bendata-p-640.webp 640w, /img/bendata-p.webp 780w"
+                  srcSet="/img/bendata-p-320.webp 320w, /img/bendata-p-640.webp 640w, /img/bendata-p.webp 780w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   loading="lazy"
@@ -159,12 +159,12 @@ export default function Page() {
           <ol className="wx">
             <li className="wr" id="p2">
               <details>
-                <summary data-img="/img/forvalue-d.jpg">
+                <summary data-img="/img/forvalue-d-640.webp">
                   <span className="wr-n lbl">02</span>
                   <img
                     className="wr-th"
                     src="/img/forvalue-d.jpg"
-                    srcSet="/img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
+                    srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -182,7 +182,7 @@ export default function Page() {
                   <figure className="wr-i sq">
                     <img
                       src="/img/forvalue-d.jpg"
-                      srcSet="/img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
+                      srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                       alt=""
                       loading="lazy"
@@ -216,12 +216,12 @@ export default function Page() {
             </li>
             <li className="wr" id="p3">
               <details>
-                <summary data-img="/img/fortheroot-d.jpg">
+                <summary data-img="/img/fortheroot-d-640.webp">
                   <span className="wr-n lbl">03</span>
                   <img
                     className="wr-th"
                     src="/img/fortheroot-d.jpg"
-                    srcSet="/img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
+                    srcSet="/img/fortheroot-d-320.webp 320w, /img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -239,7 +239,7 @@ export default function Page() {
                   <figure className="wr-i sq">
                     <img
                       src="/img/fortheroot-d.jpg"
-                      srcSet="/img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
+                      srcSet="/img/fortheroot-d-320.webp 320w, /img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                       alt=""
                       loading="lazy"
@@ -293,12 +293,12 @@ export default function Page() {
             </li>
             <li className="wr" id="p4">
               <details>
-                <summary data-img="/img/holo-d.jpg">
+                <summary data-img="/img/holo-d-640.webp">
                   <span className="wr-n lbl">04</span>
                   <img
                     className="wr-th"
                     src="/img/holo-d.jpg"
-                    srcSet="/img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
+                    srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -316,7 +316,7 @@ export default function Page() {
                   <figure className="wr-i sq">
                     <img
                       src="/img/holo-d.jpg"
-                      srcSet="/img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
+                      srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                       alt=""
                       loading="lazy"
@@ -350,12 +350,12 @@ export default function Page() {
             </li>
             <li className="wr" id="p5">
               <details>
-                <summary data-img="/img/antigravity-d.jpg">
+                <summary data-img="/img/antigravity-d-640.webp">
                   <span className="wr-n lbl">05</span>
                   <img
                     className="wr-th"
                     src="/img/antigravity-d.jpg"
-                    srcSet="/img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
+                    srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -373,7 +373,7 @@ export default function Page() {
                   <figure className="wr-i sq">
                     <img
                       src="/img/antigravity-d.jpg"
-                      srcSet="/img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
+                      srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                       alt=""
                       loading="lazy"
@@ -410,12 +410,12 @@ export default function Page() {
             </li>
             <li className="wr" id="p6">
               <details>
-                <summary data-img="/img/shitos-d.jpg">
+                <summary data-img="/img/shitos-d-640.webp">
                   <span className="wr-n lbl">06</span>
                   <img
                     className="wr-th"
                     src="/img/shitos-d.jpg"
-                    srcSet="/img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
+                    srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -433,7 +433,7 @@ export default function Page() {
                   <figure className="wr-i sq">
                     <img
                       src="/img/shitos-d.jpg"
-                      srcSet="/img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
+                      srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                       alt=""
                       loading="lazy"
@@ -469,7 +469,7 @@ export default function Page() {
         </div>{" "}
         <figure className="wx-pv" aria-hidden="true">
           <img
-            src="/img/forvalue-d.jpg"
+            src="/img/forvalue-d-640.webp"
             alt=""
             loading="lazy"
             width="1200"
@@ -480,7 +480,7 @@ export default function Page() {
           <figure className="origin-i sq" data-cursor="look">
             <img
               src="/img/psl-d.jpg"
-              srcSet="/img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
+              srcSet="/img/psl-d-320.webp 320w, /img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
               sizes="auto, (max-width: 53.75em) 100vw, 50vw"
               alt=""
               loading="lazy"
@@ -616,6 +616,8 @@ export default function Page() {
           <img
             className="abm-ph"
             src="/img/portrait-640.webp"
+            srcSet="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w"
+            sizes="auto, 288px"
             alt=""
             width="640"
             height="640"
