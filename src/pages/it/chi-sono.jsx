@@ -1,3 +1,5 @@
+import { REWIND } from "../../components/Layout.jsx";
+
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -203,6 +205,11 @@ export default function Page() {
           {"Dove sto andando "}
           <span className="sub">(piani, non ancora realizzati)</span>
         </p>
+        {REWIND && (
+          <p className="wrap lbl gl3-f">
+            Vuoi tornare indietro nel tempo? Fai doppio clic sul logo.
+          </p>
+        )}
       </section>{" "}
       <section className="wrap aiteam" aria-labelledby="ai-h">
         <div className="sec-h rl">

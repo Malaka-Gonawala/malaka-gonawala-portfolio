@@ -2861,6 +2861,7 @@ body {
 .ft {
   position: relative;
   overflow: hidden;
+  container-type: inline-size;
   padding-top: var(--sec);
   padding-bottom: 1.5rem;
   border-top: 1px solid var(--line);
@@ -2916,16 +2917,63 @@ body[data-page="home"] .ft {
 .ft-end {
   justify-items: end;
 }
+/* the name on two lines, each cut into 3 slices; on hover the top slides left, the bottom right, the middle turns red */
 .ft-sig {
-  font-size: 13.2vw;
+  --g: 4px;
+  font-size: 24.5cqw;
   line-height: 0.8;
+  letter-spacing: 0;
   white-space: nowrap;
-  color: var(--bg);
-  -webkit-text-stroke: 2px var(--line-s);
-  paint-order: stroke fill;
   margin-top: clamp(3rem, 6vw, 6rem);
   margin-left: -0.03em;
   user-select: none;
+}
+.sl,
+.sl .b {
+  display: block;
+}
+.sl {
+  position: relative;
+}
+.sl + .sl {
+  margin-top: 0.03em;
+}
+.sl .b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.sl .b1 {
+  position: relative;
+  clip-path: inset(0 0 calc(66.67% + var(--g) / 2) 0);
+}
+.sl .b2 {
+  clip-path: inset(calc(33.33% + var(--g) / 2) 0 calc(33.33% + var(--g) / 2) 0);
+}
+.sl .b3 {
+  clip-path: inset(calc(66.67% + var(--g) / 2) 0 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ft-sig:hover .b1 {
+    transform: translateX(-1.6%);
+  }
+  .ft-sig:hover .b3 {
+    transform: translateX(1.6%);
+  }
+  .ft-sig:hover .b2 {
+    color: var(--red-t);
+  }
+}
+@media (max-width: 43.75em) {
+  .ft-sig {
+    --g: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl .b {
+    transition: none;
+  }
 }
 .ft-c {
   margin-top: 1rem;
@@ -3645,9 +3693,6 @@ html.has-cur * {
   }
   .ft-grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .ft-sig {
-    font-size: 12.2vw;
   }
   .ft-end {
     justify-items: start;

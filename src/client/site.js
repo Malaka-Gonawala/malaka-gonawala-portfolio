@@ -1009,7 +1009,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
         }),
       );
 
-    /* footer: red disc grows, the signature slides in */
+    /* footer: red disc grows */
     if (d.querySelector(".ft-disc")) {
       g.fromTo(
         ".ft-disc",
@@ -1021,20 +1021,6 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
             trigger: ".ft",
             start: "top bottom",
             end: "top 20%",
-            scrub: 0.5,
-          },
-        },
-      );
-      g.fromTo(
-        ".ft-sig",
-        { xPercent: 12 },
-        {
-          xPercent: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".ft",
-            start: "top bottom",
-            end: "bottom bottom",
             scrub: 0.5,
           },
         },
