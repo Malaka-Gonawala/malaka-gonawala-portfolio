@@ -405,13 +405,16 @@ export default function Layout({ route, assets, children }) {
           type="font/woff2"
           crossOrigin=""
         />
-        <link
-          rel="preload"
-          href="/fonts/jb.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin=""
-        />
+        {["jb", "dn4", "dn5", "dn6"].map((f) => (
+          <link
+            key={f}
+            rel="preload"
+            href={`/fonts/${f}.woff2`}
+            as="font"
+            type="font/woff2"
+            crossOrigin=""
+          />
+        ))}
         {noindex ? (
           <meta name="robots" content="noindex" />
         ) : (
