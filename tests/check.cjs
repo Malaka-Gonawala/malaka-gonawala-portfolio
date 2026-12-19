@@ -6,7 +6,7 @@ const fs = require('fs');
 const BASE = process.env.BASE || 'http://localhost:4173';
 const DIST = __dirname + '/../dist';
 const file = p => DIST + (p.endsWith('/') ? p + 'index.html' : p + '.html');
-const PAGES = process.env.PAGES ? process.env.PAGES.split(',') : fs.readdirSync(DIST, { recursive: true }).filter(f => f.endsWith('.html')).map(f => '/' + f.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, ''));
+const PAGES = process.env.PAGES ? process.env.PAGES.split(',') : fs.readdirSync(DIST, { recursive: true }).filter(f => f.endsWith('.html')).map(f => '/' + f.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')).filter(f => !f.startsWith('/v1/')); /* the archived v1 site has its own check, tests/v1.cjs, run at the end */
 const VIEWS = [[1920, 1080], [1280, 800], [1280, 720], [390, 844]];
 const THEMES = ['dark', 'light'];
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -127,5 +127,6 @@ const fail = (ctx, msg) => { fails.push(`${ctx}: ${msg}`); };
   await b.close();
   console.log(`${runs} page runs, ${fails.length} failures`);
   fails.forEach(f => console.log(' - ' + f));
-  process.exit(fails.length ? 1 : 0);
+  const v1 = process.env.PAGES ? 0 : require('child_process').spawnSync('node', [__dirname + '/v1.cjs'], { stdio: 'inherit' }).status;
+  process.exit(fails.length || v1 ? 1 : 0);
 })();

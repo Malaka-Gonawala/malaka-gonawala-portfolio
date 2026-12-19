@@ -1,11 +1,50 @@
-// Contact form endpoint. Every other path is served from dist/ as static assets.
+// Contact form endpoint, and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
 
+/* A first visit (no mg-lang cookie) goes to the same page in the language the browser ranks higher of IT and EN; other languages get EN.
+   No Accept-Language header (crawlers) or a bot user agent: no redirect, so search engines see every page as it is. */
+const page = async (req, env, url) => {
+  const res = await env.ASSETS.fetch(req),
+    h = req.headers,
+    al = h.get("Accept-Language");
+  if (
+    res.status !== 200 ||
+    !al ||
+    /(^|;\s*)mg-lang=/.test(h.get("Cookie") || "") ||
+    /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp|inspectiontool/i.test(
+      h.get("User-Agent") || "",
+    )
+  )
+    return res;
+  const tags = al
+      .split(",")
+      .map((s) => s.trim().split(";q="))
+      .filter(([, q = 1]) => +q > 0)
+      .sort((a, b) => (b[1] ?? 1) - (a[1] ?? 1))
+      .map(([t]) => t.slice(0, 2).toLowerCase()),
+    rank = (l) => tags.indexOf(l) + 1 || 99,
+    want = rank("it") < rank("en") ? "it" : "en";
+  if (want === (/^\/en(\/|$)/.test(url.pathname) ? "en" : "it")) return res;
+  const alt = (await res.clone().text()).match(
+    `hrefLang="${want}" href="([^"]+)"`,
+  )?.[1];
+  if (!alt) return res;
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: new URL(alt).pathname + url.search,
+      "Set-Cookie": `mg-lang=${want}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`,
+      Vary: "Accept-Language, Cookie",
+    },
+  });
+};
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (!url.pathname.startsWith("/api/")) return page(req, env, url);
     if (url.pathname !== "/api/contact") return ok(404);
     if (req.method !== "POST") return ok(405);
     if (req.headers.get("Origin") !== url.origin) return ok(403);
