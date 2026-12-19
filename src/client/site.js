@@ -803,12 +803,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     };
     const t0 = Math.max(
       0.1,
-      (html.classList.contains("is-ld")
-        ? 1.1
-        : html.classList.contains("pt-in")
-          ? 0.5
-          : 0) -
-        performance.now() / 1000,
+      (html.classList.contains("is-ld") ? 1.1 : 0) - performance.now() / 1000,
     );
     /* split every heading first, then read all line breaks in one layout pass, then build (no read/write ping-pong) */
     const hs = [
@@ -1316,12 +1311,6 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     html = d.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const arrived = (window.name || "").startsWith("mg-pt|")
-    ? window.name
-        .slice(6)
-        .replace(/\|th=\w+$/, "")
-        .split("~")
-    : null; /* name~step line */
   const keep = () =>
     (window.name =
       "|th=" +
@@ -1539,34 +1528,71 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
 
   /* ---------- loader: on every fresh visit (not between pages) ---------- */
 
-  /* ---------- page transition: red strips fall in a wave from the clicked one, name the next page, then float up one by one ---------- */
+  /* ---------- page transition: Index roll. The page dims behind its giant red number, which rolls like an odometer to the next page's number and names it ---------- */
   const pt = d.querySelector(".pt"),
-    ptn = pt?.querySelector(".pt-n"),
-    pts = pt?.querySelector(".pt-sub"),
-    mn = d.getElementById("mn");
+    mn = d.getElementById("mn"),
+    g = window.gsap;
   if (!pt) return;
-  if (html.classList.contains("pt-in")) {
-    ptn.textContent =
-      arrived?.[0] ??
-      (d.querySelector(".hd-w")?.lastChild?.textContent.trim() ||
-        "Malaka Gonawala");
-    pts.textContent = arrived?.[1] || "";
-    setTimeout(() => {
-      html.classList.add("pt-out");
-      setTimeout(() => {
-        html.classList.remove("pt-in", "pt-out");
-        window.ScrollTrigger?.refresh();
-      }, 1050);
-    }, 260); // the name holds long enough to read; triggers re-measure once the page has settled
-  }
+  const E = Object.fromEntries(
+    Object.entries({
+      roll: "M0,0 C0.58,0 0.12,1 0.64,1.016 0.8,1.016 0.9,1 1,1",
+      enter: "M0,0 C0.16,1 0.3,1 1,1",
+      leave: "M0,0 C0.7,0 0.84,0 1,1",
+      cover: "M0,0 C0.3,0 0.2,1 1,1",
+      bell: "M0,0 C0.3,0 0.35,1 0.5,1 0.65,1 0.7,0 1,0",
+    }).map(([k, v]) => [k, window.CustomEase.create("pt-" + k, v)]),
+  );
+  if (html.classList.contains("pt-in"))
+    d.fonts.ready.then(() =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const hold =
+            g.exportRoot(); /* the page behind keeps still until the cover is gone */
+          hold.pause();
+          g.timeline({
+            onComplete: () => {
+              html.classList.remove("pt-in");
+              hold.resume();
+              window.ScrollTrigger?.refresh();
+            },
+          })
+            .to(
+              ".pt-l span",
+              {
+                yPercent: -110,
+                duration: 0.14,
+                ease: E.leave,
+                stagger: Math.min(
+                  0.006,
+                  0.06 / pt.querySelectorAll(".pt-l span").length,
+                ),
+              },
+              0.26,
+            )
+            .set(".pt-u", { transformOrigin: "right" }, 0.26)
+            .to(".pt-u", { scaleX: 0, duration: 0.14, ease: E.leave }, 0.26)
+            .to(".pt-s", { opacity: 0, duration: 0.14 }, 0.26)
+            .to(
+              ".pt-num",
+              { opacity: 0, scale: 1.04, duration: 0.1, ease: E.leave },
+              0.26,
+            )
+            .to(".pt-d", { opacity: 0, duration: 0.24, ease: E.cover }, 0.46);
+        }),
+      ),
+    );
+  const menuNum = (u) =>
+    [...d.querySelectorAll(".mn-nav a")].find(
+      (x) => x.pathname === u.pathname && (x.hash === u.hash || !x.hash),
+    )?.firstChild.textContent ??
+    (/^(\/en)?\/(lavori|work)\//.test(u.pathname) ? "01" : "00");
   const label = (a, u) => {
     if (a.lang)
       return a.lang === "en"
         ? "English"
         : "Italiano"; /* the language switch names the language, not its hidden label */
     const m = [...d.querySelectorAll(".mn-nav a, .mn-pj a")].find(
-      (x) =>
-        x.href === u.href || (x.pathname === u.pathname && !u.hash && !x.hash),
+      (x) => x.href === u.href || (x.pathname === u.pathname && !x.hash),
     );
     if (m)
       return (m.querySelector(".mn-t") || m).textContent
@@ -1625,24 +1651,75 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     const [name, sub = ""] = a.dataset.step?.split("|") ?? [
       label(a, u),
     ]; /* hire buttons: "Contattami" + step 1 of 2, not "Pacchetti" */
-    ptn.textContent = name;
-    pts.textContent = sub;
-    window.name =
-      "mg-pt|" + name + (sub && "~" + sub) + "|th=" + html.dataset.theme;
+    const n0 = pt.dataset.n,
+      n1 = a.lang
+        ? n0
+        : menuNum(u); /* the language switch keeps the page's number */
+    window.name = `mg-pt|${name}~${sub}~${n1}|th=${html.dataset.theme}`;
     d.querySelector(".mc")?.classList.add("off");
     if (mn?.open) {
       mn.append(pt);
       mn.classList.add("go");
-    } /* the menu sits in the top layer: run the sheet inside it */
-    const k = Math.min(
-      5,
-      Math.floor(((e.detail ? e.clientX : innerWidth / 2) / innerWidth) * 6),
-    );
-    pt.querySelectorAll("i").forEach((s, i) =>
-      s.style.setProperty("--d", Math.abs(i - k)),
-    ); /* strips fall in a wave from the clicked one */
+    } /* the menu sits in the top layer: run the cover inside it */
+    window.ptBuild(n0, name, sub);
+    const fs = parseFloat(pt.style.getPropertyValue("--fs")),
+      blur = { v: 0 },
+      fe = pt.querySelector("feGaussianBlur");
+    g.set(".pt-d", { opacity: 0 });
+    g.set(".pt-num", { opacity: 0, scale: 0.94 });
+    g.set(".pt-l span", { yPercent: 110 });
+    g.set(".pt-u", { scaleX: 0 });
+    g.set(".pt-s", { opacity: 0 });
     html.classList.add("pt-go");
-    setTimeout(() => (location.href = a.href), 640);
+    const tl = g
+      .timeline({ onComplete: () => (location.href = a.href) })
+      .to(".pt-d", { opacity: 0.9, duration: 0.2, ease: E.cover }, 0)
+      .to(".pt-num", { scale: 1, duration: 0.22, ease: E.enter }, 0.02)
+      .to(".pt-num", { opacity: 1, duration: 0.14, ease: "power2.out" }, 0.04);
+    /* the digits roll up to a higher page number and down to a lower one; a vertical blur follows the speed */
+    pt.querySelectorAll(".pt-num b").forEach((b, i) => {
+      if (n0[i] === n1[i]) return;
+      b.style.filter = "url(#ptb)";
+      tl.to(
+        b.firstChild,
+        { y: -n1[i] * fs, duration: 0.32, ease: E.roll },
+        0.12,
+      );
+    });
+    if (n0 !== n1)
+      tl.to(
+        blur,
+        {
+          v: fs * Math.min(0.022, 0.006 * Math.abs(n1 - n0)),
+          duration: 0.24,
+          ease: E.bell,
+          onUpdate: () =>
+            fe.setAttribute("stdDeviation", "0 " + blur.v.toFixed(2)),
+        },
+        0.13,
+      );
+    tl.to(
+      ".pt-l span",
+      {
+        yPercent: 0,
+        duration: 0.26,
+        ease: E.enter,
+        stagger: Math.min(0.014, 0.1 / name.length),
+      },
+      0.16,
+    )
+      .to(".pt-u", { scaleX: 1, duration: 0.26, ease: E.enter }, 0.3)
+      .to(".pt-s", { opacity: 0.7, duration: 0.26 }, 0.3)
+      .to(
+        ".pt-d",
+        { opacity: 1, duration: 0.08, ease: "none" },
+        0.3,
+      ) /* solid before the swap */
+      .to(
+        {},
+        { duration: 0.2 },
+        0.48,
+      ); /* hold: number and name still before the page changes */
   });
   addEventListener("pageshow", (e) => {
     if (e.persisted) {
@@ -2524,6 +2601,8 @@ onLoad(() => {
       },
     });
     const f = () => {
+      if (d.documentElement.matches(".pt-go,.pt-in"))
+        return; /* still while the page cover is up */
       v = g.utils.interpolate(v, 0, 0.06);
       x -= dir * (0.6 + Math.abs(v) * 0.5);
       W ||= t.scrollWidth / 8;
