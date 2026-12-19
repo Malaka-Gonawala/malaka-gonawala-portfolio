@@ -625,3 +625,42 @@ Key strict rules: no site code until Malaka says go, never commit secrets, only 
 - **Housekeeping:** an analytics account was created and its snippet sent to the builder, DNS moved (nameservers on Cloudflare, GitHub address records and the www name), email forwarding to Malaka's inbox is live and tested, the www certificate is still missing and gets fixed at launch, and the launch steps are in LAUNCH-cloudflare.md
 
 **Open items:** the Worker and its mail secret on launch day, confirming the address on the site (5.8), the missing pages and placeholders, the www certificate, merging PR #57, #45 and #47, Release 2 about 1 January.
+
+## Thursday, 17 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** Malaka picked the Index roll as the new page transition and asked for it to be slower and then polished. The old v1 site passed its tests for the launch.
+
+- **Decided:** the page transition is B3 Index roll (a number rolls with the page name) on condition that the page behind it stops shifting, it should be slow enough to read the page name (about 1.4 s), the polished version was approved ("ok send to be published"), and equal-width digits for every number on the site were requested
+- **Designed:** a lab of 10 critic-passed page transitions, the Index roll fixed (the home ticker no longer moves behind it and the cover is solid before the swap), then slower with a larger page name, then polished (custom easing, blur only on the moving digit, number fades in, name letters rise, thicker red rule), two equal-width digit options with before and after previews, and the Index roll built into the launch site as PR #60
+- **Merged pull requests:** none
+- **Housekeeping:** the old v1 site (PR #59) passed the tester, and the tester found one number jump on arrival in PR #60 that was fixed and retested across 538 page pairs
+
+**Open items:** Malaka's merge of PR #59 and #60, the digit pick, the footer name redesign, merging PR #57 and the launch on 25 December, Release 2.
+
+## Friday, 18 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** A day of launch-site polish. The footer name was redesigned, all images moved to AVIF, the site got a browser-language redirect, and three pull requests were merged into the launch branch.
+
+- **Decided:** equal-width digits using the font's own tabular digits (the 1 gets a foot), the footer name "Sliced, 2 lines" with a bigger size and better readability (the first set of eight options was called generic, so five new ones were made), all site images as AVIF with WebP as the fallback, graph files removed from the open pull requests so they stop conflicting, a first visit in the visitor's browser language (Italian browsers get Italian, others English, a language chosen with the button always wins, search engines are not redirected), a minimise movement toggle near the theme toggle, and anime.js is waiting for Malaka's answer on whether it replaces GSAP
+- **Designed:** the phone speed fixes (page weight about 443 KiB down to about 296 KiB, Lighthouse about 100 on phone and desktop), the sliced footer built as PR #63, the digits built as PR #61, the browser-language redirect as PR #64 with a draft privacy sentence for its cookie, three looks for the reduce motion toggle (a Trail tile, a labelled chip and an Arc tile), and previews for better project page calls to action and three new home blocks (a trust line, "Come funziona" and a FAQ)
+- **Merged pull requests:** #59 (the old v1 site at /v1/), #62 (phone speed and AVIF images), #63 (footer signature)
+- **Housekeeping:** the tester passed #61, #62, #63 and #64, the merge conflicts on #60 and #61 were cleared, the speed report taken on Malaka's browser scored low mostly because of an extension, and the lighthouse thread was resolved
+
+**Open items:** Malaka's merge of #60, #61 and #64, the privacy sentence for the language cookie, the reduce motion toggle pick, anime.js, the project page and home content picks, merging PR #57 and the launch on 25 December, Release 2.
+
+## Saturday, 19 December 2026
+
+**Project:** My Portfolio Website
+
+**Summary:** The launch site is live for testing on a Cloudflare address, the contact form was tested end to end, and four pull requests were merged. Sending mail from the site address and the Google Business Profile were started and paused.
+
+- **Decided:** the reduce motion control should be understood the first time (a labelled "Riduci movimento" chip on desktop, a compact version or a settings page on phone, the pick is still open), the free outside mail relay (Brevo) for sending as the site address with its four DNS records approved and the existing SPF record left alone, contact form mail now comes from the site address instead of a "sito@" one, the deploy hook is deleted, the Cloudflare address stays public until launch and is turned off after it, on launch day the production branch is switched to main before PR #57 is merged, and the Google Business Profile waits until the partita IVA exists (Service business is the only possible type)
+- **Designed:** the launch branch built and deployed on Cloudflare Workers (the five page checks passed), the contact form working end to end with the private address stored as an encrypted secret and the test mail arriving, three placements for the reduce motion control, and seven copy and paste prompts for Claude in Chrome in plan/launch (merge small pull requests, connect Workers Builds, the mail secret, the launch merge, domains, turning off the extra address, the registrar transfer)
+- **Merged pull requests:** #60 (Index roll), #61 (equal-width digits), #64 (browser language), #65 (contact mail from the site address)
+- **Housekeeping:** a Brevo account was created by Malaka and its domain added in manual mode, a thread "Set up my business account" was opened and paused, Workers logs are optional and still off
+
+**Open items:** the reduce motion placement pick, anime.js, the privacy sentence for the language cookie, the Brevo DNS records and Gmail "Send mail as" test, project page calls to action and home content picks, merging PR #57 on launch day (production branch to main first), Release 2, the domain transfer after launch, the Google Business Profile after the partita IVA, launch about 25 December and Release 2 about 1 January.
