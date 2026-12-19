@@ -75,7 +75,7 @@ export default {
     try {
       await env.EMAIL.send({
         to: env.MAIL_TO,
-        from: { email: "sito@malakagonawala.dev", name: "malakagonawala.dev" },
+        from: { email: "malaka@malakagonawala.dev", name: "Malaka Gonawala" },
         replyTo: email,
         subject: `Nuovo messaggio dal sito: ${name}`,
         text: `${lines.map(([k, x]) => `${k}: ${x}`).join("\n")}\n\n${message}`,
