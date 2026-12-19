@@ -1,0 +1,32 @@
+// Cloudflare Workers static assets: serves dist/ as a static site; src/worker.js answers /api/* and
+// sends a first visit to the page in the browser's language (HTML page paths only).
+// /chi-sono serves chi-sono.html, /chi-sono.html redirects to /chi-sono,
+// and a missing page gets the nearest 404.html (dist/en/404.html under /en/) with status 404.
+{
+  "name": "malaka-gonawala-portfolio",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist/",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/",
+      "/chi-sono",
+      "/curriculum",
+      "/lab",
+      "/lavori/*",
+      "/pacchetti",
+      "/contatti",
+      "/privacy",
+      "/accessibilita",
+      "/rendi-accessibile",
+      "/personalizza-shopify",
+      "/en/*",
+    ],
+  },
+  // MAIL_TO: secret set in the dashboard (Settings > Variables and Secrets)
+  "send_email": [{ "name": "EMAIL" }],
+}

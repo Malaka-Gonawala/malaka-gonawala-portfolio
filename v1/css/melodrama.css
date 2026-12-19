@@ -1,0 +1,7 @@
+/* Melodrama by Shaily Patel, Indian Type Foundry (fontshare.com, ITF Free Font License). Only the variable woff2 ships. */
+@font-face {
+  font-family: "Melodrama-Variable";
+  src: url("../public/fonts/melodrama/Melodrama-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
