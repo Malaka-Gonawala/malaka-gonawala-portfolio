@@ -1,7 +1,7 @@
 # Graph Report - malaka-gonawala-portfolio  (2026-12-22)
 
 ## Corpus Check
-- 691 files · ~1,392,082 words
+- 691 files · ~1,392,101 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 296 file(s) not represented in the graph (top: .avif 135, .csv 37, .woff2 32)
 - WARNING: 296 of 1189 files seen (25%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `48258cd4`
+- Built from commit: `53eb3af1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2865,4 +2865,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `resumeSession` be split into smaller, more focused modules?**
   _Cohesion score 0.06009615384615385 - nodes in this community are weakly interconnected._
 - **Why does `buildPath()` connect `TextLoop.tsx` to `new-work.md`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._

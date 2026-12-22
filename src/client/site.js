@@ -1674,6 +1674,9 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     )
       return;
     e.preventDefault();
+    if (/^#p\d$/.test(u.hash))
+      u.hash =
+        "#lavori"; /* a work row on home belongs to Lavori (navigation still uses a.href) */
     const name = label(a, u);
     const n0 = a.lang ? "--" : pt.dataset.n,
       n1 = a.lang
