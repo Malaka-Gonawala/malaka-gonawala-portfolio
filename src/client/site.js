@@ -2674,7 +2674,7 @@ onLoad(() => {
         el(
           "div",
           "egg-pin",
-          `<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><circle cx="12" cy="14" r="1.2"/></svg><span>${T("Sei qui", "You are here")} · ${T("quota", "altitude")} ${q}%</span>`,
+          `<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><circle cx="12" cy="14" r="1.2"/></svg><span>${T("Sei qui", "You are here")} · ${T(`${q}% della pagina`, `altitude ${q}%`)}</span>`,
         ),
       );
       pin.setAttribute("aria-hidden", "true");

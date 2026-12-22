@@ -16,9 +16,9 @@ export default function Page() {
           </h1>{" "}
           <div className="case3-intro">
             <p className="lede">
-              Redesign e ricostruzione, pensati prima di tutto per il telefono,
-              del negozio Shopify di Bendata, brand streetwear premium di
-              Milano, per chi acquista drop limitati dallo smartphone.
+              Ho ridisegnato e ricostruito il negozio Shopify di Bendata, brand
+              streetwear premium di Milano, pensandolo prima di tutto per chi
+              compra i drop limitati dallo smartphone.
             </p>
             <a
               target="_blank"
@@ -234,10 +234,11 @@ export default function Page() {
               <h2 className="h3 ch">Il problema</h2>
               <p>
                 Il negozio usava un tema Shopify molto personalizzato, scomodo
-                sul telefono. I testi erano troppo piccoli o illeggibili (nero
-                su nero), cambiare taglia non funzionava e «Aggiungi al
-                carrello» aggiungeva sempre la prima taglia, due banner dei
-                cookie erano sovrapposti e le pagine erano pesanti.
+                sul telefono: i testi erano troppo piccoli o illeggibili (nero
+                su nero), il cambio taglia non funzionava e «Aggiungi al
+                carrello» aggiungeva sempre la prima taglia. Inoltre due banner
+                dei cookie si sovrapponevano e le pagine erano lente da
+                caricare.
               </p>
             </div>
           </section>
@@ -251,7 +252,7 @@ export default function Page() {
               <p>
                 Ho pianificato e diretto tutto il progetto: ho fissato le regole
                 di lavoro, scelto ogni design tra le anteprime, approvato ogni
-                modifica prima della pubblicazione e seguito il rapporto con il
+                modifica prima della pubblicazione e gestito il rapporto con il
                 titolare.
               </p>
               <p>
@@ -292,7 +293,7 @@ export default function Page() {
                   <p>
                     <strong>Collezioni:</strong>
                     {
-                      " scritta SOLD OUT sotto ogni foto, foto degli esauriti scurite e interruttore «nascondi esauriti», con pannelli per filtri e ordinamento."
+                      " scritta SOLD OUT sotto ogni foto, foto dei prodotti esauriti scurite e interruttore «nascondi esauriti», con pannelli per filtri e ordinamento."
                     }
                   </p>
                 </li>
@@ -440,11 +441,11 @@ export default function Page() {
         </section>{" "}
         <div className="wrap facts3">
           <section>
-            <h2 className="lbl">Perimetro</h2>{" "}
+            <h2 className="lbl">Ambito del lavoro</h2>{" "}
             <dl className="scope">
               <div className="sq on">
                 <dt className="h3">Mobile</dt>
-                <dd>Perimetro pagato, completamente ottimizzato</dd>
+                <dd>Incluso nel lavoro pagato, completamente ottimizzato</dd>
               </div>
               <div className="sq">
                 <dt className="h3">Desktop</dt>
@@ -524,8 +525,8 @@ export default function Page() {
             <a href="/lavori/forvalue">ForValue</a>
           </p>
           <p>
-            Una demo funzionante di una filiera del legno, dal bosco
-            all'acquirente, in cui ogni lotto ha un QR con tutta la sua storia.
+            Una demo funzionante della filiera del legno, dal bosco
+            all'acquirente: ogni lotto ha un codice QR con tutta la sua storia.
           </p>
         </div>
       </nav>

@@ -10,8 +10,8 @@ export default function Page() {
             Accessibilità
           </h1>
           <p className="lede">
-            Voglio che questo sito si possa usare da tutti. Qui dico cosa ho
-            controllato e cosa no.
+            Voglio che questo sito possa essere usato da tutti. Qui spiego cosa
+            ho già controllato e cosa no.
           </p>
         </div>{" "}
         <div className="lg-cols">
@@ -91,7 +91,7 @@ export default function Page() {
                 <p>
                   <b>Tastiera.</b>
                   {
-                    " Ho provato a usare il sito solo con la tastiera, con il tasto Tab."
+                    " Ho provato a usare il sito solo con la tastiera, usando il tasto Tab."
                   }
                 </p>
                 <p>
@@ -123,7 +123,7 @@ export default function Page() {
                   Limiti noti
                 </h2>
                 <p>
-                  Alcune demo nei Lab e i siti dei progetti sono pagine esterne
+                  Alcune demo nel Lab e i siti dei progetti sono pagine esterne
                   o vecchi lavori: potrebbero non essere accessibili come il
                   resto del sito.
                 </p>
@@ -160,7 +160,7 @@ export default function Page() {
                     malakagonawala.dev
                   </a>
                   {
-                    " dicendomi quale pagina e cosa è successo. Rispondo entro 24 ore e lo sistemo appena posso."
+                    " indicando la pagina e cosa è successo. Rispondo entro 24 ore e lo sistemo appena posso."
                   }
                 </p>
                 <a
