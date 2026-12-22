@@ -1968,9 +1968,9 @@
     "semantic_hash": ""
   },
   "src/styles/site.css": {
-    "mtime": 1797967652.4146729,
-    "seen": 1797968001.6208422,
-    "ast_hash": "906289d1c49fcb154c68d5487e6a1431",
+    "mtime": 1797973707.6463115,
+    "seen": 1797973728.978562,
+    "ast_hash": "0f6820ec20e1cb749c4e022c864daae5",
     "semantic_hash": ""
   },
   "tests/check.cjs": {

@@ -3247,6 +3247,7 @@ body[data-page="home"] .ft {
 }
 
 .git3 {
+  overflow-x: clip; /* timeline items start off to the side on phones */
   padding-bottom: var(--sec);
 }
 .gl3 {
@@ -6751,12 +6752,12 @@ picture > source {
 /* two section gaps stacked (bottom of one + top of the next) left a double empty band: keep one */
 .ethic:has(+ .git3),
 .results3:has(+ .facts3),
-.case3 > .facts3:last-child,
 .chaps > .chap:last-child,
 .pkm,
 .about-h {
   padding-bottom: 0;
 }
-.lab .table:has(+ .origin) {
+.lab .table:has(+ .origin),
+.case3 > .facts3:last-child {
   padding-bottom: calc(var(--sec) / 2);
 }
