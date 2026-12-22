@@ -5628,6 +5628,11 @@ a.tl {
 .ctm .page-t {
   font-size: clamp(2.5rem, 4.5vw, 4.25rem);
 }
+@media (max-width: 26em) {
+  :lang(it) .ctm .page-t {
+    font-size: min(2.5rem, (100vw - 8.75rem) / 6.3);
+  }
+}
 .ct3-av {
   width: 2.25rem;
   height: 2.25rem;
