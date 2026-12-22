@@ -89,6 +89,16 @@ export default function Page() {
                   The site is static: no accounts, no private areas and no
                   database. Pages are shown as they are.
                 </p>
+                <p>
+                  <strong>Site language.</strong>
+                  {
+                    " On your first visit the site opens in your browser's language, Italian or English. To remember it, the site saves a technical cookie, "
+                  }
+                  <code>mg-lang</code>
+                  {
+                    ' (one the site needs to work), which holds only "it" or "en" and lasts one year. It\'s also saved when you switch language with the IT/EN button. The cookie doesn\'t track you and holds no personal data, and I don\'t share it with anyone. If you delete it in your browser settings, the browser picks the language again on your next visit.'
+                  }
+                </p>
               </div>
             </section>
             <section id="s03" className="lgs rl" aria-labelledby="s03-h">
