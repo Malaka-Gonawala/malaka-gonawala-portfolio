@@ -62,7 +62,7 @@ export default {
     if (f.get("botcheck")) return ok(); // honeypot: pretend it worked
     const name = v("name", 100).replace(/\s+/g, " "),
       email = v("email", 200),
-      message = v("message", 5000).replace(/<[^>]*>/g, ""); // tags a sender types never show up in the email
+      message = v("message", 5000).replace(/<\/?[a-z][^<>]*>/gi, ""); // tags a sender types never show up in the email
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return ok(400);
 
