@@ -335,7 +335,7 @@ export default function Page() {
             <ul className="res3-grid">
               <li className="res3">
                 <p className="lbl">
-                  Voto di velocità di Google · pagina prodotto da telefono
+                  Punteggio di velocità Google · pagina prodotto da telefono
                 </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="82">
@@ -359,7 +359,7 @@ export default function Page() {
               </li>
               <li className="res3">
                 <p className="lbl">
-                  Tempo di apertura · pagina prodotto da telefono
+                  Tempo di caricamento · pagina prodotto da telefono
                 </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="4,4">
@@ -407,7 +407,7 @@ export default function Page() {
               </li>
               <li className="res3">
                 <p className="lbl">
-                  Spostamenti mentre la pagina carica · collezioni
+                  Spostamenti durante il caricamento · collezioni
                 </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="0">
@@ -430,7 +430,7 @@ export default function Page() {
                 <p className="sr">Prima 0,5–0,69, Dopo 0</p>
               </li>{" "}
               <li className="res3 res-lh">
-                <p className="lbl">Voto di accessibilità di Google</p>
+                <p className="lbl">Punteggio di accessibilità Google</p>
                 <p className="res-v">
                   <span className="disp">92–97</span>
                 </p>

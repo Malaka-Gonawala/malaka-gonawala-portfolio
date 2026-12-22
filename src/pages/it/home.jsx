@@ -22,8 +22,8 @@ export default function Page() {
         </p>{" "}
         <div className="hero-foot">
           <p className="lede">
-            Creo e rinnovo siti per ristoranti, barbieri e negozi, così i tuoi
-            clienti ti trovano, vedono i servizi e ti contattano.
+            Creo e rinnovo siti per ristoranti, barbieri e negozi: così i tuoi
+            clienti ti trovano, vedono cosa offri e ti contattano.
           </p>{" "}
           <div className="ctas">
             <a className="btn btn-p sq" href="/contatti">
@@ -125,7 +125,7 @@ export default function Page() {
                   />
                   <h3 className="wr-h disp">Shitos Barber</h3>
                   <span className="wr-m">
-                    Barberia a Milano: prezzi, foto e i due negozi
+                    Barberia a Milano: prezzi, foto e le due sedi
                   </span>
                   <span className="wr-x" aria-hidden="true">
                     <i />
@@ -228,7 +228,7 @@ export default function Page() {
               </details>
             </li>
           </ol>
-          <p className="lbl wx-h">Scuola e prove</p>
+          <p className="lbl wx-h">Scuola ed esperimenti</p>
           <ol className="wx">
             <li className="wr" id="p2">
               <details>
@@ -474,7 +474,7 @@ export default function Page() {
                 <span className="lbl pk-from">a partire da</span>
                 <span className="pkm-p disp">400 €</span>
                 <span className="pkm-m">
-                  1 pagina · 2 giri di modifiche · pronto in 2–3 settimane
+                  1 pagina · 2 revisioni · pronto in 2–3 settimane
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -492,7 +492,7 @@ export default function Page() {
                 <span className="lbl pk-from">a partire da</span>
                 <span className="pkm-p disp">800 €</span>
                 <span className="pkm-m">
-                  Fino a 5 pagine · 2 giri di modifiche · pronto in 1–1,5 mesi
+                  Fino a 5 pagine · 2 revisioni · pronto in 1–1,5 mesi
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -510,8 +510,8 @@ export default function Page() {
                 <span className="lbl pk-from">a partire da</span>
                 <span className="pkm-p disp">1.000 €</span>
                 <span className="pkm-m">
-                  Il tuo negozio ridisegnato · 2 giri di modifiche · pronto in
-                  2–2,5 mesi
+                  Il tuo negozio ridisegnato · 2 revisioni · pronto in 2–2,5
+                  mesi
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -525,12 +525,12 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/pacchetti#accessibile">
                 <span className="lbl">04</span>
-                <b className="pkm-n">Rendere accessibile il mio sito</b>
+                <b className="pkm-n">Rendi accessibile il tuo sito</b>
                 <span className="lbl pk-from">a partire da</span>
                 <span className="pkm-p disp">300 €</span>
                 <span className="pkm-m">
                   Fino a 3 pagine · controllo e correzioni · tempi in base ai
-                  problemi
+                  problemi da correggere
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -582,12 +582,12 @@ export default function Page() {
                 <dd>Un solo referente, non un'agenzia.</dd>
               </div>
               <div className="cvr">
-                <dt className="lbl">Prezzo scritto</dt>
+                <dt className="lbl">Prezzo per iscritto</dt>
                 <dd>Lo sai prima di iniziare.</dd>
               </div>
               <div className="cvr">
                 <dt className="lbl">Il sito resta tuo</dt>
-                <dd>Con file e accessi.</dd>
+                <dd>File e accessi compresi.</dd>
               </div>
             </dl>{" "}
             <p className="abm-go">

@@ -226,7 +226,7 @@ export default function Page() {
               </details>
             </li>
           </ol>
-          <p className="lbl wx-h">School and practice</p>
+          <p className="lbl wx-h">School and experiments</p>
           <ol className="wx">
             <li className="wr" id="p2">
               <details>

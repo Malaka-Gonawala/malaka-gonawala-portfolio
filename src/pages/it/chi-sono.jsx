@@ -38,7 +38,7 @@ export default function Page() {
           </h2>
         </div>{" "}
         <p className="lede">
-          Oltre alla scuola creo siti per attività vere: un negozio di
+          Oltre alla scuola, creo siti per attività reali: un negozio di
           streetwear, un'azienda di pulizie e reception e una barberia a Milano.
         </p>
         <ul className="ab-cl-l">
@@ -327,9 +327,10 @@ export default function Page() {
             Come uso l'IA
           </h2>
           <p className="lede">
-            Per scrivere bozze, fare ricerche e costruire uso un team di agenti
-            IA. Le regole le stabilisco io, scelgo tra le opzioni, approvo ogni
-            testo e controllo ogni modifica prima che vada online.
+            Uso un team di agenti IA per scrivere bozze, fare ricerche e
+            scrivere il codice. Le regole le stabilisco io, scelgo tra le
+            opzioni, approvo ogni testo e controllo ogni modifica prima che vada
+            online.
           </p>
         </div>{" "}
         <details className="ai-more">

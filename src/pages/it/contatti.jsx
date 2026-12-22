@@ -18,8 +18,8 @@ export default function Page() {
             </h1>
           </div>
           <p>
-            Cinque domande veloci al massimo. È un modulo guidato, non una chat
-            dal vivo: leggo io ogni messaggio e rispondo entro 2-3 giorni
+            Al massimo cinque domande veloci. È un modulo guidato, non una chat
+            dal vivo: leggo io ogni messaggio e rispondo entro 2–3 giorni
             lavorativi.
           </p>{" "}
           <p>
@@ -50,10 +50,10 @@ export default function Page() {
             className="chat-f ct3-f"
             noValidate
             data-pk={
-              '{"vetrina": ["Sito vetrina", "a partire da 400 €", "in due rate · IVA non applicata"], "completo": ["Sito completo", "a partire da 800 €", "in due rate · IVA non applicata"], "shopify": ["Negozio Shopify", "a partire da 1.000 €", "in due rate · IVA non applicata"], "accessibile": ["Rendere accessibile il mio sito", "a partire da 300 €", "fino a 3 pagine · IVA non applicata"]}'
+              '{"vetrina": ["Sito vetrina", "a partire da 400 €", "in due rate · IVA non applicata"], "completo": ["Sito completo", "a partire da 800 €", "in due rate · IVA non applicata"], "shopify": ["Negozio Shopify", "a partire da 1.000 €", "in due rate · IVA non applicata"], "accessibile": ["Rendi accessibile il tuo sito", "a partire da 300 €", "fino a 3 pagine · IVA non applicata"]}'
             }
             data-q={
-              '{"pre": "Piacere, {n}. ", "biz": {"vetrina": "Per il sito vetrina mi serve conoscerti: che attività hai, e dove ti trovano i clienti?", "completo": "Raccontami la tua attività e quali pagine immagini: chi siete, servizi, galleria, contatti…", "shopify": "Cosa vendi nel tuo negozio, e cosa vorresti migliorare?", "accessibile": "Cosa ti preoccupa del sito attuale? Hai notato problemi, o qualcuno te li ha segnalati?", "altro": "Raccontami pure: di cosa hai bisogno?"}, "pre_m": "Le tue scelte sono già nel messaggio. Vuoi aggiungere qualcosa sulla tua attività?", "keep": "Va bene così", "skip": "Salta", "pick": "Scegli una delle risposte qui sopra", "wr": "Scrivi un messaggio…", "again": "Ricomincia", "send": "Invia il messaggio", "qr": "Risposte rapide", "end": "Grazie, {n}. Ho tutto quello che mi serve: quando vuoi, invia il messaggio e ti rispondo entro 2-3 giorni lavorativi.", "site": {"shopify": "Qual è l’indirizzo del tuo negozio Shopify?", "accessibile": "Qual è l’indirizzo del sito da rendere accessibile?", "altro": "Hai già un sito? Se sì, lasciami l’indirizzo, altrimenti puoi saltare questo passaggio."}, "mail": "Ultima cosa: a quale email posso risponderti?"}'
+              '{"pre": "Piacere, {n}. ", "biz": {"vetrina": "Per il sito vetrina mi serve conoscerti: che attività hai e dove ti trovano i clienti?", "completo": "Raccontami la tua attività e quali pagine immagini: chi siete, servizi, galleria, contatti…", "shopify": "Cosa vendi nel tuo negozio, e cosa vorresti migliorare?", "accessibile": "Cosa ti preoccupa del sito attuale? Hai notato problemi, o qualcuno te li ha segnalati?", "altro": "Raccontami pure: di cosa hai bisogno?"}, "pre_m": "Le tue scelte sono già nel messaggio. Vuoi aggiungere qualcosa sulla tua attività?", "keep": "Va bene così", "skip": "Salta", "pick": "Scegli una delle risposte qui sopra", "wr": "Scrivi un messaggio…", "again": "Ricomincia", "send": "Invia il messaggio", "qr": "Risposte rapide", "end": "Grazie, {n}. Ho tutto quello che mi serve: quando vuoi, invia il messaggio e ti rispondo entro 2-3 giorni lavorativi.", "site": {"shopify": "Qual è l’indirizzo del tuo negozio Shopify?", "accessibile": "Qual è l’indirizzo del sito da rendere accessibile?", "altro": "Hai già un sito? Se sì, lasciami l’indirizzo, altrimenti puoi saltare questo passaggio."}, "mail": "Ultima cosa: a quale email posso risponderti?"}'
             }
             data-msgs={
               '{"err1": "1 campo da correggere.", "errn": "Ci sono {n} campi da correggere.", "e_name": "Scrivi il tuo nome.", "e_msg": "Scrivi un messaggio.", "e_mail": "Inserisci un\'email valida.", "sending": "Invio in corso…", "tick": "✓✓ Consegnato", "sent": "Messaggio inviato. Grazie! Rispondo entro 2-3 giorni lavorativi.", "fail": "Non sono riuscito a inviare il messaggio. Riprova, oppure scrivimi a malaka@malakagonawala.dev.", "again": "Scrivi un altro messaggio", "no": "Non inviato", "retry": "Riprova", "out": "Messaggio per Malaka"}'
@@ -210,9 +210,9 @@ export default function Page() {
                       <input
                         type="radio"
                         name="tipo"
-                        defaultValue="Rendere accessibile il mio sito"
+                        defaultValue="Rendi accessibile il tuo sito"
                       />
-                      <span>Rendere accessibile il mio sito</span>
+                      <span>Rendi accessibile il tuo sito</span>
                     </label>
                     <label className="chip-r sq">
                       <input type="radio" name="tipo" defaultValue="Altro" />
@@ -431,7 +431,7 @@ export default function Page() {
           <div className="done" hidden tabIndex="-1">
             <p className="tick lbl">✓✓ Consegnato</p>
             <p className="h3">
-              Messaggio inviato. Grazie! Rispondo entro 2-3 giorni lavorativi.
+              Messaggio inviato. Grazie! Rispondo entro 2–3 giorni lavorativi.
             </p>
             <button className="btn btn-q sq" type="button" data-again="">
               Scrivi un altro messaggio

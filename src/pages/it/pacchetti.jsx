@@ -42,7 +42,7 @@ export default function Page() {
           <li>
             <a href="#accessibile">
               <span>
-                <b>Rendere accessibile il mio sito</b>
+                <b>Rendi accessibile il tuo sito</b>
                 <small>fino a 3 pagine</small>
               </span>
               <span className="disp">da 300 €</span>
@@ -63,7 +63,7 @@ export default function Page() {
             <ul className="pk-mn">
               <li>1 pagina, fatta per il telefono</li>
               <li>Pronta per Google, la metto online io</li>
-              <li>2 giri di modifiche inclusi</li>
+              <li>2 revisioni incluse</li>
               <li>Pronto in 2–3 settimane</li>
             </ul>{" "}
             <details className="pk-dt">
@@ -151,7 +151,7 @@ export default function Page() {
             <ul className="pk-mn">
               <li>Fino a 5 pagine, fatte per il telefono</li>
               <li>Menu o listino e modulo di contatto</li>
-              <li>2 giri di modifiche inclusi</li>
+              <li>2 revisioni incluse</li>
               <li>Pronto in 1–1,5 mesi</li>
             </ul>{" "}
             <details className="pk-dt">
@@ -237,8 +237,8 @@ export default function Page() {
             </p>{" "}
             <ul className="pk-mn">
               <li>Il tuo negozio Shopify, ridisegnato</li>
-              <li>Prodotti e carrello comodi dal telefono</li>
-              <li>2 giri di modifiche inclusi</li>
+              <li>Prodotti e carrello comodi da usare sul telefono</li>
+              <li>2 revisioni incluse</li>
               <li>Pronto in 2–2,5 mesi</li>
             </ul>{" "}
             <details className="pk-dt">
@@ -294,7 +294,7 @@ export default function Page() {
             </p>
           </li>
           <li className="pk-c sq pk-wide" id="accessibile">
-            <h2 className="pk-n disp">Rendere accessibile il mio sito</h2>
+            <h2 className="pk-n disp">Rendi accessibile il tuo sito</h2>
             <p className="pk-d">
               Per chi ha già un sito e vuole che lo usino tutti.
             </p>{" "}
@@ -306,7 +306,7 @@ export default function Page() {
             <ul className="pk-mn">
               <li>Controllo fino a 3 pagine e correggo i problemi</li>
               <li>Report prima e dopo, in italiano semplice</li>
-              <li>2 giri di modifiche inclusi</li>
+              <li>2 revisioni incluse</li>
               <li>I tempi dipendono da quanto sono gravi i problemi</li>
             </ul>{" "}
             <details className="pk-dt">
@@ -315,7 +315,9 @@ export default function Page() {
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Controllo ogni pagina, con un programma e a mano</li>
+                <li>
+                  Controllo ogni pagina con uno strumento automatico e a mano
+                </li>
                 <li>
                   Correzioni di base: titoli, lingua, ordine dei contenuti, uso
                   con la tastiera
@@ -339,7 +341,7 @@ export default function Page() {
                       <span>
                         <b>ForValue</b>
                         <small>
-                          progetto di scuola, 25 pagine controllate una per una
+                          progetto scolastico, 25 pagine controllate una per una
                         </small>
                       </span>
                     </a>
@@ -373,8 +375,8 @@ export default function Page() {
           <div>
             <dt className="lbl">Cosa non è incluso</dt>
             <dd>
-              Dominio e hosting, e per Shopify il piano Shopify, le app, i
-              pagamenti e le spedizioni. Restano a tuo carico.
+              Dominio e hosting e, per Shopify, il piano, le app, i pagamenti e
+              le spedizioni: restano a tuo carico.
             </dd>
           </div>
         </dl>{" "}
@@ -404,7 +406,7 @@ export default function Page() {
             <div>
               <dt>Quanto ci vuole?</dt>
               <dd>
-                I tempi sono su ogni pacchetto. Prima di iniziare fissiamo
+                Trovi i tempi su ogni pacchetto. Prima di iniziare fissiamo
                 insieme la data di consegna.
               </dd>
             </div>
@@ -424,7 +426,7 @@ export default function Page() {
               <span className="lbl">03</span>Acconto del 50% e iniziamo
             </li>
             <li>
-              <span className="lbl">04</span>2 giri di modifiche, poi il saldo
+              <span className="lbl">04</span>2 revisioni, poi il saldo
             </li>
             <li>
               <span className="lbl">05</span>Dopo il saldo ti consegno il sito,
@@ -436,7 +438,7 @@ export default function Page() {
             {
               " 100 € all’anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico. "
             }
-            <b>I giri di modifiche oltre i due inclusi</b>
+            <b>Le revisioni oltre le due incluse</b>
             {" si pagano a parte."}
             <br />
             <b>Pagine in più o altre personalizzazioni?</b>
