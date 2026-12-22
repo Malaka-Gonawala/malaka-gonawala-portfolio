@@ -28,9 +28,9 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
               <span className="pk-eur disp">€400</span>
-              <span className="lbl">no subscription · VAT not applied</span>
-              <span className="lbl pk-dep">
-                50% deposit to start, balance when the work is done
+              <span className="lbl">
+                Two instalments: 50% to start, 50% when the work is done · VAT
+                not applied
               </span>
               <span className="lbl pk-nc">
                 Domain, hosting and other costs of yours are not included
@@ -118,9 +118,9 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
               <span className="pk-eur disp">€800</span>
-              <span className="lbl">no subscription · VAT not applied</span>
-              <span className="lbl pk-dep">
-                50% deposit to start, balance when the work is done
+              <span className="lbl">
+                Two instalments: 50% to start, 50% when the work is done · VAT
+                not applied
               </span>
               <span className="lbl pk-nc">
                 Domain, hosting and other costs of yours are not included
@@ -205,9 +205,9 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
               <span className="pk-eur disp">€1,000</span>
-              <span className="lbl">no subscription · VAT not applied</span>
-              <span className="lbl pk-dep">
-                50% deposit to start, balance when the work is done
+              <span className="lbl">
+                Two instalments: 50% to start, 50% when the work is done · VAT
+                not applied
               </span>
               <span className="lbl pk-nc">
                 Shopify plan, domain, apps and other costs of yours are not
@@ -282,7 +282,7 @@ export default function Page() {
               <span className="pk-eur disp">€300</span>
               <span className="lbl">up to 3 pages · VAT not applied</span>
               <span className="lbl pk-dep">
-                50% deposit to start, balance when the work is done
+                Two instalments: 50% to start, 50% when the work is done
               </span>
               <span className="lbl pk-nc">
                 Domain, hosting and other costs of yours are not included

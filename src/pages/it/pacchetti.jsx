@@ -29,10 +29,8 @@ export default function Page() {
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">400 €</span>
               <span className="lbl">
-                nessun abbonamento · IVA non applicata
-              </span>
-              <span className="lbl pk-dep">
-                Acconto del 50% per iniziare, saldo a lavoro finito
+                In due rate: 50% per iniziare, 50% a lavoro finito · IVA non
+                applicata
               </span>
               <span className="lbl pk-nc">
                 Dominio, hosting e altri costi a tuo carico non sono inclusi
@@ -118,10 +116,8 @@ export default function Page() {
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">800 €</span>
               <span className="lbl">
-                nessun abbonamento · IVA non applicata
-              </span>
-              <span className="lbl pk-dep">
-                Acconto del 50% per iniziare, saldo a lavoro finito
+                In due rate: 50% per iniziare, 50% a lavoro finito · IVA non
+                applicata
               </span>
               <span className="lbl pk-nc">
                 Dominio, hosting e altri costi a tuo carico non sono inclusi
@@ -208,10 +204,8 @@ export default function Page() {
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">1.000 €</span>
               <span className="lbl">
-                nessun abbonamento · IVA non applicata
-              </span>
-              <span className="lbl pk-dep">
-                Acconto del 50% per iniziare, saldo a lavoro finito
+                In due rate: 50% per iniziare, 50% a lavoro finito · IVA non
+                applicata
               </span>
               <span className="lbl pk-nc">
                 Piano Shopify, dominio, app e altri costi a tuo carico non sono
@@ -285,7 +279,7 @@ export default function Page() {
               <span className="pk-eur disp">300 €</span>
               <span className="lbl">fino a 3 pagine · IVA non applicata</span>
               <span className="lbl pk-dep">
-                Acconto del 50% per iniziare, saldo a lavoro finito
+                In due rate: 50% per iniziare, 50% a lavoro finito
               </span>
               <span className="lbl pk-nc">
                 Dominio, hosting e altri costi a tuo carico non sono inclusi
