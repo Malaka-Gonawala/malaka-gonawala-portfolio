@@ -38,13 +38,13 @@ export default function Page() {
               </li>
               <li>
                 <a href="#s05">
-                  <span className="lbl">05</span>Tell me if something gets in
-                  your way
+                  <span className="lbl">05</span>Last updated
                 </a>
               </li>
               <li>
                 <a href="#s06">
-                  <span className="lbl">06</span>Last updated
+                  <span className="lbl">06</span>Tell me if something gets in
+                  your way
                 </a>
               </li>
             </ol>
@@ -131,6 +131,21 @@ export default function Page() {
               </span>
               <div>
                 <h2 id="s05-h" className="h3">
+                  Last updated
+                </h2>
+                <p>25 December 2026</p>
+              </div>
+            </section>
+            <section
+              id="s06"
+              className="lgs rl lgs-cta"
+              aria-labelledby="s06-h"
+            >
+              <span className="lbl lgs-n" aria-hidden="true">
+                06
+              </span>
+              <div>
+                <h2 id="s06-h" className="h3">
                   Tell me if something gets in your way
                 </h2>
                 <p>
@@ -141,20 +156,15 @@ export default function Page() {
                     malakagonawala.dev
                   </a>
                   {
-                    " with the page and what happened. I reply within 2-3 working days and fix it as soon as I can."
+                    " with the page and what happened. I reply within 24 hours and fix it as soon as I can."
                   }
                 </p>
-              </div>
-            </section>
-            <section id="s06" className="lgs rl" aria-labelledby="s06-h">
-              <span className="lbl lgs-n" aria-hidden="true">
-                06
-              </span>
-              <div>
-                <h2 id="s06-h" className="h3">
-                  Last updated
-                </h2>
-                <p>25 December 2026</p>
+                <a
+                  className="btn btn-p sq"
+                  href="mailto:malaka@malakagonawala.dev"
+                >
+                  Write to me
+                </a>
               </div>
             </section>
           </div>

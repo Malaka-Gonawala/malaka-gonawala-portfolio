@@ -1,4 +1,4 @@
-// /api/contact (contact form), /api/hit (first-party visit count), /api/admin/* (admin.js). Every other path is served from dist/ as static assets.
+// /api/contact (contact form), /api/hit (first-party visit count), /api/admin/* (admin.js), and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
 import { admin } from "./admin.js";
 
@@ -42,9 +42,48 @@ async function hit(req, env) {
   return ok();
 }
 
+/* A first visit (no mg-lang cookie) goes to the same page in the language the browser ranks higher of IT and EN; other languages get EN.
+   No Accept-Language header (crawlers) or a bot user agent: no redirect, so search engines see every page as it is. */
+const page = async (req, env, url) => {
+  const res = await env.ASSETS.fetch(req),
+    h = req.headers,
+    al = h.get("Accept-Language");
+  if (
+    res.status !== 200 ||
+    !al ||
+    /(^|;\s*)mg-lang=/.test(h.get("Cookie") || "") ||
+    /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp|inspectiontool/i.test(
+      h.get("User-Agent") || "",
+    )
+  )
+    return res;
+  const tags = al
+      .split(",")
+      .map((s) => s.trim().split(";q="))
+      .filter(([, q = 1]) => +q > 0)
+      .sort((a, b) => (b[1] ?? 1) - (a[1] ?? 1))
+      .map(([t]) => t.slice(0, 2).toLowerCase()),
+    rank = (l) => tags.indexOf(l) + 1 || 99,
+    want = rank("it") < rank("en") ? "it" : "en";
+  if (want === (/^\/en(\/|$)/.test(url.pathname) ? "en" : "it")) return res;
+  const alt = (await res.clone().text()).match(
+    `hrefLang="${want}" href="([^"]+)"`,
+  )?.[1];
+  if (!alt) return res;
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: new URL(alt).pathname + url.search,
+      "Set-Cookie": `mg-lang=${want}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`,
+      Vary: "Accept-Language, Cookie",
+    },
+  });
+};
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (!url.pathname.startsWith("/api/")) return page(req, env, url);
     if (url.pathname.startsWith("/api/admin/")) return admin(req, env, url);
     if (!["/api/contact", "/api/hit"].includes(url.pathname)) return ok(404);
     if (req.method !== "POST") return ok(405);
@@ -64,23 +103,47 @@ export default {
     if (f.get("botcheck")) return ok(); // honeypot: pretend it worked
     const name = v("name", 100).replace(/\s+/g, " "),
       email = v("email", 200),
-      message = v("message", 5000);
+      message = v("message", 5000).replace(/<\/?[a-z][^<>]*>/gi, ""); // tags a sender types never show up in the email
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return ok(400);
 
-    const lines = [
-      ["Nome", name],
-      ["Email", email],
-      ["Tipo", v("tipo", 100)],
-      ["Sito", v("sito", 300)],
-    ].filter(([, x]) => x);
+    const tipo = v("tipo", 100).replace(/\s+/g, " "),
+      sito = v("sito", 300),
+      en = /\/en(\/|$)/.test(
+        new URL(req.headers.get("Referer") || url).pathname,
+      ),
+      o = { timeZone: "Europe/Rome" },
+      now = new Date(),
+      when = `${now.toLocaleDateString("it-IT", { ...o, dateStyle: "full" })} alle ${now.toLocaleTimeString("it-IT", { ...o, timeStyle: "short" })}`;
+    /* a short letter Malaka can read at a glance: who, what they need, their site, then their own words */
+    const rows = [
+      ["Cosa cerca", tipo || "Non l'ha indicato"],
+      [
+        "Sito attuale",
+        !sito || /^(no|nessuno|none|non ce l'ho|niente)\.?$/i.test(sito)
+          ? "Non ha ancora un sito"
+          : sito,
+      ],
+      ["Email", `${email} (basta premere Rispondi)`],
+      [
+        "Lingua della pagina",
+        en ? "inglese (rispondi in inglese)" : "italiano",
+      ],
+    ];
+    const intro = `${name} ti ha scritto dal modulo di contatto del sito ${when}.`,
+      end = "Ricorda: hai promesso una risposta entro 24 ore.",
+      esc = (x) => x.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
     try {
       await env.EMAIL.send({
         to: env.MAIL_TO,
-        from: { email: "sito@malakagonawala.dev", name: "malakagonawala.dev" },
-        replyTo: email,
-        subject: `Nuovo messaggio dal sito: ${name}`,
-        text: `${lines.map(([k, x]) => `${k}: ${x}`).join("\n")}\n\n${message}`,
+        from: {
+          email: "malaka@malakagonawala.dev",
+          name: "Malaka Gonawala",
+        },
+        replyTo: { email, name },
+        subject: `Nuova richiesta da ${name}${tipo ? ` · ${tipo}` : ""}`,
+        text: `${intro}\n\n${rows.map(([k, x]) => `${k}: ${x}`).join("\n")}\n\nIl suo messaggio:\n\n${message}\n\n${end}`,
+        html: `<div style="font:16px/1.5 system-ui,sans-serif;max-width:36rem"><p>${esc(intro)}</p><table style="border-collapse:collapse">${rows.map(([k, x]) => `<tr><th style="text-align:left;padding:4px 16px 4px 0;color:#666;font-weight:normal">${k}</th><td style="padding:4px 0">${esc(x)}</td></tr>`).join("")}</table><p style="margin:24px 0 4px;color:#666">Il suo messaggio:</p><blockquote style="margin:0;padding:12px 16px;border-left:3px solid #b30000;background:#f6f1e6;white-space:pre-wrap">${esc(message)}</blockquote><p style="color:#666">${end}</p></div>`,
       });
     } catch (e) {
       console.error("send failed", e.code, e.message);

@@ -10,9 +10,11 @@ const T = {
     code: "Vedi il codice",
     newTab: " (si apre in una nuova scheda)",
     screens: "Schermate",
+    story: (n) => `Il progetto in ${n} punti`,
     phone: "Telefono",
     scroll: "Scorri",
     a11y: "Accessibilità",
+    tech: "Dettagli tecnici",
     credit: "Crediti",
     note: "Nota",
     links: "Link",
@@ -26,9 +28,11 @@ const T = {
     code: "View code",
     newTab: " (opens in a new tab)",
     screens: "Screens",
+    story: (n) => `The project in ${n} parts`,
     phone: "Phone",
     scroll: "Scroll",
     a11y: "Accessibility",
+    tech: "Technical details",
     credit: "Credit",
     note: "Note",
     links: "Links",
@@ -74,10 +78,15 @@ const Text = ({ v, t }) =>
           </Out>
         ),
       );
+// Projects added from /admin have one WebP each (no smaller copies or AVIF twins), so they get no srcset.
 const Img = ({ file, ...props }) => (
   <img
     src={`/img/${file}.${SIZE[file][2] ?? "jpg"}`}
-    srcSet={`/img/${file}-640.webp 640w, /img/${file}.webp ${SIZE[file][0]}w`}
+    srcSet={
+      SIZE[file][2]
+        ? undefined
+        : `/img/${file}-320.webp 320w, /img/${file}-640.webp 640w, /img/${file}.webp ${SIZE[file][0]}w`
+    }
     sizes="(max-width: 53.75em) 100vw, 50vw"
     width={SIZE[file][0]}
     height={SIZE[file][1]}
@@ -177,6 +186,7 @@ export default function ProjectPage({ lang, slug }) {
           </ol>
         </section>
         <div className="wrap chaps">
+          <h2 className="h2 ch chaps-t">{t.story(c.chaps.length)}</h2>
           {c.chaps.map(([h, body], k) => (
             <section key={h} className="chap">
               <div className="chap-n">
@@ -193,16 +203,6 @@ export default function ProjectPage({ lang, slug }) {
           ))}
         </div>
         <div className="wrap facts3">
-          {c.a11y && (
-            <section>
-              <h2 className="lbl">{t.a11y}</h2>
-              <p className="big-p">{c.a11y}</p>
-            </section>
-          )}
-          <section>
-            <h2 className="lbl">Stack</h2>
-            <p>{c.stack}</p>
-          </section>
           {p.credit && (
             <section>
               <h2 className="lbl">{t.credit}</h2>
@@ -238,6 +238,21 @@ export default function ProjectPage({ lang, slug }) {
               </>
             )}
           </section>
+          <details className="tech">
+            <summary className="btn btn-q sq">{t.tech}</summary>
+            <div className="tech-b">
+              {c.a11y && (
+                <section>
+                  <h2 className="lbl">{t.a11y}</h2>
+                  <p className="big-p">{c.a11y}</p>
+                </section>
+              )}
+              <section>
+                <h2 className="lbl">Stack</h2>
+                <p>{c.stack}</p>
+              </section>
+            </div>
+          </details>
         </div>
       </article>
       <nav className="nextp3" aria-label={t.next}>

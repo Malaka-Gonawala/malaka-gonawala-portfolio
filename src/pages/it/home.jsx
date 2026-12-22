@@ -2,14 +2,14 @@ export default function Page() {
   return (
     <main id="main" tabIndex="-1">
       <section className="hero wrap" aria-labelledby="h1">
-        <p className="lbl hero-role rl">Sviluppatore front-end</p>{" "}
+        <p className="lbl hero-role rl">Siti web per attività · Milano</p>{" "}
         <h1 id="h1" className="disp hero-name">
           <span className="w1">Malaka</span>{" "}
           <span className="seal" aria-hidden="true">
             <img
               src="/img/portrait.jpg"
-              srcSet="/img/portrait-640.webp 640w, /img/portrait.webp 720w"
-              sizes="(max-width: 53.75em) 100vw, 50vw"
+              srcSet="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w, /img/portrait.webp 720w"
+              sizes="16vw"
               alt=""
               width="360"
               height="360"
@@ -17,74 +17,25 @@ export default function Page() {
           </span>{" "}
           <span className="w2">Gonawala</span>
         </h1>{" "}
-        <div className="mq mq-h" aria-hidden="true">
-          <div className="mq-t">
-            <span>Eleganti</span>
-            <i />
-            <span>Moderni</span>
-            <i />
-            <span>Accessibili a tutti</span>
-            <i />
-            <span>Eleganti</span>
-            <i />
-            <span>Moderni</span>
-            <i />
-            <span>Accessibili a tutti</span>
-            <i />
-            <span>Eleganti</span>
-            <i />
-            <span>Moderni</span>
-            <i />
-            <span>Accessibili a tutti</span>
-            <i />
-            <span>Eleganti</span>
-            <i />
-            <span>Moderni</span>
-            <i />
-            <span>Accessibili a tutti</span>
-            <i />
-            <span>Eleganti</span>
-            <i />
-            <span>Moderni</span>
-            <i />
-            <span>Accessibili a tutti</span>
-            <i />
-            <span>Eleganti</span>
-            <i />
-            <span>Moderni</span>
-            <i />
-            <span>Accessibili a tutti</span>
-            <i />
-            <span>Eleganti</span>
-            <i />
-            <span>Moderni</span>
-            <i />
-            <span>Accessibili a tutti</span>
-            <i />
-            <span>Eleganti</span>
-            <i />
-            <span>Moderni</span>
-            <i />
-            <span>Accessibili a tutti</span>
-            <i />
-          </div>
-        </div>{" "}
+        <p className="hero-price">
+          Siti web a partire da <b>400 €</b> · pensati per il telefono
+        </p>{" "}
         <div className="hero-foot">
           <p className="lede">
-            Siti web per ristoranti, barbieri e piccoli negozi, eleganti,
-            moderni e accessibili a tutti.
+            Creo e rinnovo siti per ristoranti, barbieri e negozi: così i tuoi
+            clienti ti trovano, vedono cosa offri e ti contattano.
           </p>{" "}
           <div className="ctas">
-            <a className="btn btn-p sq" href="#lavori">
-              {"Apri i progetti "}
+            <a className="btn btn-p sq" href="/contatti">
+              {"Richiedi un preventivo "}
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M4 12h15m-6-6 6 6-6 6" />
                 </svg>
               </span>
             </a>
-            <a className="btn btn-q sq" href="/curriculum">
-              Vedi il curriculum
+            <a className="btn btn-q sq" href="/pacchetti">
+              Vedi i prezzi
             </a>
           </div>
         </div>
@@ -112,7 +63,7 @@ export default function Page() {
                 loading="lazy"
                 decoding="async"
                 src="/img/bendata-d.jpg"
-                srcSet="/img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
+                srcSet="/img/bendata-d-320.webp 320w, /img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
                 sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                 alt=""
                 width="1200"
@@ -121,7 +72,7 @@ export default function Page() {
               <figure className="wf-ph">
                 <img
                   src="/img/bendata-p.jpg"
-                  srcSet="/img/bendata-p-640.webp 640w, /img/bendata-p.webp 780w"
+                  srcSet="/img/bendata-p-320.webp 320w, /img/bendata-p-640.webp 640w, /img/bendata-p.webp 780w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   loading="lazy"
@@ -156,15 +107,137 @@ export default function Page() {
               </a>
             </div>
           </article>{" "}
+          <p className="lbl wx-h">Altri lavori per clienti</p>
           <ol className="wx">
-            <li className="wr" id="p2">
+            <li className="wr" id="p6">
               <details>
-                <summary data-img="/img/forvalue-d.jpg">
+                <summary data-img="/img/shitos-d-640.webp">
                   <span className="wr-n lbl">02</span>
                   <img
                     className="wr-th"
+                    src="/img/shitos-d.jpg"
+                    srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
+                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                    alt=""
+                    loading="lazy"
+                    width="1200"
+                    height="750"
+                  />
+                  <h3 className="wr-h disp">Shitos Barber</h3>
+                  <span className="wr-m">
+                    Barberia a Milano: prezzi, foto e le due sedi
+                  </span>
+                  <span className="wr-x" aria-hidden="true">
+                    <i />
+                    <i />
+                  </span>
+                </summary>{" "}
+                <div className="wr-b">
+                  <figure className="wr-i sq">
+                    <img
+                      src="/img/shitos-d.jpg"
+                      srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
+                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                      alt=""
+                      loading="lazy"
+                      width="1200"
+                      height="750"
+                    />
+                  </figure>
+                  <div className="wr-t">
+                    <p>
+                      Un sito di una pagina per una barberia di Milano, con
+                      listino prezzi, galleria fotografica e mappa dei due
+                      negozi.
+                    </p>
+                    <ul className="tags">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                      <li>JavaScript</li>
+                    </ul>
+                    <a className="btn btn-p sq" href="/lavori/shitos-barber">
+                      {"Vedi il progetto "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: Shitos Barber</span>
+                    </a>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li className="wr" id="p4">
+              <details>
+                <summary data-img="/img/holo-d-640.webp">
+                  <span className="wr-n lbl">03</span>
+                  <img
+                    className="wr-th"
+                    src="/img/holo-d.jpg"
+                    srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
+                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                    alt=""
+                    loading="lazy"
+                    width="1200"
+                    height="750"
+                  />
+                  <h3 className="wr-h disp">Holo Service</h3>
+                  <span className="wr-m">
+                    Impresa di pulizie: servizi e richieste
+                  </span>
+                  <span className="wr-x" aria-hidden="true">
+                    <i />
+                    <i />
+                  </span>
+                </summary>{" "}
+                <div className="wr-b">
+                  <figure className="wr-i sq">
+                    <img
+                      src="/img/holo-d.jpg"
+                      srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
+                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                      alt=""
+                      loading="lazy"
+                      width="1200"
+                      height="750"
+                    />
+                  </figure>
+                  <div className="wr-t">
+                    <p>
+                      Un sito di una pagina per un'azienda milanese di pulizie e
+                      reception, con un modulo per i preventivi che invia le
+                      richieste direttamente all'email del titolare.
+                    </p>
+                    <ul className="tags">
+                      <li>HTML</li>
+                      <li>CSS</li>
+                      <li>JavaScript</li>
+                    </ul>
+                    <a className="btn btn-p sq" href="/lavori/holo-service">
+                      {"Vedi il progetto "}
+                      <span className="ar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 12h15m-6-6 6 6-6 6" />
+                        </svg>
+                      </span>
+                      <span className="sr">: Holo Service</span>
+                    </a>
+                  </div>
+                </div>
+              </details>
+            </li>
+          </ol>
+          <p className="lbl wx-h">Scuola ed esperimenti</p>
+          <ol className="wx">
+            <li className="wr" id="p2">
+              <details>
+                <summary data-img="/img/forvalue-d-640.webp">
+                  <span className="wr-n lbl">04</span>
+                  <img
+                    className="wr-th"
                     src="/img/forvalue-d.jpg"
-                    srcSet="/img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
+                    srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -172,7 +245,7 @@ export default function Page() {
                     height="750"
                   />
                   <h3 className="wr-h disp">ForValue</h3>
-                  <span className="wr-m">Progetto scolastico di quinta</span>
+                  <span className="wr-m">Scuola, quinta</span>
                   <span className="wr-x" aria-hidden="true">
                     <i />
                     <i />
@@ -182,7 +255,7 @@ export default function Page() {
                   <figure className="wr-i sq">
                     <img
                       src="/img/forvalue-d.jpg"
-                      srcSet="/img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
+                      srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                       alt=""
                       loading="lazy"
@@ -201,7 +274,7 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
-                    <a className="tl" href="/lavori/forvalue">
+                    <a className="btn btn-p sq" href="/lavori/forvalue">
                       {"Vedi il progetto "}
                       <span className="ar" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -216,12 +289,12 @@ export default function Page() {
             </li>
             <li className="wr" id="p3">
               <details>
-                <summary data-img="/img/fortheroot-d.jpg">
-                  <span className="wr-n lbl">03</span>
+                <summary data-img="/img/fortheroot-d-640.webp">
+                  <span className="wr-n lbl">05</span>
                   <img
                     className="wr-th"
                     src="/img/fortheroot-d.jpg"
-                    srcSet="/img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
+                    srcSet="/img/fortheroot-d-320.webp 320w, /img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -229,7 +302,7 @@ export default function Page() {
                     height="750"
                   />
                   <h3 className="wr-h disp">ForTheRoot</h3>
-                  <span className="wr-m">Progetto scolastico di quarta</span>
+                  <span className="wr-m">Scuola, quarta</span>
                   <span className="wr-x" aria-hidden="true">
                     <i />
                     <i />
@@ -239,7 +312,7 @@ export default function Page() {
                   <figure className="wr-i sq">
                     <img
                       src="/img/fortheroot-d.jpg"
-                      srcSet="/img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
+                      srcSet="/img/fortheroot-d-320.webp 320w, /img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                       alt=""
                       loading="lazy"
@@ -278,7 +351,7 @@ export default function Page() {
                         </span>
                       </a>
                     </p>
-                    <a className="tl" href="/lavori/fortheroot">
+                    <a className="btn btn-p sq" href="/lavori/fortheroot">
                       {"Vedi il progetto "}
                       <span className="ar" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -291,71 +364,14 @@ export default function Page() {
                 </div>
               </details>
             </li>
-            <li className="wr" id="p4">
-              <details>
-                <summary data-img="/img/holo-d.jpg">
-                  <span className="wr-n lbl">04</span>
-                  <img
-                    className="wr-th"
-                    src="/img/holo-d.jpg"
-                    srcSet="/img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
-                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                    alt=""
-                    loading="lazy"
-                    width="1200"
-                    height="750"
-                  />
-                  <h3 className="wr-h disp">Holo Service</h3>
-                  <span className="wr-m">Progetto per un cliente</span>
-                  <span className="wr-x" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </summary>{" "}
-                <div className="wr-b">
-                  <figure className="wr-i sq">
-                    <img
-                      src="/img/holo-d.jpg"
-                      srcSet="/img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
-                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                      alt=""
-                      loading="lazy"
-                      width="1200"
-                      height="750"
-                    />
-                  </figure>
-                  <div className="wr-t">
-                    <p>
-                      Un sito di una pagina per un'azienda milanese di pulizie e
-                      reception, con un modulo per i preventivi che invia le
-                      richieste direttamente all'email del titolare.
-                    </p>
-                    <ul className="tags">
-                      <li>HTML</li>
-                      <li>CSS</li>
-                      <li>JavaScript</li>
-                    </ul>
-                    <a className="tl" href="/lavori/holo-service">
-                      {"Vedi il progetto "}
-                      <span className="ar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                          <path d="M4 12h15m-6-6 6 6-6 6" />
-                        </svg>
-                      </span>
-                      <span className="sr">: Holo Service</span>
-                    </a>
-                  </div>
-                </div>
-              </details>
-            </li>
             <li className="wr" id="p5">
               <details>
-                <summary data-img="/img/antigravity-d.jpg">
-                  <span className="wr-n lbl">05</span>
+                <summary data-img="/img/antigravity-d-640.webp">
+                  <span className="wr-n lbl">06</span>
                   <img
                     className="wr-th"
                     src="/img/antigravity-d.jpg"
-                    srcSet="/img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
+                    srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
                     sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -363,7 +379,9 @@ export default function Page() {
                     height="750"
                   />
                   <h3 className="wr-h disp">Antigravity Bikes</h3>
-                  <span className="wr-m">Progetto concept</span>
+                  <span className="wr-m">
+                    Progetto dimostrativo, senza cliente
+                  </span>
                   <span className="wr-x" aria-hidden="true">
                     <i />
                     <i />
@@ -373,7 +391,7 @@ export default function Page() {
                   <figure className="wr-i sq">
                     <img
                       src="/img/antigravity-d.jpg"
-                      srcSet="/img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
+                      srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                       alt=""
                       loading="lazy"
@@ -391,7 +409,10 @@ export default function Page() {
                       <li>React</li>
                       <li>Vite</li>
                     </ul>
-                    <a className="tl" href="/lavori/antigravity-bikes">
+                    <a
+                      className="btn btn-p sq"
+                      href="/lavori/antigravity-bikes"
+                    >
                       {"Vedi il progetto "}
                       <span className="ar" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -408,96 +429,18 @@ export default function Page() {
                 </div>
               </details>
             </li>
-            <li className="wr" id="p6">
-              <details>
-                <summary data-img="/img/shitos-d.jpg">
-                  <span className="wr-n lbl">06</span>
-                  <img
-                    className="wr-th"
-                    src="/img/shitos-d.jpg"
-                    srcSet="/img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
-                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                    alt=""
-                    loading="lazy"
-                    width="1200"
-                    height="750"
-                  />
-                  <h3 className="wr-h disp">Shitos Barber</h3>
-                  <span className="wr-m">Progetto per un cliente</span>
-                  <span className="wr-x" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </summary>{" "}
-                <div className="wr-b">
-                  <figure className="wr-i sq">
-                    <img
-                      src="/img/shitos-d.jpg"
-                      srcSet="/img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
-                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                      alt=""
-                      loading="lazy"
-                      width="1200"
-                      height="750"
-                    />
-                  </figure>
-                  <div className="wr-t">
-                    <p>
-                      Un sito di una pagina per una barberia di Milano, con
-                      listino prezzi, galleria fotografica e mappa dei due
-                      negozi.
-                    </p>
-                    <ul className="tags">
-                      <li>HTML</li>
-                      <li>CSS</li>
-                      <li>JavaScript</li>
-                    </ul>
-                    <a className="tl" href="/lavori/shitos-barber">
-                      {"Vedi il progetto "}
-                      <span className="ar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                          <path d="M4 12h15m-6-6 6 6-6 6" />
-                        </svg>
-                      </span>
-                      <span className="sr">: Shitos Barber</span>
-                    </a>
-                  </div>
-                </div>
-              </details>
-            </li>
           </ol>
         </div>{" "}
         <figure className="wx-pv" aria-hidden="true">
           <img
-            src="/img/forvalue-d.jpg"
+            src="/img/forvalue-d-640.webp"
             alt=""
             loading="lazy"
             width="1200"
             height="750"
           />
         </figure>{" "}
-        <div className="wrap origin">
-          <figure className="origin-i sq" data-cursor="look">
-            <img
-              src="/img/psl-d.jpg"
-              srcSet="/img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
-              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-              alt=""
-              loading="lazy"
-              width="1200"
-              height="750"
-            />
-          </figure>{" "}
-          <div className="origin-t">
-            <p className="lbl">Pretty Sri Lanka</p>
-            <p className="origin-h">
-              Dove tutto è iniziato: il mio primo sito.
-            </p>
-            <p className="note">
-              Le foto appartengono ai rispettivi proprietari. Le rimuovo su
-              richiesta.
-            </p>
-          </div>{" "}
+        <p className="wrap ox">
           <a className="biglink" href="/lab">
             <span>Esperimenti e primi lavori</span>{" "}
             <svg viewBox="0 0 24 24" aria-hidden="true" className="arw">
@@ -509,7 +452,7 @@ export default function Page() {
               />
             </svg>
           </a>
-        </div>
+        </p>
       </section>{" "}
       <section className="pkm" aria-labelledby="pkm-h">
         <div className="wrap sec3">
@@ -527,10 +470,11 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/pacchetti#vetrina">
                 <span className="lbl">01</span>
-                <b className="pkm-n">Vetrina</b>
-                <span className="pkm-p disp">650 €</span>
+                <b className="pkm-n">Sito vetrina</b>
+                <span className="lbl pk-from">a partire da</span>
+                <span className="pkm-p disp">400 €</span>
                 <span className="pkm-m">
-                  1 pagina · 2 giri di modifiche · online incluso
+                  1 pagina · 2 revisioni · pronto in 2–3 settimane
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -545,10 +489,10 @@ export default function Page() {
               <a className="pkm-c sq pkm-rec" href="/pacchetti#completo">
                 <span className="lbl">Consigliato</span>
                 <b className="pkm-n">Sito completo</b>
-                <span className="pkm-p disp">1.300 €</span>
+                <span className="lbl pk-from">a partire da</span>
+                <span className="pkm-p disp">800 €</span>
                 <span className="pkm-m">
-                  Fino a 5 pagine · accessibile WCAG 2.2 AA · 2 giri di
-                  modifiche
+                  Fino a 5 pagine · 2 revisioni · pronto in 1–1,5 mesi
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -563,9 +507,11 @@ export default function Page() {
               <a className="pkm-c sq" href="/pacchetti#shopify">
                 <span className="lbl">03</span>
                 <b className="pkm-n">Negozio Shopify</b>
-                <span className="pkm-p disp">1.700 €</span>
+                <span className="lbl pk-from">a partire da</span>
+                <span className="pkm-p disp">1.000 €</span>
                 <span className="pkm-m">
-                  Tema su misura sul tuo negozio · 2 giri di modifiche
+                  Il tuo negozio ridisegnato · 2 revisioni · pronto in 2–2,5
+                  mesi
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -579,10 +525,12 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/pacchetti#accessibile">
                 <span className="lbl">04</span>
-                <b className="pkm-n">Rendere accessibile il mio sito</b>
-                <span className="pkm-p disp">da 450 €</span>
+                <b className="pkm-n">Rendi accessibile il tuo sito</b>
+                <span className="lbl pk-from">a partire da</span>
+                <span className="pkm-p disp">300 €</span>
                 <span className="pkm-m">
-                  Fino a 3 pagine · controllo e correzioni · 2 giri di modifiche
+                  Fino a 3 pagine · controllo e correzioni · tempi in base ai
+                  problemi da correggere
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -616,6 +564,8 @@ export default function Page() {
           <img
             className="abm-ph"
             src="/img/portrait-640.webp"
+            srcSet="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w"
+            sizes="auto, 288px"
             alt=""
             width="640"
             height="640"
@@ -628,19 +578,16 @@ export default function Page() {
             </p>
             <dl className="cv3-dl">
               <div className="cvr">
-                <dt className="lbl">Istruzione</dt>
-                <dd>
-                  Istituto Tecnico e Liceo "Enrico Mattei", indirizzo
-                  informatica, 2023-2027.
-                </dd>
+                <dt className="lbl">Rispondo io</dt>
+                <dd>Un solo referente, non un'agenzia.</dd>
               </div>
               <div className="cvr">
-                <dt className="lbl">Esperienza</dt>
-                <dd>Sviluppatore front-end freelance.</dd>
+                <dt className="lbl">Prezzo per iscritto</dt>
+                <dd>Lo sai prima di iniziare.</dd>
               </div>
               <div className="cvr">
-                <dt className="lbl">Certificazioni</dt>
-                <dd>3 certificati Codecademy (HTML, JavaScript, CSS)</dd>
+                <dt className="lbl">Il sito resta tuo</dt>
+                <dd>File e accessi compresi.</dd>
               </div>
             </dl>{" "}
             <p className="abm-go">
@@ -669,7 +616,7 @@ export default function Page() {
           <h2 id="ct-h" className="h2 ch">
             Contatti
           </h2>
-          <p className="lbl">Rispondo entro 2-3 giorni lavorativi</p>
+          <p className="lbl">Rispondo entro 24 ore</p>
         </div>{" "}
         <a className="mail disp" href="mailto:malaka@malakagonawala.dev">
           <span className="roll" data-t="malaka@malakagonawala.dev">
@@ -679,11 +626,7 @@ export default function Page() {
           </span>
         </a>
         <p className="ct3-row">
-          <a
-            className="btn btn-p btn-xl sq"
-            href="/pacchetti"
-            data-step="Contattami|Passo 1 di 2 · Scegli un pacchetto"
-          >
+          <a className="btn btn-p btn-xl sq" href="/contatti">
             {"Scrivimi un messaggio "}
             <span className="ar" aria-hidden="true">
               <svg viewBox="0 0 24 24">

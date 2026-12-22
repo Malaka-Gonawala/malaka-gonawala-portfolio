@@ -3,19 +3,11 @@ export default function Page() {
     <main id="main" tabIndex="-1">
       <section className="wrap ctm" id="modulo" aria-labelledby="h1">
         <div className="ct3-me">
-          <ol className="stp lbl" aria-label="Steps">
-            <li>
-              <a href="/en/packages">
-                <b>1</b>Pick a package
-              </a>
-            </li>
-            <li aria-current="step">
-              <b>2</b>Write to me
-            </li>
-          </ol>
           <img
             className="ct3-ph"
             src="/img/portrait-640.webp"
+            srcSet="/img/portrait-320.webp 320w, /img/portrait-640.webp 640w"
+            sizes="(max-width: 53.75em) 80px, 352px"
             alt=""
             width="640"
             height="640"
@@ -25,7 +17,10 @@ export default function Page() {
               Let’s talk. I’ll reply in person.
             </h1>
           </div>
-          <p>I read every message myself and reply within 2-3 working days.</p>{" "}
+          <p>
+            Five quick questions at most. It is a guided form, not a live chat:
+            I read every message myself and reply within 24 hours.
+          </p>{" "}
           <p>
             <a className="tl" href="mailto:malaka@malakagonawala.dev">
               malaka@
@@ -38,27 +33,29 @@ export default function Page() {
           <div className="ct3-top">
             <img
               className="ct3-av"
-              src="/img/portrait-640.webp"
+              src="/img/portrait-320.webp"
+              srcSet="/img/portrait-320.webp 320w"
+              sizes="44px"
               alt=""
               width="44"
               height="44"
             />
             <div>
               <p className="who-n">Malaka Gonawala</p>
-              <p className="lbl">Usually replies within 2-3 days</p>
+              <p className="lbl">Usually replies within 24 hours</p>
             </div>
           </div>{" "}
           <form
             className="chat-f ct3-f"
             noValidate
             data-pk={
-              '{"vetrina": ["Showcase", "€650", "one-off payment · VAT not applied"], "completo": ["Full website", "€1,300", "one-off payment · VAT not applied"], "shopify": ["Shopify store", "€1,700", "one-off payment · VAT not applied"], "accessibile": ["Make my site accessible", "from €450", "up to 3 pages · VAT not applied"]}'
+              '{"vetrina": ["Showcase site", "from €400", "two instalments · VAT not applied"], "completo": ["Full website", "from €800", "two instalments · VAT not applied"], "shopify": ["Shopify store", "from €1,000", "two instalments · VAT not applied"], "accessibile": ["Make your site accessible", "from €300", "up to 3 pages · VAT not applied"]}'
             }
             data-q={
-              '{"pre": "Nice to meet you, {n}. ", "biz": {"vetrina": "For the Showcase I need to get to know you: what is your business, and where do customers find you?", "completo": "Tell me about your business and the pages you have in mind: about, services, gallery, contacts…", "shopify": "What do you sell in your store, and what would you like to improve?", "accessibile": "What worries you about your current site? Have you noticed problems, or has someone pointed them out?", "altro": "Go ahead: what do you need?"}, "pre_m": "Your choices are already in the message. Would you like to add anything about your business?", "keep": "That’s all", "skip": "Skip", "pick": "Pick one of the replies above", "wr": "Write a message…", "again": "Start over", "send": "Send the message", "qr": "Quick replies", "end": "Thank you, {n}. I have everything I need: send the message whenever you’re ready and I’ll reply within 2-3 working days.", "site": {"shopify": "What is the address of your Shopify store?", "accessibile": "What is the address of the site to make accessible?", "altro": "Do you already have a website? If so, leave me the address, or skip this step."}, "mail": "Last thing: which email should I reply to?"}'
+              '{"pre": "Nice to meet you, {n}. ", "biz": {"vetrina": "For the Showcase site I need to get to know you: what is your business, and where do customers find you?", "completo": "Tell me about your business and the pages you have in mind: about, services, gallery, contacts…", "shopify": "What do you sell in your store, and what would you like to improve?", "accessibile": "What worries you about your current site? Have you noticed problems, or has someone pointed them out?", "altro": "Go ahead: what do you need?"}, "pre_m": "Your choices are already in the message. Would you like to add anything about your business?", "keep": "That’s all", "skip": "Skip", "pick": "Pick one of the replies above", "wr": "Write a message…", "again": "Start over", "send": "Send the message", "qr": "Quick replies", "end": "Thank you, {n}. I have everything I need: send the message whenever you’re ready and I’ll reply within 24 hours.", "site": {"shopify": "What is the address of your Shopify store?", "accessibile": "What is the address of the site to make accessible?", "altro": "Do you already have a website? If so, leave me the address, or skip this step."}, "mail": "Last thing: which email should I reply to?"}'
             }
             data-msgs={
-              '{"err1": "1 field needs fixing.", "errn": "{n} fields need fixing.", "e_name": "Write your name.", "e_msg": "Write a message.", "e_mail": "Enter a valid email.", "sending": "Sending…", "tick": "✓✓ Delivered", "sent": "Message sent. Thanks! I reply within 2-3 working days.", "fail": "I couldn\'t send your message. Try again, or email me at malaka@malakagonawala.dev.", "again": "Write another message", "no": "Not sent", "retry": "Try again", "out": "Message to Malaka"}'
+              '{"err1": "1 field needs fixing.", "errn": "{n} fields need fixing.", "e_name": "Write your name.", "e_msg": "Write a message.", "e_mail": "Enter a valid email.", "sending": "Sending…", "tick": "✓✓ Delivered", "sent": "Message sent. Thanks! I reply within 24 hours.", "fail": "I couldn\'t send your message. Try again, or email me at malaka@malakagonawala.dev.", "again": "Write another message", "no": "Not sent", "retry": "Try again", "out": "Message to Malaka"}'
             }
             action="/api/contact"
             method="post"
@@ -80,7 +77,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -134,7 +133,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -162,7 +163,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -177,8 +180,12 @@ export default function Page() {
                 <fieldset aria-labelledby="kind-q">
                   <div className="chips">
                     <label className="chip-r sq">
-                      <input type="radio" name="tipo" defaultValue="Showcase" />
-                      <span>Showcase</span>
+                      <input
+                        type="radio"
+                        name="tipo"
+                        defaultValue="Showcase site"
+                      />
+                      <span>Showcase site</span>
                     </label>
                     <label className="chip-r sq">
                       <input
@@ -200,9 +207,9 @@ export default function Page() {
                       <input
                         type="radio"
                         name="tipo"
-                        defaultValue="Make my site accessible"
+                        defaultValue="Make your site accessible"
                       />
-                      <span>Make my site accessible</span>
+                      <span>Make your site accessible</span>
                     </label>
                     <label className="chip-r sq">
                       <input type="radio" name="tipo" defaultValue="Other" />
@@ -215,7 +222,9 @@ export default function Page() {
                 <div className="ct3-r">
                   <img
                     className="ct3-av"
-                    src="/img/portrait-640.webp"
+                    src="/img/portrait-320.webp"
+                    srcSet="/img/portrait-320.webp 320w"
+                    sizes="44px"
                     alt=""
                     width="40"
                     height="40"
@@ -242,7 +251,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -272,7 +283,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -290,9 +303,9 @@ export default function Page() {
                 <input
                   id="site"
                   name="sito"
-                  type="url"
+                  type="text"
                   autoComplete="url"
-                  placeholder="https://"
+                  placeholder="Site address, or “no”"
                 />
               </div>
             </div>{" "}
@@ -300,7 +313,9 @@ export default function Page() {
               <div className="ct3-r">
                 <img
                   className="ct3-av"
-                  src="/img/portrait-640.webp"
+                  src="/img/portrait-320.webp"
+                  srcSet="/img/portrait-320.webp 320w"
+                  sizes="44px"
                   alt=""
                   width="40"
                   height="40"
@@ -392,7 +407,9 @@ export default function Page() {
             <div className="ct3-r ct3-typing" hidden>
               <img
                 className="ct3-av"
-                src="/img/portrait-640.webp"
+                src="/img/portrait-320.webp"
+                srcSet="/img/portrait-320.webp 320w"
+                sizes="44px"
                 alt=""
                 width="40"
                 height="40"
@@ -407,9 +424,7 @@ export default function Page() {
           </form>{" "}
           <div className="done" hidden tabIndex="-1">
             <p className="tick lbl">✓✓ Delivered</p>
-            <p className="h3">
-              Message sent. Thanks! I reply within 2-3 working days.
-            </p>
+            <p className="h3">Message sent. Thanks! I reply within 24 hours.</p>
             <button className="btn btn-q sq" type="button" data-again="">
               Write another message
             </button>

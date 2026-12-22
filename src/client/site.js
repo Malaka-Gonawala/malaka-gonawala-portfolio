@@ -1,10 +1,42 @@
 /* v2 redesign behaviour. Content is complete without this file; motion only starts from a set state when allowed. */
+/* GSAP set-up runs in its own task after load, so a phone is never blocked by one long task */
+const onLoad = (f) => addEventListener("load", () => setTimeout(f));
+/* ink spreading from a point: a circle whose rim wobbles and throws a few uneven tendrils, which soften as it grows; t 0..1 covers the screen */
+const ink = (x, y, t, seed = 1) => {
+  const W = innerWidth,
+    H = innerHeight,
+    R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * 1.25,
+    r = R * t,
+    rnd = (i) =>
+      Math.abs((Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453) % 1),
+    N = 240;
+  return `polygon(${[...Array(N)]
+    .map((_, i) => {
+      const a = (i / N) * Math.PI * 2;
+      let k = 1;
+      [3, 7, 13, 23, 41].forEach(
+        (f, j) => (k += (0.05 / (j + 1)) * Math.sin(f * a + seed * (j + 2))),
+      ); /* a ragged, wet rim */
+      for (let j = 0; j < 9; j++) {
+        const dd = Math.atan2(
+          Math.sin(a - rnd(j) * Math.PI * 2),
+          Math.cos(a - rnd(j) * Math.PI * 2),
+        );
+        k +=
+          (0.12 + 0.3 * rnd(j + 9)) *
+          Math.exp(-((dd / 0.045) ** 2)); /* uneven tendrils */
+      }
+      const q = r * k;
+      return `${(x + q * Math.cos(a)).toFixed(1)}px ${(y + q * Math.sin(a)).toFixed(1)}px`;
+    })
+    .join(",")})`;
+};
 (() => {
   const d = document,
     html = d.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* theme: opposite-ink disc grows from the toggle (view transition), instant with reduced motion */
+  /* theme: the new theme spreads as ink from the toggle (view transition), instant with reduced motion */
   let busy = 0,
     queued = 0; /* a click during the transition is kept and played after it */
   d.querySelectorAll("[data-theme-toggle]").forEach((b) =>
@@ -22,24 +54,20 @@
       busy = 1;
       const r = b.getBoundingClientRect(),
         x = r.left + r.width / 2,
-        y = r.top + r.height / 2;
-      const end = Math.hypot(
-        Math.max(x, innerWidth - x),
-        Math.max(y, innerHeight - y),
-      );
+        y = r.top + r.height / 2,
+        seed = Math.random() * 9;
       html.classList.add("vt-theme");
       const vt = d.startViewTransition(set);
       vt.ready.then(() =>
         html.animate(
           {
-            clipPath: [
-              `circle(0 at ${x}px ${y}px)`,
-              `circle(${end}px at ${x}px ${y}px)`,
-            ],
+            clipPath: [...Array(31)].map((_, k) =>
+              ink(x, y, 1 - (1 - k / 30) ** 1.7, seed),
+            ),
           },
           {
-            duration: 650,
-            easing: "cubic-bezier(.65,0,.35,1)",
+            duration: 1100,
+            easing: "linear",
             pseudoElement: "::view-transition-new(root)",
           },
         ),
@@ -82,18 +110,21 @@
       pt = pv.querySelector(".pv-t"),
       rest = pt.innerHTML;
     const show = (b) => {
+      clearTimeout(pv.t);
       pv.classList.add("on");
       const img = b.dataset.img;
       pi.style.backgroundImage = img ? `url(/img/${img})` : "none";
       pi.textContent = img ? "" : b.querySelector(".el-s").textContent;
       pt.innerHTML = `<p class="lbl">${b.querySelector(".el-n").textContent} · ${b.querySelector(".el-o").textContent}</p><p class="pv-name">${b.querySelector(".el-name").textContent}</p>`;
     };
-    const reset = () => {
-      pv.classList.remove("on");
-      pi.style.backgroundImage = "none";
-      pi.textContent = "";
-      pt.innerHTML = rest;
-    };
+    /* a short delay, so crossing the gap between two boxes doesn't flash the resting text (the page jumped) */
+    const reset = () =>
+      (pv.t = setTimeout(() => {
+        pv.classList.remove("on");
+        pi.style.backgroundImage = "none";
+        pi.textContent = "";
+        pt.innerHTML = rest;
+      }, 200));
     d.querySelectorAll(".el-b").forEach((b) => {
       b.addEventListener("mouseenter", () => show(b));
       b.addEventListener("focus", () => show(b));
@@ -130,9 +161,25 @@
     }),
   );
 
-  /* resume print */
+  /* resume print: prints the CV PDF (in an off-screen frame), not the web page */
   d.querySelectorAll("[data-print]").forEach((b) =>
-    b.addEventListener("click", () => print()),
+    b.addEventListener("click", () => {
+      const f = d.createElement("iframe");
+      f.style.cssText =
+        "position:fixed;width:1px;height:1px;opacity:0;border:0;left:-9px";
+      f.onload = () => {
+        try {
+          f.contentWindow.print();
+        } catch {
+          open(
+            b.dataset.print,
+          ); /* no print hook on this PDF viewer: open the PDF instead */
+        }
+        setTimeout(() => f.remove(), 6e4);
+      };
+      f.src = b.dataset.print;
+      d.body.append(f);
+    }),
   );
 
   /* 404 glitch: 1.4 s burst on load and on each click */
@@ -218,7 +265,7 @@
   }
 
   /* motion (GSAP): rules draw, images unveil, statement words focus, git line grows, results go before → after */
-  addEventListener("load", () => {
+  onLoad(() => {
     const g = window.gsap,
       ST = window.ScrollTrigger;
     if (calm || !g || !ST) return;
@@ -291,7 +338,10 @@
           n.replaceWith(frag);
         } else words.push(n);
       });
-      g.set(words, { opacity: 0.18, filter: "blur(6px)" });
+      g.set(words, {
+        opacity: 0.45,
+        filter: "blur(2px)",
+      }); /* 3:1 contrast before the reveal */
       if (he) he.classList.add("he-off");
       d.head.insertAdjacentHTML(
         "beforeend",
@@ -550,7 +600,7 @@
       clear();
       const zone = t?.closest("[data-cursor]"),
         ctl = t?.closest(
-          ".btn,.tool,.mn-b,.el-b,.chip-r,.logo,.ft-col a,.bgx button",
+          ".btn,.tool,.mn-b,.chip-r,.logo,.ft-col a,.bgx button",
         ),
         lnk = t?.closest("a,button,label,summary"),
         field = t?.closest("input[type=text],input[type=email],textarea");
@@ -703,7 +753,7 @@
   }
 
   /* ---------- GSAP scroll layer ---------- */
-  addEventListener("load", () => {
+  onLoad(() => {
     const g = window.gsap,
       ST = window.ScrollTrigger;
     if (!g || !ST) return;
@@ -798,48 +848,48 @@
     };
     const t0 = Math.max(
       0.1,
-      (html.classList.contains("is-ld")
-        ? 1.1
-        : html.classList.contains("pt-in")
-          ? 0.5
-          : 0) -
-        performance.now() / 1000,
+      (html.classList.contains("is-ld") ? 1.1 : 0) - performance.now() / 1000,
     );
-    d.querySelectorAll(".ch, main h1:not(.hero-name), .ai-t, h2.lbl").forEach(
-      (el) => {
-        const tl = g.timeline({
+    /* split every heading first, then read all line breaks in one layout pass, then build (no read/write ping-pong) */
+    const hs = [
+      ...d.querySelectorAll(".ch, main h1:not(.hero-name), .ai-t, h2.lbl"),
+    ].map((el) => [el, words(el)]);
+    const rowsOf = hs.map(([, ws]) => {
+      /* one line presses in whole; a heading on several lines presses in one line at a time */
+      const rows = [];
+      ws.forEach((w) => {
+        const r = rows.at(-1);
+        r && w.offsetTop < r[0].offsetTop + r[0].offsetHeight / 2
+          ? r.push(w)
+          : rows.push([w]);
+      });
+      return rows;
+    });
+    hs.forEach(([el], i) => {
+      const rows = rowsOf[i],
+        tl = g.timeline({
           scrollTrigger: once(el, "top 90%"),
           delay: el.matches("h1") ? t0 : 0,
         });
-        /* one line presses in whole; a heading on several lines presses in one line at a time */
-        const ws = words(el),
-          rows = [];
-        ws.forEach((w) => {
-          const r = rows.at(-1);
-          r && w.offsetTop < r[0].offsetTop + r[0].offsetHeight / 2
-            ? r.push(w)
-            : rows.push([w]);
+      if (rows.length < 2) {
+        const t = press(el);
+        t && tl.add(t, 0);
+        return;
+      }
+      rows.forEach((r, i) => {
+        const rg = d.createRange();
+        rg.setStartBefore(r[0]);
+        rg.setEndAfter(r.at(-1));
+        const ln = d.createElement("span");
+        ln.className = "pl";
+        ln.append(rg.extractContents());
+        rg.insertNode(ln);
+        const t = press(ln, {
+          onComplete: () => ln.replaceWith(...ln.childNodes),
         });
-        if (rows.length < 2) {
-          const t = press(el);
-          t && tl.add(t, 0);
-          return;
-        }
-        rows.forEach((r, i) => {
-          const rg = d.createRange();
-          rg.setStartBefore(r[0]);
-          rg.setEndAfter(r.at(-1));
-          const ln = d.createElement("span");
-          ln.className = "pl";
-          ln.append(rg.extractContents());
-          rg.insertNode(ln);
-          const t = press(ln, {
-            onComplete: () => ln.replaceWith(...ln.childNodes),
-          });
-          t && tl.add(t, i * 0.5);
-        });
-      },
-    );
+        t && tl.add(t, i * 0.5);
+      });
+    });
 
     /* hero: letters rise on load, then the two lines drift apart as you scroll */
     const hn = d.querySelector(".hero-name");
@@ -988,7 +1038,7 @@
 
     /* resume band rows and other lists */
     g.utils
-      .toArray(".cvr, .chg, .ai, .res3, .facts3 section, .ct3-row > *")
+      .toArray(".cvr, .chg, .ethic .ai, .res3, .facts3 > section, .ct3-row > *")
       .forEach((el) =>
         g.from(el, {
           opacity: 0,
@@ -999,7 +1049,7 @@
         }),
       );
 
-    /* footer: red disc grows, the signature slides in */
+    /* footer: red disc grows */
     if (d.querySelector(".ft-disc")) {
       g.fromTo(
         ".ft-disc",
@@ -1011,20 +1061,6 @@
             trigger: ".ft",
             start: "top bottom",
             end: "top 20%",
-            scrub: 0.5,
-          },
-        },
-      );
-      g.fromTo(
-        ".ft-sig",
-        { xPercent: 12 },
-        {
-          xPercent: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".ft",
-            start: "top bottom",
-            end: "bottom bottom",
             scrub: 0.5,
           },
         },
@@ -1154,7 +1190,7 @@
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   let lenis = null;
 
-  /* menu: native modal dialog (focus trap, Esc), opens as a circle from its button */
+  /* menu: native modal dialog (focus trap, Esc) */
   const mn = d.getElementById("mn");
   if (mn) {
     mn.setAttribute(
@@ -1163,15 +1199,40 @@
     ); /* smooth scroll is paused while the menu is open; let the menu itself scroll */
     const open = d.querySelector(".hd .mn-b");
     open.setAttribute("aria-expanded", "false");
+    /* opens and closes as ink spreading from / drawing back into the menu button */
+    const fx = (back) => {
+      const r = open.getBoundingClientRect(),
+        x = r.left + r.width / 2,
+        y = r.top + r.height / 2,
+        seed = Math.random() * 9,
+        f = [...Array(25)].map((_, k) =>
+          ink(x, y, 1 - (1 - k / 24) ** 1.7, seed),
+        );
+      return mn.animate(
+        { clipPath: back ? f.reverse() : f },
+        { duration: back ? 450 : 650, easing: "linear" },
+      );
+    };
+    let shut = 0;
     open.addEventListener("click", () => {
-      const r = open.getBoundingClientRect();
-      mn.style.setProperty("--mx", r.left + r.width / 2 + "px");
-      mn.style.setProperty("--my", r.top + r.height / 2 + "px");
       mn.showModal();
+      if (!calm) fx(0);
       open.setAttribute("aria-expanded", "true");
       lenis?.stop();
     });
-    const close = () => mn.close();
+    const close = () => {
+      if (calm || !mn.open) return mn.close();
+      if (shut) return;
+      shut = 1;
+      fx(1).finished.then(() => {
+        shut = 0;
+        mn.close();
+      });
+    };
+    mn.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      close();
+    }); /* Esc closes with the same ink */
     mn.querySelector(".mn-x").addEventListener("click", close);
     mn.addEventListener("close", () => {
       open.setAttribute("aria-expanded", "false");
@@ -1239,19 +1300,14 @@
 
   if (calm) return;
 
-  addEventListener("load", () => {
+  onLoad(() => {
     /* Lenis smooth scroll on fine pointers, driven by the GSAP ticker */
     const g = window.gsap,
       ST = window.ScrollTrigger;
     if (window.Lenis && fine) {
       lenis = new Lenis({
         lerp: 0.1,
-        anchors: {
-          offset: -(
-            parseFloat(getComputedStyle(html).getPropertyValue("--hd-h")) *
-              16 || 90
-          ),
-        },
+        anchors: true /* Lenis already keeps the header's scroll-padding-top clear */,
       });
       if (g && ST) {
         lenis.on("scroll", ST.update);
@@ -1264,6 +1320,13 @@
         })(0);
       if (mn?.open) lenis.stop();
     }
+    /* Lab cards: the open card scrolls, the page behind stays still */
+    d.querySelectorAll("dialog.card").forEach((c) => {
+      c.setAttribute("data-lenis-prevent", "");
+      new MutationObserver(() =>
+        c.open ? lenis?.stop() : lenis?.start(),
+      ).observe(c, { attributeFilter: ["open"] });
+    });
 
     /* custom scrollbar: thumb size = share of the page on screen; drag to scroll */
     const sb = d.querySelector(".sb");
@@ -1320,12 +1383,6 @@
     html = d.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const arrived = (window.name || "").startsWith("mg-pt|")
-    ? window.name
-        .slice(6)
-        .replace(/\|th=\w+$/, "")
-        .split("~")
-    : null; /* name~step line */
   const keep = () =>
     (window.name =
       "|th=" +
@@ -1543,34 +1600,80 @@
 
   /* ---------- loader: on every fresh visit (not between pages) ---------- */
 
-  /* ---------- page transition: red strips fall in a wave from the clicked one, name the next page, then float up one by one ---------- */
+  /* ---------- page transition: Index roll. The page dims behind its giant red number, which rolls like an odometer to the next page's number and names it ---------- */
   const pt = d.querySelector(".pt"),
-    ptn = pt?.querySelector(".pt-n"),
-    pts = pt?.querySelector(".pt-sub"),
-    mn = d.getElementById("mn");
+    mn = d.getElementById("mn"),
+    g = window.gsap;
   if (!pt) return;
-  if (html.classList.contains("pt-in")) {
-    ptn.textContent =
-      arrived?.[0] ??
-      (d.querySelector(".hd-w")?.lastChild?.textContent.trim() ||
-        "Malaka Gonawala");
-    pts.textContent = arrived?.[1] || "";
-    setTimeout(() => {
-      html.classList.add("pt-out");
-      setTimeout(() => {
-        html.classList.remove("pt-in", "pt-out");
-        window.ScrollTrigger?.refresh();
-      }, 1050);
-    }, 260); // the name holds long enough to read; triggers re-measure once the page has settled
-  }
+  const E = Object.fromEntries(
+    Object.entries({
+      roll: "M0,0 C0.58,0 0.12,1 0.64,1.016 0.8,1.016 0.9,1 1,1",
+      enter: "M0,0 C0.16,1 0.3,1 1,1",
+      leave: "M0,0 C0.7,0 0.84,0 1,1",
+      cover: "M0,0 C0.3,0 0.2,1 1,1",
+      bell: "M0,0 C0.3,0 0.35,1 0.5,1 0.65,1 0.7,0 1,0",
+    }).map(([k, v]) => [k, window.CustomEase.create("pt-" + k, v)]),
+  );
+  if (html.classList.contains("pt-in"))
+    d.fonts.ready.then(() =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const hold =
+            g.exportRoot(); /* the page behind keeps still until the cover is gone */
+          hold.pause();
+          g.timeline({
+            onComplete: () => {
+              html.classList.remove("pt-in");
+              hold.resume();
+              window.ScrollTrigger?.refresh();
+            },
+          })
+            .to(
+              ".pt-l span",
+              {
+                yPercent: -110,
+                duration: 0.14,
+                ease: E.leave,
+                stagger: Math.min(
+                  0.006,
+                  0.06 / pt.querySelectorAll(".pt-l span").length,
+                ),
+              },
+              0.26,
+            )
+            .set(".pt-u", { transformOrigin: "right" }, 0.26)
+            .to(".pt-u", { scaleX: 0, duration: 0.14, ease: E.leave }, 0.26)
+            .to(".pt-s", { opacity: 0, duration: 0.14 }, 0.26)
+            .to(
+              ".pt-num",
+              { opacity: 0, scale: 1.04, duration: 0.1, ease: E.leave },
+              0.26,
+            )
+            .to(".pt-d", { opacity: 0, duration: 0.24, ease: E.cover }, 0.46);
+        }),
+      ),
+    );
+  /* the number comes from the destination page alone, whichever link or button leads there (footer list = every numbered page) */
+  const menuNum = (u) => {
+    const ls = [...d.querySelectorAll(".ft-col a")].filter(
+        (x) => x.pathname === u.pathname && x.querySelector(".n"),
+      ),
+      m = ls.find((x) => x.hash === u.hash) || ls.find((x) => !x.hash);
+    return m
+      ? m.querySelector(".n").textContent
+      : /^(\/en)?\/(lavori|work)\//.test(u.pathname)
+        ? "02"
+        : /^(\/en)?\/$/.test(u.pathname)
+          ? "01"
+          : "00";
+  };
   const label = (a, u) => {
     if (a.lang)
       return a.lang === "en"
         ? "English"
         : "Italiano"; /* the language switch names the language, not its hidden label */
     const m = [...d.querySelectorAll(".mn-nav a, .mn-pj a")].find(
-      (x) =>
-        x.href === u.href || (x.pathname === u.pathname && !u.hash && !x.hash),
+      (x) => x.href === u.href || (x.pathname === u.pathname && !x.hash),
     );
     if (m)
       return (m.querySelector(".mn-t") || m).textContent
@@ -1586,12 +1689,8 @@
       "/en/privacy": "Privacy",
       "/accessibilita": "Accessibilità",
       "/en/accessibility": "Accessibility",
-      "/rendi-accessibile": "Rendere accessibile",
-      "/en/make-accessible": "Make it accessible",
-      "/personalizza-shopify": "Negozio Shopify",
-      "/en/customise-shopify": "Shopify store",
     }[u.pathname];
-    if (pg && !u.hash) return pg;
+    if (pg) return pg;
     const t = a.textContent.replace(/[→↗]/g, "").trim();
     return a.closest(".mn,.hd,.ft") && t && t.length < 26
       ? t
@@ -1626,27 +1725,94 @@
     )
       return;
     e.preventDefault();
-    const [name, sub = ""] = a.dataset.step?.split("|") ?? [
-      label(a, u),
-    ]; /* hire buttons: "Contattami" + step 1 of 2, not "Pacchetti" */
-    ptn.textContent = name;
-    pts.textContent = sub;
-    window.name =
-      "mg-pt|" + name + (sub && "~" + sub) + "|th=" + html.dataset.theme;
+    if (/^#p\d$/.test(u.hash))
+      u.hash =
+        "#lavori"; /* a work row on home belongs to Lavori (navigation still uses a.href) */
+    const name = label(a, u);
+    const n0 = a.lang ? "--" : pt.dataset.n,
+      n1 = a.lang
+        ? n0
+        : menuNum(
+            u,
+          ); /* the language switch shows only the language, no number */
+    window.name = `mg-pt|${name}~~${n1}|th=${html.dataset.theme}`;
     d.querySelector(".mc")?.classList.add("off");
     if (mn?.open) {
       mn.append(pt);
       mn.classList.add("go");
-    } /* the menu sits in the top layer: run the sheet inside it */
-    const k = Math.min(
-      5,
-      Math.floor(((e.detail ? e.clientX : innerWidth / 2) / innerWidth) * 6),
-    );
-    pt.querySelectorAll("i").forEach((s, i) =>
-      s.style.setProperty("--d", Math.abs(i - k)),
-    ); /* strips fall in a wave from the clicked one */
+    } /* the menu sits in the top layer: run the cover inside it */
+    window.ptBuild(n0, name, "");
+    const fs = parseFloat(pt.style.getPropertyValue("--fs")),
+      blur = { v: 0 },
+      fe = pt.querySelector("feGaussianBlur");
+    const ar = a.getBoundingClientRect(),
+      ox = e.clientX || ar.left + ar.width / 2,
+      oy = e.clientY || ar.top + ar.height / 2,
+      seed = Math.random() * 9,
+      cov = { t: 0 },
+      dk =
+        pt.querySelector(
+          ".pt-d",
+        ); /* the cover spreads as ink from where the link was pressed */
+    g.set(dk, { opacity: 1, clipPath: ink(ox, oy, 0, seed) });
+    g.set(".pt-num", { opacity: 0, scale: 0.94 });
+    g.set(".pt-l span", { yPercent: 110 });
+    g.set(".pt-u", { scaleX: 0 });
+    g.set(".pt-s", { opacity: 0 });
     html.classList.add("pt-go");
-    setTimeout(() => (location.href = a.href), 640);
+    const tl = g
+      .timeline({ onComplete: () => (location.href = a.href) })
+      .to(
+        cov,
+        {
+          t: 1,
+          duration: 0.34,
+          ease: "power2.out",
+          onUpdate: () => (dk.style.clipPath = ink(ox, oy, cov.t, seed)),
+        },
+        0,
+      )
+      .to(".pt-num", { scale: 1, duration: 0.22, ease: E.enter }, 0.02)
+      .to(".pt-num", { opacity: 1, duration: 0.14, ease: "power2.out" }, 0.04);
+    /* the digits roll up to a higher page number and down to a lower one; a vertical blur follows the speed */
+    pt.querySelectorAll(".pt-num b").forEach((b, i) => {
+      if (n0[i] === n1[i]) return;
+      b.style.filter = "url(#ptb)";
+      tl.to(
+        b.firstChild,
+        { y: -n1[i] * fs, duration: 0.32, ease: E.roll },
+        0.12,
+      );
+    });
+    if (n0 !== n1)
+      tl.to(
+        blur,
+        {
+          v: fs * Math.min(0.022, 0.006 * Math.abs(n1 - n0)),
+          duration: 0.24,
+          ease: E.bell,
+          onUpdate: () =>
+            fe.setAttribute("stdDeviation", "0 " + blur.v.toFixed(2)),
+        },
+        0.13,
+      );
+    tl.to(
+      ".pt-l span",
+      {
+        yPercent: 0,
+        duration: 0.26,
+        ease: E.enter,
+        stagger: Math.min(0.014, 0.1 / name.length),
+      },
+      0.16,
+    )
+      .to(".pt-u", { scaleX: 1, duration: 0.26, ease: E.enter }, 0.3)
+      .to(".pt-s", { opacity: 0.7, duration: 0.26 }, 0.3)
+      .to(
+        {},
+        { duration: 0.2 },
+        0.48,
+      ); /* hold: number and name still before the page changes */
   });
   addEventListener("pageshow", (e) => {
     if (e.persisted) {
@@ -1762,8 +1928,8 @@ addEventListener("load", () => {
     qr = f.querySelector(".ct3-qr"),
     err = d.getElementById("cmp-e"),
     pv = f.querySelector(".ct3-pv"),
-    typing = f.querySelector(".ct3-typing"),
-    av = typing.querySelector(".ct3-av");
+    bar = f.querySelector(".ct3-bar"),
+    av = f.querySelector(".ct3-typing .ct3-av");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
     who = () => nm.value.trim().split(/\s+/)[0],
     fill = (x) => x.replace("{n}", who()),
@@ -1789,18 +1955,8 @@ addEventListener("load", () => {
   };
   const type = async (...xs) => {
     log.setAttribute("aria-busy", "true");
-    for (const x of xs) {
-      log.append(typing);
-      typing.hidden = false;
-      end();
-      await wait(
-        650 + Math.min(900, (typeof x === "string" ? x.length : 40) * 8),
-      );
-      typing.hidden = true;
-      say(x);
-      await wait(200);
-    }
-  };
+    xs.forEach((x) => say(x));
+  }; /* Malaka's lines appear at once, so the field is ready straight away */
   const steps = [
       "name",
       pk0 ? 0 : "kind",
@@ -1812,7 +1968,7 @@ addEventListener("load", () => {
     ph = {
       name: nm.placeholder,
       biz: t.placeholder,
-      site: "https://",
+      site: site.placeholder,
       mail: mail.placeholder,
     };
   let cur = null,
@@ -1820,23 +1976,32 @@ addEventListener("load", () => {
   const set = (n, replies, text) => {
     cur = n;
     qr.innerHTML = "";
+    f.querySelector(".ct3-go")?.remove();
     replies.forEach(([l, fn]) => {
-      const b = d.createElement("button");
+      const b = d.createElement("button"),
+        go = l === Q.send;
       b.type = "button";
-      b.className = "chip-r sq";
+      b.className = go ? "ct3-go btn btn-p btn-xl sq" : "chip-r sq";
       b.textContent = l;
+      if (go) b.append(f.querySelector(".ct3-send .ar").cloneNode(true));
       b.onclick = () => !busy && fn(l);
-      qr.append(b);
-    });
+      go ? pv.before(b) : qr.append(b);
+    }); /* the send button replaces the empty composer, so it is the one thing to press */
     cmp.disabled = !text;
     cmp.placeholder = text ? ph[n] || Q.wr : Q.pick;
     cmp.inputMode = n === "mail" ? "email" : n === "site" ? "url" : "text";
     cmp.autocomplete = { name: "name", mail: "email", site: "url" }[n] || "off";
-    pv.hidden = n !== "end" || !replies.some((r) => r[0] === Q.send);
+    bar.hidden = !(pv.hidden = !f.querySelector(".ct3-go"));
     busy = 0;
     log.setAttribute("aria-busy", "false"); // a busy log is read once Malaka's message lands
 
-    (text ? cmp : qr.querySelector("button"))?.focus({ preventScroll: true });
+    if (cur !== steps[0])
+      (text
+        ? cmp
+        : f.querySelector(".ct3-go") || qr.querySelector("button")
+      )?.focus({
+        preventScroll: true,
+      }); /* no focus ring on arrival: a red ring before typing reads as an error */
   };
   const ask = async (n) => {
     busy = 1;
@@ -1927,7 +2092,6 @@ addEventListener("load", () => {
     pk = Object.keys(map).find((x) => map[x][0] === l) || "altro";
     draw(pk, pk === pk0 ? s : null);
     if (map[pk]) {
-      await wait(250);
       log.append(card);
       end();
     } else await type(f.querySelector(".ct2-none .bub p"));
@@ -1981,7 +2145,6 @@ addEventListener("load", () => {
     cur = null;
     await type(f.querySelector(".ct3-s[data-s=hi] .bub p"));
     if (pk) {
-      await wait(250);
       log.append(card);
       end();
     }
@@ -1997,7 +2160,7 @@ addEventListener("load", () => {
       e.stopImmediatePropagation();
       if (busy) return;
       busy = 1;
-      qr.querySelectorAll("button").forEach((b) =>
+      f.querySelectorAll(".ct3-qr button, .ct3-go").forEach((b) =>
         b.setAttribute("aria-disabled", "true"),
       );
       pv.hidden = true;
@@ -2064,299 +2227,8 @@ addEventListener("load", () => {
     d.querySelector(".is-ld .lx, .pt-in") ? setTimeout(go, 100) : start();
   go();
 })(); // the loader and the page transition lift first, then Malaka starts typing
-const pack = (m, s, u) =>
-  new URLSearchParams(
-    Object.assign({ m, s: JSON.stringify(s) }, u ? { u } : {}),
-  ).toString();
-
-/* package extras: - / + counters, euro format, card ticks and the customise pages' live estimate */
-document.addEventListener(
-  "change",
-  (e) => {
-    const i = e.target;
-    if (!i.matches(".ac-n input")) return;
-    const v = Math.round(Math.min(+i.max, Math.max(+i.min, +i.value || 0)));
-    if (+i.value !== v) {
-      i.value = v;
-      i.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-  },
-  true,
-); // typed counts stay whole and inside min/max
-const eur = (n) => {
-  const it = document.documentElement.lang === "it",
-    s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, it ? "." : ",");
-  return it ? s + " €" : "€" + s;
-};
-const lab = (el) => el.firstChild.textContent.split(" · ")[0].trim(),
-  kv = (l, v) => `${l}${l.endsWith("?") ? "" : ":"} ${v}`;
-document.addEventListener("click", (e) => {
-  const b = e.target.closest(".ac-n [data-d]");
-  if (!b) return;
-  const i = b.parentNode.querySelector("input");
-  b.dataset.d > 0 ? i.stepUp() : i.stepDown();
-  i.dispatchEvent(new Event("input", { bubbles: true }));
-});
-document.querySelectorAll("[data-tk]").forEach((c) => {
-  const pe = c.querySelector(".pk-eur"),
-    base = +pe.textContent.replace(/\D/g, ""),
-    a = c.querySelector("a.btn"),
-    href = a.getAttribute("href").split("#")[0],
-    n = c.querySelector(".pk-xt input[type=number]"),
-    m = c.querySelector(".pk-xt input[type=checkbox]"),
-    y = c.querySelector(".pk-yr");
-  const up = () => {
-    const k = Math.max(0, Math.min(10, +n.value || 0)),
-      q = [];
-    if (k) q.push(kv(lab(n.closest(".ac-o").querySelector("b")), k));
-    if (m.checked)
-      q.push(
-        kv(
-          lab(m.closest(".ac-o").querySelector("b")),
-          m.closest(".ac-o").querySelector(".ac-pp").textContent,
-        ),
-      );
-    pe.textContent = eur(base + k * 60);
-    c.querySelector(".pk-dep b").textContent = eur(
-      Math.round((base + k * 60) / 2),
-    );
-    y.hidden = !m.checked;
-    const l = [[lab(c.querySelector(".pk-n")), eur(base)]];
-    if (k)
-      l.push([
-        `${lab(n.closest(".ac-o").querySelector("b"))} × ${k}`,
-        "+" + eur(k * 60),
-      ]);
-    if (m.checked)
-      l.push([
-        lab(m.closest(".ac-o").querySelector("b")),
-        m.closest(".ac-o").querySelector(".ac-pp").textContent,
-      ]);
-    a.href =
-      href +
-      (q.length
-        ? "#" +
-          pack(q.join("\n"), {
-            t: eur(base + k * 60),
-            l,
-            o: c.querySelector(".pk-pr .lbl").textContent,
-          })
-        : "#modulo");
-  };
-  c.addEventListener("input", up);
-  c.addEventListener("change", up);
-});
-(() => {
-  const f = document.getElementById("acf");
-  if (!f) return;
-  const pg = f.querySelector("#pg"),
-    [one, many] = f.dataset.w.split("|"),
-    free = +f.dataset.free,
-    $ = (id) => document.getElementById(id);
-  let tot = 0;
-  const up = () => {
-    let t = +f.dataset.base,
-      l = "",
-      y = 0;
-    f.querySelectorAll("[name=o]:checked").forEach((c) => {
-      t += +c.dataset.p;
-      y = y || +c.dataset.y || 0;
-      l += `<li><span>${c.value}</span><span>${c.closest("label").querySelector(".ac-pp").textContent}</span></li>`;
-    });
-    const n = Math.max(0, Math.min(+pg.max, +pg.value || 0) - free),
-      x = n * 60;
-    t += x;
-    $("xp").hidden = !x;
-    $("xpt").textContent = `${n} ${n === 1 ? one : many}`;
-    $("xpp").textContent = "+" + eur(x);
-    $("ln").innerHTML = l;
-    $("yr").hidden = !y;
-    $("tot").textContent = $("tot2").textContent = eur((tot = t));
-    $("dep").textContent = eur(Math.round(t / 2));
-  };
-  f.addEventListener("input", up);
-  f.addEventListener("change", up);
-  $("alt").addEventListener(
-    "input",
-    (e) => ($("cn").textContent = e.target.value.length),
-  );
-  f.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const q = [`${f.dataset.pl}: ${f.dataset.n}`];
-    f.querySelectorAll(".ac-l").forEach((r) => {
-      const i = r.querySelector("input:not([type=checkbox]),select");
-      if (i && i.value.trim())
-        q.push(kv(lab(r.querySelector("label") || r), i.value.trim()));
-    });
-    const o = [...f.querySelectorAll("[name=o]:checked")].map(
-      (c) => "- " + c.value,
-    );
-    if (o.length)
-      q.push(f.querySelectorAll("legend")[2].textContent + ":", ...o);
-    const al = $("alt");
-    if (al.value.trim()) q.push(kv(lab(al.parentNode), al.value.trim()));
-    q.push(
-      `${document.querySelector(".ac-tot .lbl").textContent}: ${eur(tot)}${$("yr").hidden ? "" : " (" + $("yr").textContent.replace(/^\+ /, "") + ")"}`,
-    );
-    const l = [
-        ...document.querySelectorAll(".ac-r div:not([hidden]), #ln li"),
-      ].map((r) => [r.children[0].textContent, r.children[1].textContent]),
-      u = f.querySelector("[name=sito]").value.trim();
-    location.href =
-      `${f.getAttribute("action")}?p=${f.dataset.k}#` +
-      pack(
-        q.join("\n"),
-        {
-          e: 1,
-          t: eur(tot),
-          l,
-          o: document.querySelector(".ac-sm .pk-n2").textContent,
-        },
-        u,
-      );
-  });
-  up();
-})();
-
-/* packages: "What you get" is always open on desktop, an accordion on phones */
-(() => {
-  const m = matchMedia("(min-width: 53.75em)"),
-    f = () =>
-      document.querySelectorAll(".pk-dt").forEach((d) => (d.open = m.matches));
-  f();
-  m.addEventListener("change", f);
-})();
-
-/* custom dropdown (Malaka 12-11): the native select stays in the form (and is what shows without JS); on screen a button opens a listbox (ARIA select-only combobox pattern: arrows, Home/End, letters, Enter, Esc) */
-document.querySelectorAll(".ac-l select").forEach((sel, n) => {
-  const d = document,
-    lab = sel.closest("label"),
-    box = d.createElement("div"),
-    t = d.createElement("span"),
-    w = d.createElement("div"),
-    b = d.createElement("button"),
-    v = d.createElement("span"),
-    ul = d.createElement("ul"),
-    id = "dd" + n;
-  box.className = lab.className;
-  t.id = id + "t";
-  t.textContent = lab.firstChild.textContent;
-  sel.remove();
-  box.append(t, sel, w);
-  lab.replaceWith(box);
-  sel.hidden = true;
-  w.className = "dd";
-  b.type = "button";
-  b.className = "dd-b sq";
-  b.id = id + "b";
-  v.className = "dd-v";
-  b.append(v);
-  b.setAttribute("aria-haspopup", "listbox");
-  b.setAttribute("aria-expanded", "false");
-  b.setAttribute("aria-controls", id);
-  b.setAttribute("aria-labelledby", t.id + " " + b.id);
-  ul.className = "dd-l sq";
-  ul.id = id;
-  ul.hidden = true;
-  ul.tabIndex = -1;
-  ul.setAttribute("role", "listbox");
-  ul.setAttribute("aria-labelledby", t.id);
-  w.append(b, ul);
-  const li = [...sel.options].map((o, i) => {
-    const x = d.createElement("li");
-    x.id = `${id}-${i}`;
-    x.setAttribute("role", "option");
-    x.textContent = o.text;
-    x.onclick = () => pick(i);
-    x.onpointermove = () => act(i);
-    ul.append(x);
-    return x;
-  });
-  let at = sel.selectedIndex;
-  const act = (i) => {
-    at = Math.max(0, Math.min(li.length - 1, i));
-    li.forEach((x, j) => x.classList.toggle("on", j === at));
-    ul.setAttribute("aria-activedescendant", li[at].id);
-    li[at].scrollIntoView({ block: "nearest" });
-  };
-  const show = () => {
-    li.forEach((x, j) =>
-      x.setAttribute("aria-selected", String(j === sel.selectedIndex)),
-    );
-    v.textContent = sel.options[sel.selectedIndex].text;
-  };
-  const open = () => {
-    ul.hidden = false;
-    b.setAttribute("aria-expanded", "true");
-    act(sel.selectedIndex);
-    ul.focus({ preventScroll: true });
-    ul.scrollIntoView({ block: "nearest" });
-  };
-  const close = () => {
-    if (ul.hidden) return;
-    ul.hidden = true;
-    b.setAttribute("aria-expanded", "false");
-    b.focus({ preventScroll: true });
-  };
-  const pick = (i) => {
-    if (sel.selectedIndex !== i) {
-      sel.selectedIndex = i;
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    show();
-    close();
-  };
-  b.onclick = () => (ul.hidden ? open() : close());
-  b.onkeydown = (e) => {
-    if (["ArrowDown", "ArrowUp"].includes(e.key)) {
-      e.preventDefault();
-      open();
-    }
-  };
-  ul.onkeydown = (e) => {
-    const k = e.key,
-      m = {
-        ArrowDown: at + 1,
-        ArrowUp: at - 1,
-        Home: 0,
-        End: li.length - 1,
-        PageDown: at + 5,
-        PageUp: at - 5,
-      }[k];
-    if (m !== undefined) {
-      e.preventDefault();
-      act(m);
-    } else if (k === "Enter" || k === " ") {
-      e.preventDefault();
-      pick(at);
-    } else if (k === "Escape") {
-      e.preventDefault();
-      close();
-    } else if (k === "Tab") {
-      pick(at);
-    } else if (k.length === 1) {
-      const j = li.findIndex(
-          (x, j) =>
-            j > at && x.textContent.toLowerCase().startsWith(k.toLowerCase()),
-        ),
-        f = li.findIndex((x) =>
-          x.textContent.toLowerCase().startsWith(k.toLowerCase()),
-        );
-      if (j > -1 || f > -1) act(j > -1 ? j : f);
-    }
-  };
-  ul.addEventListener("focusout", (e) => {
-    if (!w.contains(e.relatedTarget)) {
-      ul.hidden = true;
-      b.setAttribute("aria-expanded", "false");
-    }
-  });
-  sel.form?.addEventListener("reset", () => setTimeout(show));
-  show();
-});
-
 /* ===== home effects (Malaka 12-14, picked 1-5 from the home engagement lab); reduced motion keeps the plain page ===== */
-addEventListener("load", () => {
+onLoad(() => {
   const g = window.gsap,
     ST = window.ScrollTrigger,
     d = document,
@@ -2375,7 +2247,7 @@ addEventListener("load", () => {
   const w = $(".wf");
   if (w) {
     const m = w.querySelector(".wf-m"),
-      mi = m.querySelector(":scope>img"),
+      mi = m.querySelector("img"),
       p = w.querySelector(".wf-ph"),
       t = w.querySelector(".wf-t");
     let ctx,
@@ -2411,7 +2283,7 @@ addEventListener("load", () => {
             scrollTrigger: {
               trigger: w,
               start: pin ? "top 70px" : "top 60%",
-              end: pin ? "+=110%" : "+=70%",
+              end: pin ? "+=70%" : "+=60%",
               scrub: 0.6,
               pin,
             },
@@ -2421,8 +2293,17 @@ addEventListener("load", () => {
             { scale: 1, clipPath: "inset(0% 0% round 0rem)", duration: 1 },
             0,
           )
-          .to(mi, { scale: 1, duration: 1 }, 0)
-          .to(t, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.7);
+          .to(mi, { scale: 1, duration: 1 }, 0);
+        g.to(t, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.6,
+          scrollTrigger: {
+            trigger: w,
+            start: pin ? "top 70px" : "top 60%",
+            once: true,
+          },
+        }); /* the text fades in once and stays fully visible, never tied to the scroll */
         p &&
           tl.to(
             p,
@@ -2510,36 +2391,6 @@ addEventListener("load", () => {
       { passive: true },
     ); /* untransformed boxes: a lifted letter never slips out from under the pointer */
     h.addEventListener("pointerleave", () => L && set(-1));
-  }
-
-  /* 4 a slim marquee between the name and the intro; it runs faster as you scroll, and stops off screen */
-  const s = $(".mq-h");
-  if (s) {
-    const t = s.firstChild;
-    let v = 0,
-      dir = 1,
-      x = 0;
-    ST.create({
-      onUpdate: (self) => {
-        v = self.getVelocity() / 100;
-        dir = self.direction > 0 ? 1 : -1;
-      },
-    });
-    const f = () => {
-      v = g.utils.interpolate(v, 0, 0.06);
-      x -= dir * (0.6 + Math.abs(v) * 0.5);
-      const W = t.scrollWidth / 8;
-      if (x < -W) x += W;
-      if (x > 0) x -= W;
-      g.set(t, { x });
-    };
-    ST.create({
-      trigger: s,
-      start: "top bottom",
-      end: "bottom top",
-      onToggle: (self) =>
-        self.isActive ? g.ticker.add(f) : g.ticker.remove(f),
-    });
   }
 
   /* 5 packages: an inverted panel that grows to full width as it arrives */
@@ -2757,7 +2608,7 @@ addEventListener("load", () => {
           "Non è una gara: le cose belle stanno in mezzo.",
           "Frena, turbo. Ci ho messo un sacco a farle, quelle sezioni.",
         ],
-        copy: ["Copiato! Ti rispondo entro 2-3 giorni lavorativi."],
+        copy: ["Copiato! Ti rispondo entro 24 ore."],
       }
     : {
         fast: [
@@ -2765,7 +2616,7 @@ addEventListener("load", () => {
           "It is not a race: the good stuff is in the middle.",
           "Brake, turbo. Those sections took me a while.",
         ],
-        copy: ["Copied! I will reply within 2-3 working days."],
+        copy: ["Copied! I will reply within 24 hours."],
       };
   const seen = {};
   let slip,
@@ -2827,7 +2678,11 @@ addEventListener("load", () => {
       hist = hist.filter(
         (a) => t - a[0] < 600,
       ); /* fast scroll: over two screens in 600 ms, not from a click or key */
-      if (t - act > 1500 && Math.abs(scrollY - hist[0][1]) > innerHeight * 2) {
+      if (
+        fine /* phones: a normal thumb flick is not "fast" */ &&
+        t - act > 1500 &&
+        Math.abs(scrollY - hist[0][1]) > innerHeight * 2
+      ) {
         nudge("fast");
         hist = [];
       }
@@ -2982,3 +2837,10 @@ addEventListener("load", () => {
     } else lc = [t, e.clientX, e.clientY];
   });
 })();
+
+/* the language switch remembers the choice, so the first-visit language redirect (src/worker.js) never overrides it */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[lang]");
+  if (a)
+    document.cookie = `mg-lang=${a.lang}; path=/; max-age=31536000; samesite=lax; secure`;
+});

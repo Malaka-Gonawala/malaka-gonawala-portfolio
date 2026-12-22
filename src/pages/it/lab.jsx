@@ -20,7 +20,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/cav.jpg"
-                  srcSet="/img/cav-640.webp 640w, /img/cav.webp 1200w"
+                  srcSet="/img/cav-320.webp 320w, /img/cav-640.webp 640w, /img/cav.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -32,7 +32,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/leet.jpg"
-                  srcSet="/img/leet-640.webp 640w, /img/leet.webp 1200w"
+                  srcSet="/img/leet-320.webp 320w, /img/leet-640.webp 640w, /img/leet.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -44,7 +44,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/man.jpg"
-                  srcSet="/img/man-640.webp 640w, /img/man.webp 1200w"
+                  srcSet="/img/man-320.webp 320w, /img/man-640.webp 640w, /img/man.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -56,7 +56,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/col.jpg"
-                  srcSet="/img/col-640.webp 640w, /img/col.webp 1200w"
+                  srcSet="/img/col-320.webp 320w, /img/col-640.webp 640w, /img/col.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -68,7 +68,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/msg.jpg"
-                  srcSet="/img/msg-640.webp 640w, /img/msg.webp 1200w"
+                  srcSet="/img/msg-320.webp 320w, /img/msg-640.webp 640w, /img/msg.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -80,7 +80,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   src="/img/v1.jpg"
-                  srcSet="/img/v1-640.webp 640w, /img/v1.webp 1200w"
+                  srcSet="/img/v1-320.webp 320w, /img/v1-640.webp 640w, /img/v1.webp 1200w"
                   sizes="auto, (max-width: 53.75em) 100vw, 50vw"
                   alt=""
                   width="1200"
@@ -119,7 +119,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">01</span>
                 <span className="el-f lbl">Web</span>{" "}
-                <span className="el-s">Cv</span>
+                <span className="el-s">Cr</span>
                 <span className="el-name">Cavalleria su due ruote</span>
                 <span className="el-o">Scuola · quarta · gruppo di 4</span>
               </button>
@@ -164,7 +164,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">04</span>
                 <span className="el-f lbl">Web</span>{" "}
-                <span className="el-s">Mn</span>
+                <span className="el-s">Mh</span>
                 <span className="el-name">Manuale HTML CSS JS</span>
                 <span className="el-o">Scuola · terza · da solo</span>
               </button>
@@ -209,7 +209,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">07</span>
                 <span className="el-f lbl">Java</span>{" "}
-                <span className="el-s">Mo</span>
+                <span className="el-s">Mt</span>
                 <span className="el-name">Morse Translator</span>
                 <span className="el-o">Individuale</span>
               </button>
@@ -231,6 +231,29 @@ export default function Page() {
             </li>
           </ol>
         </div>
+        <div className="origin">
+          <figure className="origin-i sq" data-cursor="look">
+            <img
+              src="/img/psl-d.jpg"
+              srcSet="/img/psl-d-320.webp 320w, /img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
+              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+              alt=""
+              loading="lazy"
+              width="1200"
+              height="750"
+            />
+          </figure>{" "}
+          <div className="origin-t">
+            <p className="lbl">Pretty Sri Lanka</p>
+            <p className="origin-h">
+              Dove tutto è iniziato: il mio primo sito.
+            </p>
+            <p className="note">
+              Le foto appartengono ai rispettivi proprietari. Le rimuovo su
+              richiesta.
+            </p>
+          </div>
+        </div>
       </section>{" "}
       <dialog className="card sq" id="c1" aria-labelledby="c1-h">
         <div className="card-top">
@@ -242,7 +265,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/cav.jpg"
-            srcSet="/img/cav-640.webp 640w, /img/cav.webp 1200w"
+            srcSet="/img/cav-320.webp 320w, /img/cav-640.webp 640w, /img/cav.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -255,7 +278,7 @@ export default function Page() {
           richiesta.
         </p>{" "}
         <h2 id="c1-h" className="h3">
-          <span className="card-s">Cv</span>
+          <span className="card-s">Cr</span>
           {" Cavalleria su due ruote"}
         </h2>{" "}
         <dl className="card-dl">
@@ -390,7 +413,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/leet.jpg"
-            srcSet="/img/leet-640.webp 640w, /img/leet.webp 1200w"
+            srcSet="/img/leet-320.webp 320w, /img/leet-640.webp 640w, /img/leet.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -457,7 +480,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/man.jpg"
-            srcSet="/img/man-640.webp 640w, /img/man.webp 1200w"
+            srcSet="/img/man-320.webp 320w, /img/man-640.webp 640w, /img/man.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -466,7 +489,7 @@ export default function Page() {
           />
         </figure>{" "}
         <h2 id="c4-h" className="h3">
-          <span className="card-s">Mn</span>
+          <span className="card-s">Mh</span>
           {" Manuale HTML CSS JS"}
         </h2>{" "}
         <dl className="card-dl">
@@ -525,7 +548,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/col.jpg"
-            srcSet="/img/col-640.webp 640w, /img/col.webp 1200w"
+            srcSet="/img/col-320.webp 320w, /img/col-640.webp 640w, /img/col.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -592,7 +615,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/msg.jpg"
-            srcSet="/img/msg-640.webp 640w, /img/msg.webp 1200w"
+            srcSet="/img/msg-320.webp 320w, /img/msg-640.webp 640w, /img/msg.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
@@ -662,7 +685,7 @@ export default function Page() {
           Mo
         </div>{" "}
         <h2 id="c7-h" className="h3">
-          <span className="card-s">Mo</span>
+          <span className="card-s">Mt</span>
           {" Morse Translator"}
         </h2>{" "}
         <dl className="card-dl">
@@ -716,7 +739,7 @@ export default function Page() {
         <figure className="card-i sq">
           <img
             src="/img/v1.jpg"
-            srcSet="/img/v1-640.webp 640w, /img/v1.webp 1200w"
+            srcSet="/img/v1-320.webp 320w, /img/v1-640.webp 640w, /img/v1.webp 1200w"
             sizes="auto, (max-width: 53.75em) 100vw, 50vw"
             alt=""
             loading="lazy"
