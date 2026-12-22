@@ -6776,3 +6776,7 @@ picture > source {
     background: var(--red);
   }
 }
+/* inline code in page copy (e.g. the mg-lang cookie on Privacy) */
+main code {
+  font-family: var(--f-m);
+}
