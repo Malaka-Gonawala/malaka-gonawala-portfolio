@@ -149,7 +149,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">03</span>
                 <span className="el-f lbl">Web</span>{" "}
-                <span className="el-s">Le</span>
+                <span className="el-s">Ls</span>
                 <span className="el-name">LeetSpeak Encoder/Decoder</span>
                 <span className="el-o">Individuale</span>
               </button>
@@ -399,7 +399,7 @@ export default function Page() {
           />
         </figure>{" "}
         <h2 id="c3-h" className="h3">
-          <span className="card-s">Le</span>
+          <span className="card-s">Ls</span>
           {" LeetSpeak Encoder/Decoder"}
         </h2>{" "}
         <dl className="card-dl">

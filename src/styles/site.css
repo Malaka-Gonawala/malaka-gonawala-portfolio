@@ -1397,6 +1397,8 @@ section {
 .el-s {
   grid-column: 1/-1;
   grid-row: 2;
+  align-self: start; /* same height on every card, however long the name (Malaka 12-22) */
+  margin-top: 0.75rem;
   font: 800 condensed clamp(3.25rem, 7vw, 6.5rem)/0.9 var(--f-d);
   letter-spacing: 0.02em;
 }
