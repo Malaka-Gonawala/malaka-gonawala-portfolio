@@ -1,13 +1,39 @@
-// /api/contact (contact form), /api/hit (first-party visit count), /api/admin/* (admin.js), and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
+// /api/contact (contact form), /api/hit (first-party visit count), /api/chat (AI assistant, chat.js), /api/admin/* (admin.js), and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
 import { admin } from "./admin.js";
+import { chat } from "./chat.js";
 
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
 
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|http|curl|wget|python/i;
 
-// One page view: no cookie, raw IP never stored; the visitor id changes every day with a salt kept only for that day.
+// Anonymous visitor id for one day: SHA-256 of IP + browser + day + that day's random salt. The raw IP is never stored, and older salts are deleted.
+async function visitor(req, db) {
+  const day = new Date().toISOString().slice(0, 10);
+  const [, , salt] = await db.batch([
+    db.prepare("DELETE FROM salt WHERE day < ?").bind(day),
+    db
+      .prepare("INSERT OR IGNORE INTO salt VALUES (?, ?)")
+      .bind(day, crypto.randomUUID()),
+    db.prepare("SELECT s FROM salt WHERE day = ?").bind(day),
+  ]);
+  const hash = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(
+      (req.headers.get("CF-Connecting-IP") || "") +
+        (req.headers.get("User-Agent") || "") +
+        day +
+        salt.results[0].s,
+    ),
+  );
+  const vid = [...new Uint8Array(hash)]
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join("");
+  return { day, vid };
+}
+
+// One page view, no cookie.
 async function hit(req, env) {
   const ua = req.headers.get("User-Agent") || "";
   if (!ua || BOT.test(ua)) return ok();
@@ -17,26 +43,9 @@ async function hit(req, env) {
   } catch {
     return ok(400);
   }
-  const day = new Date().toISOString().slice(0, 10),
-    db = env.DB;
-  const [, , salt] = await db.batch([
-    db.prepare("DELETE FROM salt WHERE day < ?").bind(day),
-    db
-      .prepare("INSERT OR IGNORE INTO salt VALUES (?, ?)")
-      .bind(day, crypto.randomUUID()),
-    db.prepare("SELECT s FROM salt WHERE day = ?").bind(day),
-  ]);
-  const ip = req.headers.get("CF-Connecting-IP") || "";
-  const hash = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(ip + ua + day + salt.results[0].s),
-  );
-  const vid = [...new Uint8Array(hash)]
-    .map((x) => x.toString(16).padStart(2, "0"))
-    .join("");
-  const v = (x, max) => String(x || "").slice(0, max);
-  await db
-    .prepare("INSERT INTO hits VALUES (?, ?, ?, ?, ?)")
+  const { day, vid } = await visitor(req, env.DB),
+    v = (x, max) => String(x || "").slice(0, max);
+  await env.DB.prepare("INSERT INTO hits VALUES (?, ?, ?, ?, ?)")
     .bind(day, v(b.p, 200), b.l === "en" ? "en" : "it", v(b.r, 100), vid)
     .run();
   return ok();
@@ -85,10 +94,12 @@ export default {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return page(req, env, url);
     if (url.pathname.startsWith("/api/admin/")) return admin(req, env, url);
-    if (!["/api/contact", "/api/hit"].includes(url.pathname)) return ok(404);
+    if (!["/api/contact", "/api/hit", "/api/chat"].includes(url.pathname))
+      return ok(404);
     if (req.method !== "POST") return ok(405);
     if (req.headers.get("Origin") !== url.origin) return ok(403);
     if (url.pathname === "/api/hit") return hit(req, env);
+    if (url.pathname === "/api/chat") return chat(req, env, url, visitor);
 
     let f;
     try {

@@ -34,6 +34,9 @@
     "ACCESS_AUD": "",
     "GH_REPO": "Malaka-Gonawala/malaka-gonawala-portfolio",
     "GH_BRANCH": "main",
+    // AI assistant: questions per visitor per day, and for the whole site per day. Secret ANTHROPIC_API_KEY is set with `wrangler secret put` (never in the repo).
+    "CHAT_PER_VISITOR": "10",
+    "CHAT_DAILY_CAP": "100",
   },
   // Visit count (migrations/). LOCAL ONLY for now: replace database_id once Malaka OKs creating the real D1.
   "d1_databases": [
