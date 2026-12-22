@@ -2571,7 +2571,7 @@ onLoad(() => {
           "Non è una gara: le cose belle stanno in mezzo.",
           "Frena, turbo. Ci ho messo un sacco a farle, quelle sezioni.",
         ],
-        copy: ["Copiato! Ti rispondo entro 2-3 giorni lavorativi."],
+        copy: ["Copiato! Ti rispondo entro 2–3 giorni lavorativi."],
       }
     : {
         fast: [
@@ -2702,7 +2702,7 @@ onLoad(() => {
         el(
           "div",
           "egg-pin",
-          `<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><circle cx="12" cy="14" r="1.2"/></svg><span>${T("Sei qui", "You are here")} · ${T("quota", "altitude")} ${q}%</span>`,
+          `<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><circle cx="12" cy="14" r="1.2"/></svg><span>${T("Sei qui", "You are here")} · ${T(`${q}% della pagina`, `altitude ${q}%`)}</span>`,
         ),
       );
       pin.setAttribute("aria-hidden", "true");

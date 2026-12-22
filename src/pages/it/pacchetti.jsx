@@ -15,8 +15,8 @@ export default function Page() {
             Scegli da dove partire
           </h1>
           <p className="pk-s">
-            Prezzi chiari, niente sorprese. Scegli quello che ti somiglia di
-            più: poi ci parliamo.
+            Prezzi chiari, niente sorprese. Scegli il pacchetto più adatto a te,
+            poi ne parliamo insieme.
           </p>
         </div>{" "}
         <ol className="pk-g">
@@ -34,7 +34,9 @@ export default function Page() {
                 Dominio, hosting e altri costi a tuo carico non sono inclusi
               </span>
             </p>{" "}
-            <p className="pk-mn">1 pagina · 2 revisioni · online incluso</p>{" "}
+            <p className="pk-mn">
+              1 pagina · 2 revisioni · messa online inclusa
+            </p>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
                 <span className="lbl">Cosa ricevi</span>
@@ -44,7 +46,7 @@ export default function Page() {
                 <li>
                   1 pagina su misura: chi sei, cosa offri, orari e contatti
                 </li>
-                <li>Pensata prima per il telefono</li>
+                <li>Pensata prima di tutto per lo smartphone</li>
                 <li>Mappa, orari e link a WhatsApp</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
                 <li>SEO di base e messa online</li>
@@ -108,7 +110,7 @@ export default function Page() {
             <p className="pk-b lbl">Consigliato</p>{" "}
             <h2 className="pk-n disp">Sito completo</h2>
             <p className="pk-d">
-              Per chi vuole raccontare tutta l’attività, non solo una pagina.
+              Per chi ha bisogno di più pagine per raccontare la sua attività.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
@@ -133,7 +135,7 @@ export default function Page() {
                   Fino a 5 pagine: home, chi siamo, servizi, galleria, contatti
                 </li>
                 <li>Menu o listino prezzi</li>
-                <li>Modulo che ti arriva via email</li>
+                <li>Modulo di contatto: i messaggi ti arrivano via email</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
                 <li>2 revisioni inclusi</li>
               </ul>
@@ -207,7 +209,7 @@ export default function Page() {
               </span>
             </p>{" "}
             <p className="pk-mn">
-              Tema su misura sul tuo negozio · 2 revisioni
+              Tema su misura per il tuo negozio · 2 revisioni
             </p>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -215,7 +217,7 @@ export default function Page() {
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Tema Shopify su misura sul tuo negozio</li>
+                <li>Tema Shopify su misura per il tuo negozio</li>
                 <li>Pagine prodotto e carrello curate</li>
                 <li>Ottimizzato per il telefono</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
@@ -264,9 +266,9 @@ export default function Page() {
             </p>
           </li>
           <li className="pk-c sq pk-wide" id="accessibile">
-            <h2 className="pk-n disp">Rendere accessibile il mio sito</h2>
+            <h2 className="pk-n disp">Rendi accessibile il tuo sito</h2>
             <p className="pk-d">
-              Per chi ha già un sito e vuole che lo usino tutti.
+              Per chi ha già un sito e vuole che tutti possano usarlo.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
@@ -288,7 +290,8 @@ export default function Page() {
               <ul className="pk-l">
                 <li>Controllo automatico (axe-core) e a mano di ogni pagina</li>
                 <li>
-                  Correzioni di base: titoli, lingua, struttura, focus leggibile
+                  Correzioni di base: titoli, lingua, struttura, focus da
+                  tastiera ben visibile
                 </li>
                 <li>Report prima e dopo, in italiano semplice</li>
                 <li>2 revisioni inclusi</li>

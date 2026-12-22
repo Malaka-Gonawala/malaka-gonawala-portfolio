@@ -24,13 +24,10 @@ export default function Page() {
           />{" "}
           <div>
             <h1 id="h1" className="disp page-t">
-              Parliamone. Ti rispondo di persona.
+              Parliamone. Ti rispondo io, personalmente.
             </h1>
           </div>
-          <p>
-            Leggo ogni messaggio personalmente e rispondo entro 2-3 giorni
-            lavorativi.
-          </p>{" "}
+          <p>Leggo ogni messaggio e rispondo entro 2–3 giorni lavorativi.</p>{" "}
           <p>
             <a className="tl" href="mailto:malaka@malakagonawala.dev">
               malaka@
@@ -52,20 +49,20 @@ export default function Page() {
             />
             <div>
               <p className="who-n">Malaka Gonawala</p>
-              <p className="lbl">Di solito risponde entro 2-3 giorni</p>
+              <p className="lbl">Di solito risponde entro 2–3 giorni</p>
             </div>
           </div>{" "}
           <form
             className="chat-f ct3-f"
             noValidate
             data-pk={
-              '{"vetrina": ["Vetrina", "a partire da 400 €", "pagamento unico · IVA non applicata"], "completo": ["Sito completo", "a partire da 800 €", "pagamento unico · IVA non applicata"], "shopify": ["Negozio Shopify", "a partire da 1.000 €", "pagamento unico · IVA non applicata"], "accessibile": ["Rendere accessibile il mio sito", "a partire da 300 €", "fino a 3 pagine · IVA non applicata"]}'
+              '{"vetrina": ["Vetrina", "a partire da 400 €", "pagamento unico · IVA non applicata"], "completo": ["Sito completo", "a partire da 800 €", "pagamento unico · IVA non applicata"], "shopify": ["Negozio Shopify", "a partire da 1.000 €", "pagamento unico · IVA non applicata"], "accessibile": ["Rendi accessibile il tuo sito", "a partire da 300 €", "fino a 3 pagine · IVA non applicata"]}'
             }
             data-q={
-              '{"pre": "Piacere, {n}. ", "biz": {"vetrina": "Per la Vetrina mi serve conoscerti: che attività hai, e dove ti trovano i clienti?", "completo": "Raccontami la tua attività e quali pagine immagini: chi siete, servizi, galleria, contatti…", "shopify": "Cosa vendi nel tuo negozio, e cosa vorresti migliorare?", "accessibile": "Cosa ti preoccupa del sito attuale? Hai notato problemi, o qualcuno te li ha segnalati?", "altro": "Raccontami pure: di cosa hai bisogno?"}, "pre_m": "Le tue scelte sono già nel messaggio. Vuoi aggiungere qualcosa sulla tua attività?", "keep": "Va bene così", "skip": "Salta", "pick": "Scegli una delle risposte qui sopra", "wr": "Scrivi un messaggio…", "again": "Ricomincia", "send": "Invia il messaggio", "qr": "Risposte rapide", "end": "Grazie, {n}. Ho tutto quello che mi serve: quando vuoi, invia il messaggio e ti rispondo entro 2-3 giorni lavorativi.", "site": {"shopify": "Qual è l’indirizzo del tuo negozio Shopify?", "accessibile": "Qual è l’indirizzo del sito da rendere accessibile?", "altro": "Hai già un sito? Se sì, lasciami l’indirizzo, altrimenti puoi saltare questo passaggio."}, "mail": "Ultima cosa: a quale email posso risponderti?"}'
+              '{"pre": "Piacere, {n}. ", "biz": {"vetrina": "Per la Vetrina mi serve conoscerti: che attività hai e dove ti trovano i clienti?", "completo": "Raccontami la tua attività e quali pagine immagini: chi siamo, servizi, galleria, contatti…", "shopify": "Cosa vendi nel tuo negozio e cosa vorresti migliorare?", "accessibile": "Cosa ti preoccupa del sito attuale? Hai notato problemi, o qualcuno te li ha segnalati?", "altro": "Raccontami pure: di cosa hai bisogno?"}, "pre_m": "Le tue scelte sono già nel messaggio. Vuoi aggiungere qualcosa sulla tua attività?", "keep": "Va bene così", "skip": "Salta", "pick": "Scegli una delle risposte qui sopra", "wr": "Scrivi un messaggio…", "again": "Ricomincia", "send": "Invia il messaggio", "qr": "Risposte rapide", "end": "Grazie, {n}. Ho tutto quello che mi serve: quando vuoi, invia il messaggio e ti rispondo entro 2–3 giorni lavorativi.", "site": {"shopify": "Qual è l’indirizzo del tuo negozio Shopify?", "accessibile": "Qual è l’indirizzo del sito da rendere accessibile?", "altro": "Hai già un sito? Se sì, lasciami l’indirizzo, altrimenti puoi saltare questo passaggio."}, "mail": "Ultima cosa: a quale email posso risponderti?"}'
             }
             data-msgs={
-              '{"err1": "1 campo da correggere.", "errn": "Ci sono {n} campi da correggere.", "e_name": "Scrivi il tuo nome.", "e_msg": "Scrivi un messaggio.", "e_mail": "Inserisci un\'email valida.", "sending": "Invio in corso…", "tick": "✓✓ Consegnato", "sent": "Messaggio inviato. Grazie! Rispondo entro 2-3 giorni lavorativi.", "fail": "Non sono riuscito a inviare il messaggio. Riprova, oppure scrivimi a malaka@malakagonawala.dev.", "again": "Scrivi un altro messaggio", "no": "Non inviato", "retry": "Riprova", "out": "Messaggio per Malaka"}'
+              '{"err1": "C\'è 1 campo da correggere.", "errn": "Ci sono {n} campi da correggere.", "e_name": "Scrivi il tuo nome.", "e_msg": "Scrivi un messaggio.", "e_mail": "Inserisci un\'email valida.", "sending": "Invio in corso…", "tick": "✓✓ Consegnato", "sent": "Messaggio inviato. Grazie! Rispondo entro 2–3 giorni lavorativi.", "fail": "Non sono riuscito a inviare il messaggio. Riprova, oppure scrivimi a malaka@malakagonawala.dev.", "again": "Scrivi un altro messaggio", "no": "Non inviato", "retry": "Riprova", "out": "Messaggio per Malaka"}'
             }
             action="/api/contact"
             method="post"
@@ -107,7 +104,7 @@ export default function Page() {
                       className="ct3-th"
                       data-t="Grazie per aver scelto il pacchetto"
                     >
-                      Grazie per avermi scritto.
+                      Come posso aiutarti?
                     </span>
                   </p>
                 </div>
@@ -215,9 +212,9 @@ export default function Page() {
                       <input
                         type="radio"
                         name="tipo"
-                        defaultValue="Rendere accessibile il mio sito"
+                        defaultValue="Rendi accessibile il tuo sito"
                       />
-                      <span>Rendere accessibile il mio sito</span>
+                      <span>Rendi accessibile il tuo sito</span>
                     </label>
                     <label className="chip-r sq">
                       <input type="radio" name="tipo" defaultValue="Altro" />
@@ -269,7 +266,7 @@ export default function Page() {
                 <div className="bub in sq">
                   <p>
                     <label htmlFor="msg" className="ct3-q">
-                      Di cosa si occupa la tua attività, e a chi si rivolge?
+                      Di cosa si occupa la tua attività e a chi si rivolge?
                     </label>
                   </p>
                 </div>
@@ -350,7 +347,7 @@ export default function Page() {
               <div className="send">
                 <p className="lbl priv">
                   {
-                    "Uso i tuoi dati solo per risponderti. Il modulo passa da Cloudflare. "
+                    "Uso i tuoi dati solo per risponderti. Il modulo viene inviato tramite Cloudflare. "
                   }
                   <a className="tl" href="/privacy">
                     Privacy
@@ -380,7 +377,7 @@ export default function Page() {
               />
               <p className="ct3-pv lbl" hidden>
                 {
-                  "Uso i tuoi dati solo per risponderti. Il modulo passa da Cloudflare. "
+                  "Uso i tuoi dati solo per risponderti. Il modulo viene inviato tramite Cloudflare. "
                 }
                 <a className="tl" href="/privacy">
                   Privacy
@@ -436,7 +433,7 @@ export default function Page() {
           <div className="done" hidden tabIndex="-1">
             <p className="tick lbl">✓✓ Consegnato</p>
             <p className="h3">
-              Messaggio inviato. Grazie! Rispondo entro 2-3 giorni lavorativi.
+              Messaggio inviato. Grazie! Rispondo entro 2–3 giorni lavorativi.
             </p>
             <button className="btn btn-q sq" type="button" data-again="">
               Scrivi un altro messaggio

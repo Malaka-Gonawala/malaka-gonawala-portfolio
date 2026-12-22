@@ -71,12 +71,12 @@ export default function Page() {
         </div>{" "}
         <div className="hero-foot">
           <p className="lede">
-            Siti web per ristoranti, barbieri e piccoli negozi, eleganti,
-            moderni e accessibili a tutti.
+            Creo siti web eleganti, moderni e accessibili a tutti per
+            ristoranti, barbieri e piccoli negozi.
           </p>{" "}
           <div className="ctas">
             <a className="btn btn-p sq" href="#lavori">
-              {"Apri i progetti "}
+              {"Vedi i lavori "}
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M4 12h15m-6-6 6 6-6 6" />
@@ -132,10 +132,9 @@ export default function Page() {
             </div>{" "}
             <div className="wf-t">
               <p className="wf-d">
-                Redesign e ricostruzione, pensati prima di tutto per il
-                telefono, del negozio Shopify di Bendata, brand streetwear
-                premium di Milano, per chi acquista drop limitati dallo
-                smartphone.
+                Ho ridisegnato e ricostruito il negozio Shopify di Bendata,
+                brand streetwear premium di Milano, pensandolo prima di tutto
+                per chi compra i drop limitati dallo smartphone.
               </p>
               <ul className="tags">
                 <li>Shopify</li>
@@ -192,8 +191,8 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      Una demo funzionante di una filiera del legno, dal bosco
-                      all'acquirente, in cui ogni lotto ha un QR con tutta la
+                      Una demo funzionante della filiera del legno, dal bosco
+                      all'acquirente: ogni lotto ha un codice QR con tutta la
                       sua storia.
                     </p>
                     <ul className="tags">
@@ -251,7 +250,7 @@ export default function Page() {
                   <div className="wr-t">
                     <p>
                       Un sito web che insegna le basi della cybersicurezza con
-                      tre minigiochi da giocare.
+                      tre minigiochi.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -326,9 +325,9 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      Un sito di una pagina per un'azienda milanese di pulizie e
-                      reception, con un modulo per i preventivi che invia le
-                      richieste direttamente all'email del titolare.
+                      Un sito di una sola pagina per un'azienda milanese di
+                      pulizie e reception, con un modulo per i preventivi che
+                      invia le richieste direttamente all'email del titolare.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -385,7 +384,8 @@ export default function Page() {
                     <p>
                       Un sito dimostrativo per una concessionaria di moto, con
                       catalogo dei modelli, prenotazione di test drive, un
-                      portale di candidature simulato e un profilo utente.
+                      portale simulato per le candidature di lavoro e un profilo
+                      utente.
                     </p>
                     <ul className="tags">
                       <li>React</li>
@@ -446,9 +446,9 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      Un sito di una pagina per una barberia di Milano, con
-                      listino prezzi, galleria fotografica e mappa dei due
-                      negozi.
+                      Un sito di una sola pagina per una barberia di Milano, con
+                      listino prezzi, galleria fotografica e mappa delle due
+                      sedi.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -523,8 +523,8 @@ export default function Page() {
         </div>{" "}
         <div className="wrap">
           <p className="pkm-s">
-            Prezzi chiari, niente sorprese. Scegli quello che ti somiglia di
-            più: poi ci parliamo.
+            Prezzi chiari, niente sorprese. Scegli il pacchetto più adatto a te,
+            poi ne parliamo insieme.
           </p>
           <ol className="pkm-g">
             <li>
@@ -534,7 +534,7 @@ export default function Page() {
                 <span className="lbl pk-from">a partire da</span>
                 <span className="pkm-p disp">400 €</span>
                 <span className="pkm-m">
-                  1 pagina · 2 giri di modifiche · online incluso
+                  1 pagina · 2 revisioni · messa online inclusa
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -552,8 +552,7 @@ export default function Page() {
                 <span className="lbl pk-from">a partire da</span>
                 <span className="pkm-p disp">800 €</span>
                 <span className="pkm-m">
-                  Fino a 5 pagine · accessibile WCAG 2.2 AA · 2 giri di
-                  modifiche
+                  Fino a 5 pagine · accessibile WCAG 2.2 AA · 2 revisioni
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -571,7 +570,7 @@ export default function Page() {
                 <span className="lbl pk-from">a partire da</span>
                 <span className="pkm-p disp">1.000 €</span>
                 <span className="pkm-m">
-                  Tema su misura sul tuo negozio · 2 giri di modifiche
+                  Tema su misura per il tuo negozio · 2 revisioni
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -585,11 +584,11 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/pacchetti#accessibile">
                 <span className="lbl">04</span>
-                <b className="pkm-n">Rendere accessibile il mio sito</b>
+                <b className="pkm-n">Rendi accessibile il tuo sito</b>
                 <span className="lbl pk-from">a partire da</span>
                 <span className="pkm-p disp">300 €</span>
                 <span className="pkm-m">
-                  Fino a 3 pagine · controllo e correzioni · 2 giri di modifiche
+                  Fino a 3 pagine · controllo e correzioni · 2 revisioni
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -639,7 +638,7 @@ export default function Page() {
               <div className="cvr">
                 <dt className="lbl">Istruzione</dt>
                 <dd>
-                  Istituto Tecnico e Liceo "Enrico Mattei", indirizzo
+                  Istituto Tecnico e Liceo «Enrico Mattei», indirizzo
                   informatica, 2023-2027.
                 </dd>
               </div>
@@ -649,7 +648,7 @@ export default function Page() {
               </div>
               <div className="cvr">
                 <dt className="lbl">Certificazioni</dt>
-                <dd>3 certificati Codecademy (HTML, JavaScript, CSS)</dd>
+                <dd>Tre certificati Codecademy (HTML, JavaScript, CSS)</dd>
               </div>
             </dl>{" "}
             <p className="abm-go">
@@ -678,7 +677,7 @@ export default function Page() {
           <h2 id="ct-h" className="h2 ch">
             Contatti
           </h2>
-          <p className="lbl">Rispondo entro 2-3 giorni lavorativi</p>
+          <p className="lbl">Rispondo entro 2–3 giorni lavorativi</p>
         </div>{" "}
         <a className="mail disp" href="mailto:malaka@malakagonawala.dev">
           <span className="roll" data-t="malaka@malakagonawala.dev">

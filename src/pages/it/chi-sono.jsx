@@ -23,7 +23,7 @@ export default function Page() {
         </p>{" "}
         <p className="lede ab-more">
           {
-            'Frequento la quinta all\'Istituto Tecnico e Liceo "Enrico Mattei", indirizzo informatica. La cattiva UX mi irrita, perciò costruisco siti facili da usare per tutti. La soluzione è '
+            "Frequento la quinta all'Istituto Tecnico e Liceo «Enrico Mattei», indirizzo informatica. La cattiva UX mi irrita, perciò costruisco siti facili da usare per tutti. La soluzione è "
           }
           <span className="he">l'accessibilità</span>
           {
@@ -51,8 +51,8 @@ export default function Page() {
               <h3 className="gn-h disp">Pretty Sri Lanka</h3>
               <p className="gn-sub lbl">Dove tutto è iniziato</p>
               <p>
-                È iniziato verso la fine del 2020 con Pretty Sri Lanka, un
-                esercizio di un corso e il primo sito web che ho messo online.
+                Tutto è iniziato alla fine del 2020 con Pretty Sri Lanka: un
+                esercizio per un corso, e il primo sito che ho messo online.
               </p>
               <figure className="gn-i sq">
                 <img
@@ -153,9 +153,9 @@ export default function Page() {
               <h3 className="gn-h disp">Quinta superiore</h3>
               <p className="gn-sub lbl">Oggi</p>
               <p>
-                Oggi frequento la quinta all'Istituto Tecnico e Liceo "Enrico
-                Mattei", indirizzo informatica. ForValue, siti per clienti,
-                questo sito.
+                Frequento la quinta all'Istituto Tecnico e Liceo «Enrico
+                Mattei». Ci sto lavorando: ForValue, siti per clienti e questo
+                sito.
               </p>
             </div>
           </li>
@@ -163,7 +163,7 @@ export default function Page() {
             <span className="gn-b" aria-hidden="true" />
             <div className="gn-c">
               <p className="gn-m lbl">
-                <code>??</code>
+                <code>Prossimi passi</code>
                 <span className="st">Previsto</span>
               </p>
               <h3 className="gn-h disp">UNIMI</h3>
@@ -177,7 +177,7 @@ export default function Page() {
             <span className="gn-b" aria-hidden="true" />
             <div className="gn-c">
               <p className="gn-m lbl">
-                <code>??</code>
+                <code>Prossimi passi</code>
                 <span className="st">Previsto</span>
               </p>
               <h3 className="gn-h disp">CCNA</h3>
@@ -188,14 +188,14 @@ export default function Page() {
             <span className="gn-b" aria-hidden="true" />
             <div className="gn-c">
               <p className="gn-m lbl">
-                <code>??</code>
+                <code>Prossimi passi</code>
                 <span className="st">Previsto</span>
               </p>
               <h3 className="gn-h disp">Full-stack</h3>
               <p>
-                Diventare uno sviluppatore full-stack specializzato in sicurezza
-                web e accessibilità, e un agentic engineer (che costruisce con
-                agenti IA).
+                Diventare sviluppatore full-stack, specializzato in sicurezza
+                web e accessibilità, e lavorare come agentic engineer, cioè
+                costruire software con agenti IA.
               </p>
             </div>
           </li>
@@ -214,7 +214,7 @@ export default function Page() {
       <section className="wrap aiteam" aria-labelledby="ai-h">
         <div className="sec-h rl">
           <h2 id="ai-h" className="h2 ai-t">
-            Guido un team di agenti IA. Ecco come li tengo onesti.
+            Guido un team di agenti IA. Ecco come li tengo sotto controllo.
           </h2>
         </div>{" "}
         <ol className="ai-grid">
@@ -222,36 +222,37 @@ export default function Page() {
             <span className="lbl">01</span>
             <h3 className="h3">La struttura</h3>
             <p>
-              Parlo con la chat principale del progetto, che apre un thread per
-              ogni obiettivo. Ogni thread di obiettivo divide il lavoro in
-              compiti più piccoli e li affida a thread nuovi e più piccoli in
-              base alla difficoltà: un gruppo di compiti piccoli può condividere
-              un thread, mentre un compito enorme ne ha uno tutto suo. Tre
-              thread possiedono i file condivisi: uno tiene la checklist, uno il
-              diario, uno il regolamento, e nessun altro può modificarli. In
-              pochi giorni sono stati circa 30 thread.
+              Parlo con la chat principale del progetto, che apre un thread (una
+              conversazione separata) per ogni obiettivo. Ogni thread divide il
+              suo obiettivo in compiti più piccoli e li assegna a nuovi thread
+              in base alla difficoltà: più compiti semplici possono condividere
+              un thread, mentre un compito grande ne ha uno tutto suo. Tre
+              thread gestiscono i file condivisi (la checklist, il diario e il
+              regolamento) e nessun altro può modificarli. In pochi giorni si è
+              arrivati a circa 30 thread.
             </p>
           </li>
           <li className="ai sq">
             <span className="lbl">02</span>
             <h3 className="h3">Le regole</h3>
             <p>
-              Un regolamento scritto di oltre 50 regole, con un thread Giudice a
-              cui tutti gli altri thread fanno rapporto e che segnala le
-              violazioni. Le regole rigide le posso cambiare solo io. L'IA non
-              inventa mai contenuti, non unisce mai il proprio lavoro (unisco io
-              ogni pull request) e non aggiunge mai un servizio a pagamento
-              senza il mio permesso. Ogni violazione viene segnalata con un
-              motivo.
+              C'è un regolamento scritto con oltre 50 regole e un thread
+              «Giudice»: tutti gli altri thread gli fanno rapporto e lui segnala
+              le violazioni. Le regole rigide le posso cambiare solo io. L'IA
+              non inventa mai contenuti, non pubblica mai da sola il proprio
+              lavoro (ogni modifica al codice la approvo e la unisco io) e non
+              aggiunge mai un servizio a pagamento senza il mio permesso. Ogni
+              violazione viene segnalata con la sua motivazione.
             </p>
           </li>
           <li className="ai sq">
             <span className="lbl">03</span>
-            <h3 className="h3">Il modello giusto per il lavoro</h3>
+            <h3 className="h3">Il modello giusto per ogni compito</h3>
             <p>
-              Risposte e piccole modifiche vanno a un modello piccolo e veloce;
-              ricerca, pianificazione, design e revisione salgono al più capace,
-              poi tornano giù.
+              Le risposte rapide e le piccole modifiche le gestisce un modello
+              IA piccolo e veloce; ricerca, pianificazione, design e revisione
+              passano al modello più potente. Finito il lavoro difficile, si
+              torna a quello piccolo.
             </p>
           </li>
           <li className="ai sq">
@@ -269,17 +270,17 @@ export default function Page() {
             <span className="lbl">05</span>
             <h3 className="h3">La memoria</h3>
             <p>
-              Una memoria di progetto, un diario e una checklist conservano lo
-              stato, così una nuova sessione IA riparte da dove si era fermata
-              la precedente.
+              Una memoria di progetto, un diario e una checklist tengono traccia
+              di tutto quello che è stato fatto e deciso, così una nuova
+              sessione IA riparte da dove si era fermata la precedente.
             </p>
           </li>
           <li className="ai sq">
             <span className="lbl">06</span>
             <h3 className="h3">Per il codice</h3>
             <p>
-              Un planner parla con me; gli esecutori costruiscono e riferiscono
-              al planner in due righe.
+              Un'IA «pianificatrice» parla con me; le IA «esecutrici» scrivono
+              il codice e le fanno rapporto in due righe.
             </p>
           </li>
           <li className="ai sq">
@@ -287,8 +288,8 @@ export default function Page() {
             <h3 className="h3">La mia parte</h3>
             <p>
               Stabilisco obiettivi e regole, rispondo alle domande, scelgo tra
-              le opzioni, approvo ogni testo parola per parola e unisco il
-              lavoro. L'IA scrive bozze, fa ricerche e costruisce.
+              le opzioni, approvo ogni testo parola per parola e pubblico le
+              modifiche. L'IA scrive bozze, fa ricerche e scrive il codice.
             </p>
           </li>
         </ol>
