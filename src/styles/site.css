@@ -2987,7 +2987,7 @@ body[data-page="home"] .ft {
 .ft-sig {
   --g: 4px;
   /* links + name + © fit in one screen under the header */
-  font-size: min(24.5cqw, calc((100svh - var(--hd-h) - 21rem) / 1.63));
+  font-size: min(24.5cqw, calc((100svh - var(--hd-h) - 25rem) / 1.63));
   line-height: 0.8;
   letter-spacing: 0;
   white-space: nowrap;
@@ -4150,17 +4150,6 @@ html.has-cur * {
 .hire-s {
   display: none;
 }
-.mn[open] {
-  animation: mn-in 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-@keyframes mn-in {
-  from {
-    clip-path: circle(0 at var(--mx, 95%) var(--my, 3rem));
-  }
-  to {
-    clip-path: circle(150% at var(--mx, 95%) var(--my, 3rem));
-  }
-}
 .mn[open] .mn-nav li {
   animation: mn-li 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -5270,6 +5259,11 @@ a.tl {
   display: grid;
   justify-content: stretch;
   gap: 0.75rem;
+  padding-top: clamp(
+    1.5rem,
+    4vw,
+    3.5rem
+  ); /* same top as the other pages: was the 13rem section gap */
 }
 .pk-s {
   max-width: 40em;
@@ -6043,7 +6037,8 @@ a.tl {
   font-weight: 600;
 }
 
-.pkm {
+.pkm,
+.about-h {
   padding-block: clamp(3rem, 6vw, 6rem);
 }
 .pkm-s {
@@ -6751,4 +6746,17 @@ picture > source {
 }
 .pt-ln :is(.pt-l, .pt-u, .pt-s) {
   translate: 0 calc(var(--fs) * -0.4);
+}
+
+/* two section gaps stacked (bottom of one + top of the next) left a double empty band: keep one */
+.ethic:has(+ .git3),
+.results3:has(+ .facts3),
+.case3 > .facts3:last-child,
+.chaps > .chap:last-child,
+.pkm,
+.about-h {
+  padding-bottom: 0;
+}
+.lab .table:has(+ .origin) {
+  padding-bottom: calc(var(--sec) / 2);
 }

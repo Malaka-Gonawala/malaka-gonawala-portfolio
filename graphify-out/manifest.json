@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "src/client/site.js": {
-    "mtime": 1797966909.4032104,
-    "seen": 1797966914.3172574,
-    "ast_hash": "c2e1e324af90a8ada1178581a25878b2",
+    "mtime": 1797967652.4136353,
+    "seen": 1797968001.6208148,
+    "ast_hash": "a526d93c11f7124a60b0bf61e58844fe",
     "semantic_hash": ""
   },
   "src/components/Layout.jsx": {
@@ -1968,9 +1968,9 @@
     "semantic_hash": ""
   },
   "src/styles/site.css": {
-    "mtime": 1797966765.2897146,
-    "seen": 1797966863.7857797,
-    "ast_hash": "31d108ae39346d69ca7e832ed0dd83ef",
+    "mtime": 1797967652.4146729,
+    "seen": 1797968001.6208422,
+    "ast_hash": "906289d1c49fcb154c68d5487e6a1431",
     "semantic_hash": ""
   },
   "tests/check.cjs": {
