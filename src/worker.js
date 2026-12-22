@@ -71,11 +71,9 @@ export default {
       en = /\/en(\/|$)/.test(
         new URL(req.headers.get("Referer") || url).pathname,
       ),
-      when = new Date().toLocaleString("it-IT", {
-        timeZone: "Europe/Rome",
-        dateStyle: "full",
-        timeStyle: "short",
-      });
+      o = { timeZone: "Europe/Rome" },
+      now = new Date(),
+      when = `${now.toLocaleDateString("it-IT", { ...o, dateStyle: "full" })} alle ${now.toLocaleTimeString("it-IT", { ...o, timeStyle: "short" })}`;
     /* a short letter Malaka can read at a glance: who, what they need, their site, then their own words */
     const rows = [
       ["Cosa cerca", tipo || "Non l'ha indicato"],
@@ -91,15 +89,15 @@ export default {
         en ? "inglese (rispondi in inglese)" : "italiano",
       ],
     ];
-    const intro = `${name} ti ha scritto dal modulo contatti del sito, ${when}.`,
-      end = "Hai promesso una risposta entro 24 ore.",
+    const intro = `${name} ti ha scritto dal modulo di contatto del sito ${when}.`,
+      end = "Ricorda: hai promesso una risposta entro 24 ore.",
       esc = (x) => x.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
     try {
       await env.EMAIL.send({
         to: env.MAIL_TO,
         from: {
           email: "malaka@malakagonawala.dev",
-          name: "Sito: modulo contatti",
+          name: "Sito · modulo di contatto",
         },
         replyTo: { email, name },
         subject: `Nuova richiesta da ${name}${tipo ? ` · ${tipo}` : ""}`,

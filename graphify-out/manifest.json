@@ -1908,9 +1908,9 @@
     "semantic_hash": ""
   },
   "src/pages/it/contatti.jsx": {
-    "mtime": 1797962578.8445513,
-    "seen": 1797962989.4641225,
-    "ast_hash": "18949bdc6f58b54eb56716e31a4913fb",
+    "mtime": 1797963016.9569478,
+    "seen": 1797963023.6622367,
+    "ast_hash": "b1c43679d49547ae210e4bb3398cd8e1",
     "semantic_hash": ""
   },
   "src/pages/it/curriculum.jsx": {
@@ -4986,9 +4986,9 @@
     "semantic_hash": ""
   },
   "src/worker.js": {
-    "mtime": 1797962723.745772,
-    "seen": 1797962989.4641325,
-    "ast_hash": "5b4780b54984fcf64e9142c5f7f00ba2",
+    "mtime": 1797963017.2977824,
+    "seen": 1797963023.662248,
+    "ast_hash": "4661a504b798d7a36a6a519ca2dff934",
     "semantic_hash": ""
   },
   "scripts/v1-pages.js": {

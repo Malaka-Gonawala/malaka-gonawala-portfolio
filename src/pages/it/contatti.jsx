@@ -306,7 +306,7 @@ export default function Page() {
                   name="sito"
                   type="text"
                   autoComplete="url"
-                  placeholder="Indirizzo del sito, oppure «no»"
+                  placeholder="Indirizzo del sito, oppure scrivi «no»"
                 />
               </div>
             </div>{" "}
