@@ -84,18 +84,21 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
       pt = pv.querySelector(".pv-t"),
       rest = pt.innerHTML;
     const show = (b) => {
+      clearTimeout(pv.t);
       pv.classList.add("on");
       const img = b.dataset.img;
       pi.style.backgroundImage = img ? `url(/img/${img})` : "none";
       pi.textContent = img ? "" : b.querySelector(".el-s").textContent;
       pt.innerHTML = `<p class="lbl">${b.querySelector(".el-n").textContent} · ${b.querySelector(".el-o").textContent}</p><p class="pv-name">${b.querySelector(".el-name").textContent}</p>`;
     };
-    const reset = () => {
-      pv.classList.remove("on");
-      pi.style.backgroundImage = "none";
-      pi.textContent = "";
-      pt.innerHTML = rest;
-    };
+    /* a short delay, so crossing the gap between two boxes doesn't flash the resting text (the page jumped) */
+    const reset = () =>
+      (pv.t = setTimeout(() => {
+        pv.classList.remove("on");
+        pi.style.backgroundImage = "none";
+        pi.textContent = "";
+        pt.innerHTML = rest;
+      }, 200));
     d.querySelectorAll(".el-b").forEach((b) => {
       b.addEventListener("mouseenter", () => show(b));
       b.addEventListener("focus", () => show(b));
@@ -1253,12 +1256,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     if (window.Lenis && fine) {
       lenis = new Lenis({
         lerp: 0.1,
-        anchors: {
-          offset: -(
-            parseFloat(getComputedStyle(html).getPropertyValue("--hd-h")) *
-              16 || 90
-          ),
-        },
+        anchors: true /* Lenis already keeps the header's scroll-padding-top clear */,
       });
       if (g && ST) {
         lenis.on("scroll", ST.update);
