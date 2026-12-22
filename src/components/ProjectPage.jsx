@@ -10,6 +10,7 @@ const T = {
     code: "Vedi il codice",
     newTab: " (si apre in una nuova scheda)",
     screens: "Schermate",
+    story: (n) => `Il progetto in ${n} punti`,
     phone: "Telefono",
     scroll: "Scorri",
     a11y: "Accessibilità",
@@ -26,6 +27,7 @@ const T = {
     code: "View code",
     newTab: " (opens in a new tab)",
     screens: "Screens",
+    story: (n) => `The project in ${n} parts`,
     phone: "Phone",
     scroll: "Scroll",
     a11y: "Accessibility",
@@ -177,6 +179,7 @@ export default function ProjectPage({ lang, slug }) {
           </ol>
         </section>
         <div className="wrap chaps">
+          <h2 className="h2 ch chaps-t">{t.story(c.chaps.length)}</h2>
           {c.chaps.map(([h, body], k) => (
             <section key={h} className="chap">
               <div className="chap-n">

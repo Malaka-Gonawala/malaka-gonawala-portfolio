@@ -8,17 +8,13 @@ import it_curriculum from "./pages/it/curriculum.jsx";
 import it_lab from "./pages/it/lab.jsx";
 import it_lavori_bendata from "./pages/it/lavori-bendata.jsx";
 import it_pacchetti from "./pages/it/pacchetti.jsx";
-import it_personalizza_shopify from "./pages/it/personalizza-shopify.jsx";
 import it_privacy from "./pages/it/privacy.jsx";
-import it_rendi_accessibile from "./pages/it/rendi-accessibile.jsx";
 import en_home from "./pages/en/home.jsx";
 import en_e404 from "./pages/en/404.jsx";
 import en_about from "./pages/en/about.jsx";
 import en_accessibility from "./pages/en/accessibility.jsx";
 import en_contact from "./pages/en/contact.jsx";
-import en_customise_shopify from "./pages/en/customise-shopify.jsx";
 import en_lab from "./pages/en/lab.jsx";
-import en_make_accessible from "./pages/en/make-accessible.jsx";
 import en_packages from "./pages/en/packages.jsx";
 import en_privacy from "./pages/en/privacy.jsx";
 import en_resume from "./pages/en/resume.jsx";
@@ -114,15 +110,6 @@ export default [
     Page: it_pacchetti,
   },
   {
-    path: "/personalizza-shopify",
-    lang: "it",
-    alt: "/en/customise-shopify",
-    page: "shop",
-    title: "Negozio Shopify · Malaka Gonawala",
-    desc: "Parti dal tema su misura e aggiungi quello che ti serve: la stima si aggiorna mentre scegli. Confermo il prezzo dopo aver visto il tuo negozio.",
-    Page: it_personalizza_shopify,
-  },
-  {
     path: "/privacy",
     lang: "it",
     alt: "/en/privacy",
@@ -130,15 +117,6 @@ export default [
     title: "Privacy · Malaka Gonawala",
     desc: "Qui spiego in modo semplice quali dati raccoglie questo sito e perché.",
     Page: it_privacy,
-  },
-  {
-    path: "/rendi-accessibile",
-    lang: "it",
-    alt: "/en/make-accessible",
-    page: "acc",
-    title: "Rendere accessibile il mio sito · Malaka Gonawala",
-    desc: "Spunta le cose che ti servono: la stima si aggiorna mentre scegli. Il prezzo definitivo lo confermo dopo aver visto il tuo sito.",
-    Page: it_rendi_accessibile,
   },
   {
     path: "/en/",
@@ -188,15 +166,6 @@ export default [
     Page: en_contact,
   },
   {
-    path: "/en/customise-shopify",
-    lang: "en",
-    alt: "/personalizza-shopify",
-    page: "shop",
-    title: "Shopify store · Malaka Gonawala",
-    desc: "Start from the custom theme and add what you need: the estimate updates as you choose. I confirm the price after I’ve seen your store.",
-    Page: en_customise_shopify,
-  },
-  {
     path: "/en/lab",
     lang: "en",
     alt: "/lab",
@@ -205,15 +174,6 @@ export default [
     desc: "School projects, small experiments and my first site.",
     label: ["02", "Lab"],
     Page: en_lab,
-  },
-  {
-    path: "/en/make-accessible",
-    lang: "en",
-    alt: "/rendi-accessibile",
-    page: "acc",
-    title: "Make my site accessible · Malaka Gonawala",
-    desc: "Tick what you need: the estimate updates as you choose. I confirm the final price after I’ve seen your site.",
-    Page: en_make_accessible,
   },
   {
     path: "/en/packages",

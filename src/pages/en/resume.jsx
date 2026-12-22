@@ -13,19 +13,29 @@ export default function Page() {
               className="btn btn-q sq"
               href="/cv-malaka-gonawala-it.pdf"
               hrefLang="it"
+              target="_blank"
+              rel="noopener"
             >
               {"Italiano "}
               <span className="lbl">PDF</span>
+              <span className="sr">{" (opens in a new tab)"}</span>
             </a>{" "}
             <a
               className="btn btn-q sq"
               href="/cv-malaka-gonawala-en.pdf"
               hrefLang="en"
+              target="_blank"
+              rel="noopener"
             >
               {"English "}
               <span className="lbl">PDF</span>
+              <span className="sr">{" (opens in a new tab)"}</span>
             </a>{" "}
-            <button className="btn btn-q sq" type="button" data-print="">
+            <button
+              className="btn btn-q sq"
+              type="button"
+              data-print="/cv-malaka-gonawala-en.pdf"
+            >
               Print
             </button>
           </div>
@@ -102,7 +112,7 @@ export default function Page() {
                 ·
               </span>
               <div>
-                <h2 className="h3 ch">Summary</h2>
+                <h2 className="h3 ch">Who I am, in short</h2>
                 <p className="cv-sum">
                   Websites for restaurants, barbers and small shops, built
                   sleek, modern and accessible to anyone.

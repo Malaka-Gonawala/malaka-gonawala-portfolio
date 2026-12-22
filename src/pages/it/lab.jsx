@@ -119,7 +119,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">01</span>
                 <span className="el-f lbl">Web</span>{" "}
-                <span className="el-s">Cv</span>
+                <span className="el-s">Cr</span>
                 <span className="el-name">Cavalleria su due ruote</span>
                 <span className="el-o">Scuola · quarta · gruppo di 4</span>
               </button>
@@ -149,7 +149,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">03</span>
                 <span className="el-f lbl">Web</span>{" "}
-                <span className="el-s">Ls</span>
+                <span className="el-s">Le</span>
                 <span className="el-name">LeetSpeak Encoder/Decoder</span>
                 <span className="el-o">Individuale</span>
               </button>
@@ -164,7 +164,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">04</span>
                 <span className="el-f lbl">Web</span>{" "}
-                <span className="el-s">Mn</span>
+                <span className="el-s">Mh</span>
                 <span className="el-name">Manuale HTML CSS JS</span>
                 <span className="el-o">Scuola · terza · da solo</span>
               </button>
@@ -209,7 +209,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">07</span>
                 <span className="el-f lbl">Java</span>{" "}
-                <span className="el-s">Mo</span>
+                <span className="el-s">Mt</span>
                 <span className="el-name">Morse Translator</span>
                 <span className="el-o">Individuale</span>
               </button>
@@ -255,7 +255,7 @@ export default function Page() {
           richiesta.
         </p>{" "}
         <h2 id="c1-h" className="h3">
-          <span className="card-s">Cv</span>
+          <span className="card-s">Cr</span>
           {" Cavalleria su due ruote"}
         </h2>{" "}
         <dl className="card-dl">
@@ -399,7 +399,7 @@ export default function Page() {
           />
         </figure>{" "}
         <h2 id="c3-h" className="h3">
-          <span className="card-s">Ls</span>
+          <span className="card-s">Le</span>
           {" LeetSpeak Encoder/Decoder"}
         </h2>{" "}
         <dl className="card-dl">
@@ -466,7 +466,7 @@ export default function Page() {
           />
         </figure>{" "}
         <h2 id="c4-h" className="h3">
-          <span className="card-s">Mn</span>
+          <span className="card-s">Mh</span>
           {" Manuale HTML CSS JS"}
         </h2>{" "}
         <dl className="card-dl">
@@ -662,7 +662,7 @@ export default function Page() {
           Mo
         </div>{" "}
         <h2 id="c7-h" className="h3">
-          <span className="card-s">Mo</span>
+          <span className="card-s">Mt</span>
           {" Morse Translator"}
         </h2>{" "}
         <dl className="card-dl">

@@ -20,28 +20,21 @@ export default function Page() {
           </p>
         </div>{" "}
         <ol className="pk-g">
-          <li className="pk-c sq" id="vetrina" data-tk="">
+          <li className="pk-c sq" id="vetrina">
             <h2 className="pk-n disp">Vetrina</h2>
             <p className="pk-d">
               Per chi vuole farsi trovare: ristorante, barbiere, studio.
             </p>{" "}
             <p className="pk-pr">
-              <span className="pk-eur disp">650 €</span>
+              <span className="lbl pk-from">a partire da</span>
+              <span className="pk-eur disp">400 €</span>
               <span className="lbl">pagamento unico · IVA non applicata</span>
-              <span className="lbl pk-yr" hidden>
-                + Manutenzione: 100 € all’anno
-              </span>
-              <span className="lbl pk-dep">
-                {"Acconto 50% per iniziare: "}
-                <b>325 €</b>
-              </span>
+              <span className="lbl pk-dep">Acconto del 50% per iniziare</span>
               <span className="lbl pk-nc">
-                Dominio, hosting e altri costi tuoi non sono inclusi
+                Dominio, hosting e altri costi a tuo carico non sono inclusi
               </span>
             </p>{" "}
-            <p className="pk-mn">
-              1 pagina · 2 giri di modifiche · online incluso
-            </p>{" "}
+            <p className="pk-mn">1 pagina · 2 revisioni · online incluso</p>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
                 <span className="lbl">Cosa ricevi</span>
@@ -55,53 +48,8 @@ export default function Page() {
                 <li>Mappa, orari e link a WhatsApp</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
                 <li>SEO di base e messa online</li>
-                <li>2 giri di modifiche inclusi</li>
+                <li>2 revisioni inclusi</li>
               </ul>
-              <div className="pk-xt">
-                <p className="lbl pk-h">Aggiungi, se ti serve</p>
-                <div className="ac-o sq">
-                  <span className="ac-x">
-                    <b>Pagine in più · 60 € l’una</b>
-                    <small>pagine semplici, testo e immagini</small>
-                  </span>
-                  <span className="ac-n">
-                    <button
-                      type="button"
-                      className="btn btn-q sq"
-                      data-d="-1"
-                      aria-label="Meno pagine"
-                    >
-                      −
-                    </button>
-                    <input
-                      name="x"
-                      type="number"
-                      min="0"
-                      max="10"
-                      defaultValue="0"
-                      inputMode="numeric"
-                      aria-label="Pagine in più · 60 € l’una"
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-q sq"
-                      data-d="1"
-                      aria-label="Più pagine"
-                    >
-                      +
-                    </button>
-                  </span>
-                </div>
-                <label className="ac-o sq">
-                  <input type="checkbox" name="m" />
-                  <span className="ac-b" aria-hidden="true" />
-                  <span className="ac-x">
-                    <b>Manutenzione</b>
-                    <small>aggiornamenti, controlli, 1 modifica al mese</small>
-                  </span>
-                  <span className="ac-pp lbl">+100 €/anno</span>
-                </label>
-              </div>
               <div className="pk-exw">
                 <p className="lbl pk-h">Esempi</p>
                 <ul className="pk-exl">
@@ -156,29 +104,23 @@ export default function Page() {
               adesso.
             </p>
           </li>
-          <li className="pk-c sq pk-rec" id="completo" data-tk="">
+          <li className="pk-c sq pk-rec" id="completo">
             <p className="pk-b lbl">Consigliato</p>{" "}
             <h2 className="pk-n disp">Sito completo</h2>
             <p className="pk-d">
               Per chi vuole raccontare tutta l’attività, non solo una pagina.
             </p>{" "}
             <p className="pk-pr">
-              <span className="pk-eur disp">1.300 €</span>
+              <span className="lbl pk-from">a partire da</span>
+              <span className="pk-eur disp">800 €</span>
               <span className="lbl">pagamento unico · IVA non applicata</span>
-              <span className="lbl pk-yr" hidden>
-                + Manutenzione: 100 € all’anno
-              </span>
-              <span className="lbl pk-x">Pagina in più: 60 €</span>
-              <span className="lbl pk-dep">
-                {"Acconto 50% per iniziare: "}
-                <b>650 €</b>
-              </span>
+              <span className="lbl pk-dep">Acconto del 50% per iniziare</span>
               <span className="lbl pk-nc">
-                Dominio, hosting e altri costi tuoi non sono inclusi
+                Dominio, hosting e altri costi a tuo carico non sono inclusi
               </span>
             </p>{" "}
             <p className="pk-mn">
-              Fino a 5 pagine · accessibile WCAG 2.2 AA · 2 giri di modifiche
+              Fino a 5 pagine · accessibile WCAG 2.2 AA · 2 revisioni
             </p>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -193,53 +135,8 @@ export default function Page() {
                 <li>Menu o listino prezzi</li>
                 <li>Modulo che ti arriva via email</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
-                <li>2 giri di modifiche inclusi</li>
+                <li>2 revisioni inclusi</li>
               </ul>
-              <div className="pk-xt">
-                <p className="lbl pk-h">Aggiungi, se ti serve</p>
-                <div className="ac-o sq">
-                  <span className="ac-x">
-                    <b>Pagine in più · 60 € l’una</b>
-                    <small>pagine semplici, testo e immagini</small>
-                  </span>
-                  <span className="ac-n">
-                    <button
-                      type="button"
-                      className="btn btn-q sq"
-                      data-d="-1"
-                      aria-label="Meno pagine"
-                    >
-                      −
-                    </button>
-                    <input
-                      name="x"
-                      type="number"
-                      min="0"
-                      max="10"
-                      defaultValue="0"
-                      inputMode="numeric"
-                      aria-label="Pagine in più · 60 € l’una"
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-q sq"
-                      data-d="1"
-                      aria-label="Più pagine"
-                    >
-                      +
-                    </button>
-                  </span>
-                </div>
-                <label className="ac-o sq">
-                  <input type="checkbox" name="m" />
-                  <span className="ac-b" aria-hidden="true" />
-                  <span className="ac-x">
-                    <b>Manutenzione</b>
-                    <small>aggiornamenti, controlli, 1 modifica al mese</small>
-                  </span>
-                  <span className="ac-pp lbl">+100 €/anno</span>
-                </label>
-              </div>
               <div className="pk-exw">
                 <p className="lbl pk-h">Esempi</p>
                 <ul className="pk-exl">
@@ -300,18 +197,17 @@ export default function Page() {
               Per chi ha già un negozio Shopify e lo vuole bello e veloce.
             </p>{" "}
             <p className="pk-pr">
-              <span className="pk-eur disp">1.700 €</span>
+              <span className="lbl pk-from">a partire da</span>
+              <span className="pk-eur disp">1.000 €</span>
               <span className="lbl">pagamento unico · IVA non applicata</span>
-              <span className="lbl pk-dep">
-                {"Acconto 50% per iniziare: "}
-                <b>850 €</b>
-              </span>
+              <span className="lbl pk-dep">Acconto del 50% per iniziare</span>
               <span className="lbl pk-nc">
-                Piano Shopify, dominio, app e altri costi tuoi non sono inclusi
+                Piano Shopify, dominio, app e altri costi a tuo carico non sono
+                inclusi
               </span>
             </p>{" "}
             <p className="pk-mn">
-              Tema su misura sul tuo negozio · 2 giri di modifiche
+              Tema su misura sul tuo negozio · 2 revisioni
             </p>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -323,7 +219,7 @@ export default function Page() {
                 <li>Pagine prodotto e carrello curate</li>
                 <li>Ottimizzato per il telefono</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
-                <li>2 giri di modifiche inclusi</li>
+                <li>2 revisioni inclusi</li>
                 <li>Ti spiego come gestire i prodotti</li>
               </ul>
               <p className="pk-fine">
@@ -353,8 +249,9 @@ export default function Page() {
                 </ul>
               </div>
             </details>{" "}
-            <a className="btn btn-q sq" href="/personalizza-shopify">
-              {"Scegli cosa personalizzare "}
+            <a className="btn btn-q sq" href="/contatti?p=shopify#modulo">
+              {"Richiedi Negozio Shopify "}
+              <span className="sr">(si apre il modulo di contatto)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M4 12h15m-6-6 6 6-6 6" />
@@ -362,30 +259,26 @@ export default function Page() {
               </span>
             </a>
             <p className="pk-n2">
-              Si apre una pagina dove spunti le cose da personalizzare. Non
-              paghi nulla adesso.
+              Si apre il modulo con questo pacchetto già scelto. Non paghi nulla
+              adesso.
             </p>
           </li>
           <li className="pk-c sq pk-wide" id="accessibile">
             <h2 className="pk-n disp">Rendere accessibile il mio sito</h2>
             <p className="pk-d">
-              Per chi ha già un sito e vuole che lo usino tutti. Scegli tu cosa
-              sistemare e vedi subito la stima.
+              Per chi ha già un sito e vuole che lo usino tutti.
             </p>{" "}
             <p className="pk-pr">
-              <span className="pk-eur disp">da 450 €</span>
+              <span className="lbl pk-from">a partire da</span>
+              <span className="pk-eur disp">300 €</span>
               <span className="lbl">fino a 3 pagine · IVA non applicata</span>
-              <span className="lbl pk-x">Pagina in più: 60 €</span>
-              <span className="lbl pk-dep">
-                {"Acconto 50% per iniziare: "}
-                <b>225 €</b>
-              </span>
+              <span className="lbl pk-dep">Acconto del 50% per iniziare</span>
               <span className="lbl pk-nc">
-                Dominio, hosting e altri costi tuoi non sono inclusi
+                Dominio, hosting e altri costi a tuo carico non sono inclusi
               </span>
             </p>{" "}
             <p className="pk-mn">
-              Fino a 3 pagine · controllo e correzioni · 2 giri di modifiche
+              Fino a 3 pagine · controllo e correzioni · 2 revisioni
             </p>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -398,7 +291,7 @@ export default function Page() {
                   Correzioni di base: titoli, lingua, struttura, focus leggibile
                 </li>
                 <li>Report prima e dopo, in italiano semplice</li>
-                <li>2 giri di modifiche inclusi</li>
+                <li>2 revisioni inclusi</li>
               </ul>
               <div className="pk-exw">
                 <p className="lbl pk-h">Un esempio</p>
@@ -423,8 +316,9 @@ export default function Page() {
                 </ul>
               </div>
             </details>{" "}
-            <a className="btn btn-q sq" href="/rendi-accessibile">
-              {"Scegli cosa sistemare "}
+            <a className="btn btn-q sq" href="/contatti?p=accessibile#modulo">
+              {"Rendi accessibile il tuo sito "}
+              <span className="sr">(si apre il modulo di contatto)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M4 12h15m-6-6 6 6-6 6" />
@@ -432,8 +326,8 @@ export default function Page() {
               </span>
             </a>
             <p className="pk-n2">
-              Si apre una pagina dove spunti le cose da sistemare. Non paghi
-              nulla adesso.
+              Si apre il modulo con questo pacchetto già scelto. Non paghi nulla
+              adesso.
             </p>
           </li>
         </ol>{" "}
@@ -444,14 +338,14 @@ export default function Page() {
               <span className="lbl">01</span>Scegli un pacchetto e scrivimi
             </li>
             <li>
-              <span className="lbl">02</span>Rispondo entro 2-3 giorni
+              <span className="lbl">02</span>Rispondo entro 2–3 giorni
               lavorativi
             </li>
             <li>
               <span className="lbl">03</span>Acconto del 50% e iniziamo
             </li>
             <li>
-              <span className="lbl">04</span>2 giri di modifiche, poi il saldo
+              <span className="lbl">04</span>2 revisioni, poi il saldo
             </li>
             <li>
               <span className="lbl">05</span>Dopo il saldo ti consegno il sito,
@@ -461,10 +355,13 @@ export default function Page() {
           <p className="pk-add">
             <b>Manutenzione, facoltativa:</b>
             {
-              " 100 € all’anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a carico tuo. "
+              " 100 € all’anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico. "
             }
-            <b>Modifiche oltre le due incluse</b>
+            <b>Le revisioni oltre le due incluse</b>
             {" si pagano a parte."}
+            <br />
+            <b>Pagine in più o altre personalizzazioni?</b>
+            {" Ne parliamo insieme dopo la tua richiesta."}
           </p>
         </div>
       </section>

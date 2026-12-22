@@ -40,12 +40,12 @@ export default function Page() {
               </li>
               <li>
                 <a href="#s05">
-                  <span className="lbl">05</span>Scrivimi se trovi un ostacolo
+                  <span className="lbl">05</span>Ultimo aggiornamento
                 </a>
               </li>
               <li>
                 <a href="#s06">
-                  <span className="lbl">06</span>Ultimo aggiornamento
+                  <span className="lbl">06</span>Scrivimi se trovi un ostacolo
                 </a>
               </li>
             </ol>
@@ -135,6 +135,21 @@ export default function Page() {
               </span>
               <div>
                 <h2 id="s05-h" className="h3">
+                  Ultimo aggiornamento
+                </h2>
+                <p>25 dicembre 2026</p>
+              </div>
+            </section>
+            <section
+              id="s06"
+              className="lgs rl lgs-cta"
+              aria-labelledby="s06-h"
+            >
+              <span className="lbl lgs-n" aria-hidden="true">
+                06
+              </span>
+              <div>
+                <h2 id="s06-h" className="h3">
                   Scrivimi se trovi un ostacolo
                 </h2>
                 <p>
@@ -148,17 +163,12 @@ export default function Page() {
                     " dicendomi quale pagina e cosa è successo. Rispondo entro 2-3 giorni lavorativi e lo sistemo appena posso."
                   }
                 </p>
-              </div>
-            </section>
-            <section id="s06" className="lgs rl" aria-labelledby="s06-h">
-              <span className="lbl lgs-n" aria-hidden="true">
-                06
-              </span>
-              <div>
-                <h2 id="s06-h" className="h3">
-                  Ultimo aggiornamento
-                </h2>
-                <p>25 dicembre 2026</p>
+                <a
+                  className="btn btn-p sq"
+                  href="mailto:malaka@malakagonawala.dev"
+                >
+                  Scrivimi
+                </a>
               </div>
             </section>
           </div>

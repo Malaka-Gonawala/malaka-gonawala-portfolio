@@ -20,21 +20,16 @@ export default function Page() {
           </p>
         </div>{" "}
         <ol className="pk-g">
-          <li className="pk-c sq" id="vetrina" data-tk="">
+          <li className="pk-c sq" id="vetrina">
             <h2 className="pk-n disp">Showcase</h2>
             <p className="pk-d">
               For businesses that want to be found: restaurant, barber, studio.
             </p>{" "}
             <p className="pk-pr">
-              <span className="pk-eur disp">€650</span>
+              <span className="lbl pk-from">from</span>
+              <span className="pk-eur disp">€400</span>
               <span className="lbl">one-off payment · VAT not applied</span>
-              <span className="lbl pk-yr" hidden>
-                + Maintenance: €100 a year
-              </span>
-              <span className="lbl pk-dep">
-                {"Deposit 50% to start: "}
-                <b>€325</b>
-              </span>
+              <span className="lbl pk-dep">50% deposit to start</span>
               <span className="lbl pk-nc">
                 Domain, hosting and other costs of yours are not included
               </span>
@@ -57,51 +52,6 @@ export default function Page() {
                 <li>Basic SEO and going live</li>
                 <li>2 rounds of changes included</li>
               </ul>
-              <div className="pk-xt">
-                <p className="lbl pk-h">Add if you need it</p>
-                <div className="ac-o sq">
-                  <span className="ac-x">
-                    <b>Extra pages · €60 each</b>
-                    <small>simple pages, text and images</small>
-                  </span>
-                  <span className="ac-n">
-                    <button
-                      type="button"
-                      className="btn btn-q sq"
-                      data-d="-1"
-                      aria-label="Fewer pages"
-                    >
-                      −
-                    </button>
-                    <input
-                      name="x"
-                      type="number"
-                      min="0"
-                      max="10"
-                      defaultValue="0"
-                      inputMode="numeric"
-                      aria-label="Extra pages · €60 each"
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-q sq"
-                      data-d="1"
-                      aria-label="More pages"
-                    >
-                      +
-                    </button>
-                  </span>
-                </div>
-                <label className="ac-o sq">
-                  <input type="checkbox" name="m" />
-                  <span className="ac-b" aria-hidden="true" />
-                  <span className="ac-x">
-                    <b>Maintenance</b>
-                    <small>updates, checks, 1 change a month</small>
-                  </span>
-                  <span className="ac-pp lbl">+€100/year</span>
-                </label>
-              </div>
               <div className="pk-exw">
                 <p className="lbl pk-h">Examples</p>
                 <ul className="pk-exl">
@@ -156,7 +106,7 @@ export default function Page() {
               nothing now.
             </p>
           </li>
-          <li className="pk-c sq pk-rec" id="completo" data-tk="">
+          <li className="pk-c sq pk-rec" id="completo">
             <p className="pk-b lbl">Recommended</p>{" "}
             <h2 className="pk-n disp">Full website</h2>
             <p className="pk-d">
@@ -164,16 +114,10 @@ export default function Page() {
               page.
             </p>{" "}
             <p className="pk-pr">
-              <span className="pk-eur disp">€1,300</span>
+              <span className="lbl pk-from">from</span>
+              <span className="pk-eur disp">€800</span>
               <span className="lbl">one-off payment · VAT not applied</span>
-              <span className="lbl pk-yr" hidden>
-                + Maintenance: €100 a year
-              </span>
-              <span className="lbl pk-x">Extra page: €60</span>
-              <span className="lbl pk-dep">
-                {"Deposit 50% to start: "}
-                <b>€650</b>
-              </span>
+              <span className="lbl pk-dep">50% deposit to start</span>
               <span className="lbl pk-nc">
                 Domain, hosting and other costs of yours are not included
               </span>
@@ -194,51 +138,6 @@ export default function Page() {
                 <li>Accessible to everyone (WCAG 2.2 AA)</li>
                 <li>2 rounds of changes included</li>
               </ul>
-              <div className="pk-xt">
-                <p className="lbl pk-h">Add if you need it</p>
-                <div className="ac-o sq">
-                  <span className="ac-x">
-                    <b>Extra pages · €60 each</b>
-                    <small>simple pages, text and images</small>
-                  </span>
-                  <span className="ac-n">
-                    <button
-                      type="button"
-                      className="btn btn-q sq"
-                      data-d="-1"
-                      aria-label="Fewer pages"
-                    >
-                      −
-                    </button>
-                    <input
-                      name="x"
-                      type="number"
-                      min="0"
-                      max="10"
-                      defaultValue="0"
-                      inputMode="numeric"
-                      aria-label="Extra pages · €60 each"
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-q sq"
-                      data-d="1"
-                      aria-label="More pages"
-                    >
-                      +
-                    </button>
-                  </span>
-                </div>
-                <label className="ac-o sq">
-                  <input type="checkbox" name="m" />
-                  <span className="ac-b" aria-hidden="true" />
-                  <span className="ac-x">
-                    <b>Maintenance</b>
-                    <small>updates, checks, 1 change a month</small>
-                  </span>
-                  <span className="ac-pp lbl">+€100/year</span>
-                </label>
-              </div>
               <div className="pk-exw">
                 <p className="lbl pk-h">Examples</p>
                 <ul className="pk-exl">
@@ -300,12 +199,10 @@ export default function Page() {
               beautiful and fast.
             </p>{" "}
             <p className="pk-pr">
-              <span className="pk-eur disp">€1,700</span>
+              <span className="lbl pk-from">from</span>
+              <span className="pk-eur disp">€1,000</span>
               <span className="lbl">one-off payment · VAT not applied</span>
-              <span className="lbl pk-dep">
-                {"Deposit 50% to start: "}
-                <b>€850</b>
-              </span>
+              <span className="lbl pk-dep">50% deposit to start</span>
               <span className="lbl pk-nc">
                 Shopify plan, domain, apps and other costs of yours are not
                 included
@@ -354,8 +251,9 @@ export default function Page() {
                 </ul>
               </div>
             </details>{" "}
-            <a className="btn btn-q sq" href="/en/customise-shopify">
-              {"Choose what to customise "}
+            <a className="btn btn-q sq" href="/en/contact?p=shopify#modulo">
+              {"Request Shopify store "}
+              <span className="sr">(opens the contact form)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M4 12h15m-6-6 6 6-6 6" />
@@ -363,25 +261,21 @@ export default function Page() {
               </span>
             </a>
             <p className="pk-n2">
-              Opens a page where you tick what to customise. You pay nothing
-              now.
+              Opens the contact form with this package already chosen. You pay
+              nothing now.
             </p>
           </li>
           <li className="pk-c sq pk-wide" id="accessibile">
             <h2 className="pk-n disp">Make my site accessible</h2>
             <p className="pk-d">
               For businesses that already have a website and want everyone to be
-              able to use it. Pick what to fix and see the estimate straight
-              away.
+              able to use it.
             </p>{" "}
             <p className="pk-pr">
-              <span className="pk-eur disp">from €450</span>
+              <span className="lbl pk-from">from</span>
+              <span className="pk-eur disp">€300</span>
               <span className="lbl">up to 3 pages · VAT not applied</span>
-              <span className="lbl pk-x">Extra page: €60</span>
-              <span className="lbl pk-dep">
-                {"Deposit 50% to start: "}
-                <b>€225</b>
-              </span>
+              <span className="lbl pk-dep">50% deposit to start</span>
               <span className="lbl pk-nc">
                 Domain, hosting and other costs of yours are not included
               </span>
@@ -425,8 +319,9 @@ export default function Page() {
                 </ul>
               </div>
             </details>{" "}
-            <a className="btn btn-q sq" href="/en/make-accessible">
-              {"Choose what to fix "}
+            <a className="btn btn-q sq" href="/en/contact?p=accessibile#modulo">
+              {"Make your site accessible "}
+              <span className="sr">(opens the contact form)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M4 12h15m-6-6 6 6-6 6" />
@@ -434,7 +329,8 @@ export default function Page() {
               </span>
             </a>
             <p className="pk-n2">
-              Opens a page where you tick what to fix. You pay nothing now.
+              Opens the contact form with this package already chosen. You pay
+              nothing now.
             </p>
           </li>
         </ol>{" "}
@@ -466,6 +362,9 @@ export default function Page() {
             }
             <b>Changes beyond the two included rounds</b>
             {" are paid separately."}
+            <br />
+            <b>Extra pages or other changes?</b>
+            {" We talk them through after your request."}
           </p>
         </div>
       </section>

@@ -38,6 +38,7 @@ const T = {
     legal: [
       ["/privacy", "Privacy"],
       ["/accessibilita", "Accessibilità"],
+      ["/chi-sono#impegno", "Il mio impegno"],
     ],
     top: "Torna su ↑",
     rewind: "Il sito ha una macchina del tempo: doppio clic sul logo.",
@@ -71,6 +72,7 @@ const T = {
     legal: [
       ["/en/privacy", "Privacy"],
       ["/en/accessibility", "Accessibility"],
+      ["/en/about#commitment", "My commitment"],
     ],
     top: "Back to top ↑",
     rewind: "This site has a time machine: double-click the logo.",

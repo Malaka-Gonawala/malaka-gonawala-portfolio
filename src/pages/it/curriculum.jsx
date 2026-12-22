@@ -13,19 +13,29 @@ export default function Page() {
               className="btn btn-q sq"
               href="/cv-malaka-gonawala-it.pdf"
               hrefLang="it"
+              target="_blank"
+              rel="noopener"
             >
               {"Italiano "}
               <span className="lbl">PDF</span>
+              <span className="sr">{" (si apre in una nuova scheda)"}</span>
             </a>{" "}
             <a
               className="btn btn-q sq"
               href="/cv-malaka-gonawala-en.pdf"
               hrefLang="en"
+              target="_blank"
+              rel="noopener"
             >
               {"English "}
               <span className="lbl">PDF</span>
+              <span className="sr">{" (si apre in una nuova scheda)"}</span>
             </a>{" "}
-            <button className="btn btn-q sq" type="button" data-print="">
+            <button
+              className="btn btn-q sq"
+              type="button"
+              data-print="/cv-malaka-gonawala-it.pdf"
+            >
               Stampa
             </button>
           </div>
@@ -106,7 +116,7 @@ export default function Page() {
                 ·
               </span>
               <div>
-                <h2 className="h3 ch">Sintesi</h2>
+                <h2 className="h3 ch">Chi sono, in breve</h2>
                 <p className="cv-sum">
                   Siti web per ristoranti, barbieri e piccoli negozi, eleganti,
                   moderni e accessibili a tutti.

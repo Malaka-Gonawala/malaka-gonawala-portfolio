@@ -200,7 +200,7 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
-                    <a className="tl" href="/en/work/forvalue">
+                    <a className="btn btn-p sq" href="/en/work/forvalue">
                       {"View project "}
                       <span className="ar" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -274,7 +274,7 @@ export default function Page() {
                         <span className="sr"> (opens in a new tab)</span>
                       </a>
                     </p>
-                    <a className="tl" href="/en/work/fortheroot">
+                    <a className="btn btn-p sq" href="/en/work/fortheroot">
                       {"View project "}
                       <span className="ar" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -331,7 +331,7 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
-                    <a className="tl" href="/en/work/holo-service">
+                    <a className="btn btn-p sq" href="/en/work/holo-service">
                       {"View project "}
                       <span className="ar" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -387,7 +387,10 @@ export default function Page() {
                       <li>React</li>
                       <li>Vite</li>
                     </ul>
-                    <a className="tl" href="/en/work/antigravity-bikes">
+                    <a
+                      className="btn btn-p sq"
+                      href="/en/work/antigravity-bikes"
+                    >
                       {"View project "}
                       <span className="ar" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -447,7 +450,7 @@ export default function Page() {
                       <li>CSS</li>
                       <li>JavaScript</li>
                     </ul>
-                    <a className="tl" href="/en/work/shitos-barber">
+                    <a className="btn btn-p sq" href="/en/work/shitos-barber">
                       {"View project "}
                       <span className="ar" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -520,7 +523,8 @@ export default function Page() {
               <a className="pkm-c sq" href="/en/packages#vetrina">
                 <span className="lbl">01</span>
                 <b className="pkm-n">Showcase</b>
-                <span className="pkm-p disp">€650</span>
+                <span className="lbl pk-from">from</span>
+                <span className="pkm-p disp">€400</span>
                 <span className="pkm-m">
                   1 page · 2 rounds of changes · going live included
                 </span>
@@ -537,7 +541,8 @@ export default function Page() {
               <a className="pkm-c sq pkm-rec" href="/en/packages#completo">
                 <span className="lbl">Recommended</span>
                 <b className="pkm-n">Full website</b>
-                <span className="pkm-p disp">€1,300</span>
+                <span className="lbl pk-from">from</span>
+                <span className="pkm-p disp">€800</span>
                 <span className="pkm-m">
                   Up to 5 pages · accessible WCAG 2.2 AA · 2 rounds of changes
                 </span>
@@ -554,7 +559,8 @@ export default function Page() {
               <a className="pkm-c sq" href="/en/packages#shopify">
                 <span className="lbl">03</span>
                 <b className="pkm-n">Shopify store</b>
-                <span className="pkm-p disp">€1,700</span>
+                <span className="lbl pk-from">from</span>
+                <span className="pkm-p disp">€1,000</span>
                 <span className="pkm-m">
                   Custom theme on your store · 2 rounds of changes
                 </span>
@@ -571,7 +577,8 @@ export default function Page() {
               <a className="pkm-c sq" href="/en/packages#accessibile">
                 <span className="lbl">04</span>
                 <b className="pkm-n">Make my site accessible</b>
-                <span className="pkm-p disp">from €450</span>
+                <span className="lbl pk-from">from</span>
+                <span className="pkm-p disp">€300</span>
                 <span className="pkm-m">
                   Up to 3 pages · check and fixes · 2 rounds of changes
                 </span>

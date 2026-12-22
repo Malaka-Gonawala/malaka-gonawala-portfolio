@@ -23,9 +23,12 @@ export default function Page() {
         </p>{" "}
         <p className="lede ab-more">
           {
-            "I'm in my fifth year at Istituto Tecnico e Liceo \"Enrico Mattei\", studying computer science. Bad UX irritates me, so I build websites that are easy for everyone to use. That's why I'm focusing on "
+            'I\'m in my fifth year at Istituto Tecnico e Liceo "Enrico Mattei", studying computer science. Bad UX irritates me, so I build websites that are easy for everyone to use. The answer is '
           }
-          <span className="he">accessibility</span>.
+          <span className="he">accessibility</span>
+          {
+            ": an accessible site works for everyone, including people who use only a keyboard or a screen reader."
+          }
         </p>
       </section>{" "}
       <section className="git3" aria-labelledby="pl-h">
@@ -33,10 +36,6 @@ export default function Page() {
           <h2 id="pl-h" className="h2 ch">
             My path
           </h2>
-          <p className="lbl git3-c">
-            <span aria-hidden="true">{"$ "}</span>git log --graph --reverse
-            --oneline
-          </p>
         </div>{" "}
         <ol className="wrap gl3">
           <span className="gl3-line" aria-hidden="true">
@@ -198,8 +197,9 @@ export default function Page() {
           </li>
         </ol>{" "}
         <p className="wrap lbl gl3-f">
-          {"Where I'm heading "}
-          <span className="sub">(plans, not done yet)</span>
+          {
+            "The last three steps are goals for the future: I haven't reached them yet."
+          }
         </p>
         {REWIND && (
           <p className="wrap lbl gl3-f">
@@ -250,13 +250,13 @@ export default function Page() {
           </li>
           <li className="ai sq">
             <span className="lbl">04</span>
-            <h3 className="h3">Quality loops</h3>
+            <h3 className="h3">Quality checks</h3>
             <p>
-              A critic reviews design work until it says "no blocking flaws"
-              before I ever see it. Fixes are tested by a separate tester that
-              never wrote them, and failures go back until they pass. When I
-              have to choose, the AI gives me two to five options and one
-              recommendation.
+              Before I see any work, a “critic” AI reviews the design until it
+              finds no more serious flaws. Every fix is tested by a “tester” AI
+              other than the one that wrote it: if something fails, it goes back
+              until it works. When there is a choice to make, the AI gives me
+              two to five options and tells me which one it recommends.
             </p>
           </li>
           <li className="ai sq">
@@ -282,6 +282,83 @@ export default function Page() {
               I set the goals and the rules, answer the questions, choose
               between options, approve every piece of copy word for word, and
               merge the work. The AI drafts, researches and builds.
+            </p>
+          </li>
+        </ol>
+      </section>{" "}
+      <section
+        id="commitment"
+        className="wrap aiteam ethic"
+        aria-labelledby="et-h"
+      >
+        <div className="sec-h rl">
+          <h2 id="et-h" className="h2 ai-t">
+            My commitment
+          </h2>
+          <p className="lede">These are the rules I follow in my work.</p>
+        </div>{" "}
+        <ol className="ai-grid">
+          <li className="ai sq">
+            <span className="lbl">01</span>
+            <h3 className="h3">Privacy</h3>
+            <p>
+              {
+                "I follow the GDPR (EU Regulation 2016/679). I collect only the data I need, tell you why, and delete it when you ask. No ads, no tracking cookies, no selling of data."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">02</span>
+            <h3 className="h3">Italian and EU law</h3>
+            <p>
+              {
+                "I commit to following the Italian and EU laws that apply to my work, from data protection to cookie rules. If I am not sure about a rule, I say so and check it."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">03</span>
+            <h3 className="h3">Accessibility</h3>
+            <p>
+              {
+                "I design websites so that everyone can use them, with WCAG 2.2 level AA as the benchmark."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">04</span>
+            <h3 className="h3">Honesty about AI</h3>
+            <p>
+              {
+                "I use AI to build. I plan, direct and check the result. If you are talking to an AI assistant, you will know."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">05</span>
+            <h3 className="h3">{"Other people's work"}</h3>
+            <p>
+              {
+                "I use fonts, images and code within their licences. Group work is presented as group work."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">06</span>
+            <h3 className="h3">Confidentiality</h3>
+            <p>
+              {
+                "What you trust me with stays between us. I publish a client project only with their permission."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">07</span>
+            <h3 className="h3">Plain terms</h3>
+            <p>
+              {
+                "Prices and conditions are written down before I start. I do not promise results I cannot guarantee."
+              }
             </p>
           </li>
         </ol>

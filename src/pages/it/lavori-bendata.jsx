@@ -211,6 +211,7 @@ export default function Page() {
           </ol>
         </section>{" "}
         <div className="wrap chaps">
+          <h2 className="h2 ch chaps-t">Il progetto in 4 punti</h2>
           <section className="chap">
             <div className="chap-n">
               <span className="disp">01</span>

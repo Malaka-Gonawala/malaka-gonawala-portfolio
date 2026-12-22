@@ -23,9 +23,12 @@ export default function Page() {
         </p>{" "}
         <p className="lede ab-more">
           {
-            'Frequento la quinta all\'Istituto Tecnico e Liceo "Enrico Mattei", indirizzo informatica. La cattiva UX mi irrita, perciò costruisco siti facili da usare per tutti. Per questo mi sto concentrando '
+            'Frequento la quinta all\'Istituto Tecnico e Liceo "Enrico Mattei", indirizzo informatica. La cattiva UX mi irrita, perciò costruisco siti facili da usare per tutti. La soluzione è '
           }
-          <span className="he">sull'accessibilità</span>.
+          <span className="he">l'accessibilità</span>
+          {
+            ": un sito accessibile funziona per chiunque, anche per chi usa solo la tastiera o un lettore di schermo."
+          }
         </p>
       </section>{" "}
       <section className="git3" aria-labelledby="pl-h">
@@ -33,10 +36,6 @@ export default function Page() {
           <h2 id="pl-h" className="h2 ch">
             Il mio percorso
           </h2>
-          <p className="lbl git3-c">
-            <span aria-hidden="true">{"$ "}</span>git log --graph --reverse
-            --oneline
-          </p>
         </div>{" "}
         <ol className="wrap gl3">
           <span className="gl3-line" aria-hidden="true">
@@ -202,8 +201,9 @@ export default function Page() {
           </li>
         </ol>{" "}
         <p className="wrap lbl gl3-f">
-          {"Dove sto andando "}
-          <span className="sub">(piani, non ancora realizzati)</span>
+          {
+            "Gli ultimi tre passi sono obiettivi per il futuro: non li ho ancora raggiunti."
+          }
         </p>
         {REWIND && (
           <p className="wrap lbl gl3-f">
@@ -256,13 +256,13 @@ export default function Page() {
           </li>
           <li className="ai sq">
             <span className="lbl">04</span>
-            <h3 className="h3">I cicli di qualità</h3>
+            <h3 className="h3">I controlli di qualità</h3>
             <p>
-              Un critico rivede il lavoro di design finché non dice "nessun
-              difetto bloccante", prima che io lo veda. Le correzioni le prova
-              un tester separato che non le ha scritte e gli errori tornano
-              indietro finché tutto passa. Quando devo scegliere, l'IA mi dà da
-              due a cinque opzioni e una raccomandazione.
+              Prima che io veda un lavoro, un'IA «critica» rivede il design
+              finché non trova più errori gravi. Ogni correzione la prova un'IA
+              «tester» diversa da quella che l'ha scritta: se qualcosa non va,
+              torna indietro finché non funziona. Quando c'è da scegliere, l'IA
+              mi propone da due a cinque opzioni e mi dice quale consiglia.
             </p>
           </li>
           <li className="ai sq">
@@ -289,6 +289,85 @@ export default function Page() {
               Stabilisco obiettivi e regole, rispondo alle domande, scelgo tra
               le opzioni, approvo ogni testo parola per parola e unisco il
               lavoro. L'IA scrive bozze, fa ricerche e costruisce.
+            </p>
+          </li>
+        </ol>
+      </section>{" "}
+      <section
+        id="impegno"
+        className="wrap aiteam ethic"
+        aria-labelledby="et-h"
+      >
+        <div className="sec-h rl">
+          <h2 id="et-h" className="h2 ai-t">
+            Il mio impegno
+          </h2>
+          <p className="lede">
+            Queste sono le regole che seguo nel mio lavoro.
+          </p>
+        </div>{" "}
+        <ol className="ai-grid">
+          <li className="ai sq">
+            <span className="lbl">01</span>
+            <h3 className="h3">Privacy</h3>
+            <p>
+              {
+                "Rispetto il GDPR (Regolamento UE 2016/679). Raccolgo solo i dati che mi servono, ti dico perché e li cancello quando me lo chiedi. Niente pubblicità, niente cookie di tracciamento, niente vendita di dati."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">02</span>
+            <h3 className="h3">Leggi italiane ed europee</h3>
+            <p>
+              {
+                "Mi impegno a rispettare le leggi italiane e dell'UE che riguardano il mio lavoro, dalla protezione dei dati alle regole sui cookie. Se ho un dubbio su una regola, lo dico e la verifico."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">03</span>
+            <h3 className="h3">Accessibilità</h3>
+            <p>
+              {
+                "Progetto i siti in modo che tutti possano usarli, prendendo come riferimento le WCAG 2.2, livello AA."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">04</span>
+            <h3 className="h3">{"Onestà sull'IA"}</h3>
+            <p>
+              {
+                "Uso l'intelligenza artificiale per costruire i siti. Io progetto, dirigo e controllo il risultato. Se parli con un assistente IA, lo saprai."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">05</span>
+            <h3 className="h3">Il lavoro degli altri</h3>
+            <p>
+              {
+                "Uso font, immagini e codice rispettando le licenze. Il lavoro di gruppo lo presento come lavoro di gruppo."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">06</span>
+            <h3 className="h3">Riservatezza</h3>
+            <p>
+              {
+                "Quello che mi affidi resta tra noi. Pubblico il progetto di un cliente solo con il suo permesso."
+              }
+            </p>
+          </li>
+          <li className="ai sq">
+            <span className="lbl">07</span>
+            <h3 className="h3">Parole chiare</h3>
+            <p>
+              {
+                "Metto per iscritto prezzi e condizioni prima di iniziare. Non prometto risultati che non posso garantire."
+              }
             </p>
           </li>
         </ol>

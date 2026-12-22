@@ -9,3 +9,7 @@
 
 /v1/*
   X-Robots-Tag: noindex
+
+/cv-*.pdf
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
