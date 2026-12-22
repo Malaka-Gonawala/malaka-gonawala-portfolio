@@ -16,7 +16,7 @@ const T = {
     switchTo: "Passa all'inglese",
     theme: "Cambia tema",
     hire: "Contattami",
-    step: "Contattami|Passo 1 di 2 · Scegli un pacchetto",
+    langName: "English",
     close: "Chiudi",
     main: "Principale",
     work: "Lavori selezionati",
@@ -29,6 +29,7 @@ const T = {
     ],
     projects: "/lavori/",
     contact: "/contatti",
+    contactName: "Contatti",
     newTab: " (si apre in una nuova scheda)",
     footer: "Piè di pagina",
     write: "Scrivimi",
@@ -50,7 +51,7 @@ const T = {
     switchTo: "Switch to Italian",
     theme: "Switch theme",
     hire: "Hire me",
-    step: "Hire me|Step 1 of 2 · Pick a package",
+    langName: "Italiano",
     close: "Close",
     main: "Main",
     work: "Selected work",
@@ -63,6 +64,7 @@ const T = {
     ],
     projects: "/en/work/",
     contact: "/en/contact",
+    contactName: "Contact",
     newTab: " (opens in a new tab)",
     footer: "Footer",
     write: "Write to me",
@@ -131,16 +133,10 @@ const Contacts = ({ t, ...props }) => (
   </ul>
 );
 
-/* "Contattami" buttons show the packages first (step 1 of 2); the packages and contact pages link straight to contact */
-function Hire({ t, page, here, ...props }) {
-  const direct = page === "packages" || here;
+/* "Contattami" buttons open the contact chat; picking a package there is optional */
+function Hire({ t, here, ...props }) {
   return (
-    <a
-      {...props}
-      href={direct ? t.contact : t.nav[4][0]}
-      data-step={direct ? undefined : t.step}
-      aria-current={here ? "page" : undefined}
-    />
+    <a {...props} href={t.contact} aria-current={here ? "page" : undefined} />
   );
 }
 
@@ -188,13 +184,9 @@ function Header({ lang, page, alt, label }) {
             </g>
           </svg>
         </button>
-        <Hire
-          t={t}
-          page={page}
-          here={page === "contact"}
-          className="btn btn-p sq hire"
-        >
-          {t.hire}
+        <Hire t={t} here={page === "contact"} className="btn btn-p sq hire">
+          <span className="hire-l">{t.hire}</span>
+          <span className="hire-s">{t.write}</span>
         </Hire>
         <button
           className="mn-b sq"
@@ -223,7 +215,7 @@ function Header({ lang, page, alt, label }) {
   );
 }
 
-function Menu({ lang, page }) {
+function Menu({ lang, page, alt }) {
   const t = T[lang];
   return (
     <dialog className="mn" id="mn" aria-label="Menu">
@@ -263,21 +255,31 @@ function Menu({ lang, page }) {
             ))}
           </ul>
           <Contacts t={t} className="mn-ct" />
-          <Hire t={t} page={page} className="btn btn-p sq">
-            {t.hire}
-          </Hire>
+          <p className="mn-act">
+            <Hire t={t} className="btn btn-p sq">
+              {t.hire}
+            </Hire>
+            <a
+              className="btn btn-q sq"
+              href={alt}
+              lang={t.other}
+              hrefLang={t.other}
+            >
+              {t.langName}
+            </a>
+          </p>
         </div>
       </div>
     </dialog>
   );
 }
 
-function Footer({ lang, page, alt }) {
+function Footer({ lang, alt }) {
   const t = T[lang];
   return (
     <footer className="ft" aria-label={t.footer}>
       <div className="wrap ft-in">
-        <Hire t={t} page={page} className="ft-cta">
+        <Hire t={t} className="ft-cta">
           <span className="lbl">{t.write}</span>
           <span className="ft-line ch">
             {t.idea}
@@ -292,7 +294,7 @@ function Footer({ lang, page, alt }) {
         </Hire>
         <div className="ft-grid">
           <ul className="ft-col">
-            {t.nav.map(([href, name], i) => (
+            {[...t.nav, [t.contact, t.contactName]].map(([href, name], i) => (
               <li key={href}>
                 <a href={href}>
                   <span className="n">{n2(i)}</span>
@@ -451,7 +453,7 @@ export default function Layout({ route, assets, children }) {
         <div className="lx" aria-hidden="true" />
         <script dangerouslySetInnerHTML={{ __html: LOADER_JS }} />
         <Header lang={lang} page={page} alt={alt} label={label} />
-        <Menu lang={lang} page={page} />
+        <Menu lang={lang} page={page} alt={alt} />
         <div className="pt" aria-hidden="true" data-n={label?.[0] ?? "00"} />
         <script dangerouslySetInnerHTML={{ __html: PT_JS }} />
         <canvas className="bgc" aria-hidden="true" />
@@ -464,7 +466,7 @@ export default function Layout({ route, assets, children }) {
           <span className="sb-t" />
         </div>
         {children}
-        <Footer lang={lang} page={page} alt={alt} />
+        <Footer lang={lang} alt={alt} />
       </body>
     </html>
   );

@@ -3,40 +3,69 @@ export default function Page() {
     <main id="main" tabIndex="-1">
       <section className="wrap pk" aria-labelledby="h1">
         <div className="sec3">
-          <ol className="stp lbl" aria-label="Passaggi">
-            <li aria-current="step">
-              <b>1</b>Scegli un pacchetto
-            </li>
-            <li>
-              <b>2</b>Scrivimi
-            </li>
-          </ol>
           <h1 id="h1" className="disp page-t">
-            Scegli da dove partire
+            Servizi e prezzi
           </h1>
           <p className="pk-s">
             Prezzi chiari, niente sorprese. Scegli quello che ti somiglia di
             più: poi ci parliamo.
           </p>
         </div>{" "}
+        <ul className="pk-sum" aria-label="Riepilogo dei prezzi">
+          <li>
+            <a href="#vetrina">
+              <span>
+                <b>Sito vetrina</b>
+                <small>1 pagina</small>
+              </span>
+              <span className="disp">da 400 €</span>
+            </a>
+          </li>
+          <li>
+            <a href="#completo">
+              <span>
+                <b>Sito completo</b>
+                <small>fino a 5 pagine</small>
+              </span>
+              <span className="disp">da 800 €</span>
+            </a>
+          </li>
+          <li>
+            <a href="#shopify">
+              <span>
+                <b>Negozio Shopify</b>
+                <small>il tuo negozio, ridisegnato</small>
+              </span>
+              <span className="disp">da 1.000 €</span>
+            </a>
+          </li>
+          <li>
+            <a href="#accessibile">
+              <span>
+                <b>Rendere accessibile il mio sito</b>
+                <small>fino a 3 pagine</small>
+              </span>
+              <span className="disp">da 300 €</span>
+            </a>
+          </li>
+        </ul>{" "}
         <ol className="pk-g">
           <li className="pk-c sq" id="vetrina">
-            <h2 className="pk-n disp">Vetrina</h2>
+            <h2 className="pk-n disp">Sito vetrina</h2>
             <p className="pk-d">
               Per chi vuole farsi trovare: ristorante, barbiere, studio.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">400 €</span>
-              <span className="lbl">
-                In due rate: 50% per iniziare, 50% a lavoro finito · IVA non
-                applicata
-              </span>
-              <span className="lbl pk-nc">
-                Dominio, hosting e altri costi a tuo carico non sono inclusi
-              </span>
+              <span className="lbl">IVA non applicata</span>
             </p>{" "}
-            <p className="pk-mn">1 pagina · 2 revisioni · online incluso</p>{" "}
+            <ul className="pk-mn">
+              <li>1 pagina, fatta per il telefono</li>
+              <li>Pronta per Google, la metto online io</li>
+              <li>2 giri di modifiche inclusi</li>
+              <li>Pronto in 2–3 settimane</li>
+            </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
                 <span className="lbl">Cosa ricevi</span>
@@ -48,9 +77,11 @@ export default function Page() {
                 </li>
                 <li>Pensata prima per il telefono</li>
                 <li>Mappa, orari e link a WhatsApp</li>
-                <li>Accessibile a tutti (WCAG 2.2 AA)</li>
-                <li>SEO di base e messa online</li>
-                <li>2 revisioni incluse</li>
+                <li>
+                  Facile da usare per tutti, anche con la tastiera o un lettore
+                  di schermo
+                </li>
+                <li>Pronta per Google e messa online</li>
               </ul>
               <div className="pk-exw">
                 <p className="lbl pk-h">Esempi</p>
@@ -93,7 +124,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-q sq" href="/contatti?p=vetrina#modulo">
-              {"Richiedi Vetrina "}
+              {"Richiedi Sito vetrina "}
               <span className="sr">(si apre il modulo di contatto)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -115,31 +146,30 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">800 €</span>
-              <span className="lbl">
-                In due rate: 50% per iniziare, 50% a lavoro finito · IVA non
-                applicata
-              </span>
-              <span className="lbl pk-nc">
-                Dominio, hosting e altri costi a tuo carico non sono inclusi
-              </span>
+              <span className="lbl">IVA non applicata</span>
             </p>{" "}
-            <p className="pk-mn">
-              Fino a 5 pagine · accessibile WCAG 2.2 AA · 2 revisioni
-            </p>{" "}
+            <ul className="pk-mn">
+              <li>Fino a 5 pagine, fatte per il telefono</li>
+              <li>Menu o listino e modulo di contatto</li>
+              <li>2 giri di modifiche inclusi</li>
+              <li>Pronto in 1–1,5 mesi</li>
+            </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
                 <span className="lbl">Cosa ricevi</span>
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Tutto ciò che c’è in Vetrina</li>
+                <li>Tutto ciò che c’è nel Sito vetrina</li>
                 <li>
                   Fino a 5 pagine: home, chi siamo, servizi, galleria, contatti
                 </li>
                 <li>Menu o listino prezzi</li>
                 <li>Modulo che ti arriva via email</li>
-                <li>Accessibile a tutti (WCAG 2.2 AA)</li>
-                <li>2 revisioni incluse</li>
+                <li>
+                  Facile da usare per tutti, anche con la tastiera o un lettore
+                  di schermo
+                </li>
               </ul>
               <div className="pk-exw">
                 <p className="lbl pk-h">Esempi</p>
@@ -203,35 +233,29 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">1.000 €</span>
-              <span className="lbl">
-                In due rate: 50% per iniziare, 50% a lavoro finito · IVA non
-                applicata
-              </span>
-              <span className="lbl pk-nc">
-                Piano Shopify, dominio, app e altri costi a tuo carico non sono
-                inclusi
-              </span>
+              <span className="lbl">IVA non applicata</span>
             </p>{" "}
-            <p className="pk-mn">
-              Tema su misura sul tuo negozio · 2 revisioni
-            </p>{" "}
+            <ul className="pk-mn">
+              <li>Il tuo negozio Shopify, ridisegnato</li>
+              <li>Prodotti e carrello comodi dal telefono</li>
+              <li>2 giri di modifiche inclusi</li>
+              <li>Pronto in 2–2,5 mesi</li>
+            </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
                 <span className="lbl">Cosa ricevi</span>
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Tema Shopify su misura sul tuo negozio</li>
+                <li>Il tuo negozio Shopify, ridisegnato su misura</li>
                 <li>Pagine prodotto e carrello curate</li>
                 <li>Ottimizzato per il telefono</li>
-                <li>Accessibile a tutti (WCAG 2.2 AA)</li>
-                <li>2 revisioni incluse</li>
+                <li>
+                  Facile da usare per tutti, anche con la tastiera o un lettore
+                  di schermo
+                </li>
                 <li>Ti spiego come gestire i prodotti</li>
               </ul>
-              <p className="pk-fine">
-                Il piano Shopify resta a tuo carico. App, pagamenti e spedizioni
-                non sono inclusi.
-              </p>
               <div className="pk-exw">
                 <p className="lbl pk-h">Un esempio</p>
                 <ul className="pk-exl">
@@ -277,29 +301,26 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">300 €</span>
-              <span className="lbl">fino a 3 pagine · IVA non applicata</span>
-              <span className="lbl pk-dep">
-                In due rate: 50% per iniziare, 50% a lavoro finito
-              </span>
-              <span className="lbl pk-nc">
-                Dominio, hosting e altri costi a tuo carico non sono inclusi
-              </span>
+              <span className="lbl">IVA non applicata</span>
             </p>{" "}
-            <p className="pk-mn">
-              Fino a 3 pagine · controllo e correzioni · 2 revisioni
-            </p>{" "}
+            <ul className="pk-mn">
+              <li>Controllo fino a 3 pagine e correggo i problemi</li>
+              <li>Report prima e dopo, in italiano semplice</li>
+              <li>2 giri di modifiche inclusi</li>
+              <li>I tempi dipendono da quanto sono gravi i problemi</li>
+            </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
                 <span className="lbl">Cosa ricevi</span>
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Controllo automatico (axe-core) e a mano di ogni pagina</li>
+                <li>Controllo ogni pagina, con un programma e a mano</li>
                 <li>
-                  Correzioni di base: titoli, lingua, struttura, focus leggibile
+                  Correzioni di base: titoli, lingua, ordine dei contenuti, uso
+                  con la tastiera
                 </li>
                 <li>Report prima e dopo, in italiano semplice</li>
-                <li>2 revisioni incluse</li>
               </ul>
               <div className="pk-exw">
                 <p className="lbl pk-h">Un esempio</p>
@@ -317,7 +338,9 @@ export default function Page() {
                       />
                       <span>
                         <b>ForValue</b>
-                        <small>controllato con axe-core su 25 pagine</small>
+                        <small>
+                          progetto di scuola, 25 pagine controllate una per una
+                        </small>
                       </span>
                     </a>
                   </li>
@@ -339,6 +362,54 @@ export default function Page() {
             </p>
           </li>
         </ol>{" "}
+        <dl className="pk-terms">
+          <div>
+            <dt className="lbl">Come si paga</dt>
+            <dd>
+              In due rate: 50% per iniziare, 50% a lavoro finito. IVA non
+              applicata.
+            </dd>
+          </div>
+          <div>
+            <dt className="lbl">Cosa non è incluso</dt>
+            <dd>
+              Dominio e hosting, e per Shopify il piano Shopify, le app, i
+              pagamenti e le spedizioni. Restano a tuo carico.
+            </dd>
+          </div>
+        </dl>{" "}
+        <div className="pk-faq">
+          <h2 className="pk-hw lbl">Domande sul prezzo</h2>
+          <dl>
+            <div>
+              <dt>Quanto costa davvero?</dt>
+              <dd>
+                Prima di iniziare ricevi il prezzo definitivo per iscritto.
+                Paghi metà all'inizio e metà a lavoro finito.
+              </dd>
+            </div>
+            <div>
+              <dt>Ci sono costi ogni anno?</dt>
+              <dd>
+                Dominio e hosting non sono inclusi: si pagano ogni anno e
+                restano a tuo carico. La manutenzione è facoltativa.
+              </dd>
+            </div>
+            <div>
+              <dt>Il sito è mio?</dt>
+              <dd>
+                Sì. Dopo il saldo ti consegno il sito, i file e gli accessi.
+              </dd>
+            </div>
+            <div>
+              <dt>Quanto ci vuole?</dt>
+              <dd>
+                I tempi sono su ogni pacchetto. Prima di iniziare fissiamo
+                insieme la data di consegna.
+              </dd>
+            </div>
+          </dl>
+        </div>{" "}
         <div className="pk-fl">
           <h2 className="pk-hw lbl">Come funziona</h2>
           <ol className="pk-st">
@@ -353,7 +424,7 @@ export default function Page() {
               <span className="lbl">03</span>Acconto del 50% e iniziamo
             </li>
             <li>
-              <span className="lbl">04</span>2 revisioni, poi il saldo
+              <span className="lbl">04</span>2 giri di modifiche, poi il saldo
             </li>
             <li>
               <span className="lbl">05</span>Dopo il saldo ti consegno il sito,
@@ -365,7 +436,7 @@ export default function Page() {
             {
               " 100 € all’anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico. "
             }
-            <b>Le revisioni oltre le due incluse</b>
+            <b>I giri di modifiche oltre i due inclusi</b>
             {" si pagano a parte."}
             <br />
             <b>Pagine in più o altre personalizzazioni?</b>

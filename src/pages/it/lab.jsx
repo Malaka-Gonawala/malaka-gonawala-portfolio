@@ -231,6 +231,29 @@ export default function Page() {
             </li>
           </ol>
         </div>
+        <div className="origin">
+          <figure className="origin-i sq" data-cursor="look">
+            <img
+              src="/img/psl-d.jpg"
+              srcSet="/img/psl-d-320.webp 320w, /img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
+              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+              alt=""
+              loading="lazy"
+              width="1200"
+              height="750"
+            />
+          </figure>{" "}
+          <div className="origin-t">
+            <p className="lbl">Pretty Sri Lanka</p>
+            <p className="origin-h">
+              Dove tutto è iniziato: il mio primo sito.
+            </p>
+            <p className="note">
+              Le foto appartengono ai rispettivi proprietari. Le rimuovo su
+              richiesta.
+            </p>
+          </div>
+        </div>
       </section>{" "}
       <dialog className="card sq" id="c1" aria-labelledby="c1-h">
         <div className="card-top">

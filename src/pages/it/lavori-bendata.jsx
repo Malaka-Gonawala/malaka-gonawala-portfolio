@@ -272,9 +272,9 @@ export default function Page() {
                 <li className="chg sq">
                   <span className="disp chg-n">01</span>
                   <p>
-                    <strong>Layout mobile leggibile:</strong>
+                    <strong>Leggibile dal telefono:</strong>
                     {
-                      " testo a 16 px, pulsanti squadrati, intestazione fissa, e menu, ricerca, carrello laterale e piè di pagina rifatti."
+                      " testo più grande (16 px), pulsanti squadrati, intestazione fissa, e menu, ricerca, carrello laterale e piè di pagina rifatti."
                     }
                   </p>
                 </li>
@@ -299,9 +299,9 @@ export default function Page() {
                 <li className="chg sq">
                   <span className="disp chg-n">04</span>
                   <p>
-                    <strong>Drop mode:</strong>
+                    <strong>Modalità drop:</strong>
                     {
-                      " pagina di lancio con lista d'attesa via email, in inglese e italiano."
+                      " una pagina per il lancio delle nuove collezioni, con lista d'attesa via email, in inglese e italiano."
                     }
                   </p>
                 </li>
@@ -315,8 +315,10 @@ export default function Page() {
                 <li className="chg sq">
                   <span className="disp chg-n">06</span>
                   <p>
-                    <strong>Vecchi script (jQuery, Slick, AOS)</strong>
-                    {" sostituiti con JavaScript semplice e slider in CSS."}
+                    <strong>Codice vecchio tolto:</strong>
+                    {
+                      " gli script che rallentavano il negozio (jQuery, Slick, AOS) sono stati sostituiti con codice più leggero."
+                    }
                   </p>
                 </li>
               </ol>
@@ -332,7 +334,9 @@ export default function Page() {
             </div>{" "}
             <ul className="res3-grid">
               <li className="res3">
-                <p className="lbl">PageSpeed da telefono · pagina prodotto</p>{" "}
+                <p className="lbl">
+                  Voto di velocità di Google · pagina prodotto da telefono
+                </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="82">
                     82
@@ -354,7 +358,9 @@ export default function Page() {
                 <p className="sr">Prima 67, Dopo 82</p>
               </li>
               <li className="res3">
-                <p className="lbl">LCP · pagina prodotto da telefono</p>{" "}
+                <p className="lbl">
+                  Tempo di apertura · pagina prodotto da telefono
+                </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="4,4">
                     4,4
@@ -400,7 +406,9 @@ export default function Page() {
                 <p className="sr">Prima 610, Dopo 383</p>
               </li>
               <li className="res3">
-                <p className="lbl">Salti di layout · collezioni</p>{" "}
+                <p className="lbl">
+                  Spostamenti mentre la pagina carica · collezioni
+                </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="0">
                     0
@@ -422,7 +430,7 @@ export default function Page() {
                 <p className="sr">Prima 0,5–0,69, Dopo 0</p>
               </li>{" "}
               <li className="res3 res-lh">
-                <p className="lbl">Lighthouse accessibilità</p>
+                <p className="lbl">Voto di accessibilità di Google</p>
                 <p className="res-v">
                   <span className="disp">92–97</span>
                 </p>
@@ -431,16 +439,6 @@ export default function Page() {
           </div>
         </section>{" "}
         <div className="wrap facts3">
-          <section>
-            <h2 className="lbl">Accessibilità</h2>
-            <p className="big-p">
-              Testo a 16 px, contrasto corretto, aree di tocco da 44 px, focus
-              visibile da tastiera e menu del piè di pagina usabili da tastiera,
-              verificati con Lighthouse, controlli del contrasto e test da
-              tastiera. Non ancora una verifica WCAG completa né un test con
-              lettore di schermo.
-            </p>
-          </section>{" "}
           <section>
             <h2 className="lbl">Perimetro</h2>{" "}
             <dl className="scope">
@@ -461,24 +459,6 @@ export default function Page() {
               schermate ridisegnate; altre schermate desktop possono ancora
               avere problemi di layout.
             </p>
-          </section>{" "}
-          <section>
-            <h2 className="lbl">Stack</h2>
-            <ul className="tags">
-              <li>Shopify Online Store 2.0 (Dawn)</li>
-              <li>Liquid</li>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-            </ul>{" "}
-            <h2 className="lbl">Strumenti</h2>
-            <ul className="tags">
-              <li>Shopify CLI</li>
-              <li>GitHub</li>
-              <li>Claude Code</li>
-              <li>Playwright</li>
-              <li>Lighthouse</li>
-            </ul>
           </section>{" "}
           <section>
             <h2 className="lbl">Negozio online</h2>
@@ -502,6 +482,39 @@ export default function Page() {
               (per ora mostra la pagina del drop fino all'apertura)
             </p>
           </section>
+          <details className="tech">
+            <summary className="btn btn-q sq">Dettagli tecnici</summary>
+            <div className="tech-b">
+              <section>
+                <h2 className="lbl">Accessibilità</h2>
+                <p className="big-p">
+                  Testo a 16 px, contrasto corretto, aree di tocco da 44 px,
+                  focus visibile da tastiera e menu del piè di pagina usabili da
+                  tastiera, verificati con Lighthouse, controlli del contrasto e
+                  test da tastiera. Non ancora una verifica WCAG completa né un
+                  test con lettore di schermo.
+                </p>
+              </section>
+              <section>
+                <h2 className="lbl">Stack</h2>
+                <ul className="tags">
+                  <li>Shopify Online Store 2.0 (Dawn)</li>
+                  <li>Liquid</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <h2 className="lbl">Strumenti</h2>
+                <ul className="tags">
+                  <li>Shopify CLI</li>
+                  <li>GitHub</li>
+                  <li>Claude Code</li>
+                  <li>Playwright</li>
+                  <li>Lighthouse</li>
+                </ul>
+              </section>
+            </div>
+          </details>
         </div>
       </article>{" "}
       <nav className="nextp3" aria-label="Prossimo progetto">

@@ -270,9 +270,9 @@ export default function Page() {
                 <li className="chg sq">
                   <span className="disp chg-n">01</span>
                   <p>
-                    <strong>Readable mobile layout:</strong>
+                    <strong>Readable on a phone:</strong>
                     {
-                      " 16 px text, square buttons, a solid header, and a rebuilt menu, search, cart drawer and footer."
+                      " larger text (16 px), square buttons, a solid header, and a rebuilt menu, search, cart drawer and footer."
                     }
                   </p>
                 </li>
@@ -299,7 +299,7 @@ export default function Page() {
                   <p>
                     <strong>Drop mode:</strong>
                     {
-                      " a launch page with an email waitlist, in English and Italian."
+                      " a page for launching new collections, with an email waitlist, in English and Italian."
                     }
                   </p>
                 </li>
@@ -313,8 +313,10 @@ export default function Page() {
                 <li className="chg sq">
                   <span className="disp chg-n">06</span>
                   <p>
-                    <strong>Old scripts (jQuery, Slick, AOS)</strong>
-                    {" replaced with plain JavaScript and CSS sliders."}
+                    <strong>Old code removed:</strong>
+                    {
+                      " the scripts that slowed the store down (jQuery, Slick, AOS) were replaced with lighter code."
+                    }
                   </p>
                 </li>
               </ol>
@@ -330,7 +332,9 @@ export default function Page() {
             </div>{" "}
             <ul className="res3-grid">
               <li className="res3">
-                <p className="lbl">Product page PageSpeed · mobile</p>{" "}
+                <p className="lbl">
+                  Google speed score · product page on a phone
+                </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="82">
                     82
@@ -352,7 +356,7 @@ export default function Page() {
                 <p className="sr">Before 67, After 82</p>
               </li>
               <li className="res3">
-                <p className="lbl">LCP · product page on mobile</p>{" "}
+                <p className="lbl">Time to open · product page on a phone</p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="4.4">
                     4.4
@@ -398,7 +402,9 @@ export default function Page() {
                 <p className="sr">Before 610, After 383</p>
               </li>
               <li className="res3">
-                <p className="lbl">Layout shift · collection pages</p>{" "}
+                <p className="lbl">
+                  Jumps while the page loads · collection pages
+                </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="0">
                     0
@@ -420,7 +426,7 @@ export default function Page() {
                 <p className="sr">Before 0.5–0.69, After 0</p>
               </li>{" "}
               <li className="res3 res-lh">
-                <p className="lbl">Lighthouse accessibility</p>
+                <p className="lbl">Google accessibility score</p>
                 <p className="res-v">
                   <span className="disp">92–97</span>
                 </p>
@@ -429,15 +435,6 @@ export default function Page() {
           </div>
         </section>{" "}
         <div className="wrap facts3">
-          <section>
-            <h2 className="lbl">Accessibility</h2>
-            <p className="big-p">
-              16 px text, contrast fixes, 44 px tap targets, a visible keyboard
-              focus ring and keyboard-friendly footer menus, checked with
-              Lighthouse, contrast checks and keyboard tests. No full WCAG audit
-              and no screen reader test yet.
-            </p>
-          </section>{" "}
           <section>
             <h2 className="lbl">Scope</h2>{" "}
             <dl className="scope">
@@ -457,24 +454,6 @@ export default function Page() {
               selected functional updates and a few redesigned screens, and
               other desktop screens may still show layout issues.
             </p>
-          </section>{" "}
-          <section>
-            <h2 className="lbl">Stack</h2>
-            <ul className="tags">
-              <li>Shopify Online Store 2.0 (Dawn)</li>
-              <li>Liquid</li>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-            </ul>{" "}
-            <h2 className="lbl">Tools</h2>
-            <ul className="tags">
-              <li>Shopify CLI</li>
-              <li>GitHub</li>
-              <li>Claude Code</li>
-              <li>Playwright</li>
-              <li>Lighthouse</li>
-            </ul>
           </section>{" "}
           <section>
             <h2 className="lbl">Live store</h2>
@@ -498,6 +477,38 @@ export default function Page() {
               (currently shows the drop page until the store opens)
             </p>
           </section>
+          <details className="tech">
+            <summary className="btn btn-q sq">Technical details</summary>
+            <div className="tech-b">
+              <section>
+                <h2 className="lbl">Accessibility</h2>
+                <p className="big-p">
+                  16 px text, contrast fixes, 44 px tap targets, a visible
+                  keyboard focus ring and keyboard-friendly footer menus,
+                  checked with Lighthouse, contrast checks and keyboard tests.
+                  No full WCAG audit and no screen reader test yet.
+                </p>
+              </section>
+              <section>
+                <h2 className="lbl">Stack</h2>
+                <ul className="tags">
+                  <li>Shopify Online Store 2.0 (Dawn)</li>
+                  <li>Liquid</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <h2 className="lbl">Tools</h2>
+                <ul className="tags">
+                  <li>Shopify CLI</li>
+                  <li>GitHub</li>
+                  <li>Claude Code</li>
+                  <li>Playwright</li>
+                  <li>Lighthouse</li>
+                </ul>
+              </section>
+            </div>
+          </details>
         </div>
       </article>{" "}
       <nav className="nextp3" aria-label="Next project">

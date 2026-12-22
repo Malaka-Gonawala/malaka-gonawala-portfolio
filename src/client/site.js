@@ -1012,7 +1012,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
 
     /* resume band rows and other lists */
     g.utils
-      .toArray(".cvr, .chg, .ai, .res3, .facts3 section, .ct3-row > *")
+      .toArray(".cvr, .chg, .ethic .ai, .res3, .facts3 > section, .ct3-row > *")
       .forEach((el) =>
         g.from(el, {
           opacity: 0,
@@ -1665,20 +1665,18 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     )
       return;
     e.preventDefault();
-    const [name, sub = ""] = a.dataset.step?.split("|") ?? [
-      label(a, u),
-    ]; /* hire buttons: "Contattami" + step 1 of 2, not "Pacchetti" */
+    const name = label(a, u);
     const n0 = pt.dataset.n,
       n1 = a.lang
         ? n0
         : menuNum(u); /* the language switch keeps the page's number */
-    window.name = `mg-pt|${name}~${sub}~${n1}|th=${html.dataset.theme}`;
+    window.name = `mg-pt|${name}~~${n1}|th=${html.dataset.theme}`;
     d.querySelector(".mc")?.classList.add("off");
     if (mn?.open) {
       mn.append(pt);
       mn.classList.add("go");
     } /* the menu sits in the top layer: run the cover inside it */
-    window.ptBuild(n0, name, sub);
+    window.ptBuild(n0, name, "");
     const fs = parseFloat(pt.style.getPropertyValue("--fs")),
       blur = { v: 0 },
       fe = pt.querySelector("feGaussianBlur");
@@ -1852,8 +1850,7 @@ addEventListener("load", () => {
     qr = f.querySelector(".ct3-qr"),
     err = d.getElementById("cmp-e"),
     pv = f.querySelector(".ct3-pv"),
-    typing = f.querySelector(".ct3-typing"),
-    av = typing.querySelector(".ct3-av");
+    av = f.querySelector(".ct3-typing .ct3-av");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
     who = () => nm.value.trim().split(/\s+/)[0],
     fill = (x) => x.replace("{n}", who()),
@@ -1879,18 +1876,8 @@ addEventListener("load", () => {
   };
   const type = async (...xs) => {
     log.setAttribute("aria-busy", "true");
-    for (const x of xs) {
-      log.append(typing);
-      typing.hidden = false;
-      end();
-      await wait(
-        650 + Math.min(900, (typeof x === "string" ? x.length : 40) * 8),
-      );
-      typing.hidden = true;
-      say(x);
-      await wait(200);
-    }
-  };
+    xs.forEach((x) => say(x));
+  }; /* Malaka's lines appear at once, so the field is ready straight away */
   const steps = [
       "name",
       pk0 ? 0 : "kind",
@@ -2017,7 +2004,6 @@ addEventListener("load", () => {
     pk = Object.keys(map).find((x) => map[x][0] === l) || "altro";
     draw(pk, pk === pk0 ? s : null);
     if (map[pk]) {
-      await wait(250);
       log.append(card);
       end();
     } else await type(f.querySelector(".ct2-none .bub p"));
@@ -2071,7 +2057,6 @@ addEventListener("load", () => {
     cur = null;
     await type(f.querySelector(".ct3-s[data-s=hi] .bub p"));
     if (pk) {
-      await wait(250);
       log.append(card);
       end();
     }
@@ -2318,40 +2303,6 @@ onLoad(() => {
       { passive: true },
     ); /* untransformed boxes: a lifted letter never slips out from under the pointer */
     h.addEventListener("pointerleave", () => L && set(-1));
-  }
-
-  /* 4 a slim marquee between the name and the intro; it runs faster as you scroll, and stops off screen */
-  const s = $(".mq-h");
-  if (s) {
-    const t = s.firstChild;
-    let v = 0,
-      dir = 1,
-      x = 0,
-      W = 0; /* loop width, read once per refresh, not every frame */
-    ST.addEventListener("refreshInit", () => (W = 0));
-    ST.create({
-      onUpdate: (self) => {
-        v = self.getVelocity() / 100;
-        dir = self.direction > 0 ? 1 : -1;
-      },
-    });
-    const f = () => {
-      if (d.documentElement.matches(".pt-go,.pt-in"))
-        return; /* still while the page cover is up */
-      v = g.utils.interpolate(v, 0, 0.06);
-      x -= dir * (0.6 + Math.abs(v) * 0.5);
-      W ||= t.scrollWidth / 8;
-      if (x < -W) x += W;
-      if (x > 0) x -= W;
-      g.set(t, { x });
-    };
-    ST.create({
-      trigger: s,
-      start: "top bottom",
-      end: "bottom top",
-      onToggle: (self) =>
-        self.isActive ? g.ticker.add(f) : g.ticker.remove(f),
-    });
   }
 
   /* 5 packages: an inverted panel that grows to full width as it arrives */
@@ -2639,7 +2590,11 @@ onLoad(() => {
       hist = hist.filter(
         (a) => t - a[0] < 600,
       ); /* fast scroll: over two screens in 600 ms, not from a click or key */
-      if (t - act > 1500 && Math.abs(scrollY - hist[0][1]) > innerHeight * 2) {
+      if (
+        fine /* phones: a normal thumb flick is not "fast" */ &&
+        t - act > 1500 &&
+        Math.abs(scrollY - hist[0][1]) > innerHeight * 2
+      ) {
         nudge("fast");
         hist = [];
       }
