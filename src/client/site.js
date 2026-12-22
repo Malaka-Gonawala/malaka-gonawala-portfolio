@@ -1,12 +1,42 @@
 /* v2 redesign behaviour. Content is complete without this file; motion only starts from a set state when allowed. */
 /* GSAP set-up runs in its own task after load, so a phone is never blocked by one long task */
 const onLoad = (f) => addEventListener("load", () => setTimeout(f));
+/* ink spreading from a point: a circle whose rim wobbles and throws a few uneven tendrils, which soften as it grows; t 0..1 covers the screen */
+const ink = (x, y, t, seed = 1) => {
+  const W = innerWidth,
+    H = innerHeight,
+    R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * 1.25,
+    r = R * t,
+    rnd = (i) =>
+      Math.abs((Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453) % 1),
+    N = 240;
+  return `polygon(${[...Array(N)]
+    .map((_, i) => {
+      const a = (i / N) * Math.PI * 2;
+      let k = 1;
+      [3, 7, 13, 23, 41].forEach(
+        (f, j) => (k += (0.05 / (j + 1)) * Math.sin(f * a + seed * (j + 2))),
+      ); /* a ragged, wet rim */
+      for (let j = 0; j < 9; j++) {
+        const dd = Math.atan2(
+          Math.sin(a - rnd(j) * Math.PI * 2),
+          Math.cos(a - rnd(j) * Math.PI * 2),
+        );
+        k +=
+          (0.12 + 0.3 * rnd(j + 9)) *
+          Math.exp(-((dd / 0.045) ** 2)); /* uneven tendrils */
+      }
+      const q = r * k;
+      return `${(x + q * Math.cos(a)).toFixed(1)}px ${(y + q * Math.sin(a)).toFixed(1)}px`;
+    })
+    .join(",")})`;
+};
 (() => {
   const d = document,
     html = d.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* theme: opposite-ink disc grows from the toggle (view transition), instant with reduced motion */
+  /* theme: the new theme spreads as ink from the toggle (view transition), instant with reduced motion */
   let busy = 0,
     queued = 0; /* a click during the transition is kept and played after it */
   d.querySelectorAll("[data-theme-toggle]").forEach((b) =>
@@ -24,24 +54,20 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
       busy = 1;
       const r = b.getBoundingClientRect(),
         x = r.left + r.width / 2,
-        y = r.top + r.height / 2;
-      const end = Math.hypot(
-        Math.max(x, innerWidth - x),
-        Math.max(y, innerHeight - y),
-      );
+        y = r.top + r.height / 2,
+        seed = Math.random() * 9;
       html.classList.add("vt-theme");
       const vt = d.startViewTransition(set);
       vt.ready.then(() =>
         html.animate(
           {
-            clipPath: [
-              `circle(0 at ${x}px ${y}px)`,
-              `circle(${end}px at ${x}px ${y}px)`,
-            ],
+            clipPath: [...Array(31)].map((_, k) =>
+              ink(x, y, 1 - (1 - k / 30) ** 1.7, seed),
+            ),
           },
           {
-            duration: 650,
-            easing: "cubic-bezier(.65,0,.35,1)",
+            duration: 1100,
+            easing: "linear",
             pseudoElement: "::view-transition-new(root)",
           },
         ),
@@ -1164,7 +1190,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   let lenis = null;
 
-  /* menu: native modal dialog (focus trap, Esc), opens as a circle from its button */
+  /* menu: native modal dialog (focus trap, Esc) */
   const mn = d.getElementById("mn");
   if (mn) {
     mn.setAttribute(
@@ -1173,15 +1199,40 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     ); /* smooth scroll is paused while the menu is open; let the menu itself scroll */
     const open = d.querySelector(".hd .mn-b");
     open.setAttribute("aria-expanded", "false");
+    /* opens and closes as ink spreading from / drawing back into the menu button */
+    const fx = (back) => {
+      const r = open.getBoundingClientRect(),
+        x = r.left + r.width / 2,
+        y = r.top + r.height / 2,
+        seed = Math.random() * 9,
+        f = [...Array(25)].map((_, k) =>
+          ink(x, y, 1 - (1 - k / 24) ** 1.7, seed),
+        );
+      return mn.animate(
+        { clipPath: back ? f.reverse() : f },
+        { duration: back ? 450 : 650, easing: "linear" },
+      );
+    };
+    let shut = 0;
     open.addEventListener("click", () => {
-      const r = open.getBoundingClientRect();
-      mn.style.setProperty("--mx", r.left + r.width / 2 + "px");
-      mn.style.setProperty("--my", r.top + r.height / 2 + "px");
       mn.showModal();
+      if (!calm) fx(0);
       open.setAttribute("aria-expanded", "true");
       lenis?.stop();
     });
-    const close = () => mn.close();
+    const close = () => {
+      if (calm || !mn.open) return mn.close();
+      if (shut) return;
+      shut = 1;
+      fx(1).finished.then(() => {
+        shut = 0;
+        mn.close();
+      });
+    };
+    mn.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      close();
+    }); /* Esc closes with the same ink */
     mn.querySelector(".mn-x").addEventListener("click", close);
     mn.addEventListener("close", () => {
       open.setAttribute("aria-expanded", "false");
@@ -1674,11 +1725,16 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     )
       return;
     e.preventDefault();
+    if (/^#p\d$/.test(u.hash))
+      u.hash =
+        "#lavori"; /* a work row on home belongs to Lavori (navigation still uses a.href) */
     const name = label(a, u);
-    const n0 = pt.dataset.n,
+    const n0 = a.lang ? "--" : pt.dataset.n,
       n1 = a.lang
         ? n0
-        : menuNum(u); /* the language switch keeps the page's number */
+        : menuNum(
+            u,
+          ); /* the language switch shows only the language, no number */
     window.name = `mg-pt|${name}~~${n1}|th=${html.dataset.theme}`;
     d.querySelector(".mc")?.classList.add("off");
     if (mn?.open) {
@@ -1689,7 +1745,16 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     const fs = parseFloat(pt.style.getPropertyValue("--fs")),
       blur = { v: 0 },
       fe = pt.querySelector("feGaussianBlur");
-    g.set(".pt-d", { opacity: 0 });
+    const ar = a.getBoundingClientRect(),
+      ox = e.clientX || ar.left + ar.width / 2,
+      oy = e.clientY || ar.top + ar.height / 2,
+      seed = Math.random() * 9,
+      cov = { t: 0 },
+      dk =
+        pt.querySelector(
+          ".pt-d",
+        ); /* the cover spreads as ink from where the link was pressed */
+    g.set(dk, { opacity: 1, clipPath: ink(ox, oy, 0, seed) });
     g.set(".pt-num", { opacity: 0, scale: 0.94 });
     g.set(".pt-l span", { yPercent: 110 });
     g.set(".pt-u", { scaleX: 0 });
@@ -1697,7 +1762,16 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     html.classList.add("pt-go");
     const tl = g
       .timeline({ onComplete: () => (location.href = a.href) })
-      .to(".pt-d", { opacity: 0.9, duration: 0.2, ease: E.cover }, 0)
+      .to(
+        cov,
+        {
+          t: 1,
+          duration: 0.34,
+          ease: "power2.out",
+          onUpdate: () => (dk.style.clipPath = ink(ox, oy, cov.t, seed)),
+        },
+        0,
+      )
       .to(".pt-num", { scale: 1, duration: 0.22, ease: E.enter }, 0.02)
       .to(".pt-num", { opacity: 1, duration: 0.14, ease: "power2.out" }, 0.04);
     /* the digits roll up to a higher page number and down to a lower one; a vertical blur follows the speed */
@@ -1734,11 +1808,6 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     )
       .to(".pt-u", { scaleX: 1, duration: 0.26, ease: E.enter }, 0.3)
       .to(".pt-s", { opacity: 0.7, duration: 0.26 }, 0.3)
-      .to(
-        ".pt-d",
-        { opacity: 1, duration: 0.08, ease: "none" },
-        0.3,
-      ) /* solid before the swap */
       .to(
         {},
         { duration: 0.2 },
