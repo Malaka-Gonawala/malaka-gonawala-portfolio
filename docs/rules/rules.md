@@ -47,6 +47,7 @@ A copy lives in the repo at `docs/rules/rules.md` (CLAUDE.md points to it); the 
 - **S31. Code challenges in Phase 6.** A separate challenger thread, on Opus 5.5 at medium effort, is an outside party linked to the planner. It gives Malaka 30 small challenges from the code being built, at random moments, getting progressively harder. The challenger listens to the builder and stops it at a random point, judges how difficult that piece is, and takes it as the challenge only if it fits the next difficulty level; if it does not, the builder continues: 20 React (6 easy, 8 medium, 6 harder), then 10 more added 2026-11-14, 5 Tailwind CSS and 5 TypeScript. For each one the challenger first explains how to do it, then assesses Malaka's snippet (a function or component). If it works, it goes to the planner to implement. If not, the challenger explains why it is wrong and helps Malaka understand it. The builder pauses on that piece until the code is approved and sent to the planner. Before challenge 1, the challenger builds and tests an editor Artifact so Malaka can code on the site with no downloads. `/abort` (written by Malaka) skips the current challenge so the builder continues; a skipped challenge is dropped for good, does not count as passed, and takes no number: the next challenge takes its number, so all 30 still get done. `/script` gives the next challenge immediately, and the builder pauses as usual. (2026-11-11)
 - **S32. Check your own work with Playwright.** Every build, fix, tester and planner thread looks at its own work with Playwright before reporting to Malaka. Use the preinstalled Node Playwright (`require('playwright')`, no install) at 1280x800, 1280x720 and 390 wide, in light and dark. Every report includes the screenshot path, and the build is compared against the approved preview, so it matches what Malaka approved. (2026-11-12)
 - **S33. The site states Malaka's ethics, and they stay true.** The site carries her commitment (GDPR and Italian/EU law, accessibility, honesty about AI, licences, confidentiality, clear terms) in the wording she approves. No page, feature or claim may contradict it; when a feature changes what data is collected, the privacy and commitment copy is updated before it ships. (Malaka, 2026-12-22)
+- **S34. The Italian thread controls the site's Italian.** The thread "Keep the site's Italian correct" is a standing owner thread on par with the Judge and Checklist threads; its main job is to critique and control all Italian on the site. Any new or changed Italian copy (pages, CV PDF, chat and form messages, notes, meta) is sent to it and ships only after it signs off. Don't resolve that thread. (Malaka, 2026-12-22)
 
 ## Necessary
 
@@ -85,6 +86,7 @@ Necessary-rule breaks, newest first: date, thread, rule, reason.
 - (none yet)
 
 ## Change log
+- 2026-12-22: S34 (Italian thread signs off all Italian copy) added by Malaka.
 - 2026-12-22: S33 (ethics commitment on the site) added by Malaka.
 
 - 2026-11-30: S6 and N9 now point to the redesign palette in plan/redesign/HANDOFF.md (the old phase4 palette.md was deleted in Malaka's cleanup); values taken from HANDOFF.md.
