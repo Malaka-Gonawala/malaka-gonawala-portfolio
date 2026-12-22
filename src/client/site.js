@@ -1602,11 +1602,20 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
         }),
       ),
     );
-  const menuNum = (u) =>
-    [...d.querySelectorAll(".mn-nav a")].find(
-      (x) => x.pathname === u.pathname && (x.hash === u.hash || !x.hash),
-    )?.firstChild.textContent ??
-    (/^(\/en)?\/(lavori|work)\//.test(u.pathname) ? "01" : "00");
+  /* the number comes from the destination page alone, whichever link or button leads there (footer list = every numbered page) */
+  const menuNum = (u) => {
+    const ls = [...d.querySelectorAll(".ft-col a")].filter(
+        (x) => x.pathname === u.pathname && x.querySelector(".n"),
+      ),
+      m = ls.find((x) => x.hash === u.hash) || ls.find((x) => !x.hash);
+    return m
+      ? m.querySelector(".n").textContent
+      : /^(\/en)?\/(lavori|work)\//.test(u.pathname)
+        ? "02"
+        : /^(\/en)?\/$/.test(u.pathname)
+          ? "01"
+          : "00";
+  };
   const label = (a, u) => {
     if (a.lang)
       return a.lang === "en"
@@ -1630,7 +1639,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
       "/accessibilita": "Accessibilità",
       "/en/accessibility": "Accessibility",
     }[u.pathname];
-    if (pg && !u.hash) return pg;
+    if (pg) return pg;
     const t = a.textContent.replace(/[→↗]/g, "").trim();
     return a.closest(".mn,.hd,.ft") && t && t.length < 26
       ? t

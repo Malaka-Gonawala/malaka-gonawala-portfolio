@@ -86,6 +86,8 @@ const PROJECTS = ["Bendata", ...OTHERS.map((p) => p.name)];
 const SLUGS = ["bendata", ...OTHERS.map((p) => p.slug)];
 const home = (lang) => (lang === "it" ? "/" : "/en/");
 const n2 = (i) => String(i + 1).padStart(2, "0");
+/* one page numbering everywhere (Malaka 12-22): 00 privacy/accessibility, 01 home, 02 work ... 07 contact */
+const pn = (i) => String(i + 2).padStart(2, "0");
 
 const Logo = ({ lang }) => (
   <a className="logo" href={home(lang)} aria-label="Malaka Gonawala, home">
@@ -235,7 +237,7 @@ function Menu({ lang, page, alt }) {
                   href={href}
                   aria-current={NAV_KEYS[i] === page ? "page" : undefined}
                 >
-                  <span className="n">{n2(i)}</span>
+                  <span className="n">{pn(i)}</span>
                   <span className="mn-t">{name}</span>
                 </a>
               </li>
@@ -297,7 +299,7 @@ function Footer({ lang, alt }) {
             {[...t.nav, [t.contact, t.contactName]].map(([href, name], i) => (
               <li key={href}>
                 <a href={href}>
-                  <span className="n">{n2(i)}</span>
+                  <span className="n">{pn(i)}</span>
                   {name}
                 </a>
               </li>
@@ -454,7 +456,15 @@ export default function Layout({ route, assets, children }) {
         <script dangerouslySetInnerHTML={{ __html: LOADER_JS }} />
         <Header lang={lang} page={page} alt={alt} label={label} />
         <Menu lang={lang} page={page} alt={alt} />
-        <div className="pt" aria-hidden="true" data-n={label?.[0] ?? "00"} />
+        <div
+          className="pt"
+          aria-hidden="true"
+          data-n={
+            label?.[0] ??
+            { home: "01", contact: pn(T[lang].nav.length) }[page] ??
+            "00"
+          }
+        />
         <script dangerouslySetInnerHTML={{ __html: PT_JS }} />
         <canvas className="bgc" aria-hidden="true" />
         <div className="mc" popover="manual" aria-hidden="true">
