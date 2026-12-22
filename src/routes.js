@@ -66,7 +66,7 @@ export default [
     alt: "/en/contact",
     page: "contact",
     title: "Contatti · Malaka Gonawala",
-    desc: "Hai un progetto? Scrivimi. Rispondo entro 2-3 giorni lavorativi",
+    desc: "Hai un progetto? Scrivimi. Rispondo entro 24 ore",
     Page: it_contatti,
   },
   {
@@ -162,7 +162,7 @@ export default [
     alt: "/contatti",
     page: "contact",
     title: "Contact · Malaka Gonawala",
-    desc: "Got a project? Write to me. I reply within 2-3 working days",
+    desc: "Got a project? Write to me. I reply within 24 hours",
     Page: en_contact,
   },
   {

@@ -17,8 +17,8 @@ export default function Page() {
           </span>{" "}
           <span className="w2">Gonawala</span>
         </h1>{" "}
-        <p className="lbl hero-price">
-          Websites from €400 · made for the phone
+        <p className="hero-price">
+          Websites from <b>€400</b> · made for the phone
         </p>{" "}
         <div className="hero-foot">
           <p className="lede">
@@ -518,7 +518,7 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/en/packages#accessibile">
                 <span className="lbl">04</span>
-                <b className="pkm-n">Make my site accessible</b>
+                <b className="pkm-n">Make your site accessible</b>
                 <span className="lbl pk-from">from</span>
                 <span className="pkm-p disp">€300</span>
                 <span className="pkm-m">
@@ -609,7 +609,7 @@ export default function Page() {
           <h2 id="ct-h" className="h2 ch">
             Contact
           </h2>
-          <p className="lbl">I reply within 2-3 working days</p>
+          <p className="lbl">I reply within 24 hours</p>
         </div>{" "}
         <a className="mail disp" href="mailto:malaka@malakagonawala.dev">
           <span className="roll" data-t="malaka@malakagonawala.dev">

@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "src/client/site.js": {
-    "mtime": 1797957603.8340857,
-    "seen": 1797958286.794021,
-    "ast_hash": "c1631bb4354b00459e00273622eaa534",
+    "mtime": 1797960806.774568,
+    "seen": 1797961746.7981834,
+    "ast_hash": "a52ddaf30485ed80b2d2d2c0c7a8270e",
     "semantic_hash": ""
   },
   "src/components/Layout.jsx": {
@@ -1842,21 +1842,21 @@
     "semantic_hash": ""
   },
   "src/pages/en/accessibility.jsx": {
-    "mtime": 1797934874.977744,
-    "seen": 1797936215.104895,
-    "ast_hash": "66e84c30e52dbd4c82f8e57cb4573308",
+    "mtime": 1797960684.4576712,
+    "seen": 1797961746.7981915,
+    "ast_hash": "705f26c94b70aeb8739c49d06f2c2e55",
     "semantic_hash": ""
   },
   "src/pages/en/contact.jsx": {
-    "mtime": 1797957549.275507,
-    "seen": 1797958286.7940297,
-    "ast_hash": "5028e32ee4df9effd1f4f9d0c69493d4",
+    "mtime": 1797960893.9769585,
+    "seen": 1797961746.7981927,
+    "ast_hash": "f60e1c5e02046cb45b8a23733dd67044",
     "semantic_hash": ""
   },
   "src/pages/en/home.jsx": {
-    "mtime": 1797958448.083514,
-    "seen": 1797958746.0702834,
-    "ast_hash": "accc2852cb9e9a1d223ed095e0ab8427",
+    "mtime": 1797960692.9048438,
+    "seen": 1797961746.798194,
+    "ast_hash": "8f51208d2681bd48d57057939e7194df",
     "semantic_hash": ""
   },
   "src/pages/en/lab.jsx": {
@@ -1866,9 +1866,9 @@
     "semantic_hash": ""
   },
   "src/pages/en/packages.jsx": {
-    "mtime": 1797957549.375507,
-    "seen": 1797958286.7940328,
-    "ast_hash": "2a97bd2ea0ec58fd2cc4008922483d59",
+    "mtime": 1797960894.0409584,
+    "seen": 1797961746.7981963,
+    "ast_hash": "94a3e83c002f476b03048d39e9a853c0",
     "semantic_hash": ""
   },
   "src/pages/en/privacy.jsx": {
@@ -1878,9 +1878,9 @@
     "semantic_hash": ""
   },
   "src/pages/en/resume.jsx": {
-    "mtime": 1797936718.7977362,
-    "seen": 1797958286.7940347,
-    "ast_hash": "61b2926c5bd7fe00c318b87dbf538581",
+    "mtime": 1797960702.608234,
+    "seen": 1797961746.798199,
+    "ast_hash": "444117f79ccf9a4d58bc92a46094e16e",
     "semantic_hash": ""
   },
   "src/pages/en/work-bendata.jsx": {
@@ -1896,9 +1896,9 @@
     "semantic_hash": ""
   },
   "src/pages/it/accessibilita.jsx": {
-    "mtime": 1797934874.953744,
-    "seen": 1797936215.1049151,
-    "ast_hash": "e6ec32b44062858531997d5bcd39e7e2",
+    "mtime": 1797960684.4592204,
+    "seen": 1797961746.7982023,
+    "ast_hash": "6d9fbf7aa6ebac396843aa236988c3e6",
     "semantic_hash": ""
   },
   "src/pages/it/chi-sono.jsx": {
@@ -1908,21 +1908,21 @@
     "semantic_hash": ""
   },
   "src/pages/it/contatti.jsx": {
-    "mtime": 1797958452.4035392,
-    "seen": 1797958746.0702977,
-    "ast_hash": "6e3c0268ca9ee5b1bd3cf7304618ee71",
+    "mtime": 1797960894.0969584,
+    "seen": 1797961746.7982044,
+    "ast_hash": "2891008097052ecdd5fe323da3a21330",
     "semantic_hash": ""
   },
   "src/pages/it/curriculum.jsx": {
-    "mtime": 1797936718.7949376,
-    "seen": 1797958286.7940397,
-    "ast_hash": "060aac099a92a1ddf35797b9c816aba1",
+    "mtime": 1797960702.60792,
+    "seen": 1797961746.7982054,
+    "ast_hash": "3a393fcbfe9775a064cbf07a1e281a88",
     "semantic_hash": ""
   },
   "src/pages/it/home.jsx": {
-    "mtime": 1797958452.4315393,
-    "seen": 1797958746.0703,
-    "ast_hash": "519cf9f8c064c6c87e959748b4a31985",
+    "mtime": 1797960692.903737,
+    "seen": 1797961746.7982066,
+    "ast_hash": "b8efd1d8b25061f826d18473d2d7080d",
     "semantic_hash": ""
   },
   "src/pages/it/lab.jsx": {
@@ -1938,9 +1938,9 @@
     "semantic_hash": ""
   },
   "src/pages/it/pacchetti.jsx": {
-    "mtime": 1797958452.4675393,
-    "seen": 1797958746.0703042,
-    "ast_hash": "40821a1b1ba105dbe7d828d0d4b1796a",
+    "mtime": 1797960894.1609585,
+    "seen": 1797961746.7982094,
+    "ast_hash": "c5f72de85ef16fc59d83c429782b28f6",
     "semantic_hash": ""
   },
   "src/pages/it/privacy.jsx": {
@@ -1956,9 +1956,9 @@
     "semantic_hash": ""
   },
   "src/routes.js": {
-    "mtime": 1797934814.8302155,
-    "seen": 1797936215.1049373,
-    "ast_hash": "2f3746c794d4e742189fcd7c728c9902",
+    "mtime": 1797960684.455308,
+    "seen": 1797961746.7982125,
+    "ast_hash": "453e5649f2d5ed3d0e5cc54ea1d77c18",
     "semantic_hash": ""
   },
   "src/styles/index.css": {
@@ -1968,9 +1968,9 @@
     "semantic_hash": ""
   },
   "src/styles/site.css": {
-    "mtime": 1797957724.1879332,
-    "seen": 1797958286.7940493,
-    "ast_hash": "6eb832eb8b49146fd43f67832e3c1189",
+    "mtime": 1797961095.3969657,
+    "seen": 1797961746.7982152,
+    "ast_hash": "498f3b7bfc28058566bb6cab4fdcc7eb",
     "semantic_hash": ""
   },
   "tests/check.cjs": {

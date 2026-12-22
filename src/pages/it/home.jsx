@@ -17,8 +17,8 @@ export default function Page() {
           </span>{" "}
           <span className="w2">Gonawala</span>
         </h1>{" "}
-        <p className="lbl hero-price">
-          Siti web a partire da 400 € · pensati per il telefono
+        <p className="hero-price">
+          Siti web a partire da <b>400 €</b> · pensati per il telefono
         </p>{" "}
         <div className="hero-foot">
           <p className="lede">
@@ -616,7 +616,7 @@ export default function Page() {
           <h2 id="ct-h" className="h2 ch">
             Contatti
           </h2>
-          <p className="lbl">Rispondo entro 2-3 giorni lavorativi</p>
+          <p className="lbl">Rispondo entro 24 ore</p>
         </div>{" "}
         <a className="mail disp" href="mailto:malaka@malakagonawala.dev">
           <span className="roll" data-t="malaka@malakagonawala.dev">

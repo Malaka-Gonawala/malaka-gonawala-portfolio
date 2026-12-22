@@ -42,7 +42,7 @@ export default function Page() {
           <li>
             <a href="#accessibile">
               <span>
-                <b>Make my site accessible</b>
+                <b>Make your site accessible</b>
                 <small>up to 3 pages</small>
               </span>
               <span className="disp">from €300</span>
@@ -58,7 +58,7 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
               <span className="pk-eur disp">€400</span>
-              <span className="lbl">VAT not applied</span>
+              <span className="pk-vat">VAT not applied</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>1 page, made for phones</li>
@@ -132,10 +132,6 @@ export default function Page() {
                 </svg>
               </span>
             </a>
-            <p className="pk-n2">
-              Opens the contact form with this package already chosen. You pay
-              nothing now.
-            </p>
           </li>
           <li className="pk-c sq pk-rec" id="completo">
             <p className="pk-b lbl">Recommended</p>{" "}
@@ -147,7 +143,7 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
               <span className="pk-eur disp">€800</span>
-              <span className="lbl">VAT not applied</span>
+              <span className="pk-vat">VAT not applied</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>Up to 5 pages, made for phones</li>
@@ -219,10 +215,6 @@ export default function Page() {
                 </svg>
               </span>
             </a>
-            <p className="pk-n2">
-              Opens the contact form with this package already chosen. You pay
-              nothing now.
-            </p>
           </li>
           <li className="pk-c sq" id="shopify">
             <h2 className="pk-n disp">Shopify store</h2>
@@ -233,7 +225,7 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
               <span className="pk-eur disp">€1,000</span>
-              <span className="lbl">VAT not applied</span>
+              <span className="pk-vat">VAT not applied</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>Your Shopify store, redesigned</li>
@@ -288,13 +280,9 @@ export default function Page() {
                 </svg>
               </span>
             </a>
-            <p className="pk-n2">
-              Opens the contact form with this package already chosen. You pay
-              nothing now.
-            </p>
           </li>
           <li className="pk-c sq pk-wide" id="accessibile">
-            <h2 className="pk-n disp">Make my site accessible</h2>
+            <h2 className="pk-n disp">Make your site accessible</h2>
             <p className="pk-d">
               For businesses that already have a website and want everyone to be
               able to use it.
@@ -302,7 +290,7 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
               <span className="pk-eur disp">€300</span>
-              <span className="lbl">VAT not applied</span>
+              <span className="pk-vat">VAT not applied</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>I check up to 3 pages and fix the problems</li>
@@ -356,10 +344,6 @@ export default function Page() {
                 </svg>
               </span>
             </a>
-            <p className="pk-n2">
-              Opens the contact form with this package already chosen. You pay
-              nothing now.
-            </p>
           </li>
         </ol>{" "}
         <dl className="pk-terms">
@@ -418,7 +402,7 @@ export default function Page() {
               <span className="lbl">01</span>Pick a package and write to me
             </li>
             <li>
-              <span className="lbl">02</span>I reply within 2-3 working days
+              <span className="lbl">02</span>I reply within 24 hours
             </li>
             <li>
               <span className="lbl">03</span>50% deposit and we start
@@ -432,17 +416,19 @@ export default function Page() {
               the site, the files and the logins
             </li>
           </ol>
-          <p className="pk-add">
-            <b>Maintenance, optional:</b>
-            {
-              " €100 a year. Updates, checks and one small content change a month. Domain and hosting stay with you. "
-            }
-            <b>Changes beyond the two included rounds</b>
-            {" are paid separately."}
-            <br />
-            <b>Extra pages or other changes?</b>
-            {" We talk them through after your request."}
-          </p>
+          <ul className="pk-add">
+            <li>
+              <b>Maintenance, optional:</b>
+              {
+                " €100 a year. Updates, checks and one small content change a month. Domain and hosting stay with you."
+              }
+            </li>
+            <li>Changes beyond the two included rounds are paid separately.</li>
+            <li>
+              Extra pages or other changes? We talk them through after your
+              request.
+            </li>
+          </ul>
         </div>
       </section>
     </main>

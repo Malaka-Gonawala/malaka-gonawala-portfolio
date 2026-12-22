@@ -1913,7 +1913,10 @@ addEventListener("load", () => {
     busy = 0;
     log.setAttribute("aria-busy", "false"); // a busy log is read once Malaka's message lands
 
-    (text ? cmp : qr.querySelector("button"))?.focus({ preventScroll: true });
+    if (cur !== steps[0])
+      (text ? cmp : qr.querySelector("button"))?.focus({
+        preventScroll: true,
+      }); /* no focus ring on arrival: a red ring before typing reads as an error */
   };
   const ask = async (n) => {
     busy = 1;
@@ -2139,15 +2142,6 @@ addEventListener("load", () => {
     d.querySelector(".is-ld .lx, .pt-in") ? setTimeout(go, 100) : start();
   go();
 })(); // the loader and the page transition lift first, then Malaka starts typing
-/* packages: "What you get" is always open on desktop, an accordion on phones */
-(() => {
-  const m = matchMedia("(min-width: 53.75em)"),
-    f = () =>
-      document.querySelectorAll(".pk-dt").forEach((d) => (d.open = m.matches));
-  f();
-  m.addEventListener("change", f);
-})();
-
 /* ===== home effects (Malaka 12-14, picked 1-5 from the home engagement lab); reduced motion keeps the plain page ===== */
 onLoad(() => {
   const g = window.gsap,
@@ -2204,7 +2198,7 @@ onLoad(() => {
             scrollTrigger: {
               trigger: w,
               start: pin ? "top 70px" : "top 60%",
-              end: pin ? "+=110%" : "+=70%",
+              end: pin ? "+=70%" : "+=60%",
               scrub: 0.6,
               pin,
             },
@@ -2214,8 +2208,17 @@ onLoad(() => {
             { scale: 1, clipPath: "inset(0% 0% round 0rem)", duration: 1 },
             0,
           )
-          .to(mi, { scale: 1, duration: 1 }, 0)
-          .to(t, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.7);
+          .to(mi, { scale: 1, duration: 1 }, 0);
+        g.to(t, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.6,
+          scrollTrigger: {
+            trigger: w,
+            start: pin ? "top 70px" : "top 60%",
+            once: true,
+          },
+        }); /* the text fades in once and stays fully visible, never tied to the scroll */
         p &&
           tl.to(
             p,
@@ -2520,7 +2523,7 @@ onLoad(() => {
           "Non è una gara: le cose belle stanno in mezzo.",
           "Frena, turbo. Ci ho messo un sacco a farle, quelle sezioni.",
         ],
-        copy: ["Copiato! Ti rispondo entro 2-3 giorni lavorativi."],
+        copy: ["Copiato! Ti rispondo entro 24 ore."],
       }
     : {
         fast: [
@@ -2528,7 +2531,7 @@ onLoad(() => {
           "It is not a race: the good stuff is in the middle.",
           "Brake, turbo. Those sections took me a while.",
         ],
-        copy: ["Copied! I will reply within 2-3 working days."],
+        copy: ["Copied! I will reply within 24 hours."],
       };
   const seen = {};
   let slip,

@@ -58,7 +58,7 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">400 €</span>
-              <span className="lbl">IVA non applicata</span>
+              <span className="pk-vat">IVA non applicata</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>1 pagina, fatta per il telefono</li>
@@ -132,10 +132,6 @@ export default function Page() {
                 </svg>
               </span>
             </a>
-            <p className="pk-n2">
-              Si apre il modulo con questo pacchetto già scelto. Non paghi nulla
-              adesso.
-            </p>
           </li>
           <li className="pk-c sq pk-rec" id="completo">
             <p className="pk-b lbl">Consigliato</p>{" "}
@@ -146,7 +142,7 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">800 €</span>
-              <span className="lbl">IVA non applicata</span>
+              <span className="pk-vat">IVA non applicata</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>Fino a 5 pagine, fatte per il telefono</li>
@@ -220,10 +216,6 @@ export default function Page() {
                 </svg>
               </span>
             </a>
-            <p className="pk-n2">
-              Si apre il modulo con questo pacchetto già scelto. Non paghi nulla
-              adesso.
-            </p>
           </li>
           <li className="pk-c sq" id="shopify">
             <h2 className="pk-n disp">Negozio Shopify</h2>
@@ -233,7 +225,7 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">1.000 €</span>
-              <span className="lbl">IVA non applicata</span>
+              <span className="pk-vat">IVA non applicata</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>Il tuo negozio Shopify, ridisegnato</li>
@@ -288,10 +280,6 @@ export default function Page() {
                 </svg>
               </span>
             </a>
-            <p className="pk-n2">
-              Si apre il modulo con questo pacchetto già scelto. Non paghi nulla
-              adesso.
-            </p>
           </li>
           <li className="pk-c sq pk-wide" id="accessibile">
             <h2 className="pk-n disp">Rendi accessibile il tuo sito</h2>
@@ -301,7 +289,7 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">300 €</span>
-              <span className="lbl">IVA non applicata</span>
+              <span className="pk-vat">IVA non applicata</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>Controllo fino a 3 pagine e correggo i problemi</li>
@@ -358,10 +346,6 @@ export default function Page() {
                 </svg>
               </span>
             </a>
-            <p className="pk-n2">
-              Si apre il modulo con questo pacchetto già scelto. Non paghi nulla
-              adesso.
-            </p>
           </li>
         </ol>{" "}
         <dl className="pk-terms">
@@ -419,8 +403,7 @@ export default function Page() {
               <span className="lbl">01</span>Scegli un pacchetto e scrivimi
             </li>
             <li>
-              <span className="lbl">02</span>Rispondo entro 2–3 giorni
-              lavorativi
+              <span className="lbl">02</span>Rispondo entro 24 ore
             </li>
             <li>
               <span className="lbl">03</span>Acconto del 50% e iniziamo
@@ -433,17 +416,19 @@ export default function Page() {
               i file e gli accessi
             </li>
           </ol>
-          <p className="pk-add">
-            <b>Manutenzione, facoltativa:</b>
-            {
-              " 100 € all’anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico. "
-            }
-            <b>Le revisioni oltre le due incluse</b>
-            {" si pagano a parte."}
-            <br />
-            <b>Pagine in più o altre personalizzazioni?</b>
-            {" Ne parliamo insieme dopo la tua richiesta."}
-          </p>
+          <ul className="pk-add">
+            <li>
+              <b>Manutenzione, facoltativa:</b>
+              {
+                " 100 € all’anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico."
+              }
+            </li>
+            <li>Le revisioni oltre le due incluse si pagano a parte.</li>
+            <li>
+              Pagine in più o altre personalizzazioni? Ne parliamo insieme dopo
+              la tua richiesta.
+            </li>
+          </ul>
         </div>
       </section>
     </main>

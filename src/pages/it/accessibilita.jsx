@@ -160,7 +160,7 @@ export default function Page() {
                     malakagonawala.dev
                   </a>
                   {
-                    " dicendomi quale pagina e cosa è successo. Rispondo entro 2-3 giorni lavorativi e lo sistemo appena posso."
+                    " dicendomi quale pagina e cosa è successo. Rispondo entro 24 ore e lo sistemo appena posso."
                   }
                 </p>
                 <a
