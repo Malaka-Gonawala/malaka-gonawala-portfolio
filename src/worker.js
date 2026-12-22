@@ -66,7 +66,7 @@ export default {
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return ok(400);
 
-    const tipo = v("tipo", 100),
+    const tipo = v("tipo", 100).replace(/\s+/g, " "),
       sito = v("sito", 300),
       en = /\/en(\/|$)/.test(
         new URL(req.headers.get("Referer") || url).pathname,
@@ -97,7 +97,7 @@ export default {
         to: env.MAIL_TO,
         from: {
           email: "malaka@malakagonawala.dev",
-          name: "Sito · modulo di contatto",
+          name: "Malaka Gonawala",
         },
         replyTo: { email, name },
         subject: `Nuova richiesta da ${name}${tipo ? ` · ${tipo}` : ""}`,

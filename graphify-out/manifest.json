@@ -4986,9 +4986,9 @@
     "semantic_hash": ""
   },
   "src/worker.js": {
-    "mtime": 1797963017.2977824,
-    "seen": 1797963023.662248,
-    "ast_hash": "4661a504b798d7a36a6a519ca2dff934",
+    "mtime": 1797963641.556461,
+    "seen": 1797963645.1497662,
+    "ast_hash": "d809fff6633dad0d949223eda8fe2028",
     "semantic_hash": ""
   },
   "scripts/v1-pages.js": {
