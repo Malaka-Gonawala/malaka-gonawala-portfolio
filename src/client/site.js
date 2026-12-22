@@ -1675,10 +1675,12 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
       return;
     e.preventDefault();
     const name = label(a, u);
-    const n0 = pt.dataset.n,
+    const n0 = a.lang ? "--" : pt.dataset.n,
       n1 = a.lang
         ? n0
-        : menuNum(u); /* the language switch keeps the page's number */
+        : menuNum(
+            u,
+          ); /* the language switch shows only the language, no number */
     window.name = `mg-pt|${name}~~${n1}|th=${html.dataset.theme}`;
     d.querySelector(".mc")?.classList.add("off");
     if (mn?.open) {

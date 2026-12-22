@@ -6744,3 +6744,11 @@ picture > source {
     font-size: min(17cqw, calc((100svh - var(--hd-h) - 21rem) / 1.63));
   }
 }
+
+/* language switch: no page number, the name sits centred */
+.pt-ln .pt-num {
+  display: none;
+}
+.pt-ln :is(.pt-l, .pt-u, .pt-s) {
+  translate: 0 calc(var(--fs) * -0.4);
+}
