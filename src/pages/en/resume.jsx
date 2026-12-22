@@ -112,7 +112,7 @@ export default function Page() {
                 ·
               </span>
               <div>
-                <h2 className="h3 ch">Who I am, in short</h2>
+                <h2 className="h3 ch">Profile</h2>
                 <p className="cv-sum">
                   Websites for restaurants, barbers and small shops, built
                   sleek, modern and accessible to anyone.

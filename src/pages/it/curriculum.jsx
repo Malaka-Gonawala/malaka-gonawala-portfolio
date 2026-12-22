@@ -116,7 +116,7 @@ export default function Page() {
                 ·
               </span>
               <div>
-                <h2 className="h3 ch">Chi sono, in breve</h2>
+                <h2 className="h3 ch">Profilo</h2>
                 <p className="cv-sum">
                   Creo siti web eleganti, moderni e accessibili a tutti per
                   ristoranti, barbieri e piccoli negozi.
