@@ -14,6 +14,7 @@ const T = {
     phone: "Telefono",
     scroll: "Scorri",
     a11y: "Accessibilità",
+    tech: "Dettagli tecnici",
     credit: "Crediti",
     note: "Nota",
     links: "Link",
@@ -31,6 +32,7 @@ const T = {
     phone: "Phone",
     scroll: "Scroll",
     a11y: "Accessibility",
+    tech: "Technical details",
     credit: "Credit",
     note: "Note",
     links: "Links",
@@ -41,7 +43,7 @@ const BENDATA = {
   name: "Bendata",
   it: [
     "/lavori/bendata",
-    "Ho ridisegnato e ricostruito il negozio Shopify di Bendata, brand streetwear premium di Milano, pensandolo prima di tutto per chi compra i drop limitati dallo smartphone.",
+    "Redesign e ricostruzione, pensati prima di tutto per il telefono, del negozio Shopify di Bendata, brand streetwear premium di Milano, per chi acquista drop limitati dallo smartphone.",
   ],
   en: [
     "/en/work/bendata",
@@ -196,16 +198,6 @@ export default function ProjectPage({ lang, slug }) {
           ))}
         </div>
         <div className="wrap facts3">
-          {c.a11y && (
-            <section>
-              <h2 className="lbl">{t.a11y}</h2>
-              <p className="big-p">{c.a11y}</p>
-            </section>
-          )}
-          <section>
-            <h2 className="lbl">Stack</h2>
-            <p>{c.stack}</p>
-          </section>
           {p.credit && (
             <section>
               <h2 className="lbl">{t.credit}</h2>
@@ -241,6 +233,21 @@ export default function ProjectPage({ lang, slug }) {
               </>
             )}
           </section>
+          <details className="tech">
+            <summary className="btn btn-q sq">{t.tech}</summary>
+            <div className="tech-b">
+              {c.a11y && (
+                <section>
+                  <h2 className="lbl">{t.a11y}</h2>
+                  <p className="big-p">{c.a11y}</p>
+                </section>
+              )}
+              <section>
+                <h2 className="lbl">Stack</h2>
+                <p>{c.stack}</p>
+              </section>
+            </div>
+          </details>
         </div>
       </article>
       <nav className="nextp3" aria-label={t.next}>

@@ -16,9 +16,9 @@ export default function Page() {
           </h1>{" "}
           <div className="case3-intro">
             <p className="lede">
-              Ho ridisegnato e ricostruito il negozio Shopify di Bendata, brand
-              streetwear premium di Milano, pensandolo prima di tutto per chi
-              compra i drop limitati dallo smartphone.
+              Redesign e ricostruzione, pensati prima di tutto per il telefono,
+              del negozio Shopify di Bendata, brand streetwear premium di
+              Milano, per chi acquista drop limitati dallo smartphone.
             </p>
             <a
               target="_blank"
@@ -234,11 +234,10 @@ export default function Page() {
               <h2 className="h3 ch">Il problema</h2>
               <p>
                 Il negozio usava un tema Shopify molto personalizzato, scomodo
-                sul telefono: i testi erano troppo piccoli o illeggibili (nero
-                su nero), il cambio taglia non funzionava e «Aggiungi al
-                carrello» aggiungeva sempre la prima taglia. Inoltre due banner
-                dei cookie si sovrapponevano e le pagine erano lente da
-                caricare.
+                sul telefono. I testi erano troppo piccoli o illeggibili (nero
+                su nero), cambiare taglia non funzionava e «Aggiungi al
+                carrello» aggiungeva sempre la prima taglia, due banner dei
+                cookie erano sovrapposti e le pagine erano pesanti.
               </p>
             </div>
           </section>
@@ -252,7 +251,7 @@ export default function Page() {
               <p>
                 Ho pianificato e diretto tutto il progetto: ho fissato le regole
                 di lavoro, scelto ogni design tra le anteprime, approvato ogni
-                modifica prima della pubblicazione e gestito il rapporto con il
+                modifica prima della pubblicazione e seguito il rapporto con il
                 titolare.
               </p>
               <p>
@@ -273,9 +272,9 @@ export default function Page() {
                 <li className="chg sq">
                   <span className="disp chg-n">01</span>
                   <p>
-                    <strong>Layout mobile leggibile:</strong>
+                    <strong>Leggibile dal telefono:</strong>
                     {
-                      " testo a 16 px, pulsanti squadrati, intestazione fissa, e menu, ricerca, carrello laterale e piè di pagina rifatti."
+                      " testo più grande (16 px), pulsanti squadrati, intestazione fissa, e menu, ricerca, carrello laterale e piè di pagina rifatti."
                     }
                   </p>
                 </li>
@@ -293,16 +292,16 @@ export default function Page() {
                   <p>
                     <strong>Collezioni:</strong>
                     {
-                      " scritta SOLD OUT sotto ogni foto, foto dei prodotti esauriti scurite e interruttore «nascondi esauriti», con pannelli per filtri e ordinamento."
+                      " scritta SOLD OUT sotto ogni foto, foto degli esauriti scurite e interruttore «nascondi esauriti», con pannelli per filtri e ordinamento."
                     }
                   </p>
                 </li>
                 <li className="chg sq">
                   <span className="disp chg-n">04</span>
                   <p>
-                    <strong>Drop mode:</strong>
+                    <strong>Modalità drop:</strong>
                     {
-                      " pagina di lancio con lista d'attesa via email, in inglese e italiano."
+                      " una pagina per il lancio delle nuove collezioni, con lista d'attesa via email, in inglese e italiano."
                     }
                   </p>
                 </li>
@@ -316,8 +315,10 @@ export default function Page() {
                 <li className="chg sq">
                   <span className="disp chg-n">06</span>
                   <p>
-                    <strong>Vecchi script (jQuery, Slick, AOS)</strong>
-                    {" sostituiti con JavaScript semplice e slider in CSS."}
+                    <strong>Codice vecchio tolto:</strong>
+                    {
+                      " gli script che rallentavano il negozio (jQuery, Slick, AOS) sono stati sostituiti con codice più leggero."
+                    }
                   </p>
                 </li>
               </ol>
@@ -333,7 +334,9 @@ export default function Page() {
             </div>{" "}
             <ul className="res3-grid">
               <li className="res3">
-                <p className="lbl">PageSpeed da telefono · pagina prodotto</p>{" "}
+                <p className="lbl">
+                  Punteggio di velocità Google · pagina prodotto da telefono
+                </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="82">
                     82
@@ -355,7 +358,9 @@ export default function Page() {
                 <p className="sr">Prima 67, Dopo 82</p>
               </li>
               <li className="res3">
-                <p className="lbl">LCP · pagina prodotto da telefono</p>{" "}
+                <p className="lbl">
+                  Tempo di caricamento · pagina prodotto da telefono
+                </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="4,4">
                     4,4
@@ -401,7 +406,9 @@ export default function Page() {
                 <p className="sr">Prima 610, Dopo 383</p>
               </li>
               <li className="res3">
-                <p className="lbl">Salti di layout · collezioni</p>{" "}
+                <p className="lbl">
+                  Spostamenti durante il caricamento · collezioni
+                </p>{" "}
                 <p className="res-v">
                   <span className="disp count" data-v="0">
                     0
@@ -423,7 +430,7 @@ export default function Page() {
                 <p className="sr">Prima 0,5–0,69, Dopo 0</p>
               </li>{" "}
               <li className="res3 res-lh">
-                <p className="lbl">Lighthouse accessibilità</p>
+                <p className="lbl">Punteggio di accessibilità Google</p>
                 <p className="res-v">
                   <span className="disp">92–97</span>
                 </p>
@@ -433,21 +440,11 @@ export default function Page() {
         </section>{" "}
         <div className="wrap facts3">
           <section>
-            <h2 className="lbl">Accessibilità</h2>
-            <p className="big-p">
-              Testo a 16 px, contrasto corretto, aree di tocco da 44 px, focus
-              visibile da tastiera e menu del piè di pagina usabili da tastiera,
-              verificati con Lighthouse, controlli del contrasto e test da
-              tastiera. Non ancora una verifica WCAG completa né un test con
-              lettore di schermo.
-            </p>
-          </section>{" "}
-          <section>
-            <h2 className="lbl">Ambito del lavoro</h2>{" "}
+            <h2 className="lbl">Perimetro</h2>{" "}
             <dl className="scope">
               <div className="sq on">
                 <dt className="h3">Mobile</dt>
-                <dd>Incluso nel lavoro pagato, completamente ottimizzato</dd>
+                <dd>Perimetro pagato, completamente ottimizzato</dd>
               </div>
               <div className="sq">
                 <dt className="h3">Desktop</dt>
@@ -462,24 +459,6 @@ export default function Page() {
               schermate ridisegnate; altre schermate desktop possono ancora
               avere problemi di layout.
             </p>
-          </section>{" "}
-          <section>
-            <h2 className="lbl">Stack</h2>
-            <ul className="tags">
-              <li>Shopify Online Store 2.0 (Dawn)</li>
-              <li>Liquid</li>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-            </ul>{" "}
-            <h2 className="lbl">Strumenti</h2>
-            <ul className="tags">
-              <li>Shopify CLI</li>
-              <li>GitHub</li>
-              <li>Claude Code</li>
-              <li>Playwright</li>
-              <li>Lighthouse</li>
-            </ul>
           </section>{" "}
           <section>
             <h2 className="lbl">Negozio online</h2>
@@ -503,6 +482,39 @@ export default function Page() {
               (per ora mostra la pagina del drop fino all'apertura)
             </p>
           </section>
+          <details className="tech">
+            <summary className="btn btn-q sq">Dettagli tecnici</summary>
+            <div className="tech-b">
+              <section>
+                <h2 className="lbl">Accessibilità</h2>
+                <p className="big-p">
+                  Testo a 16 px, contrasto corretto, aree di tocco da 44 px,
+                  focus visibile da tastiera e menu del piè di pagina usabili da
+                  tastiera, verificati con Lighthouse, controlli del contrasto e
+                  test da tastiera. Non ancora una verifica WCAG completa né un
+                  test con lettore di schermo.
+                </p>
+              </section>
+              <section>
+                <h2 className="lbl">Stack</h2>
+                <ul className="tags">
+                  <li>Shopify Online Store 2.0 (Dawn)</li>
+                  <li>Liquid</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <h2 className="lbl">Strumenti</h2>
+                <ul className="tags">
+                  <li>Shopify CLI</li>
+                  <li>GitHub</li>
+                  <li>Claude Code</li>
+                  <li>Playwright</li>
+                  <li>Lighthouse</li>
+                </ul>
+              </section>
+            </div>
+          </details>
         </div>
       </article>{" "}
       <nav className="nextp3" aria-label="Prossimo progetto">
@@ -512,8 +524,8 @@ export default function Page() {
             <a href="/lavori/forvalue">ForValue</a>
           </p>
           <p>
-            Una demo funzionante della filiera del legno, dal bosco
-            all'acquirente: ogni lotto ha un codice QR con tutta la sua storia.
+            Una demo funzionante di una filiera del legno, dal bosco
+            all'acquirente, in cui ogni lotto ha un QR con tutta la sua storia.
           </p>
         </div>
       </nav>

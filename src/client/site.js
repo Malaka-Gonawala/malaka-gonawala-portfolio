@@ -84,18 +84,21 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
       pt = pv.querySelector(".pv-t"),
       rest = pt.innerHTML;
     const show = (b) => {
+      clearTimeout(pv.t);
       pv.classList.add("on");
       const img = b.dataset.img;
       pi.style.backgroundImage = img ? `url(/img/${img})` : "none";
       pi.textContent = img ? "" : b.querySelector(".el-s").textContent;
       pt.innerHTML = `<p class="lbl">${b.querySelector(".el-n").textContent} · ${b.querySelector(".el-o").textContent}</p><p class="pv-name">${b.querySelector(".el-name").textContent}</p>`;
     };
-    const reset = () => {
-      pv.classList.remove("on");
-      pi.style.backgroundImage = "none";
-      pi.textContent = "";
-      pt.innerHTML = rest;
-    };
+    /* a short delay, so crossing the gap between two boxes doesn't flash the resting text (the page jumped) */
+    const reset = () =>
+      (pv.t = setTimeout(() => {
+        pv.classList.remove("on");
+        pi.style.backgroundImage = "none";
+        pi.textContent = "";
+        pt.innerHTML = rest;
+      }, 200));
     d.querySelectorAll(".el-b").forEach((b) => {
       b.addEventListener("mouseenter", () => show(b));
       b.addEventListener("focus", () => show(b));
@@ -1009,7 +1012,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
 
     /* resume band rows and other lists */
     g.utils
-      .toArray(".cvr, .chg, .ai, .res3, .facts3 section, .ct3-row > *")
+      .toArray(".cvr, .chg, .ethic .ai, .res3, .facts3 > section, .ct3-row > *")
       .forEach((el) =>
         g.from(el, {
           opacity: 0,
@@ -1253,12 +1256,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     if (window.Lenis && fine) {
       lenis = new Lenis({
         lerp: 0.1,
-        anchors: {
-          offset: -(
-            parseFloat(getComputedStyle(html).getPropertyValue("--hd-h")) *
-              16 || 90
-          ),
-        },
+        anchors: true /* Lenis already keeps the header's scroll-padding-top clear */,
       });
       if (g && ST) {
         lenis.on("scroll", ST.update);
@@ -1604,11 +1602,20 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
         }),
       ),
     );
-  const menuNum = (u) =>
-    [...d.querySelectorAll(".mn-nav a")].find(
-      (x) => x.pathname === u.pathname && (x.hash === u.hash || !x.hash),
-    )?.firstChild.textContent ??
-    (/^(\/en)?\/(lavori|work)\//.test(u.pathname) ? "01" : "00");
+  /* the number comes from the destination page alone, whichever link or button leads there (footer list = every numbered page) */
+  const menuNum = (u) => {
+    const ls = [...d.querySelectorAll(".ft-col a")].filter(
+        (x) => x.pathname === u.pathname && x.querySelector(".n"),
+      ),
+      m = ls.find((x) => x.hash === u.hash) || ls.find((x) => !x.hash);
+    return m
+      ? m.querySelector(".n").textContent
+      : /^(\/en)?\/(lavori|work)\//.test(u.pathname)
+        ? "02"
+        : /^(\/en)?\/$/.test(u.pathname)
+          ? "01"
+          : "00";
+  };
   const label = (a, u) => {
     if (a.lang)
       return a.lang === "en"
@@ -1632,7 +1639,7 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
       "/accessibilita": "Accessibilità",
       "/en/accessibility": "Accessibility",
     }[u.pathname];
-    if (pg && !u.hash) return pg;
+    if (pg) return pg;
     const t = a.textContent.replace(/[→↗]/g, "").trim();
     return a.closest(".mn,.hd,.ft") && t && t.length < 26
       ? t
@@ -1667,20 +1674,18 @@ const onLoad = (f) => addEventListener("load", () => setTimeout(f));
     )
       return;
     e.preventDefault();
-    const [name, sub = ""] = a.dataset.step?.split("|") ?? [
-      label(a, u),
-    ]; /* hire buttons: "Contattami" + step 1 of 2, not "Pacchetti" */
+    const name = label(a, u);
     const n0 = pt.dataset.n,
       n1 = a.lang
         ? n0
         : menuNum(u); /* the language switch keeps the page's number */
-    window.name = `mg-pt|${name}~${sub}~${n1}|th=${html.dataset.theme}`;
+    window.name = `mg-pt|${name}~~${n1}|th=${html.dataset.theme}`;
     d.querySelector(".mc")?.classList.add("off");
     if (mn?.open) {
       mn.append(pt);
       mn.classList.add("go");
     } /* the menu sits in the top layer: run the cover inside it */
-    window.ptBuild(n0, name, sub);
+    window.ptBuild(n0, name, "");
     const fs = parseFloat(pt.style.getPropertyValue("--fs")),
       blur = { v: 0 },
       fe = pt.querySelector("feGaussianBlur");
@@ -1854,8 +1859,8 @@ addEventListener("load", () => {
     qr = f.querySelector(".ct3-qr"),
     err = d.getElementById("cmp-e"),
     pv = f.querySelector(".ct3-pv"),
-    typing = f.querySelector(".ct3-typing"),
-    av = typing.querySelector(".ct3-av");
+    bar = f.querySelector(".ct3-bar"),
+    av = f.querySelector(".ct3-typing .ct3-av");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
     who = () => nm.value.trim().split(/\s+/)[0],
     fill = (x) => x.replace("{n}", who()),
@@ -1881,18 +1886,8 @@ addEventListener("load", () => {
   };
   const type = async (...xs) => {
     log.setAttribute("aria-busy", "true");
-    for (const x of xs) {
-      log.append(typing);
-      typing.hidden = false;
-      end();
-      await wait(
-        650 + Math.min(900, (typeof x === "string" ? x.length : 40) * 8),
-      );
-      typing.hidden = true;
-      say(x);
-      await wait(200);
-    }
-  };
+    xs.forEach((x) => say(x));
+  }; /* Malaka's lines appear at once, so the field is ready straight away */
   const steps = [
       "name",
       pk0 ? 0 : "kind",
@@ -1904,7 +1899,7 @@ addEventListener("load", () => {
     ph = {
       name: nm.placeholder,
       biz: t.placeholder,
-      site: "https://",
+      site: site.placeholder,
       mail: mail.placeholder,
     };
   let cur = null,
@@ -1912,23 +1907,32 @@ addEventListener("load", () => {
   const set = (n, replies, text) => {
     cur = n;
     qr.innerHTML = "";
+    f.querySelector(".ct3-go")?.remove();
     replies.forEach(([l, fn]) => {
-      const b = d.createElement("button");
+      const b = d.createElement("button"),
+        go = l === Q.send;
       b.type = "button";
-      b.className = "chip-r sq";
+      b.className = go ? "ct3-go btn btn-p btn-xl sq" : "chip-r sq";
       b.textContent = l;
+      if (go) b.append(f.querySelector(".ct3-send .ar").cloneNode(true));
       b.onclick = () => !busy && fn(l);
-      qr.append(b);
-    });
+      go ? pv.before(b) : qr.append(b);
+    }); /* the send button replaces the empty composer, so it is the one thing to press */
     cmp.disabled = !text;
     cmp.placeholder = text ? ph[n] || Q.wr : Q.pick;
     cmp.inputMode = n === "mail" ? "email" : n === "site" ? "url" : "text";
     cmp.autocomplete = { name: "name", mail: "email", site: "url" }[n] || "off";
-    pv.hidden = n !== "end" || !replies.some((r) => r[0] === Q.send);
+    bar.hidden = !(pv.hidden = !f.querySelector(".ct3-go"));
     busy = 0;
     log.setAttribute("aria-busy", "false"); // a busy log is read once Malaka's message lands
 
-    (text ? cmp : qr.querySelector("button"))?.focus({ preventScroll: true });
+    if (cur !== steps[0])
+      (text
+        ? cmp
+        : f.querySelector(".ct3-go") || qr.querySelector("button")
+      )?.focus({
+        preventScroll: true,
+      }); /* no focus ring on arrival: a red ring before typing reads as an error */
   };
   const ask = async (n) => {
     busy = 1;
@@ -2019,7 +2023,6 @@ addEventListener("load", () => {
     pk = Object.keys(map).find((x) => map[x][0] === l) || "altro";
     draw(pk, pk === pk0 ? s : null);
     if (map[pk]) {
-      await wait(250);
       log.append(card);
       end();
     } else await type(f.querySelector(".ct2-none .bub p"));
@@ -2073,7 +2076,6 @@ addEventListener("load", () => {
     cur = null;
     await type(f.querySelector(".ct3-s[data-s=hi] .bub p"));
     if (pk) {
-      await wait(250);
       log.append(card);
       end();
     }
@@ -2089,7 +2091,7 @@ addEventListener("load", () => {
       e.stopImmediatePropagation();
       if (busy) return;
       busy = 1;
-      qr.querySelectorAll("button").forEach((b) =>
+      f.querySelectorAll(".ct3-qr button, .ct3-go").forEach((b) =>
         b.setAttribute("aria-disabled", "true"),
       );
       pv.hidden = true;
@@ -2156,15 +2158,6 @@ addEventListener("load", () => {
     d.querySelector(".is-ld .lx, .pt-in") ? setTimeout(go, 100) : start();
   go();
 })(); // the loader and the page transition lift first, then Malaka starts typing
-/* packages: "What you get" is always open on desktop, an accordion on phones */
-(() => {
-  const m = matchMedia("(min-width: 53.75em)"),
-    f = () =>
-      document.querySelectorAll(".pk-dt").forEach((d) => (d.open = m.matches));
-  f();
-  m.addEventListener("change", f);
-})();
-
 /* ===== home effects (Malaka 12-14, picked 1-5 from the home engagement lab); reduced motion keeps the plain page ===== */
 onLoad(() => {
   const g = window.gsap,
@@ -2221,7 +2214,7 @@ onLoad(() => {
             scrollTrigger: {
               trigger: w,
               start: pin ? "top 70px" : "top 60%",
-              end: pin ? "+=110%" : "+=70%",
+              end: pin ? "+=70%" : "+=60%",
               scrub: 0.6,
               pin,
             },
@@ -2231,8 +2224,17 @@ onLoad(() => {
             { scale: 1, clipPath: "inset(0% 0% round 0rem)", duration: 1 },
             0,
           )
-          .to(mi, { scale: 1, duration: 1 }, 0)
-          .to(t, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.7);
+          .to(mi, { scale: 1, duration: 1 }, 0);
+        g.to(t, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.6,
+          scrollTrigger: {
+            trigger: w,
+            start: pin ? "top 70px" : "top 60%",
+            once: true,
+          },
+        }); /* the text fades in once and stays fully visible, never tied to the scroll */
         p &&
           tl.to(
             p,
@@ -2320,40 +2322,6 @@ onLoad(() => {
       { passive: true },
     ); /* untransformed boxes: a lifted letter never slips out from under the pointer */
     h.addEventListener("pointerleave", () => L && set(-1));
-  }
-
-  /* 4 a slim marquee between the name and the intro; it runs faster as you scroll, and stops off screen */
-  const s = $(".mq-h");
-  if (s) {
-    const t = s.firstChild;
-    let v = 0,
-      dir = 1,
-      x = 0,
-      W = 0; /* loop width, read once per refresh, not every frame */
-    ST.addEventListener("refreshInit", () => (W = 0));
-    ST.create({
-      onUpdate: (self) => {
-        v = self.getVelocity() / 100;
-        dir = self.direction > 0 ? 1 : -1;
-      },
-    });
-    const f = () => {
-      if (d.documentElement.matches(".pt-go,.pt-in"))
-        return; /* still while the page cover is up */
-      v = g.utils.interpolate(v, 0, 0.06);
-      x -= dir * (0.6 + Math.abs(v) * 0.5);
-      W ||= t.scrollWidth / 8;
-      if (x < -W) x += W;
-      if (x > 0) x -= W;
-      g.set(t, { x });
-    };
-    ST.create({
-      trigger: s,
-      start: "top bottom",
-      end: "bottom top",
-      onToggle: (self) =>
-        self.isActive ? g.ticker.add(f) : g.ticker.remove(f),
-    });
   }
 
   /* 5 packages: an inverted panel that grows to full width as it arrives */
@@ -2571,7 +2539,7 @@ onLoad(() => {
           "Non è una gara: le cose belle stanno in mezzo.",
           "Frena, turbo. Ci ho messo un sacco a farle, quelle sezioni.",
         ],
-        copy: ["Copiato! Ti rispondo entro 2–3 giorni lavorativi."],
+        copy: ["Copiato! Ti rispondo entro 24 ore."],
       }
     : {
         fast: [
@@ -2579,7 +2547,7 @@ onLoad(() => {
           "It is not a race: the good stuff is in the middle.",
           "Brake, turbo. Those sections took me a while.",
         ],
-        copy: ["Copied! I will reply within 2-3 working days."],
+        copy: ["Copied! I will reply within 24 hours."],
       };
   const seen = {};
   let slip,
@@ -2641,7 +2609,11 @@ onLoad(() => {
       hist = hist.filter(
         (a) => t - a[0] < 600,
       ); /* fast scroll: over two screens in 600 ms, not from a click or key */
-      if (t - act > 1500 && Math.abs(scrollY - hist[0][1]) > innerHeight * 2) {
+      if (
+        fine /* phones: a normal thumb flick is not "fast" */ &&
+        t - act > 1500 &&
+        Math.abs(scrollY - hist[0][1]) > innerHeight * 2
+      ) {
         nudge("fast");
         hist = [];
       }
@@ -2702,7 +2674,7 @@ onLoad(() => {
         el(
           "div",
           "egg-pin",
-          `<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><circle cx="12" cy="14" r="1.2"/></svg><span>${T("Sei qui", "You are here")} · ${T(`${q}% della pagina`, `altitude ${q}%`)}</span>`,
+          `<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><circle cx="12" cy="14" r="1.2"/></svg><span>${T("Sei qui", "You are here")} · ${T("quota", "altitude")} ${q}%</span>`,
         ),
       );
       pin.setAttribute("aria-hidden", "true");

@@ -98,7 +98,7 @@ export default function Page() {
                       className="tl"
                       href="https://www.linkedin.com/in/malaka-gonawala-a923813a6/"
                     >
-                      linkedin.com/in/malaka-gonawala-a923813a6
+                      LinkedIn
                       <span className="sr">{" (opens in a new tab)"}</span>
                     </a>
                   </dd>

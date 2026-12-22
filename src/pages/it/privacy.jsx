@@ -90,7 +90,7 @@ export default function Page() {
                 </h2>
                 <p>
                   Il sito è statico: non ha account, accessi riservati né un
-                  database. Le pagine sono uguali per tutti i visitatori.
+                  database. Le pagine vengono mostrate così come sono.
                 </p>
               </div>
             </section>
@@ -125,7 +125,7 @@ export default function Page() {
                     Contatti
                   </a>
                   {
-                    " viene inviato tramite Cloudflare. Quello che scrivi (nome, email, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti."
+                    " passa da Cloudflare. Quello che scrivi (nome, email, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti."
                   }
                 </p>
               </div>

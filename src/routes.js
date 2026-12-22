@@ -28,7 +28,7 @@ export default [
     alt: "/en/",
     page: "home",
     title: "Malaka Gonawala · Sviluppatore front-end",
-    desc: "Creo siti web eleganti, moderni e accessibili a tutti per ristoranti, barbieri e piccoli negozi.",
+    desc: "Siti web per ristoranti, barbieri e piccoli negozi, eleganti, moderni e accessibili a tutti.",
     Page: it_home,
   },
   {
@@ -47,7 +47,7 @@ export default [
     alt: "/en/accessibility",
     page: "a11y",
     title: "Accessibilità · Malaka Gonawala",
-    desc: "Voglio che questo sito possa essere usato da tutti. Qui spiego cosa ho già controllato e cosa no.",
+    desc: "Voglio che questo sito si possa usare da tutti. Qui dico cosa ho controllato e cosa no.",
     Page: it_accessibilita,
   },
   {
@@ -57,7 +57,7 @@ export default [
     page: "about",
     title: "Chi sono · Malaka Gonawala",
     desc: "Sono Malaka Gonawala, sviluppatore front-end. Creo siti web per ristoranti, barbieri e piccoli negozi.",
-    label: ["03", "Chi sono"],
+    label: ["04", "Chi sono"],
     Page: it_chi_sono,
   },
   {
@@ -66,7 +66,7 @@ export default [
     alt: "/en/contact",
     page: "contact",
     title: "Contatti · Malaka Gonawala",
-    desc: "Hai un progetto? Scrivimi. Rispondo entro 2–3 giorni lavorativi",
+    desc: "Hai un progetto? Scrivimi. Rispondo entro 24 ore",
     Page: it_contatti,
   },
   {
@@ -75,8 +75,8 @@ export default [
     alt: "/en/resume",
     page: "resume",
     title: "Curriculum · Malaka Gonawala",
-    desc: "Creo siti web eleganti, moderni e accessibili a tutti per ristoranti, barbieri e piccoli negozi.",
-    label: ["04", "Curriculum"],
+    desc: "Siti web per ristoranti, barbieri e piccoli negozi, eleganti, moderni e accessibili a tutti.",
+    label: ["05", "Curriculum"],
     Page: it_curriculum,
   },
   {
@@ -86,7 +86,7 @@ export default [
     page: "lab",
     title: "Lab · Malaka Gonawala",
     desc: "Progetti scolastici, piccoli esperimenti e il mio primo sito.",
-    label: ["02", "Lab"],
+    label: ["03", "Lab"],
     Page: it_lab,
   },
   {
@@ -95,8 +95,8 @@ export default [
     alt: "/en/work/bendata",
     page: "work",
     title: "Bendata · Malaka Gonawala",
-    desc: "Ho ridisegnato e ricostruito il negozio Shopify di Bendata, brand streetwear premium di Milano, pensandolo prima di tutto per chi compra i drop limitati dallo smartphone.",
-    label: ["01", "Lavori"],
+    desc: "Redesign e ricostruzione, pensati prima di tutto per il telefono, del negozio Shopify di Bendata, brand streetwear premium di Milano, per chi acquista drop limitati dallo smartphone.",
+    label: ["02", "Lavori"],
     Page: it_lavori_bendata,
   },
   {
@@ -105,8 +105,8 @@ export default [
     alt: "/en/packages",
     page: "packages",
     title: "Pacchetti · Malaka Gonawala",
-    desc: "Prezzi chiari, niente sorprese. Scegli il pacchetto più adatto a te, poi ne parliamo insieme.",
-    label: ["05", "Pacchetti"],
+    desc: "Prezzi chiari, niente sorprese. Scegli quello che ti somiglia di più: poi ci parliamo.",
+    label: ["06", "Pacchetti"],
     Page: it_pacchetti,
   },
   {
@@ -144,7 +144,7 @@ export default [
     page: "about",
     title: "About · Malaka Gonawala",
     desc: "I'm Malaka Gonawala, a front-end developer. I build websites for restaurants, barbers and small shops.",
-    label: ["03", "About"],
+    label: ["04", "About"],
     Page: en_about,
   },
   {
@@ -162,7 +162,7 @@ export default [
     alt: "/contatti",
     page: "contact",
     title: "Contact · Malaka Gonawala",
-    desc: "Got a project? Write to me. I reply within 2-3 working days",
+    desc: "Got a project? Write to me. I reply within 24 hours",
     Page: en_contact,
   },
   {
@@ -172,7 +172,7 @@ export default [
     page: "lab",
     title: "Lab · Malaka Gonawala",
     desc: "School projects, small experiments and my first site.",
-    label: ["02", "Lab"],
+    label: ["03", "Lab"],
     Page: en_lab,
   },
   {
@@ -182,7 +182,7 @@ export default [
     page: "packages",
     title: "Packages · Malaka Gonawala",
     desc: "Clear prices, no surprises. Pick the one that fits you best, then we talk.",
-    label: ["05", "Packages"],
+    label: ["06", "Packages"],
     Page: en_packages,
   },
   {
@@ -201,7 +201,7 @@ export default [
     page: "resume",
     title: "Resume · Malaka Gonawala",
     desc: "Websites for restaurants, barbers and small shops, built sleek, modern and accessible to anyone.",
-    label: ["04", "Resume"],
+    label: ["05", "Resume"],
     Page: en_resume,
   },
   {
@@ -211,7 +211,7 @@ export default [
     page: "work",
     title: "Bendata · Malaka Gonawala",
     desc: "A mobile-first redesign and rebuild of the Shopify store for Bendata, a premium streetwear brand from Milan, built for shoppers who buy limited clothing drops on their phones.",
-    label: ["01", "Work"],
+    label: ["02", "Work"],
     Page: en_work_bendata,
   },
   /* the other project pages, in the Bendata layout (components/ProjectPage.jsx) */
@@ -226,7 +226,7 @@ export default [
         page: "work",
         title: `${p.name} · Malaka Gonawala`,
         desc: p[lang].pitch,
-        label: ["01", lang === "it" ? "Lavori" : "Work"],
+        label: ["02", lang === "it" ? "Lavori" : "Work"],
         project: p.slug,
       };
     }),

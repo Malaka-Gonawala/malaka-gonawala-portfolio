@@ -148,7 +148,7 @@ export default function Page() {
               >
                 <span className="el-n lbl">03</span>
                 <span className="el-f lbl">Web</span>{" "}
-                <span className="el-s">Le</span>
+                <span className="el-s">Ls</span>
                 <span className="el-name">LeetSpeak Encoder/Decoder</span>
                 <span className="el-o">Solo</span>
               </button>
@@ -229,6 +229,26 @@ export default function Page() {
               </button>
             </li>
           </ol>
+        </div>
+        <div className="origin">
+          <figure className="origin-i sq" data-cursor="look">
+            <img
+              src="/img/psl-d.jpg"
+              srcSet="/img/psl-d-320.webp 320w, /img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
+              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+              alt=""
+              loading="lazy"
+              width="1200"
+              height="750"
+            />
+          </figure>{" "}
+          <div className="origin-t">
+            <p className="lbl">Pretty Sri Lanka</p>
+            <p className="origin-h">Where it all started: my first website.</p>
+            <p className="note">
+              Photos belong to their owners. I'll remove them on request.
+            </p>
+          </div>
         </div>
       </section>{" "}
       <dialog className="card sq" id="c1" aria-labelledby="c1-h">
@@ -395,7 +415,7 @@ export default function Page() {
           />
         </figure>{" "}
         <h2 id="c3-h" className="h3">
-          <span className="card-s">Le</span>
+          <span className="card-s">Ls</span>
           {" LeetSpeak Encoder/Decoder"}
         </h2>{" "}
         <dl className="card-dl">

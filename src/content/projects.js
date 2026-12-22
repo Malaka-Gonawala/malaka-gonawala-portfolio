@@ -45,7 +45,7 @@ export const PROJECTS = [
     it: {
       kick: "Progetto scolastico di quinta",
       pitch:
-        "Una demo funzionante della filiera del legno, dal bosco all'acquirente: ogni lotto ha un codice QR con tutta la sua storia.",
+        "Una demo funzionante di una filiera del legno, dal bosco all'acquirente, in cui ogni lotto ha un QR con tutta la sua storia.",
       chaps: [
         [
           "Contesto",
@@ -53,7 +53,7 @@ export const PROJECTS = [
         ],
         [
           "Il mio ruolo",
-          "Ho pianificato e diretto ForValue (schermate, ruoli, scelte di design), l'ho realizzato con l'IA e ho testato e verificato personalmente ogni parte. Progetto scolastico, svolto in coppia.",
+          "Ho pianificato e diretto ForValue (schermate, ruoli, scelte di design), l'ho realizzato con l'IA e ho testato e verificato ogni parte di persona. Progetto scolastico, svolto in coppia.",
         ],
         [
           "Problema e soluzione",
@@ -61,7 +61,7 @@ export const PROJECTS = [
         ],
         [
           "Come funziona",
-          "Tre ruoli, ognuno con il suo menu. Il proprietario del bosco registra un lotto e riceve un QR. La segheria vende tavole e sottoprodotti. L'acquirente ordina e il viaggio del camion si vede su una mappa fino alla consegna. Chiunque può scansionare il QR e vedere la storia del lotto, senza accedere. Funziona su telefono e computer, in italiano e in inglese. Non ha un backend: è una demo e i dati restano nel tuo browser.",
+          "Tre ruoli, ognuno con il suo menu. Il proprietario del bosco registra un lotto e riceve un QR. La segheria vende tavole e sottoprodotti. L'acquirente ordina e il viaggio del camion si vede su una mappa fino alla consegna. Chiunque può scansionare il QR e vedere la storia del lotto, senza accedere. Funziona su telefono e computer, in italiano e in inglese. Non ha un back end: è una demo e i dati restano nel tuo browser.",
         ],
       ],
       a11y: "L'intero sito si usa da tastiera e mostra un contorno di focus ben visibile. I testi hanno un contrasto leggibile, ogni campo dei moduli ha un'etichetta e le immagini hanno il testo alternativo. Verificato secondo le WCAG 2.2 AA con axe-core e a mano: axe su tutte le 25 pagine in formato telefono e desktop, più prove con la tastiera, un test a 320 px e controlli del contrasto.",
@@ -113,7 +113,7 @@ export const PROJECTS = [
     it: {
       kick: "Progetto scolastico di quarta",
       pitch:
-        "Un sito web che insegna le basi della cybersicurezza con tre minigiochi.",
+        "Un sito web che insegna le basi della cybersicurezza con tre minigiochi da giocare.",
       chaps: [
         [
           "Contesto",
@@ -121,7 +121,7 @@ export const PROJECTS = [
         ],
         [
           "Il mio ruolo",
-          "Ho ideato le meccaniche dei giochi e costruito il sito, in gran parte scritto a mano in meno di due giorni. Hugo ha fornito i contenuti, la palette colori e il design generale. Ho usato ChatGPT per correggere il codice; ChatGPT ha anche generato il livello di reverse engineering, di cui ho scelto io la password.",
+          "Ho ideato le meccaniche dei giochi e costruito il sito, in gran parte scritto a mano in meno di due giorni. Hugo ha fornito i contenuti, la palette colori e il design generale. Ho usato ChatGPT per correggere il codice e ha generato il livello di reverse engineering, in cui ho scelto io la password.",
         ],
         [
           "Obiettivo",
@@ -177,7 +177,7 @@ export const PROJECTS = [
     it: {
       kick: "Progetto per un cliente",
       pitch:
-        "Un sito di una sola pagina per un'azienda milanese di pulizie e reception, con un modulo per i preventivi che invia le richieste direttamente all'email del titolare.",
+        "Un sito di una pagina per un'azienda milanese di pulizie e reception, con un modulo per i preventivi che invia le richieste direttamente all'email del titolare.",
       chaps: [
         [
           "Contesto",
@@ -185,11 +185,11 @@ export const PROJECTS = [
         ],
         [
           "Il mio ruolo",
-          "Il mio secondo progetto per un cliente. Il cliente mi ha dato un design già pronto e io l'ho trasformato in un sito funzionante dirigendo Google Antigravity (uno strumento di programmazione con IA) e verificando il risultato, compreso il modulo di contatto che invia i messaggi direttamente alla sua email.",
+          "Il mio secondo progetto per un cliente. Il cliente mi ha dato un design già pronto e io l'ho trasformato in un sito funzionante dirigendo Google Antigravity (uno strumento di programmazione con IA) e verificando il risultato, compreso il modulo di contatto che invia i messaggi direttamente alla loro email.",
         ],
         [
           "Modulo di contatto",
-          "Il modulo, basato su FormSubmit, invia i messaggi direttamente all'email del cliente: l'ho configurato e testato insieme a lui.",
+          "I messaggi arrivano direttamente all'email del cliente (FormSubmit), configurato e testato insieme al cliente.",
         ],
       ],
       stack:
@@ -232,7 +232,7 @@ export const PROJECTS = [
     it: {
       kick: "Progetto concept",
       pitch:
-        "Un sito dimostrativo per una concessionaria di moto, con catalogo dei modelli, prenotazione di test drive, un portale simulato per le candidature di lavoro e un profilo utente.",
+        "Un sito dimostrativo per una concessionaria di moto, con catalogo dei modelli, prenotazione di test drive, un portale di candidature simulato e un profilo utente.",
       chaps: [
         [
           "Contesto",
@@ -244,15 +244,15 @@ export const PROJECTS = [
         ],
         [
           "Il mio ruolo",
-          "Ho lasciato che Antigravity costruisse la prima versione da solo per scoprirne i limiti. Poi l'ho guidato ad aggiungere funzioni: accesso simulato, un portale per le candidature di lavoro e un profilo utente.",
+          "Ho lasciato che Antigravity costruisse la prima versione da solo per scoprirne i limiti. Poi l'ho guidato ad aggiungere funzioni: accesso simulato, un portale di candidature e un profilo utente. Le foto delle moto vengono dal web e appartengono ai rispettivi proprietari.",
         ],
         [
           "Funzioni",
-          "Catalogo di moto Ducati, Honda, Kawasaki, KTM, Suzuki e Yamaha, con confronto. Portale delle candidature di lavoro, in cui lo stato della domanda passa da «in attesa» ad «accettata» o «rifiutata» dopo un ritardo realistico. Pagina del profilo per gestire test drive e candidature, con dettagli che si aprono al passaggio del mouse e la possibilità di annullare. Menu mobile animato e ritorno automatico in cima alla pagina.",
+          "Catalogo di moto Ducati, Honda, Kawasaki, KTM, Suzuki e Yamaha, con confronto. Portale di candidature in cui la domanda passa da in attesa ad accettata o rifiutata dopo un ritardo realistico. Pagina del profilo per gestire test drive e candidature, con dettagli che si espandono al passaggio del mouse e annullamenti. Menu mobile animato e ritorno automatico in cima alla pagina.",
         ],
       ],
       stack:
-        "React e Vite, icone Lucide, CSS3 (glassmorphism, layout flex e grid, animazioni), React Context per lo stato, dati salvati nel browser (localStorage).",
+        "React e Vite, icone Lucide, CSS3 (glassmorphism, animazioni flex e grid), React Context per lo stato, dati salvati nel browser (localStorage).",
       note: "Progetto concept. Le foto delle moto appartengono ai rispettivi proprietari.",
     },
     en: {
@@ -295,16 +295,16 @@ export const PROJECTS = [
     it: {
       kick: "Progetto per un cliente",
       pitch:
-        "Un sito di una sola pagina per una barberia di Milano, con listino prezzi, galleria fotografica e mappa delle due sedi.",
+        "Un sito di una pagina per una barberia di Milano, con listino prezzi, galleria fotografica e mappa dei due negozi.",
       chaps: [
         ["Contesto", "Progetto per un cliente, in italiano."],
         [
           "Il mio ruolo",
-          "Il mio primo progetto per un cliente. Il cliente mi ha mandato la sua pagina Instagram, i prezzi e i contenuti. Ho creato la palette colori studiando i video della sua pagina, ho inserito nel sito alcuni video presi dalla sua pagina e ho diretto Google Antigravity (uno strumento di programmazione con IA) per costruire il sito in una sola pagina.",
+          "Il mio primo progetto per un cliente. Il cliente mi ha mandato la sua pagina Instagram, i prezzi e i contenuti. Ho creato la palette colori studiando i video della sua pagina, ho inserito nel sito dei video presi da lì e ho diretto Google Antigravity (uno strumento di programmazione con IA) per costruire il sito in una sola pagina.",
         ],
         [
           "Cosa c'è nella pagina",
-          "Una breve schermata di caricamento con il logo, il listino prezzi, una galleria fotografica con visualizzatore, la mappa delle due sedi, gli orari e un link a WhatsApp.",
+          "Una breve schermata di caricamento con il logo, il listino prezzi, una galleria fotografica con visualizzatore, la mappa dei due negozi, gli orari e un link a WhatsApp.",
         ],
       ],
       stack:

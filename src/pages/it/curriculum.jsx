@@ -50,8 +50,8 @@ export default function Page() {
                   <dd>Sviluppatore front-end</dd>
                 </div>
                 <div>
-                  <dt className="lbl">Formazione</dt>
-                  <dd>Diploma previsto nel 2027</dd>
+                  <dt className="lbl">Studio</dt>
+                  <dd>Diploma previsto 2027</dd>
                 </div>
                 <div>
                   <dt className="lbl">Lingue</dt>
@@ -100,7 +100,7 @@ export default function Page() {
                       className="tl"
                       href="https://www.linkedin.com/in/malaka-gonawala-a923813a6/"
                     >
-                      linkedin.com/in/malaka-gonawala-a923813a6
+                      LinkedIn
                       <span className="sr">
                         {" (si apre in una nuova scheda)"}
                       </span>
@@ -118,8 +118,8 @@ export default function Page() {
               <div>
                 <h2 className="h3 ch">Profilo</h2>
                 <p className="cv-sum">
-                  Creo siti web eleganti, moderni e accessibili a tutti per
-                  ristoranti, barbieri e piccoli negozi.
+                  Siti web per ristoranti, barbieri e piccoli negozi, eleganti,
+                  moderni e accessibili a tutti.
                 </p>
               </div>
             </section>{" "}
@@ -133,7 +133,7 @@ export default function Page() {
                   <li>
                     <div className="ri-h">
                       <h3>
-                        {"Istituto Tecnico e Liceo «Enrico Mattei» "}
+                        {'Istituto Tecnico e Liceo "Enrico Mattei" '}
                         <span className="chip">Previsto 2027</span>
                       </h3>
                       <span className="lbl">2023–2027</span>
@@ -212,9 +212,9 @@ export default function Page() {
                       <span className="lbl">Progetto scolastico di quinta</span>
                     </div>
                     <p>
-                      Demo della filiera del legno con un codice QR per ogni
-                      lotto; accessibilità verificata secondo le WCAG 2.2 AA con
-                      axe-core e a mano.
+                      Dimostrazione di una filiera del legno con un QR per ogni
+                      lotto, verificata secondo le WCAG 2.2 AA con axe-core e a
+                      mano.
                     </p>
                   </li>
                   <li>
@@ -223,7 +223,7 @@ export default function Page() {
                       <span className="lbl">Progetto scolastico di quarta</span>
                     </div>
                     <p>
-                      Minigiochi di cybersicurezza per principianti, realizzati
+                      Minigiochi di cybersicurezza per principianti, realizzato
                       con un compagno.
                     </p>
                   </li>
@@ -233,7 +233,7 @@ export default function Page() {
                       <span className="lbl">Progetto concept</span>
                     </div>
                     <p>
-                      Sito dimostrativo per una concessionaria di moto, nato per
+                      Dimostrazione di una concessionaria di moto, nata per
                       provare uno strumento di programmazione con IA.
                     </p>
                   </li>
@@ -302,7 +302,7 @@ export default function Page() {
                           className="tl"
                           href="https://www.codecademy.com/profiles/MalakaGonawala/certificates/705dcb15de0da4dd9d9fc4f3274b430e"
                         >
-                          {"Codecademy: Learn CSS: Transitions and Animations"}
+                          {"CSS Transitions & Animations"}
                           <span className="ar" aria-hidden="true">
                             <svg viewBox="0 0 24 24">
                               <path d="M7 17 17 7M9 7h8v8" />
@@ -332,7 +332,7 @@ export default function Page() {
                     </div>
                     <p>
                       HTML, CSS, JavaScript, Java (programmazione a oggetti,
-                      metodi, basi di networking), Bootstrap, lavoro con
+                      metodi, basi di networking), Bootstrap, Lavoro con
                       strumenti di programmazione IA (Claude Code)
                     </p>
                   </li>
@@ -340,7 +340,7 @@ export default function Page() {
                     <div className="ri-h">
                       <h3>In apprendimento</h3>
                     </div>
-                    <p>React, accessibilità</p>
+                    <p>React, Accessibilità</p>
                   </li>
                   <li>
                     <div className="ri-h">

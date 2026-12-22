@@ -118,7 +118,7 @@ const fail = (ctx, msg) => { fails.push(`${ctx}: ${msg}`); };
   await say('Anna'); await p.waitForTimeout(150); await p.waitForFunction(() => document.querySelector('.ct3-log').getAttribute('aria-busy') === 'false'); await p.click('.ct3-qr button >> nth=0');
   await say('x'); await say(''); await say('a@'); if (await p.evaluate(() => document.getElementById('cmp-e').hidden)) fail('contact', 'bad email passed');
   await say('a@b.it'); await p.waitForTimeout(150); await p.waitForFunction(() => document.querySelector('.ct3-log').getAttribute('aria-busy') === 'false');
-  const s = await p.evaluate(() => ({ f: ['name', 'msg', 'mail'].map(i => document.getElementById(i).value), q: document.querySelectorAll('.ct3-qr button').length, t: document.querySelector('input[name=tipo]:checked')?.value }));
+  const s = await p.evaluate(() => ({ f: ['name', 'msg', 'mail'].map(i => document.getElementById(i).value), q: document.querySelectorAll('.ct3-qr button, .ct3-go').length + (document.querySelector('.ct3-bar').hidden ? 0 : 9), t: document.querySelector('input[name=tipo]:checked')?.value }));
   if (s.f.join() !== 'Anna,x,a@b.it' || s.q !== 2 || !s.t) fail('contact', 'messenger ' + JSON.stringify(s));
   await p.goto(BASE + '/'); await ready(); const t0 = await p.evaluate(() => document.documentElement.dataset.theme);
   await p.click('[data-theme-toggle]'); await p.waitForTimeout(900);
