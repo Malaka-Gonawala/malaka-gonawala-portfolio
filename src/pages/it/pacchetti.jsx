@@ -28,8 +28,12 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">400 €</span>
-              <span className="lbl">pagamento unico · IVA non applicata</span>
-              <span className="lbl pk-dep">Acconto del 50% per iniziare</span>
+              <span className="lbl">
+                nessun abbonamento · IVA non applicata
+              </span>
+              <span className="lbl pk-dep">
+                Acconto del 50% per iniziare, saldo alla consegna
+              </span>
               <span className="lbl pk-nc">
                 Dominio, hosting e altri costi a tuo carico non sono inclusi
               </span>
@@ -48,7 +52,7 @@ export default function Page() {
                 <li>Mappa, orari e link a WhatsApp</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
                 <li>SEO di base e messa online</li>
-                <li>2 revisioni inclusi</li>
+                <li>2 revisioni incluse</li>
               </ul>
               <div className="pk-exw">
                 <p className="lbl pk-h">Esempi</p>
@@ -113,8 +117,12 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">800 €</span>
-              <span className="lbl">pagamento unico · IVA non applicata</span>
-              <span className="lbl pk-dep">Acconto del 50% per iniziare</span>
+              <span className="lbl">
+                nessun abbonamento · IVA non applicata
+              </span>
+              <span className="lbl pk-dep">
+                Acconto del 50% per iniziare, saldo alla consegna
+              </span>
               <span className="lbl pk-nc">
                 Dominio, hosting e altri costi a tuo carico non sono inclusi
               </span>
@@ -135,7 +143,7 @@ export default function Page() {
                 <li>Menu o listino prezzi</li>
                 <li>Modulo che ti arriva via email</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
-                <li>2 revisioni inclusi</li>
+                <li>2 revisioni incluse</li>
               </ul>
               <div className="pk-exw">
                 <p className="lbl pk-h">Esempi</p>
@@ -199,8 +207,12 @@ export default function Page() {
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">1.000 €</span>
-              <span className="lbl">pagamento unico · IVA non applicata</span>
-              <span className="lbl pk-dep">Acconto del 50% per iniziare</span>
+              <span className="lbl">
+                nessun abbonamento · IVA non applicata
+              </span>
+              <span className="lbl pk-dep">
+                Acconto del 50% per iniziare, saldo alla consegna
+              </span>
               <span className="lbl pk-nc">
                 Piano Shopify, dominio, app e altri costi a tuo carico non sono
                 inclusi
@@ -219,7 +231,7 @@ export default function Page() {
                 <li>Pagine prodotto e carrello curate</li>
                 <li>Ottimizzato per il telefono</li>
                 <li>Accessibile a tutti (WCAG 2.2 AA)</li>
-                <li>2 revisioni inclusi</li>
+                <li>2 revisioni incluse</li>
                 <li>Ti spiego come gestire i prodotti</li>
               </ul>
               <p className="pk-fine">
@@ -272,7 +284,9 @@ export default function Page() {
               <span className="lbl pk-from">a partire da</span>
               <span className="pk-eur disp">300 €</span>
               <span className="lbl">fino a 3 pagine · IVA non applicata</span>
-              <span className="lbl pk-dep">Acconto del 50% per iniziare</span>
+              <span className="lbl pk-dep">
+                Acconto del 50% per iniziare, saldo alla consegna
+              </span>
               <span className="lbl pk-nc">
                 Dominio, hosting e altri costi a tuo carico non sono inclusi
               </span>
@@ -291,7 +305,7 @@ export default function Page() {
                   Correzioni di base: titoli, lingua, struttura, focus leggibile
                 </li>
                 <li>Report prima e dopo, in italiano semplice</li>
-                <li>2 revisioni inclusi</li>
+                <li>2 revisioni incluse</li>
               </ul>
               <div className="pk-exw">
                 <p className="lbl pk-h">Un esempio</p>
