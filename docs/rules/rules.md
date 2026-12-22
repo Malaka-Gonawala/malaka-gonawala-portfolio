@@ -48,6 +48,7 @@ A copy lives in the repo at `docs/rules/rules.md` (CLAUDE.md points to it); the 
 - **S32. Check your own work with Playwright.** Every build, fix, tester and planner thread looks at its own work with Playwright before reporting to Malaka. Use the preinstalled Node Playwright (`require('playwright')`, no install) at 1280x800, 1280x720 and 390 wide, in light and dark. Every report includes the screenshot path, and the build is compared against the approved preview, so it matches what Malaka approved. (2026-11-12)
 - **S33. The site states Malaka's ethics, and they stay true.** The site carries her commitment (GDPR and Italian/EU law, accessibility, honesty about AI, licences, confidentiality, clear terms) in the wording she approves. No page, feature or claim may contradict it; when a feature changes what data is collected, the privacy and commitment copy is updated before it ships. (Malaka, 2026-12-22)
 - **S34. The Italian thread controls the site's Italian.** The thread "Keep the site's Italian correct" is a standing owner thread on par with the Judge and Checklist threads; its main job is to critique and control all Italian on the site. Any new or changed Italian copy (pages, CV PDF, chat and form messages, notes, meta) is sent to it and ships only after it signs off. Don't resolve that thread. (Malaka, 2026-12-22)
+- **S35. Route every subagent through Abo Fles.** Effective immediately: before starting any subagent, the coordinator and every thread use the Abo Fles plugin (skill `abofles:abofles`, once per session) and pass the model and effort it picks. Its routing covers coding, design and marketing work. Thread models still follow S16. A session where the plugin is not loaded says so instead of picking on its own. (Malaka, 2026-12-22)
 
 ## Necessary
 
@@ -86,6 +87,7 @@ Necessary-rule breaks, newest first: date, thread, rule, reason.
 - (none yet)
 
 ## Change log
+- 2026-12-22: S35 (Abo Fles routes every subagent) added by Malaka, effective immediately.
 - 2026-12-22: S34 (Italian thread signs off all Italian copy) added by Malaka.
 - 2026-12-22: S33 (ethics commitment on the site) added by Malaka.
 
