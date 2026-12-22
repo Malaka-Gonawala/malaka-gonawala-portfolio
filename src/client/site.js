@@ -1850,6 +1850,7 @@ addEventListener("load", () => {
     qr = f.querySelector(".ct3-qr"),
     err = d.getElementById("cmp-e"),
     pv = f.querySelector(".ct3-pv"),
+    bar = f.querySelector(".ct3-bar"),
     av = f.querySelector(".ct3-typing .ct3-av");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
     who = () => nm.value.trim().split(/\s+/)[0],
@@ -1889,7 +1890,7 @@ addEventListener("load", () => {
     ph = {
       name: nm.placeholder,
       biz: t.placeholder,
-      site: "https://",
+      site: site.placeholder,
       mail: mail.placeholder,
     };
   let cur = null,
@@ -1897,24 +1898,30 @@ addEventListener("load", () => {
   const set = (n, replies, text) => {
     cur = n;
     qr.innerHTML = "";
+    f.querySelector(".ct3-go")?.remove();
     replies.forEach(([l, fn]) => {
-      const b = d.createElement("button");
+      const b = d.createElement("button"),
+        go = l === Q.send;
       b.type = "button";
-      b.className = "chip-r sq";
+      b.className = go ? "ct3-go btn btn-p btn-xl sq" : "chip-r sq";
       b.textContent = l;
+      if (go) b.append(f.querySelector(".ct3-send .ar").cloneNode(true));
       b.onclick = () => !busy && fn(l);
-      qr.append(b);
-    });
+      go ? pv.before(b) : qr.append(b);
+    }); /* the send button replaces the empty composer, so it is the one thing to press */
     cmp.disabled = !text;
     cmp.placeholder = text ? ph[n] || Q.wr : Q.pick;
     cmp.inputMode = n === "mail" ? "email" : n === "site" ? "url" : "text";
     cmp.autocomplete = { name: "name", mail: "email", site: "url" }[n] || "off";
-    pv.hidden = n !== "end" || !replies.some((r) => r[0] === Q.send);
+    bar.hidden = !(pv.hidden = !f.querySelector(".ct3-go"));
     busy = 0;
     log.setAttribute("aria-busy", "false"); // a busy log is read once Malaka's message lands
 
     if (cur !== steps[0])
-      (text ? cmp : qr.querySelector("button"))?.focus({
+      (text
+        ? cmp
+        : f.querySelector(".ct3-go") || qr.querySelector("button")
+      )?.focus({
         preventScroll: true,
       }); /* no focus ring on arrival: a red ring before typing reads as an error */
   };
@@ -2075,7 +2082,7 @@ addEventListener("load", () => {
       e.stopImmediatePropagation();
       if (busy) return;
       busy = 1;
-      qr.querySelectorAll("button").forEach((b) =>
+      f.querySelectorAll(".ct3-qr button, .ct3-go").forEach((b) =>
         b.setAttribute("aria-disabled", "true"),
       );
       pv.hidden = true;

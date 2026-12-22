@@ -303,9 +303,9 @@ export default function Page() {
                 <input
                   id="site"
                   name="sito"
-                  type="url"
+                  type="text"
                   autoComplete="url"
-                  placeholder="https://"
+                  placeholder="Site address, or “no”"
                 />
               </div>
             </div>{" "}

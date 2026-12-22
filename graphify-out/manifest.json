@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "src/client/site.js": {
-    "mtime": 1797960806.774568,
-    "seen": 1797961746.7981834,
-    "ast_hash": "a52ddaf30485ed80b2d2d2c0c7a8270e",
+    "mtime": 1797962678.8738213,
+    "seen": 1797962989.4641063,
+    "ast_hash": "8b674cf173d2b09f8d47a93d57d68f0f",
     "semantic_hash": ""
   },
   "src/components/Layout.jsx": {
@@ -1848,9 +1848,9 @@
     "semantic_hash": ""
   },
   "src/pages/en/contact.jsx": {
-    "mtime": 1797960893.9769585,
-    "seen": 1797961746.7981927,
-    "ast_hash": "f60e1c5e02046cb45b8a23733dd67044",
+    "mtime": 1797962578.8449132,
+    "seen": 1797962989.4641142,
+    "ast_hash": "43088ab81b7022f3eb81349b9a75582d",
     "semantic_hash": ""
   },
   "src/pages/en/home.jsx": {
@@ -1908,9 +1908,9 @@
     "semantic_hash": ""
   },
   "src/pages/it/contatti.jsx": {
-    "mtime": 1797960894.0969584,
-    "seen": 1797961746.7982044,
-    "ast_hash": "2891008097052ecdd5fe323da3a21330",
+    "mtime": 1797962578.8445513,
+    "seen": 1797962989.4641225,
+    "ast_hash": "18949bdc6f58b54eb56716e31a4913fb",
     "semantic_hash": ""
   },
   "src/pages/it/curriculum.jsx": {
@@ -1968,15 +1968,15 @@
     "semantic_hash": ""
   },
   "src/styles/site.css": {
-    "mtime": 1797961095.3969657,
-    "seen": 1797961746.7982152,
-    "ast_hash": "498f3b7bfc28058566bb6cab4fdcc7eb",
+    "mtime": 1797962587.8252056,
+    "seen": 1797962989.464131,
+    "ast_hash": "f8a689d3c450b23038b8839d6992f921",
     "semantic_hash": ""
   },
   "tests/check.cjs": {
-    "mtime": 1797934359.2497134,
-    "seen": 1797936215.1049469,
-    "ast_hash": "1dda189be2a55bcc14524583b4925532",
+    "mtime": 1797962875.8783576,
+    "seen": 1797962989.4641337,
+    "ast_hash": "324ec00afb89239bbaefa656e731d0c1",
     "semantic_hash": ""
   },
   "vite.config.js": {
@@ -4986,9 +4986,9 @@
     "semantic_hash": ""
   },
   "src/worker.js": {
-    "mtime": 1797934359.2497134,
-    "seen": 1797936215.1049447,
-    "ast_hash": "77d0640695347bf69ebeeae39aa59612",
+    "mtime": 1797962723.745772,
+    "seen": 1797962989.4641325,
+    "ast_hash": "5b4780b54984fcf64e9142c5f7f00ba2",
     "semantic_hash": ""
   },
   "scripts/v1-pages.js": {

@@ -66,19 +66,45 @@ export default {
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return ok(400);
 
-    const lines = [
-      ["Nome", name],
-      ["Email", email],
-      ["Tipo", v("tipo", 100)],
-      ["Sito", v("sito", 300)],
-    ].filter(([, x]) => x);
+    const tipo = v("tipo", 100),
+      sito = v("sito", 300),
+      en = /\/en(\/|$)/.test(
+        new URL(req.headers.get("Referer") || url).pathname,
+      ),
+      when = new Date().toLocaleString("it-IT", {
+        timeZone: "Europe/Rome",
+        dateStyle: "full",
+        timeStyle: "short",
+      });
+    /* a short letter Malaka can read at a glance: who, what they need, their site, then their own words */
+    const rows = [
+      ["Cosa cerca", tipo || "Non l'ha indicato"],
+      [
+        "Sito attuale",
+        !sito || /^(no|nessuno|none|non ce l'ho|niente)\.?$/i.test(sito)
+          ? "Non ha ancora un sito"
+          : sito,
+      ],
+      ["Email", `${email} (basta premere Rispondi)`],
+      [
+        "Lingua della pagina",
+        en ? "inglese (rispondi in inglese)" : "italiano",
+      ],
+    ];
+    const intro = `${name} ti ha scritto dal modulo contatti del sito, ${when}.`,
+      end = "Hai promesso una risposta entro 24 ore.",
+      esc = (x) => x.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
     try {
       await env.EMAIL.send({
         to: env.MAIL_TO,
-        from: { email: "malaka@malakagonawala.dev", name: "Malaka Gonawala" },
-        replyTo: email,
-        subject: `Nuovo messaggio dal sito: ${name}`,
-        text: `${lines.map(([k, x]) => `${k}: ${x}`).join("\n")}\n\n${message}`,
+        from: {
+          email: "malaka@malakagonawala.dev",
+          name: "Sito: modulo contatti",
+        },
+        replyTo: { email, name },
+        subject: `Nuova richiesta da ${name}${tipo ? ` · ${tipo}` : ""}`,
+        text: `${intro}\n\n${rows.map(([k, x]) => `${k}: ${x}`).join("\n")}\n\nIl suo messaggio:\n\n${message}\n\n${end}`,
+        html: `<div style="font:16px/1.5 system-ui,sans-serif;max-width:36rem"><p>${esc(intro)}</p><table style="border-collapse:collapse">${rows.map(([k, x]) => `<tr><th style="text-align:left;padding:4px 16px 4px 0;color:#666;font-weight:normal">${k}</th><td style="padding:4px 0">${esc(x)}</td></tr>`).join("")}</table><p style="margin:24px 0 4px;color:#666">Il suo messaggio:</p><blockquote style="margin:0;padding:12px 16px;border-left:3px solid #b30000;background:#f6f1e6;white-space:pre-wrap">${esc(message)}</blockquote><p style="color:#666">${end}</p></div>`,
       });
     } catch (e) {
       console.error("send failed", e.code, e.message);

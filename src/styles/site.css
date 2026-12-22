@@ -5941,6 +5941,10 @@ a.tl {
   padding: 0.35rem 0.35rem 0.35rem 1rem;
   background: var(--card);
 }
+.ct3-go {
+  width: 100%;
+  justify-content: center;
+}
 .ct3-bar:focus-within {
   border-color: var(--fg);
 }
@@ -5955,7 +5959,7 @@ a.tl {
   background: none;
   border: 0;
   resize: none;
-  padding: 0.6rem 0;
+  padding: calc((3rem - 1lh) / 2) 0; /* one line sits level with the 3rem send button */
   max-height: 9rem;
   line-height: 1.45;
 }
