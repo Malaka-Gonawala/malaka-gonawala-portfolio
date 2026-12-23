@@ -1,4 +1,4 @@
-// /api/contact (contact form), /api/hit (first-party visit count), /api/chat (AI assistant, chat.js), /api/admin/* (admin.js), and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
+// /api/contact (contact form), /api/chat (AI assistant, chat.js), /api/admin/* (admin.js), and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
 import { admin } from "./admin.js";
 import { chat } from "./chat.js";
@@ -6,9 +6,7 @@ import { chat } from "./chat.js";
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
 
-const BOT = /bot|crawl|spider|slurp|headless|lighthouse|http|curl|wget|python/i;
-
-// Anonymous visitor id for one day: SHA-256 of IP + browser + day + that day's random salt. The raw IP is never stored, and older salts are deleted.
+// Anonymous visitor id for one day (assistant limits): SHA-256 of IP + browser + day + that day's random salt. The raw IP is never stored, and older salts are deleted.
 async function visitor(req, db) {
   const day = new Date().toISOString().slice(0, 10);
   const [, , salt] = await db.batch([
@@ -31,24 +29,6 @@ async function visitor(req, db) {
     .map((x) => x.toString(16).padStart(2, "0"))
     .join("");
   return { day, vid };
-}
-
-// One page view, no cookie.
-async function hit(req, env) {
-  const ua = req.headers.get("User-Agent") || "";
-  if (!ua || BOT.test(ua)) return ok();
-  let b;
-  try {
-    b = await req.json();
-  } catch {
-    return ok(400);
-  }
-  const { day, vid } = await visitor(req, env.DB),
-    v = (x, max) => String(x || "").slice(0, max);
-  await env.DB.prepare("INSERT INTO hits VALUES (?, ?, ?, ?, ?)")
-    .bind(day, v(b.p, 200), b.l === "en" ? "en" : "it", v(b.r, 100), vid)
-    .run();
-  return ok();
 }
 
 /* A first visit (no mg-lang cookie) goes to the same page in the language the browser ranks higher of IT and EN; other languages get EN.
@@ -94,11 +74,9 @@ export default {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return page(req, env, url);
     if (url.pathname.startsWith("/api/admin/")) return admin(req, env, url);
-    if (!["/api/contact", "/api/hit", "/api/chat"].includes(url.pathname))
-      return ok(404);
+    if (!["/api/contact", "/api/chat"].includes(url.pathname)) return ok(404);
     if (req.method !== "POST") return ok(405);
     if (req.headers.get("Origin") !== url.origin) return ok(403);
-    if (url.pathname === "/api/hit") return hit(req, env);
     if (url.pathname === "/api/chat") return chat(req, env, url, visitor);
 
     let f;

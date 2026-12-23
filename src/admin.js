@@ -1,5 +1,5 @@
 // /api/admin/*: only for Malaka, behind Cloudflare Access. Every request must carry a valid Access JWT.
-// Vars: ACCESS_TEAM (e.g. "name.cloudflareaccess.com"), ACCESS_AUD, GH_REPO ("owner/repo"), GH_BRANCH. Secret: GITHUB_TOKEN.
+// Vars: CF_ACCOUNT_ID, CF_SITE_TAG (stats, below), ACCESS_TEAM (e.g. "name.cloudflareaccess.com"), ACCESS_AUD, GH_REPO ("owner/repo"), GH_BRANCH. Secrets: GITHUB_TOKEN, CF_API_TOKEN.
 import { PROJECTS } from "./content/projects.js";
 
 const json = (body, status = 200) => Response.json(body, { status });
@@ -51,28 +51,65 @@ async function verified(req, env, url) {
   }
 }
 
+// Visit stats from Cloudflare Web Analytics (GraphQL Analytics API). Secret CF_API_TOKEN (Account Analytics Read), vars CF_ACCOUNT_ID and CF_SITE_TAG.
+// Until those are set the page shows its "not set up yet" state ({ setup: false }).
+const GROUPS = {
+  days: ["date", "date_ASC", 31],
+  pages: ["requestPath", "count_DESC", 10],
+  refs: ["refererHost", "count_DESC", 10],
+  countries: ["countryName", "count_DESC", 10],
+  devices: ["deviceType", "count_DESC", 5],
+};
 async function stats(env, url) {
-  const days = Math.min(Math.max(+url.searchParams.get("days") || 30, 1), 365);
-  const from = new Date(Date.now() - (days - 1) * 864e5)
-    .toISOString()
-    .slice(0, 10);
-  const q = (sql) => env.DB.prepare(sql).bind(from);
-  const res = await env.DB.batch([
-    q(
-      "SELECT day, COUNT(*) views, COUNT(DISTINCT vid) uniques FROM hits WHERE day >= ? GROUP BY day ORDER BY day",
-    ),
-    q(
-      "SELECT path, COUNT(*) views FROM hits WHERE day >= ? GROUP BY path ORDER BY views DESC LIMIT 10",
-    ),
-    q(
-      "SELECT lang, COUNT(*) views FROM hits WHERE day >= ? GROUP BY lang ORDER BY lang",
-    ),
-    q(
-      "SELECT ref, COUNT(*) views FROM hits WHERE day >= ? AND ref <> '' GROUP BY ref ORDER BY views DESC LIMIT 10",
-    ),
-  ]);
-  const [daily, pages, langs, refs] = res.map((r) => r.results);
-  return json({ from, days: daily, pages, langs, refs });
+  if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID || !env.CF_SITE_TAG)
+    return json({ setup: false });
+  const days = url.searchParams.get("days") === "7" ? 7 : 30,
+    day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10),
+    from = day(days - 1);
+  const query = `query ($account: string!, $site: string!, $from: Date!, $to: Date!) { viewer { accounts(filter: { accountTag: $account }) { ${Object.entries(
+    GROUPS,
+  )
+    .map(
+      ([k, [dim, order, limit]]) =>
+        `${k}: rumPageloadEventsAdaptiveGroups(limit: ${limit}, filter: { siteTag: $site, date_geq: $from, date_leq: $to }, orderBy: [${order}]) { count sum { visits } dimensions { ${dim} } }`,
+    )
+    .join(" ")} } } }`;
+  const res = await fetch(
+    env.CF_GRAPHQL_URL || "https://api.cloudflare.com/client/v4/graphql",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.CF_API_TOKEN}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        query,
+        variables: {
+          account: env.CF_ACCOUNT_ID,
+          site: env.CF_SITE_TAG,
+          from,
+          to: day(0),
+        },
+      }),
+    },
+  );
+  const r = res.ok ? await res.json() : {},
+    acc = r.data?.viewer?.accounts?.[0];
+  if (!acc) {
+    console.error("analytics failed", res.status, JSON.stringify(r.errors));
+    return json({ error: "analytics" }, 502);
+  }
+  // Each group becomes [{ key, views, visits }]; the days give the totals.
+  const out = { setup: true, from, days };
+  for (const [k, [dim]] of Object.entries(GROUPS))
+    out[k === "days" ? "daily" : k] = acc[k].map((g) => ({
+      key: g.dimensions[dim] || "",
+      views: g.count,
+      visits: g.sum.visits,
+    }));
+  out.views = out.daily.reduce((t, d) => t + d.views, 0);
+  out.visits = out.daily.reduce((t, d) => t + d.visits, 0);
+  return json(out);
 }
 
 const MAX = { full: 600e3, small: 150e3 }; // bytes per webp: full size and 640 px wide

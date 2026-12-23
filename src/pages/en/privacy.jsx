@@ -99,13 +99,7 @@ export default function Page() {
                 <h2 id="s03-h" className="h3">
                   Visit statistics
                 </h2>
-                <p>
-                  To see how many people visit, I use GoatCounter, a
-                  privacy-friendly analytics tool. GoatCounter uses no cookies
-                  and does not store your IP address. It only records the page
-                  visited, the site you came from, browser and device type,
-                  screen size and country.
-                </p>
+                <p>{`To know how many people visit, I use Cloudflare Web Analytics, a tool from Cloudflare, which already hosts the site. It uses no cookies and doesn't follow you across other sites or fingerprint your browser. It records only the page visited, the site you came from, your browser, operating system, device type, country and how fast the page loaded. Your IP address isn't stored for analytics. Only I see the totals, and Cloudflare keeps the data for up to 6 months.`}</p>
               </div>
             </section>
             <section id="s04" className="lgs rl" aria-labelledby="s04-h">

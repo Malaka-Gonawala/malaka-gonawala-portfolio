@@ -34,6 +34,9 @@
     "ACCESS_AUD": "",
     "GH_REPO": "Malaka-Gonawala/malaka-gonawala-portfolio",
     "GH_BRANCH": "main",
+    // /admin visit stats from Cloudflare Web Analytics: fill in when Web Analytics is on. Secret CF_API_TOKEN (Account Analytics Read) via `wrangler secret put`.
+    "CF_ACCOUNT_ID": "",
+    "CF_SITE_TAG": "",
     // AI assistant: questions per visitor per day, and for the whole site per day. Secret ANTHROPIC_API_KEY is set with `wrangler secret put` (never in the repo).
     "CHAT_PER_VISITOR": "10",
     "CHAT_DAILY_CAP": "100",
@@ -42,7 +45,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "portfolio-hits",
+      "database_name": "portfolio-site",
       "database_id": "local-only",
     },
   ],

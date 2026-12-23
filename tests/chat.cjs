@@ -78,7 +78,7 @@ const check = (name, ok, detail = "") => {
 (async () => {
   api.listen(4999);
   execSync(
-    `npx -y wrangler@4 d1 migrations apply portfolio-hits --local --persist-to ${STATE}`,
+    `npx -y wrangler@4 d1 migrations apply portfolio-site --local --persist-to ${STATE}`,
     { cwd: ROOT, stdio: "ignore" },
   );
   const w = spawn(
@@ -321,7 +321,7 @@ const check = (name, ok, detail = "") => {
 
     // 10. Nothing the visitor wrote is stored
     const dump = execSync(
-      `npx -y wrangler@4 d1 execute portfolio-hits --local --persist-to ${STATE} --json --command "SELECT * FROM chat_use"`,
+      `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --json --command "SELECT * FROM chat_use"`,
       { cwd: ROOT },
     ).toString();
     check(
