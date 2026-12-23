@@ -29,8 +29,8 @@ export async function adminPage(cssLinks) {
 ${cssLinks.map((h) => `<link rel="stylesheet" href="${h}">`).join("")}<style>${css}</style></head>
 <body class="adm">
 <header class="a-top"><img class="a-mk mk-d" src="/mark-dark.svg" alt=""><img class="a-mk mk-l" src="/mark-light.svg" alt=""><h1>Pannello</h1><span class="sp"></span><a class="a-out sq" href="/cdn-cgi/access/logout">Esci</a></header>
-<div class="a-wrap a-tabs" role="tablist" data-tabs="main"><button class="a-tab sq" type="button" role="tab" data-tab="stats" aria-selected="true">Statistiche</button><button class="a-tab sq" type="button" role="tab" data-tab="add" aria-selected="false">Aggiungi progetto</button></div>
 <main>
+<div class="a-wrap a-tabs" role="tablist" data-tabs="main"><button class="a-tab sq" type="button" role="tab" data-tab="stats" aria-selected="true">Statistiche</button><button class="a-tab sq" type="button" role="tab" data-tab="add" aria-selected="false">Aggiungi progetto</button></div>
 <section class="a-wrap" data-pane="main" data-id="stats" aria-label="Statistiche">
 <div class="a-rng" role="group" aria-label="Periodo"><button class="a-tab sq" type="button" data-days="7" aria-pressed="false">7 giorni</button><button class="a-tab sq" type="button" data-days="30" aria-pressed="true">30 giorni</button></div>
 <div id="stats" aria-live="polite"></div>

@@ -2870,7 +2870,7 @@ document.addEventListener("click", (e) => {
       }
     };
   const apply = (S) => {
-    for (const k of ["rm", "nocur", "hc", "ul", "noegg", "noai"])
+    for (const k of ["rm", "nocur", "hc", "ul", "noegg", "noai", "z"])
       html.classList.toggle(k, !!S[k]);
     html.style.fontSize = ["", "112.5%", "125%"][S.z || 0];
     const t = theme();

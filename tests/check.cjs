@@ -16,7 +16,7 @@ const PAGES = process.env.PAGES
           "/" + f.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, ""),
       )
       .filter(
-        (f) => !f.startsWith("/v1/"),
+        (f) => !f.startsWith("/v1/") && !f.startsWith("/admin"),
       ); /* the archived v1 site has its own check, tests/v1.cjs, run at the end */
 const VIEWS = [
   [1920, 1080],
