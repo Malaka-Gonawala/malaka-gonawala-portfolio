@@ -295,8 +295,8 @@ export default function Page() {
           Telecommunications Systems), done in a group of four. I designed and
           built the whole website, hand-coded with some AI-generated snippets,
           using HTML, CSS, JavaScript and Bootstrap. My teammates found the
-          images and gathered the information. Later I removed the team page and
-          photos at my teammates' request.
+          images and gathered the information. Later I removed the team page at
+          my teammates' request.
         </p>
         <ul className="tags">
           <li>HTML</li>

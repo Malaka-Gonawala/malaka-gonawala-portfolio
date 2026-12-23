@@ -50,8 +50,8 @@ export default function Page() {
                   <dd>Sviluppatore front-end</dd>
                 </div>
                 <div>
-                  <dt className="lbl">Studio</dt>
-                  <dd>Diploma previsto 2027</dd>
+                  <dt className="lbl">Formazione</dt>
+                  <dd>Diploma previsto nel 2027</dd>
                 </div>
                 <div>
                   <dt className="lbl">Lingue</dt>
@@ -118,8 +118,8 @@ export default function Page() {
               <div>
                 <h2 className="h3 ch">Profilo</h2>
                 <p className="cv-sum">
-                  Siti web per ristoranti, barbieri e piccoli negozi, eleganti,
-                  moderni e accessibili a tutti.
+                  Creo siti web eleganti, moderni e accessibili a tutti per
+                  ristoranti, barbieri e piccoli negozi.
                 </p>
               </div>
             </section>{" "}
@@ -133,7 +133,7 @@ export default function Page() {
                   <li>
                     <div className="ri-h">
                       <h3>
-                        {'Istituto Tecnico e Liceo "Enrico Mattei" '}
+                        {"Istituto Tecnico e Liceo «Enrico Mattei» "}
                         <span className="chip">Previsto 2027</span>
                       </h3>
                       <span className="lbl">2023–2027</span>
@@ -172,11 +172,11 @@ export default function Page() {
                       <h3>Sviluppatore front-end freelance</h3>
                     </div>
                     <p>
-                      Siti web per clienti: un'azienda di pulizie e reception
-                      (holoservice.it) e una barberia a Milano (Shitos Barber),
-                      realizzati a partire dai design e dai contenuti dei
-                      clienti, con un modulo di contatto che invia i messaggi
-                      direttamente alla loro email.
+                      Siti web per un'azienda di pulizie e reception
+                      (holoservice.it) e per una barberia di Milano (Shitos
+                      Barber), realizzati partendo dai contenuti forniti dai
+                      clienti. Per Holo Service, un modulo di contatto invia i
+                      messaggi direttamente all'email del cliente.
                     </p>
                   </li>
                   <li>
@@ -212,9 +212,9 @@ export default function Page() {
                       <span className="lbl">Progetto scolastico di quinta</span>
                     </div>
                     <p>
-                      Dimostrazione di una filiera del legno con un QR per ogni
-                      lotto, verificata secondo le WCAG 2.2 AA con axe-core e a
-                      mano.
+                      Demo della filiera del legno con un codice QR per ogni
+                      lotto; accessibilità verificata secondo le WCAG 2.2 AA con
+                      axe-core e a mano.
                     </p>
                   </li>
                   <li>
@@ -223,7 +223,7 @@ export default function Page() {
                       <span className="lbl">Progetto scolastico di quarta</span>
                     </div>
                     <p>
-                      Minigiochi di cybersicurezza per principianti, realizzato
+                      Minigiochi di cybersicurezza per principianti, realizzati
                       con un compagno.
                     </p>
                   </li>
@@ -233,7 +233,7 @@ export default function Page() {
                       <span className="lbl">Progetto concept</span>
                     </div>
                     <p>
-                      Dimostrazione di una concessionaria di moto, nata per
+                      Sito dimostrativo per una concessionaria di moto, nato per
                       provare uno strumento di programmazione con IA.
                     </p>
                   </li>
@@ -302,7 +302,7 @@ export default function Page() {
                           className="tl"
                           href="https://www.codecademy.com/profiles/MalakaGonawala/certificates/705dcb15de0da4dd9d9fc4f3274b430e"
                         >
-                          {"CSS Transitions & Animations"}
+                          {"Codecademy: Learn CSS: Transitions and Animations"}
                           <span className="ar" aria-hidden="true">
                             <svg viewBox="0 0 24 24">
                               <path d="M7 17 17 7M9 7h8v8" />
@@ -332,7 +332,7 @@ export default function Page() {
                     </div>
                     <p>
                       HTML, CSS, JavaScript, Java (programmazione a oggetti,
-                      metodi, basi di networking), Bootstrap, Lavoro con
+                      metodi, basi di networking), Bootstrap, lavoro con
                       strumenti di programmazione IA (Claude Code)
                     </p>
                   </li>
@@ -340,7 +340,7 @@ export default function Page() {
                     <div className="ri-h">
                       <h3>In apprendimento</h3>
                     </div>
-                    <p>React, Accessibilità</p>
+                    <p>React, accessibilità</p>
                   </li>
                   <li>
                     <div className="ri-h">
