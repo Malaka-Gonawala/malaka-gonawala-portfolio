@@ -527,7 +527,7 @@ export default function Page() {
       <nav className="nextp3" aria-label="Prossimo progetto">
         <div className="wrap">
           <p className="lbl">Prossimo progetto</p>
-          <p className="disp nextp3-h ch">
+          <p className="disp nextp3-h ch" style={{ "--len": next.name.length }}>
             <a href={projectPath("it", next.slug)}>{next.name}</a>
           </p>
           <p>{next.it.pitch}</p>
