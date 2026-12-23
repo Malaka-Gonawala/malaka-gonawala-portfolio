@@ -19,6 +19,17 @@ const growKF = (x, y, n, a = 1, b = 0) =>
   const d = document,
     html = d.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* the brush masks switch on only once both textures are decoded: a slow or failed load keeps the menu and cover solid */
+  addEventListener("load", () =>
+    Promise.all(
+      ["a", "b"].map((k) =>
+        Object.assign(new Image(), { src: `/fx/grunge-${k}.png` }).decode(),
+      ),
+    ).then(
+      () => html.classList.add("fx"),
+      () => {},
+    ),
+  );
 
   /* theme: the new theme spreads as a rough brush from the toggle (view transition), instant with reduced motion */
   let busy = 0,
