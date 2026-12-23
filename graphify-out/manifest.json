@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "src/client/site.js": {
-    "mtime": 1798039350.6115437,
-    "seen": 1798039595.8123055,
-    "ast_hash": "f3af12c91914a4c619226bfe75162067",
+    "mtime": 1798041358.0812926,
+    "seen": 1798041570.0729516,
+    "ast_hash": "c7ac80f443eb33773f1dad0841850177",
     "semantic_hash": ""
   },
   "src/components/Layout.jsx": {
@@ -1848,9 +1848,9 @@
     "semantic_hash": ""
   },
   "src/pages/en/contact.jsx": {
-    "mtime": 1797962578.8449132,
-    "seen": 1797962989.4641142,
-    "ast_hash": "43088ab81b7022f3eb81349b9a75582d",
+    "mtime": 1798041356.8563888,
+    "seen": 1798041570.0729647,
+    "ast_hash": "ef56dd4418fa85d76245a9ea991ac679",
     "semantic_hash": ""
   },
   "src/pages/en/home.jsx": {
@@ -1908,9 +1908,9 @@
     "semantic_hash": ""
   },
   "src/pages/it/contatti.jsx": {
-    "mtime": 1797963016.9569478,
-    "seen": 1797963023.6622367,
-    "ast_hash": "b1c43679d49547ae210e4bb3398cd8e1",
+    "mtime": 1798041356.8558495,
+    "seen": 1798041570.072979,
+    "ast_hash": "42e2fd02121f9c1d8c4b9b5d1e1d9b14",
     "semantic_hash": ""
   },
   "src/pages/it/curriculum.jsx": {

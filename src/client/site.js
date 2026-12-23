@@ -1746,6 +1746,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
     g.set(".pt-u", { scaleX: 0 });
     g.set(".pt-s", { opacity: 0 });
     html.classList.add("pt-go");
+    const at = 0.3; /* number and name start once the page-colour brush covers most of the screen */
     const tl = g
       .timeline({ onComplete: () => (location.href = a.href) })
       .to(
@@ -1764,8 +1765,12 @@ const growKF = (x, y, n, a = 1, b = 0) =>
         },
         0,
       )
-      .to(".pt-num", { scale: 1, duration: 0.22, ease: E.enter }, 0.02)
-      .to(".pt-num", { opacity: 1, duration: 0.14, ease: "power2.out" }, 0.04);
+      .to(".pt-num", { scale: 1, duration: 0.22, ease: E.enter }, at + 0.02)
+      .to(
+        ".pt-num",
+        { opacity: 1, duration: 0.14, ease: "power2.out" },
+        at + 0.04,
+      );
     /* the digits roll up to a higher page number and down to a lower one; a vertical blur follows the speed */
     pt.querySelectorAll(".pt-num b").forEach((b, i) => {
       if (n0[i] === n1[i]) return;
@@ -1773,7 +1778,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       tl.to(
         b.firstChild,
         { y: -n1[i] * fs, duration: 0.32, ease: E.roll },
-        0.12,
+        at + 0.12,
       );
     });
     if (n0 !== n1)
@@ -1786,7 +1791,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
           onUpdate: () =>
             fe.setAttribute("stdDeviation", "0 " + blur.v.toFixed(2)),
         },
-        0.13,
+        at + 0.13,
       );
     tl.to(
       ".pt-l span",
@@ -1796,14 +1801,14 @@ const growKF = (x, y, n, a = 1, b = 0) =>
         ease: E.enter,
         stagger: Math.min(0.014, 0.1 / name.length),
       },
-      0.16,
+      at + 0.16,
     )
-      .to(".pt-u", { scaleX: 1, duration: 0.26, ease: E.enter }, 0.3)
-      .to(".pt-s", { opacity: 0.7, duration: 0.26 }, 0.3)
+      .to(".pt-u", { scaleX: 1, duration: 0.26, ease: E.enter }, at + 0.3)
+      .to(".pt-s", { opacity: 0.7, duration: 0.26 }, at + 0.3)
       .to(
         {},
         { duration: 0.2 },
-        0.48,
+        at + 0.48,
       ); /* hold: number and name still before the page changes */
   });
   addEventListener("pageshow", (e) => {
@@ -2211,6 +2216,7 @@ addEventListener("load", () => {
             ],
         0,
       );
+      bar.hidden = true; /* no composer after sending: the replies above are the only next step */
     },
     true,
   ); // runs before the plain form's own handler
