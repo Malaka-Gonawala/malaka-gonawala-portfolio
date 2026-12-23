@@ -1,3 +1,9 @@
+import { PROJECTS } from "../../content/projects.js";
+import { projectPath } from "../../components/ProjectPage.jsx";
+
+/* the next project is the first in the list, so reordering the list updates this link */
+const next = PROJECTS[0];
+
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -515,12 +521,9 @@ export default function Page() {
         <div className="wrap">
           <p className="lbl">Next project</p>
           <p className="disp nextp3-h ch">
-            <a href="/en/work/forvalue">ForValue</a>
+            <a href={projectPath("en", next.slug)}>{next.name}</a>
           </p>
-          <p>
-            A working demo of a wood supply chain, from forest to buyer, where
-            every batch carries a QR code with its full history.
-          </p>
+          <p>{next.en.pitch}</p>
         </div>
       </nav>
     </main>

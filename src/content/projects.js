@@ -31,6 +31,107 @@ const CAV = "https://malaka-gonawala.github.io/Cavalleria_su_due_ruote/";
 
 export const PROJECTS = [
   {
+    slug: "shitos-barber",
+    name: "Shitos Barber",
+    shots: [
+      ["shitos-p1", "Listino", "Prices"],
+      ["shitos-p2", "Galleria", "Gallery"],
+      ["shitos-d1", "Listino", "Prices"],
+      ["shitos-d2", "Galleria", "Gallery"],
+    ],
+    live: "https://shitosbarber.netlify.app",
+    it: {
+      kick: "Progetto per un cliente",
+      pitch:
+        "Un sito di una sola pagina per una barberia di Milano, con listino prezzi, galleria fotografica e mappa delle due sedi.",
+      chaps: [
+        ["Contesto", "Progetto per un cliente, in italiano."],
+        [
+          "Il mio ruolo",
+          "Il mio primo progetto per un cliente. Il cliente mi ha mandato la sua pagina Instagram, i prezzi e i contenuti. Ho creato la palette colori studiando i video della sua pagina, ho inserito nel sito alcuni video presi dalla sua pagina e ho diretto Google Antigravity (uno strumento di programmazione con IA) per costruire il sito in una sola pagina.",
+        ],
+        [
+          "Cosa c'è nella pagina",
+          "Una breve schermata di caricamento con il logo, il listino prezzi, una galleria fotografica con visualizzatore, la mappa delle due sedi, gli orari e un link a WhatsApp.",
+        ],
+      ],
+      stack:
+        "HTML, CSS e JavaScript, senza framework. Mappa interattiva con Leaflet e OpenStreetMap. Ospitato su Netlify.",
+    },
+    en: {
+      kick: "Client project",
+      pitch:
+        "A one-page website for a barbershop in Milan, with a price list, a photo gallery and a map of both shops.",
+      chaps: [
+        ["Context", "Client project, in Italian."],
+        [
+          "My role",
+          "My first client project. The client sent me his Instagram page, prices and content. I built the colour palette by studying the videos on his page, put videos from it into the site, and directed Google Antigravity (an AI coding tool) to build the one-page site.",
+        ],
+        [
+          "What's on the page",
+          "A short logo loader, the price list, a photo gallery with a viewer, a map of both shops, opening hours and a WhatsApp link.",
+        ],
+      ],
+      stack:
+        "HTML, CSS and JavaScript, no framework. Interactive map with Leaflet and OpenStreetMap. Hosted on Netlify.",
+    },
+  },
+  {
+    slug: "holo-service",
+    name: "Holo Service",
+    shots: [
+      ["holo-p1", "Home", "Home"],
+      ["holo-p2", "Servizi", "Services"],
+      ["holo-d1", "Home", "Home"],
+      ["holo-d2", "Chi siamo", "About us"],
+      ["holo-d3", "Servizi", "Services"],
+    ],
+    live: "https://holoservice.it",
+    it: {
+      kick: "Progetto per un cliente",
+      pitch:
+        "Un sito di una sola pagina per un'azienda milanese di pulizie e reception, con un modulo per i preventivi che invia le richieste direttamente all'email del titolare.",
+      chaps: [
+        [
+          "Contesto",
+          "Progetto per un cliente, in italiano. Holo Service offre pulizie e disinfezione, oltre a servizi di portierato e reception.",
+        ],
+        [
+          "Il mio ruolo",
+          "Il mio secondo progetto per un cliente. Il cliente mi ha dato un design già pronto e io l'ho trasformato in un sito funzionante dirigendo Google Antigravity (uno strumento di programmazione con IA) e verificando il risultato, compreso il modulo di contatto che invia i messaggi direttamente alla sua email.",
+        ],
+        [
+          "Modulo di contatto",
+          "Il modulo, basato su FormSubmit, invia i messaggi direttamente all'email del cliente: l'ho configurato e testato insieme a lui.",
+        ],
+      ],
+      stack:
+        "HTML, CSS e JavaScript, senza framework. Modulo di contatto tramite FormSubmit.",
+    },
+    en: {
+      kick: "Client project",
+      pitch:
+        "A one-page website for a Milan cleaning and reception company, with a quote form that sends requests straight to the owner's email.",
+      chaps: [
+        [
+          "Context",
+          "Client project, in Italian. Holo Service offers cleaning and disinfection, plus concierge and reception services.",
+        ],
+        [
+          "My role",
+          "My second client project. The client gave me a finished design, and I turned it into a working website by directing Google Antigravity (an AI coding tool) and checking the result, including the contact form that sends messages straight to their email.",
+        ],
+        [
+          "Contact form",
+          "Messages go straight to the client's email (FormSubmit), set up and tested with the client.",
+        ],
+      ],
+      stack:
+        "HTML, CSS and JavaScript, no framework. Contact form through FormSubmit.",
+    },
+  },
+  {
     slug: "forvalue",
     name: "ForValue",
     shots: [
@@ -164,60 +265,6 @@ export const PROJECTS = [
     },
   },
   {
-    slug: "holo-service",
-    name: "Holo Service",
-    shots: [
-      ["holo-p1", "Home", "Home"],
-      ["holo-p2", "Servizi", "Services"],
-      ["holo-d1", "Home", "Home"],
-      ["holo-d2", "Chi siamo", "About us"],
-      ["holo-d3", "Servizi", "Services"],
-    ],
-    live: "https://holoservice.it",
-    it: {
-      kick: "Progetto per un cliente",
-      pitch:
-        "Un sito di una sola pagina per un'azienda milanese di pulizie e reception, con un modulo per i preventivi che invia le richieste direttamente all'email del titolare.",
-      chaps: [
-        [
-          "Contesto",
-          "Progetto per un cliente, in italiano. Holo Service offre pulizie e disinfezione, oltre a servizi di portierato e reception.",
-        ],
-        [
-          "Il mio ruolo",
-          "Il mio secondo progetto per un cliente. Il cliente mi ha dato un design già pronto e io l'ho trasformato in un sito funzionante dirigendo Google Antigravity (uno strumento di programmazione con IA) e verificando il risultato, compreso il modulo di contatto che invia i messaggi direttamente alla sua email.",
-        ],
-        [
-          "Modulo di contatto",
-          "Il modulo, basato su FormSubmit, invia i messaggi direttamente all'email del cliente: l'ho configurato e testato insieme a lui.",
-        ],
-      ],
-      stack:
-        "HTML, CSS e JavaScript, senza framework. Modulo di contatto tramite FormSubmit.",
-    },
-    en: {
-      kick: "Client project",
-      pitch:
-        "A one-page website for a Milan cleaning and reception company, with a quote form that sends requests straight to the owner's email.",
-      chaps: [
-        [
-          "Context",
-          "Client project, in Italian. Holo Service offers cleaning and disinfection, plus concierge and reception services.",
-        ],
-        [
-          "My role",
-          "My second client project. The client gave me a finished design, and I turned it into a working website by directing Google Antigravity (an AI coding tool) and checking the result, including the contact form that sends messages straight to their email.",
-        ],
-        [
-          "Contact form",
-          "Messages go straight to the client's email (FormSubmit), set up and tested with the client.",
-        ],
-      ],
-      stack:
-        "HTML, CSS and JavaScript, no framework. Contact form through FormSubmit.",
-    },
-  },
-  {
     slug: "antigravity-bikes",
     name: "Antigravity Bikes",
     shots: [
@@ -280,53 +327,6 @@ export const PROJECTS = [
       stack:
         "React and Vite, Lucide icons, CSS3 (glassmorphism, flex and grid layouts, animations), React Context for state, data saved in the browser (localStorage).",
       note: "Concept project. Bike photos belong to their owners.",
-    },
-  },
-  {
-    slug: "shitos-barber",
-    name: "Shitos Barber",
-    shots: [
-      ["shitos-p1", "Listino", "Prices"],
-      ["shitos-p2", "Galleria", "Gallery"],
-      ["shitos-d1", "Listino", "Prices"],
-      ["shitos-d2", "Galleria", "Gallery"],
-    ],
-    live: "https://shitosbarber.netlify.app",
-    it: {
-      kick: "Progetto per un cliente",
-      pitch:
-        "Un sito di una sola pagina per una barberia di Milano, con listino prezzi, galleria fotografica e mappa delle due sedi.",
-      chaps: [
-        ["Contesto", "Progetto per un cliente, in italiano."],
-        [
-          "Il mio ruolo",
-          "Il mio primo progetto per un cliente. Il cliente mi ha mandato la sua pagina Instagram, i prezzi e i contenuti. Ho creato la palette colori studiando i video della sua pagina, ho inserito nel sito alcuni video presi dalla sua pagina e ho diretto Google Antigravity (uno strumento di programmazione con IA) per costruire il sito in una sola pagina.",
-        ],
-        [
-          "Cosa c'è nella pagina",
-          "Una breve schermata di caricamento con il logo, il listino prezzi, una galleria fotografica con visualizzatore, la mappa delle due sedi, gli orari e un link a WhatsApp.",
-        ],
-      ],
-      stack:
-        "HTML, CSS e JavaScript, senza framework. Mappa interattiva con Leaflet e OpenStreetMap. Ospitato su Netlify.",
-    },
-    en: {
-      kick: "Client project",
-      pitch:
-        "A one-page website for a barbershop in Milan, with a price list, a photo gallery and a map of both shops.",
-      chaps: [
-        ["Context", "Client project, in Italian."],
-        [
-          "My role",
-          "My first client project. The client sent me his Instagram page, prices and content. I built the colour palette by studying the videos on his page, put videos from it into the site, and directed Google Antigravity (an AI coding tool) to build the one-page site.",
-        ],
-        [
-          "What's on the page",
-          "A short logo loader, the price list, a photo gallery with a viewer, a map of both shops, opening hours and a WhatsApp link.",
-        ],
-      ],
-      stack:
-        "HTML, CSS and JavaScript, no framework. Interactive map with Leaflet and OpenStreetMap. Hosted on Netlify.",
     },
   },
 ];
