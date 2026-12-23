@@ -159,7 +159,7 @@ export default function ProjectPage({ lang, slug }) {
             aria-label={t.screens}
             data-cursor="drag"
           >
-            {p.shots.map(([file, it, en], k) => (
+            {p.shots.map(([file, it, en, , , ai, ae], k) => (
               <li
                 key={file}
                 className={
@@ -171,7 +171,7 @@ export default function ProjectPage({ lang, slug }) {
                     <Img
                       file={file}
                       sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                      alt={lang === "it" ? it : en}
+                      alt={lang === "it" ? ai || it : ae || en}
                       loading="lazy"
                       draggable="false"
                     />

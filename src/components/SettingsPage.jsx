@@ -92,7 +92,7 @@ const S = {
     prevL: ["/en/privacy", "Privacy"],
     prevB: ["/en/contact", "Hire me"],
     reset: "Reset all",
-    ask: "Put all settings back to how they started?",
+    ask: "Put all settings back to how they started? The language will also go back to your browser's.",
     yes: "Yes, reset",
     no: "Cancel",
     done: "Done: settings reset.",

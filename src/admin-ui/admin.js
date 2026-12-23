@@ -22,6 +22,7 @@
     long: (f, m) => `${f}: troppo lungo, massimo ${m} caratteri.`,
     caption:
       "Aggiungi la didascalia in italiano e in inglese per ogni schermata.",
+    alt: "Aggiungi il testo alternativo in italiano e in inglese per ogni schermata.", // *
     fail: "Salvataggio non riuscito. I dati sono ancora nel modulo: riprova.",
   };
 
@@ -133,7 +134,11 @@
       const v = el.value.trim(),
         bad = !v
           ? !el.hasAttribute("data-opt") &&
-            (/^s(it|en)$/.test(el.name) ? W.caption : W.missing(label(el)))
+            (/^s(it|en)$/.test(el.name)
+              ? W.caption
+              : /^a(it|en)$/.test(el.name)
+                ? W.alt
+                : W.missing(label(el)))
           : v.length > +el.dataset.max
             ? W.long(label(el), el.dataset.max)
             : el.hasAttribute("data-url") && !/^https:\/\/\S{3,}$/.test(v)
@@ -160,6 +165,8 @@
       kind: $("[data-kind][aria-pressed=true]", b).dataset.kind,
       it: val("sit", b),
       en: val("sen", b),
+      ai: val("ait", b),
+      ae: val("aen", b),
       file: $("[type=file]", b).files[0],
     }));
     const noFile = $$("#shots [type=file]").find((i) => !i.files[0]);
@@ -226,7 +233,15 @@
       p.shots = [];
       for (const [i, s] of shots.entries()) {
         const z = await sized(s.file);
-        p.shots.push({ kind: s.kind, it: s.it, en: s.en, w: z.w, h: z.h });
+        p.shots.push({
+          kind: s.kind,
+          it: s.it,
+          en: s.en,
+          ai: s.ai,
+          ae: s.ae,
+          w: z.w,
+          h: z.h,
+        });
         fd.append(`img${i}`, s.file);
         fd.append(`img${i}s`, z.small);
       }

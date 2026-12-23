@@ -153,6 +153,8 @@ function check(p) {
         ["p", "d"].includes(s?.kind) &&
         str(s.it, 80) &&
         str(s.en, 80) &&
+        str(s.ai, 200) &&
+        str(s.ae, 200) &&
         [s.w, s.h].every((n) => Number.isInteger(n) && n >= 200 && n <= 4000),
     )
   );
@@ -190,7 +192,7 @@ async function addProject(req, env) {
         return json({ error: `${field}: webp up to ${max / 1e3} KB` }, 400);
       files.push([`public/img/${name}`, b]);
     }
-    shots.push([file, s.it, s.en, s.w, s.h]);
+    shots.push([file, s.it, s.en, s.w, s.h, s.ai, s.ae]); // alt text last: hand-written projects use the caption as alt
   }
 
   // one commit for the whole project (Git Data API), so Workers Builds redeploys once

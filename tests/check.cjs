@@ -54,6 +54,10 @@ const fail = (ctx, msg) => {
             localStorage.setItem("mg-theme", t);
           } catch (_) {}
         }, th);
+        // GoatCounter is external: stub it so tests never wait on (or count) a real visit
+        await ctx.route("https://gc.zgo.at/**", (r) =>
+          r.fulfill({ contentType: "text/javascript", body: "" }),
+        );
         const p = await ctx.newPage();
         let errs = [];
         p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
