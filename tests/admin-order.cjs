@@ -1,7 +1,8 @@
 // /admin project list and order (/api/admin/projects, /api/admin/order) against a fake GitHub API: no real calls, no token.
-// Run after `npm run build`: node tests/admin-order.cjs. It starts wrangler dev on port 4177 (DEV_ADMIN=1 skips Access, localhost only) and the fake API on 4997.
+// Run after `npm run build`: node tests/admin-order.cjs (it rebuilds once with a test project, then puts everything back). It starts wrangler dev on port 4177 (DEV_ADMIN=1 skips Access, localhost only) and the fake API on 4997.
 const http = require("http"),
-  { spawn } = require("child_process"),
+  fs = require("fs"),
+  { spawn, execSync } = require("child_process"),
   path = require("path");
 const ROOT = path.join(__dirname, ".."),
   BASE = "http://localhost:4177";
@@ -17,7 +18,8 @@ const ORDER = [
 ];
 const ADDED = [{ slug: "zz-test", name: "ZZ Test" }];
 const b64 = (x) => Buffer.from(JSON.stringify(x)).toString("base64");
-const calls = [];
+const calls = [],
+  blobs = {}; // sha -> base64 content, to read back what a commit wrote
 const api = http.createServer((req, res) => {
   let body = "";
   req.on("data", (c) => (body += c));
@@ -39,7 +41,12 @@ const api = http.createServer((req, res) => {
             : u === "git/commits/head1"
               ? { tree: { sha: "tree1" } }
               : u === "git/blobs"
-                ? { sha: "blob" + calls.length }
+                ? {
+                    sha:
+                      ((blobs["blob" + calls.length] =
+                        body && JSON.parse(body).content),
+                      "blob" + calls.length),
+                  }
                 : u === "git/trees"
                   ? { sha: "tree2" }
                   : u === "git/commits"
@@ -157,7 +164,7 @@ const call = (p, body, origin = BASE) =>
     const n1 = calls.length;
     r = await call("/api/admin/order", { order: want });
     const w1 = calls.slice(n1);
-    const blobs = w1.filter((c) => c.u === "git/blobs"),
+    const bl = w1.filter((c) => c.u === "git/blobs"),
       tree = w1.find((c) => c.u === "git/trees"),
       commit = w1.find((c) => c.u === "git/commits" && c.m === "POST"),
       ref = w1.find((c) => c.u === "git/refs/heads/main");
@@ -170,9 +177,9 @@ const call = (p, body, origin = BASE) =>
     );
     check(
       "one blob: order.json as written",
-      blobs.length === 1 &&
+      bl.length === 1 &&
         JSON.stringify(
-          JSON.parse(Buffer.from(blobs[0].body.content, "base64").toString()),
+          JSON.parse(Buffer.from(bl[0].body.content, "base64").toString()),
         ) === JSON.stringify(want),
     );
     check(
@@ -188,8 +195,131 @@ const call = (p, body, origin = BASE) =>
         ref.body.sha === "commit2" &&
         w1.filter((c) => c.m !== "GET").length === 4,
     );
-  } finally {
+
+    // add project: images + added.json + order.json (slug appended) in one commit
+    const webp = new Blob(
+      [Buffer.concat([Buffer.from("RIFF\0\0\0\0WEBPVP8 "), Buffer.alloc(40)])],
+      { type: "image/webp" },
+    );
+    const lang = (L) => ({
+      kick: L,
+      pitch: `Pitch ${L}`,
+      chaps: [["Uno", "Testo"]],
+      stack: "HTML",
+    });
+    const fd = new FormData();
+    fd.append(
+      "project",
+      JSON.stringify({
+        slug: "yy-new",
+        name: "YY New",
+        live: "https://example.com",
+        it: lang("it"),
+        en: lang("en"),
+        shots: [
+          {
+            kind: "d",
+            it: "Home",
+            en: "Home",
+            ai: "Alt it",
+            ae: "Alt en",
+            w: 1280,
+            h: 800,
+          },
+        ],
+      }),
+    );
+    fd.append("img0", webp, "a.webp");
+    fd.append("img0s", webp, "a-640.webp");
+    const n2 = calls.length;
+    r = await fetch(BASE + "/api/admin/project", {
+      method: "POST",
+      headers: { Origin: BASE },
+      body: fd,
+    }).then(async (x) => ({ status: x.status, ...(await x.json()) }));
+    const w2 = calls.slice(n2),
+      t2 = w2.find((c) => c.u === "git/trees")?.body.tree ?? [],
+      file = (p) =>
+        JSON.parse(
+          Buffer.from(
+            blobs[t2.find((e) => e.path === p)?.sha] ?? "",
+            "base64",
+          ).toString() || "null",
+        );
+    const addedNow = file("src/content/added.json"),
+      orderNow = file("src/content/order.json");
+    check(
+      "add project: 200 with the commit",
+      r.status === 200 && r.commit === "commit2" && r.slug === "yy-new",
+      JSON.stringify(r),
+    );
+    check(
+      "add project: one commit with 2 images, added.json and order.json",
+      w2.filter((c) => c.u === "git/commits" && c.m === "POST").length === 1 &&
+        JSON.stringify(t2.map((e) => e.path).sort()) ===
+          JSON.stringify([
+            "public/img/yy-new-d1-640.webp",
+            "public/img/yy-new-d1.webp",
+            "src/content/added.json",
+            "src/content/order.json",
+          ]),
+      JSON.stringify(t2.map((e) => e.path)),
+    );
+    check(
+      "add project: slug appended to order.json",
+      JSON.stringify(orderNow) === JSON.stringify([...ORDER, "yy-new"]),
+      JSON.stringify(orderNow),
+    );
+    check(
+      "add project: added.json keeps the old one and adds the new",
+      addedNow?.map((p) => p.slug).join() === "zz-test,yy-new",
+    );
+
+    // build what that commit wrote (the new project only) and follow the next links
     process.kill(-w.pid);
+    const C = path.join(ROOT, "src/content"),
+      IMG = path.join(ROOT, "public/img"),
+      keep = ["added.json", "order.json"].map((f) => [
+        f,
+        fs.readFileSync(path.join(C, f), "utf8"),
+      ]);
+    try {
+      fs.writeFileSync(
+        path.join(C, "added.json"),
+        JSON.stringify(addedNow.filter((p) => p.slug === "yy-new")),
+      );
+      fs.writeFileSync(
+        path.join(C, "order.json"),
+        JSON.stringify(orderNow.filter((s) => s !== "zz-test")),
+      );
+      for (const f of ["yy-new-d1.webp", "yy-new-d1-640.webp"])
+        fs.copyFileSync(path.join(IMG, "shitos-d1.webp"), path.join(IMG, f));
+      execSync("npm run build", { cwd: ROOT, stdio: "ignore" });
+      const next = (f) =>
+        fs
+          .readFileSync(path.join(ROOT, "dist", f), "utf8")
+          .match(/<nav class="nextp3"[^]*?<\/nav>/)?.[0] ?? "";
+      check(
+        "build: the last project now leads to the new one",
+        next("lavori/antigravity-bikes.html").includes(
+          'href="/lavori/yy-new"',
+        ) && next("en/work/antigravity-bikes.html").includes(">YY New</a>"),
+      );
+      check(
+        "build: the new one wraps to the first (Bendata)",
+        next("lavori/yy-new.html").includes('href="/lavori/bendata"') &&
+          next("en/work/yy-new.html").includes('href="/en/work/bendata"'),
+      );
+    } finally {
+      for (const [f, t] of keep) fs.writeFileSync(path.join(C, f), t);
+      for (const f of ["yy-new-d1.webp", "yy-new-d1-640.webp"])
+        fs.rmSync(path.join(IMG, f), { force: true });
+      execSync("npm run build", { cwd: ROOT, stdio: "ignore" });
+    }
+  } finally {
+    try {
+      process.kill(-w.pid);
+    } catch {}
     api.close();
   }
   console.log(`${fails} failures`);
