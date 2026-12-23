@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "src/client/site.js": {
-    "mtime": 1797967652.4136353,
-    "seen": 1797968001.6208148,
-    "ast_hash": "a526d93c11f7124a60b0bf61e58844fe",
+    "mtime": 1798039350.6115437,
+    "seen": 1798039595.8123055,
+    "ast_hash": "f3af12c91914a4c619226bfe75162067",
     "semantic_hash": ""
   },
   "src/components/Layout.jsx": {
@@ -1968,9 +1968,9 @@
     "semantic_hash": ""
   },
   "src/styles/site.css": {
-    "mtime": 1797973707.6463115,
-    "seen": 1797973728.978562,
-    "ast_hash": "0f6820ec20e1cb749c4e022c864daae5",
+    "mtime": 1798039330.9011972,
+    "seen": 1798039595.8123534,
+    "ast_hash": "e45f8605089c05c89fb90fae9b03ceab",
     "semantic_hash": ""
   },
   "tests/check.cjs": {
@@ -5355,6 +5355,18 @@
     "mtime": 1797934359.2497134,
     "seen": 1797936215.10495,
     "ast_hash": "cf515204f3e397a091a7feb4eca2b6c2",
+    "semantic_hash": ""
+  },
+  "public/fx/grunge-a.png": {
+    "mtime": 1798039287.9582963,
+    "seen": 1798039595.813624,
+    "ast_hash": "3d8438891241ae1dfc01a0315263c629",
+    "semantic_hash": ""
+  },
+  "public/fx/grunge-b.png": {
+    "mtime": 1798039287.9597101,
+    "seen": 1798039595.8136275,
+    "ast_hash": "ea8dda17f8d0684d57156cc92715d937",
     "semantic_hash": ""
   },
   "package-lock.json": {

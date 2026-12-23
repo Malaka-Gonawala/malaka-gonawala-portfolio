@@ -6761,3 +6761,18 @@ picture > source {
 .case3 > .facts3:last-child {
   padding-bottom: calc(var(--sec) / 2);
 }
+
+/* rough brush reveal from the press point (sizes set by site.js); a red brush edge leads the page cover and the menu */
+@media (prefers-reduced-motion: no-preference) {
+  .pt-go .pt-d,
+  .mn,
+  .mn::backdrop,
+  .vt-theme::view-transition-new(root) {
+    mask: url(/fx/grunge-a.png) no-repeat 50% 50% / 400vmax 400vmax; /* at rest the solid core covers the screen */
+  }
+  .pt-go .pt-r,
+  .mn::backdrop {
+    mask-image: url(/fx/grunge-b.png);
+    background: var(--red);
+  }
+}
