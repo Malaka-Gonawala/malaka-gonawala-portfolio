@@ -682,7 +682,7 @@ export default function Page() {
           </button>
         </div>{" "}
         <div className="card-sym sq" aria-hidden="true">
-          Mo
+          Mt
         </div>{" "}
         <h2 id="c7-h" className="h3">
           <span className="card-s">Mt</span>

@@ -278,7 +278,7 @@ export const PROJECTS = [
         ],
       ],
       stack:
-        "React and Vite, Lucide icons, CSS3 (glassmorphism, flex and grid animations), React Context for state, data saved in the browser (localStorage).",
+        "React and Vite, Lucide icons, CSS3 (glassmorphism, flex and grid layouts, animations), React Context for state, data saved in the browser (localStorage).",
       note: "Concept project. Bike photos belong to their owners.",
     },
   },
@@ -313,7 +313,7 @@ export const PROJECTS = [
     en: {
       kick: "Client project",
       pitch:
-        "A one-page website for a barber shop in Milan, with a price list, a photo gallery and a map of both shops.",
+        "A one-page website for a barbershop in Milan, with a price list, a photo gallery and a map of both shops.",
       chaps: [
         ["Context", "Client project, in Italian."],
         [

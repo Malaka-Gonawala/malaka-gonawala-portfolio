@@ -239,7 +239,7 @@ export default function Page() {
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Your Shopify store, redesigned to measure</li>
+                <li>Your Shopify store, with a custom redesign</li>
                 <li>Polished product pages and cart</li>
                 <li>Optimised for phones</li>
                 <li>

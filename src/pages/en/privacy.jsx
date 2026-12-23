@@ -122,7 +122,7 @@ export default function Page() {
                     Contact
                   </a>
                   {
-                    " page goes through Cloudflare. What you write (name, email, project type and message) reaches me by email. I use it only to reply to you."
+                    " page goes through Cloudflare. What you write (name, email, site address, project type and message) reaches me by email. I use it only to reply to you."
                   }
                 </p>
               </div>

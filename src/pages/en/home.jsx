@@ -145,8 +145,8 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      A one-page website for a barber shop in Milan, with a
-                      price list, a photo gallery and a map of both shops.
+                      A one-page website for a barbershop in Milan, with a price
+                      list, a photo gallery and a map of both shops.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
