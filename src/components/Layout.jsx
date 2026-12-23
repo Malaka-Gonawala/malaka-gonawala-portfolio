@@ -204,7 +204,7 @@ function Header({ lang, page, alt, label }) {
         </button>
       </div>
       <noscript>
-        <style>{".mn-b,[data-theme-toggle]{display:none}"}</style>
+        <style>{".mn-b,[data-theme-toggle],.ct3-bar{display:none}"}</style>
         <nav className="ns-nav" aria-label={t.main}>
           <ul>
             {t.nav.map(([href, name]) => (

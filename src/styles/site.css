@@ -5705,6 +5705,11 @@ a.tl {
 .ctm .page-t {
   font-size: clamp(2.5rem, 4.5vw, 4.25rem);
 }
+@media (max-width: 26em) {
+  :lang(it) .ctm .page-t {
+    font-size: min(2.5rem, (100vw - 8.75rem) / 6.3);
+  }
+}
 .ct3-av {
   width: 2.25rem;
   height: 2.25rem;
@@ -7095,4 +7100,18 @@ html.z a.tl {
     clamp(min(4.5rem, 17.5vw), 17vw, 20rem),
     (100vw - 3.5rem) / 5.6
   );
+}
+/* rough brush reveal from the press point (sizes set by site.js); a red brush edge leads the page cover and the menu */
+@media (prefers-reduced-motion: no-preference) {
+  .fx.pt-go .pt-d,
+  .fx .mn,
+  .fx .mn::backdrop,
+  .fx.vt-theme::view-transition-new(root) {
+    mask: url(/fx/grunge-a.png) no-repeat 50% 50% / 400vmax 400vmax; /* at rest the solid core covers the screen */
+  }
+  .fx.pt-go .pt-r,
+  .fx .mn::backdrop {
+    mask-image: url(/fx/grunge-b.png);
+    background: var(--red);
+  }
 }

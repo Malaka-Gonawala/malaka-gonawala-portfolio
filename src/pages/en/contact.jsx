@@ -388,6 +388,7 @@ export default function Page() {
                 <textarea
                   id="cmp"
                   rows="1"
+                  disabled
                   aria-describedby="cmp-e"
                   placeholder="Write a message…"
                 />

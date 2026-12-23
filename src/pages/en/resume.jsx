@@ -98,7 +98,7 @@ export default function Page() {
                       className="tl"
                       href="https://www.linkedin.com/in/malaka-gonawala-a923813a6/"
                     >
-                      LinkedIn
+                      Malaka Gonawala
                       <span className="sr">{" (opens in a new tab)"}</span>
                     </a>
                   </dd>
@@ -168,8 +168,8 @@ export default function Page() {
                     </div>
                     <p>
                       Websites for clients: a cleaning and reception company
-                      (holoservice.it) and a barber shop in Milan (Shitos
-                      Barber), built from the clients' own designs and content,
+                      (holoservice.it) and a barbershop in Milan (Shitos
+                      Barber), built from content the clients provided,
                       including a contact form that sends messages straight to
                       the client's email.
                     </p>
@@ -295,7 +295,7 @@ export default function Page() {
                           className="tl"
                           href="https://www.codecademy.com/profiles/MalakaGonawala/certificates/705dcb15de0da4dd9d9fc4f3274b430e"
                         >
-                          {"CSS Transitions & Animations"}
+                          {"Codecademy: Learn CSS: Transitions and Animations"}
                           <span className="ar" aria-hidden="true">
                             <svg viewBox="0 0 24 24">
                               <path d="M7 17 17 7M9 7h8v8" />
@@ -323,7 +323,7 @@ export default function Page() {
                     </div>
                     <p>
                       HTML, CSS, JavaScript, Java (object-oriented programming,
-                      methods, networking basics), Bootstrap, Working with AI
+                      methods, networking basics), Bootstrap, working with AI
                       coding tools (Claude Code)
                     </p>
                   </li>
@@ -331,7 +331,7 @@ export default function Page() {
                     <div className="ri-h">
                       <h3>Learning</h3>
                     </div>
-                    <p>React, Accessibility</p>
+                    <p>React, accessibility</p>
                   </li>
                   <li>
                     <div className="ri-h">

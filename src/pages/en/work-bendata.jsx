@@ -1,4 +1,5 @@
 import { NextProject } from "../../components/ProjectPage.jsx";
+
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -58,7 +59,7 @@ export default function Page() {
             <p className="lbl strip-h">
               {"Phone 5 · Desktop 3 "}
               <button type="button" className="tool sq strip-go" data-strip="">
-                {"Swipe "}
+                {"Scroll "}
                 <span className="ar" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
                     <path d="M4 12h15m-6-6 6 6-6 6" />

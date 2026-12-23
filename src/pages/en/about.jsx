@@ -229,7 +229,7 @@ export default function Page() {
               <h3 className="gn-h disp">Clients</h3>
               <p>
                 Alongside school I've built websites for clients, including a
-                cleaning and reception company and a barber shop in Milan.
+                cleaning and reception company and a barbershop in Milan.
               </p>
               <figure className="gn-i sq">
                 <img

@@ -90,7 +90,7 @@ export default function Page() {
             </ul>
             <div className="pv-t">
               <p className="lbl">
-                Hover an element for its preview, click to open its card.
+                Hover a project for its preview, click to open its card.
               </p>
               <ul className="legend">
                 <li className="lg-web">
@@ -105,7 +105,7 @@ export default function Page() {
             </div>
           </div>{" "}
           <p className="lbl ph-only hint-p">
-            Tap an element for its preview and card.
+            Tap a project for its preview and card.
           </p>{" "}
           <ol className="els">
             <li className="el el-web" style={{ "--i": "1" }}>
@@ -278,11 +278,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Family</dt>
+            <dt className="lbl">Type</dt>
             <dd>Website</dd>
           </div>
           <div>
-            <dt className="lbl">Origin</dt>
+            <dt className="lbl">Context</dt>
             <dd>School · 4th year · group of 4</dd>
           </div>
         </dl>{" "}
@@ -295,8 +295,8 @@ export default function Page() {
           Telecommunications Systems), done in a group of four. I designed and
           built the whole website, hand-coded with some AI-generated snippets,
           using HTML, CSS, JavaScript and Bootstrap. My teammates found the
-          images and gathered the information. Later I removed the team page and
-          photos at my teammates' request.
+          images and gathered the information. Later I removed the team page at
+          my teammates' request.
         </p>
         <ul className="tags">
           <li>HTML</li>
@@ -352,11 +352,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Family</dt>
+            <dt className="lbl">Type</dt>
             <dd>Java · terminal</dd>
           </div>
           <div>
-            <dt className="lbl">Origin</dt>
+            <dt className="lbl">Context</dt>
             <dd>School · 3rd year · solo</dd>
           </div>
         </dl>{" "}
@@ -420,11 +420,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Family</dt>
+            <dt className="lbl">Type</dt>
             <dd>Website</dd>
           </div>
           <div>
-            <dt className="lbl">Origin</dt>
+            <dt className="lbl">Context</dt>
             <dd>Solo</dd>
           </div>
         </dl>{" "}
@@ -487,11 +487,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Family</dt>
+            <dt className="lbl">Type</dt>
             <dd>Website</dd>
           </div>
           <div>
-            <dt className="lbl">Origin</dt>
+            <dt className="lbl">Context</dt>
             <dd>School · 3rd year · solo</dd>
           </div>
         </dl>{" "}
@@ -555,11 +555,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Family</dt>
+            <dt className="lbl">Type</dt>
             <dd>Website</dd>
           </div>
           <div>
-            <dt className="lbl">Origin</dt>
+            <dt className="lbl">Context</dt>
             <dd>Solo</dd>
           </div>
         </dl>{" "}
@@ -622,11 +622,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Family</dt>
+            <dt className="lbl">Type</dt>
             <dd>Website</dd>
           </div>
           <div>
-            <dt className="lbl">Origin</dt>
+            <dt className="lbl">Context</dt>
             <dd>Course</dd>
           </div>
         </dl>{" "}
@@ -674,7 +674,7 @@ export default function Page() {
           </button>
         </div>{" "}
         <div className="card-sym sq" aria-hidden="true">
-          Mo
+          Mt
         </div>{" "}
         <h2 id="c7-h" className="h3">
           <span className="card-s">Mt</span>
@@ -682,11 +682,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Family</dt>
+            <dt className="lbl">Type</dt>
             <dd>Java · terminal</dd>
           </div>
           <div>
-            <dt className="lbl">Origin</dt>
+            <dt className="lbl">Context</dt>
             <dd>Solo</dd>
           </div>
         </dl>{" "}
@@ -745,11 +745,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Family</dt>
+            <dt className="lbl">Type</dt>
             <dd>Website</dd>
           </div>
           <div>
-            <dt className="lbl">Origin</dt>
+            <dt className="lbl">Context</dt>
             <dd>My first portfolio · 4th year</dd>
           </div>
         </dl>{" "}

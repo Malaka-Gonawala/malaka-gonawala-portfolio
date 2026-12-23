@@ -1,42 +1,37 @@
 /* v2 redesign behaviour. Content is complete without this file; motion only starts from a set state when allowed. */
 /* GSAP set-up runs in its own task after load, so a phone is never blocked by one long task */
 const onLoad = (f) => addEventListener("load", () => setTimeout(f));
-/* ink spreading from a point: a circle whose rim wobbles and throws a few uneven tendrils, which soften as it grows; t 0..1 covers the screen */
-const ink = (x, y, t, seed = 1) => {
-  const W = innerWidth,
-    H = innerHeight,
-    R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * 1.25,
-    r = R * t,
-    rnd = (i) =>
-      Math.abs((Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453) % 1),
-    N = 240;
-  return `polygon(${[...Array(N)]
-    .map((_, i) => {
-      const a = (i / N) * Math.PI * 2;
-      let k = 1;
-      [3, 7, 13, 23, 41].forEach(
-        (f, j) => (k += (0.05 / (j + 1)) * Math.sin(f * a + seed * (j + 2))),
-      ); /* a ragged, wet rim */
-      for (let j = 0; j < 9; j++) {
-        const dd = Math.atan2(
-          Math.sin(a - rnd(j) * Math.PI * 2),
-          Math.cos(a - rnd(j) * Math.PI * 2),
-        );
-        k +=
-          (0.12 + 0.3 * rnd(j + 9)) *
-          Math.exp(-((dd / 0.045) ** 2)); /* uneven tendrils */
-      }
-      const q = r * k;
-      return `${(x + q * Math.cos(a)).toFixed(1)}px ${(y + q * Math.sin(a)).toFixed(1)}px`;
-    })
-    .join(",")})`;
+/* rough dry-brush reveal (mask texture in /fx) grown from the press point (x,y): t 0..1, its solid core (55 % of the texture) covers the screen at 1 */
+const grow = (x, y, t) => {
+  const w = ((2 * Math.max(x, innerWidth - x)) / 0.55) * t + 1,
+    h = ((2 * Math.max(y, innerHeight - y)) / 0.55) * t + 1;
+  return {
+    maskSize: `${w}px ${h}px`,
+    maskPosition: `${x - w / 2}px ${y - h / 2}px`,
+  };
 };
+/* eased keyframes, t = e * a - b: the red lead (b 0) runs ahead and the page colour (b .35) follows */
+const growKF = (x, y, n, a = 1, b = 0) =>
+  [...Array(n + 1)].map((_, i) =>
+    grow(x, y, Math.min(1, Math.max(0, (1 - (1 - i / n) ** 2.2) * a - b))),
+  );
 (() => {
   const d = document,
     html = d.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* the brush masks switch on only once both textures are decoded: a slow or failed load keeps the menu and cover solid */
+  addEventListener("load", () =>
+    Promise.all(
+      ["a", "b"].map((k) =>
+        Object.assign(new Image(), { src: `/fx/grunge-${k}.png` }).decode(),
+      ),
+    ).then(
+      () => html.classList.add("fx"),
+      () => {},
+    ),
+  );
 
-  /* theme: the new theme spreads as ink from the toggle (view transition), instant with reduced motion */
+  /* theme: the new theme spreads as a rough brush from the toggle (view transition), instant with reduced motion */
   let busy = 0,
     queued = 0; /* a click during the transition is kept and played after it */
   d.querySelectorAll("[data-theme-toggle]").forEach((b) =>
@@ -54,23 +49,15 @@ const ink = (x, y, t, seed = 1) => {
       busy = 1;
       const r = b.getBoundingClientRect(),
         x = r.left + r.width / 2,
-        y = r.top + r.height / 2,
-        seed = Math.random() * 9;
+        y = r.top + r.height / 2;
       html.classList.add("vt-theme");
       const vt = d.startViewTransition(set);
       vt.ready.then(() =>
-        html.animate(
-          {
-            clipPath: [...Array(31)].map((_, k) =>
-              ink(x, y, 1 - (1 - k / 30) ** 1.7, seed),
-            ),
-          },
-          {
-            duration: 1100,
-            easing: "linear",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        ),
+        html.animate(growKF(x, y, 24), {
+          duration: 900,
+          easing: "linear",
+          pseudoElement: "::view-transition-new(root)",
+        }),
       );
       vt.finished.finally(() => {
         html.classList.remove("vt-theme");
@@ -1199,19 +1186,24 @@ const ink = (x, y, t, seed = 1) => {
     ); /* smooth scroll is paused while the menu is open; let the menu itself scroll */
     const open = d.querySelector(".hd .mn-b");
     open.setAttribute("aria-expanded", "false");
-    /* opens and closes as ink spreading from / drawing back into the menu button */
+    /* opens as a rough brush from the menu button (red edge first) and draws back into it */
     const fx = (back) => {
       const r = open.getBoundingClientRect(),
         x = r.left + r.width / 2,
         y = r.top + r.height / 2,
-        seed = Math.random() * 9,
-        f = [...Array(25)].map((_, k) =>
-          ink(x, y, 1 - (1 - k / 24) ** 1.7, seed),
-        );
-      return mn.animate(
-        { clipPath: back ? f.reverse() : f },
-        { duration: back ? 450 : 650, easing: "linear" },
-      );
+        fr = growKF(x, y, 20, 1.35),
+        fm = growKF(x, y, 20, 1.35, 0.35),
+        o = {
+          duration: back ? 420 : 600,
+          easing: "linear",
+          fill: back ? "forwards" : "none",
+        }; /* closing holds the end until the dialog closes */
+      mn.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      mn.animate(back ? fr.reverse() : fr, {
+        ...o,
+        pseudoElement: "::backdrop",
+      });
+      return mn.animate(back ? fm.reverse() : fm, o);
     };
     let shut = 0;
     open.addEventListener("click", () => {
@@ -1232,7 +1224,7 @@ const ink = (x, y, t, seed = 1) => {
     mn.addEventListener("cancel", (e) => {
       e.preventDefault();
       close();
-    }); /* Esc closes with the same ink */
+    }); /* Esc closes with the same brush */
     mn.querySelector(".mn-x").addEventListener("click", close);
     mn.addEventListener("close", () => {
       open.setAttribute("aria-expanded", "false");
@@ -1748,32 +1740,48 @@ const ink = (x, y, t, seed = 1) => {
     const ar = a.getBoundingClientRect(),
       ox = e.clientX || ar.left + ar.width / 2,
       oy = e.clientY || ar.top + ar.height / 2,
-      seed = Math.random() * 9,
       cov = { t: 0 },
       dk =
         pt.querySelector(
           ".pt-d",
-        ); /* the cover spreads as ink from where the link was pressed */
-    g.set(dk, { opacity: 1, clipPath: ink(ox, oy, 0, seed) });
+        ); /* the cover spreads as a rough brush from where the link was pressed */
+    let rk =
+      pt.querySelector(".pt-r"); /* the red brush edge that leads the cover */
+    if (!rk)
+      dk.before(
+        (rk = Object.assign(dk.cloneNode(), { className: "pt-d pt-r" })),
+      );
+    g.set([dk, rk], { opacity: 1, ...grow(ox, oy, 0) });
     g.set(".pt-num", { opacity: 0, scale: 0.94 });
     g.set(".pt-l span", { yPercent: 110 });
     g.set(".pt-u", { scaleX: 0 });
     g.set(".pt-s", { opacity: 0 });
     html.classList.add("pt-go");
+    const at = 0.3; /* number and name start once the page-colour brush covers most of the screen */
     const tl = g
       .timeline({ onComplete: () => (location.href = a.href) })
       .to(
         cov,
         {
           t: 1,
-          duration: 0.34,
+          duration: 0.6,
           ease: "power2.out",
-          onUpdate: () => (dk.style.clipPath = ink(ox, oy, cov.t, seed)),
+          onUpdate: () => {
+            Object.assign(rk.style, grow(ox, oy, Math.min(1, cov.t * 1.35)));
+            Object.assign(
+              dk.style,
+              grow(ox, oy, Math.max(0, cov.t * 1.35 - 0.35)),
+            );
+          },
         },
         0,
       )
-      .to(".pt-num", { scale: 1, duration: 0.22, ease: E.enter }, 0.02)
-      .to(".pt-num", { opacity: 1, duration: 0.14, ease: "power2.out" }, 0.04);
+      .to(".pt-num", { scale: 1, duration: 0.22, ease: E.enter }, at + 0.02)
+      .to(
+        ".pt-num",
+        { opacity: 1, duration: 0.14, ease: "power2.out" },
+        at + 0.04,
+      );
     /* the digits roll up to a higher page number and down to a lower one; a vertical blur follows the speed */
     pt.querySelectorAll(".pt-num b").forEach((b, i) => {
       if (n0[i] === n1[i]) return;
@@ -1781,7 +1789,7 @@ const ink = (x, y, t, seed = 1) => {
       tl.to(
         b.firstChild,
         { y: -n1[i] * fs, duration: 0.32, ease: E.roll },
-        0.12,
+        at + 0.12,
       );
     });
     if (n0 !== n1)
@@ -1794,7 +1802,7 @@ const ink = (x, y, t, seed = 1) => {
           onUpdate: () =>
             fe.setAttribute("stdDeviation", "0 " + blur.v.toFixed(2)),
         },
-        0.13,
+        at + 0.13,
       );
     tl.to(
       ".pt-l span",
@@ -1804,14 +1812,14 @@ const ink = (x, y, t, seed = 1) => {
         ease: E.enter,
         stagger: Math.min(0.014, 0.1 / name.length),
       },
-      0.16,
+      at + 0.16,
     )
-      .to(".pt-u", { scaleX: 1, duration: 0.26, ease: E.enter }, 0.3)
-      .to(".pt-s", { opacity: 0.7, duration: 0.26 }, 0.3)
+      .to(".pt-u", { scaleX: 1, duration: 0.26, ease: E.enter }, at + 0.3)
+      .to(".pt-s", { opacity: 0.7, duration: 0.26 }, at + 0.3)
       .to(
         {},
         { duration: 0.2 },
-        0.48,
+        at + 0.48,
       ); /* hold: number and name still before the page changes */
   });
   addEventListener("pageshow", (e) => {
@@ -2219,6 +2227,7 @@ addEventListener("load", () => {
             ],
         0,
       );
+      bar.hidden = true; /* no composer after sending: the replies above are the only next step */
     },
     true,
   ); // runs before the plain form's own handler
@@ -2745,7 +2754,7 @@ onLoad(() => {
         el(
           "div",
           "egg-pin",
-          `<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><circle cx="12" cy="14" r="1.2"/></svg><span>${T("Sei qui", "You are here")} · ${T("quota", "altitude")} ${q}%</span>`,
+          `<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><circle cx="12" cy="14" r="1.2"/></svg><span>${T("Sei qui", "You are here")} · ${T(`${q}% della pagina`, `altitude ${q}%`)}</span>`,
         ),
       );
       pin.setAttribute("aria-hidden", "true");

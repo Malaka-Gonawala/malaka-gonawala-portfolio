@@ -7,8 +7,8 @@ export default function Page() {
             Servizi e prezzi
           </h1>
           <p className="pk-s">
-            Prezzi chiari, niente sorprese. Scegli quello che ti somiglia di
-            più: poi ci parliamo.
+            Prezzi chiari, niente sorprese. Scegli il pacchetto più adatto a te,
+            poi ne parliamo insieme.
           </p>
         </div>{" "}
         <ul className="pk-sum" aria-label="Riepilogo dei prezzi">
@@ -75,7 +75,7 @@ export default function Page() {
                 <li>
                   1 pagina su misura: chi sei, cosa offri, orari e contatti
                 </li>
-                <li>Pensata prima per il telefono</li>
+                <li>Pensata prima di tutto per lo smartphone</li>
                 <li>Mappa, orari e link a WhatsApp</li>
                 <li>
                   Facile da usare per tutti, anche con la tastiera o un lettore
@@ -116,7 +116,7 @@ export default function Page() {
                       />
                       <span>
                         <b>Holo Service</b>
-                        <small>sito di un’azienda di pulizie</small>
+                        <small>sito di un'azienda di pulizie</small>
                       </span>
                     </a>
                   </li>
@@ -137,7 +137,7 @@ export default function Page() {
             <p className="pk-b lbl">Consigliato</p>{" "}
             <h2 className="pk-n disp">Sito completo</h2>
             <p className="pk-d">
-              Per chi vuole raccontare tutta l’attività, non solo una pagina.
+              Per chi ha bisogno di più pagine per raccontare la sua attività.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
@@ -156,12 +156,12 @@ export default function Page() {
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Tutto ciò che c’è nel Sito vetrina</li>
+                <li>Tutto ciò che c'è nel Sito vetrina</li>
                 <li>
                   Fino a 5 pagine: home, chi siamo, servizi, galleria, contatti
                 </li>
                 <li>Menu o listino prezzi</li>
-                <li>Modulo che ti arriva via email</li>
+                <li>Modulo di contatto: i messaggi ti arrivano via email</li>
                 <li>
                   Facile da usare per tutti, anche con la tastiera o un lettore
                   di schermo
@@ -284,7 +284,7 @@ export default function Page() {
           <li className="pk-c sq pk-wide" id="accessibile">
             <h2 className="pk-n disp">Rendi accessibile il tuo sito</h2>
             <p className="pk-d">
-              Per chi ha già un sito e vuole che lo usino tutti.
+              Per chi ha già un sito e vuole che tutti possano usarlo.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
@@ -420,7 +420,7 @@ export default function Page() {
             <li>
               <b>Manutenzione, facoltativa:</b>
               {
-                " 100 € all’anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico."
+                " 100 € all'anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico."
               }
             </li>
             <li>Le revisioni oltre le due incluse si pagano a parte.</li>
