@@ -43,7 +43,7 @@ const BENDATA = {
   name: "Bendata",
   it: [
     "/lavori/bendata",
-    "Redesign e ricostruzione, pensati prima di tutto per il telefono, del negozio Shopify di Bendata, brand streetwear premium di Milano, per chi acquista drop limitati dallo smartphone.",
+    "Ho ridisegnato e ricostruito il negozio Shopify di Bendata, brand streetwear premium di Milano, pensandolo prima di tutto per chi compra i drop limitati dallo smartphone.",
   ],
   en: [
     "/en/work/bendata",

@@ -83,10 +83,9 @@ export default function Page() {
             </div>{" "}
             <div className="wf-t">
               <p className="wf-d">
-                Redesign e ricostruzione, pensati prima di tutto per il
-                telefono, del negozio Shopify di Bendata, brand streetwear
-                premium di Milano, per chi acquista drop limitati dallo
-                smartphone.
+                Ho ridisegnato e ricostruito il negozio Shopify di Bendata,
+                brand streetwear premium di Milano, pensandolo prima di tutto
+                per chi compra i drop limitati dallo smartphone.
               </p>
               <ul className="tags">
                 <li>Shopify</li>
@@ -146,9 +145,9 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      Un sito di una pagina per una barberia di Milano, con
-                      listino prezzi, galleria fotografica e mappa dei due
-                      negozi.
+                      Un sito di una sola pagina per una barberia di Milano, con
+                      listino prezzi, galleria fotografica e mappa delle due
+                      sedi.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -205,9 +204,9 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      Un sito di una pagina per un'azienda milanese di pulizie e
-                      reception, con un modulo per i preventivi che invia le
-                      richieste direttamente all'email del titolare.
+                      Un sito di una sola pagina per un'azienda milanese di
+                      pulizie e reception, con un modulo per i preventivi che
+                      invia le richieste direttamente all'email del titolare.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -265,8 +264,8 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      Una demo funzionante di una filiera del legno, dal bosco
-                      all'acquirente, in cui ogni lotto ha un QR con tutta la
+                      Una demo funzionante della filiera del legno, dal bosco
+                      all'acquirente: ogni lotto ha un codice QR con tutta la
                       sua storia.
                     </p>
                     <ul className="tags">
@@ -324,7 +323,7 @@ export default function Page() {
                   <div className="wr-t">
                     <p>
                       Un sito web che insegna le basi della cybersicurezza con
-                      tre minigiochi da giocare.
+                      tre minigiochi.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -403,7 +402,8 @@ export default function Page() {
                     <p>
                       Un sito dimostrativo per una concessionaria di moto, con
                       catalogo dei modelli, prenotazione di test drive, un
-                      portale di candidature simulato e un profilo utente.
+                      portale simulato per le candidature di lavoro e un profilo
+                      utente.
                     </p>
                     <ul className="tags">
                       <li>React</li>
@@ -463,8 +463,8 @@ export default function Page() {
         </div>{" "}
         <div className="wrap">
           <p className="pkm-s">
-            Prezzi chiari, niente sorprese. Scegli quello che ti somiglia di
-            più: poi ci parliamo.
+            Prezzi chiari, niente sorprese. Scegli il pacchetto più adatto a te,
+            poi ne parliamo insieme.
           </p>
           <ol className="pkm-g">
             <li>

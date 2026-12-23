@@ -90,8 +90,8 @@ export default function Page() {
             </ul>
             <div className="pv-t">
               <p className="lbl">
-                Passa sopra un elemento per l'anteprima, clicca per aprire la
-                scheda.
+                Passa il mouse su un progetto per vedere l'anteprima, cliccalo
+                per aprire la scheda.
               </p>
               <ul className="legend">
                 <li className="lg-web">
@@ -106,7 +106,7 @@ export default function Page() {
             </div>
           </div>{" "}
           <p className="lbl ph-only hint-p">
-            Tocca un elemento per vedere l'anteprima e la scheda.
+            Tocca un progetto per vedere l'anteprima e la scheda.
           </p>{" "}
           <ol className="els">
             <li className="el el-web" style={{ "--i": "1" }}>
@@ -151,7 +151,7 @@ export default function Page() {
                 <span className="el-f lbl">Web</span>{" "}
                 <span className="el-s">Ls</span>
                 <span className="el-name">LeetSpeak Encoder/Decoder</span>
-                <span className="el-o">Individuale</span>
+                <span className="el-o">Da solo</span>
               </button>
             </li>
             <li className="el el-web" style={{ "--i": "4" }}>
@@ -181,7 +181,7 @@ export default function Page() {
                 <span className="el-f lbl">Web</span>{" "}
                 <span className="el-s">Rc</span>
                 <span className="el-name">Random Color Generator</span>
-                <span className="el-o">Individuale</span>
+                <span className="el-o">Da solo</span>
               </button>
             </li>
             <li className="el el-web" style={{ "--i": "6" }}>
@@ -211,7 +211,7 @@ export default function Page() {
                 <span className="el-f lbl">Java</span>{" "}
                 <span className="el-s">Mt</span>
                 <span className="el-name">Morse Translator</span>
-                <span className="el-o">Individuale</span>
+                <span className="el-o">Da solo</span>
               </button>
             </li>
             <li className="el el-web" style={{ "--i": "8" }}>
@@ -225,7 +225,7 @@ export default function Page() {
                 <span className="el-n lbl">08</span>
                 <span className="el-f lbl">Web</span>{" "}
                 <span className="el-s">V1</span>
-                <span className="el-name">v1, hand-coded</span>
+                <span className="el-name">v1, scritto a mano</span>
                 <span className="el-o">Il mio primo portfolio · quarta</span>
               </button>
             </li>
@@ -283,17 +283,17 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Famiglia</dt>
+            <dt className="lbl">Tipo</dt>
             <dd>Sito web</dd>
           </div>
           <div>
-            <dt className="lbl">Origine</dt>
+            <dt className="lbl">Contesto</dt>
             <dd>Scuola · quarta · gruppo di 4</dd>
           </div>
         </dl>{" "}
         <p>
-          Una dimostrazione di concessionaria di moto, in italiano, con catalogo
-          dei modelli e prenotazione simulata del test drive.
+          Un sito dimostrativo per una concessionaria di moto, in italiano, con
+          catalogo dei modelli e prenotazione simulata del test drive.
         </p>
         <p>
           Progetto scolastico di quarta per TPSIT (Tecnologie e Progettazione di
@@ -301,8 +301,8 @@ export default function Page() {
           quattro. Ho progettato e realizzato l'intero sito, scritto a mano con
           alcuni frammenti di codice generati dall'IA, usando HTML, CSS,
           JavaScript e Bootstrap. I miei compagni hanno trovato le immagini e
-          raccolto le informazioni. In seguito ho rimosso la pagina del team e
-          le foto su richiesta dei miei compagni.
+          raccolto le informazioni. In seguito ho rimosso la pagina del team su
+          richiesta dei miei compagni.
         </p>
         <ul className="tags">
           <li>HTML</li>
@@ -358,22 +358,22 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Famiglia</dt>
+            <dt className="lbl">Tipo</dt>
             <dd>Java · terminale</dd>
           </div>
           <div>
-            <dt className="lbl">Origine</dt>
+            <dt className="lbl">Contesto</dt>
             <dd>Scuola · terza · da solo</dd>
           </div>
         </dl>{" "}
         <p>
-          Un gioco da terminale in Java, realizzato come progetto scolastico
-          individuale in terza, mentre imparavo il linguaggio, ispirato a Squid
-          Game stagione 2. Si gioca a sasso-carta-forbici contro il computer e
-          chi perde un round spara un colpo, finché uno dei due perde. Ha tre
-          modalità: normale (un'unica camera carica), inversa (un'unica camera
-          vuota) e progressiva (il tamburo non viene mescolato). Scritto quasi
-          interamente da me.
+          Un gioco da terminale in Java ispirato alla seconda stagione di Squid
+          Game, realizzato in terza come progetto scolastico individuale mentre
+          imparavo il linguaggio. Si gioca a sasso-carta-forbici contro il
+          computer e chi perde un round spara un colpo, finché uno dei due non
+          viene eliminato. Ha tre modalità: normale (un'unica camera carica),
+          inversa (un'unica camera vuota) e progressiva (il tamburo non viene
+          fatto girare). Scritto quasi interamente da me.
         </p>
         <ul className="tags">
           <li>Java</li>
@@ -383,7 +383,7 @@ export default function Page() {
         <ul className="dash">
           <li>normale · un'unica camera carica</li>
           <li>inversa · un'unica camera vuota</li>
-          <li>progressiva · il tamburo non viene mescolato</li>
+          <li>progressiva · il tamburo non viene fatto girare</li>
         </ul>{" "}
         <div className="card-a">
           <span className="lbl">Nessuna versione online</span>
@@ -427,17 +427,18 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Famiglia</dt>
+            <dt className="lbl">Tipo</dt>
             <dd>Sito web</dd>
           </div>
           <div>
-            <dt className="lbl">Origine</dt>
-            <dd>Individuale</dd>
+            <dt className="lbl">Contesto</dt>
+            <dd>Da solo</dd>
           </div>
         </dl>{" "}
         <p>
-          Un sito che trasforma il testo in leetspeak e viceversa, con pulsante
-          per copiare. Progetto individuale, scritto quasi interamente a mano.
+          Un sito che trasforma il testo in leetspeak e viceversa, con un
+          pulsante per copiare il risultato. Progetto individuale, scritto quasi
+          interamente a mano.
         </p>{" "}
         <div className="card-a">
           <a
@@ -494,18 +495,18 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Famiglia</dt>
+            <dt className="lbl">Tipo</dt>
             <dd>Sito web</dd>
           </div>
           <div>
-            <dt className="lbl">Origine</dt>
+            <dt className="lbl">Contesto</dt>
             <dd>Scuola · terza · da solo</dd>
           </div>
         </dl>{" "}
         <p>
-          Un manuale di HTML, CSS e JavaScript con esempi di codice, scritto in
-          italiano (paragrafi, titoli, elenchi, tabelle, pulsanti). Progetto
-          scolastico individuale di terza, scritto interamente a mano.
+          Un manuale in italiano di HTML, CSS e JavaScript, con esempi di codice
+          su paragrafi, titoli, elenchi, tabelle e pulsanti. Progetto scolastico
+          individuale di terza, scritto interamente a mano.
         </p>{" "}
         <div className="card-a">
           <a
@@ -562,12 +563,12 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Famiglia</dt>
+            <dt className="lbl">Tipo</dt>
             <dd>Sito web</dd>
           </div>
           <div>
-            <dt className="lbl">Origine</dt>
-            <dd>Individuale</dd>
+            <dt className="lbl">Contesto</dt>
+            <dd>Da solo</dd>
           </div>
         </dl>{" "}
         <p>
@@ -629,11 +630,11 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Famiglia</dt>
+            <dt className="lbl">Tipo</dt>
             <dd>Sito web</dd>
           </div>
           <div>
-            <dt className="lbl">Origine</dt>
+            <dt className="lbl">Contesto</dt>
             <dd>Corso</dd>
           </div>
         </dl>{" "}
@@ -690,12 +691,12 @@ export default function Page() {
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Famiglia</dt>
+            <dt className="lbl">Tipo</dt>
             <dd>Java · terminale</dd>
           </div>
           <div>
-            <dt className="lbl">Origine</dt>
-            <dd>Individuale</dd>
+            <dt className="lbl">Contesto</dt>
+            <dd>Da solo</dd>
           </div>
         </dl>{" "}
         <p>
@@ -706,7 +707,7 @@ export default function Page() {
           <li>Java</li>
           <li>terminale</li>
         </ul>
-        <h3 className="lbl">Fa</h3>
+        <h3 className="lbl">Funzioni</h3>
         <ul className="dash">
           <li>testo → codice Morse</li>
           <li>codice Morse → testo</li>
@@ -749,21 +750,21 @@ export default function Page() {
         </figure>{" "}
         <h2 id="c8-h" className="h3">
           <span className="card-s">V1</span>
-          {" v1, hand-coded"}
+          {" v1, scritto a mano"}
         </h2>{" "}
         <dl className="card-dl">
           <div>
-            <dt className="lbl">Famiglia</dt>
+            <dt className="lbl">Tipo</dt>
             <dd>Sito web</dd>
           </div>
           <div>
-            <dt className="lbl">Origine</dt>
+            <dt className="lbl">Contesto</dt>
             <dd>Il mio primo portfolio · quarta</dd>
           </div>
         </dl>{" "}
         <p>
-          Il mio primo sito portfolio, realizzato in quarta per me stesso.
-          Scritto quasi interamente a mano, con un po' di aiuto dell'IA.
+          Il mio primo sito portfolio, realizzato in quarta. Scritto quasi
+          interamente a mano, con un po' di aiuto dell'IA.
         </p>{" "}
         <div className="card-a">
           <span className="lbl">Online dopo il lancio</span>
