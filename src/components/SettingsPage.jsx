@@ -235,8 +235,14 @@ function Settings({ lang }) {
                     data-off={yesNo(k)[1]}
                   >
                     <span className="sq">
-                      <i>{t.off}</i>
-                      <i>{t.on}</i>
+                      <i>
+                        <b className="stg-mk" aria-hidden="true" />
+                        {t.off}
+                      </i>
+                      <i>
+                        <b className="stg-mk" aria-hidden="true" />
+                        {t.on}
+                      </i>
                     </span>
                   </button>
                 )}
