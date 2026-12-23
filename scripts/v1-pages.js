@@ -1,6 +1,6 @@
 /* v1 project pages (/v1/<slug>/) in the old site's look, in the launch home page's order.
    Copy is the approved EN copy word for word: src/content/projects.js, and Bendata from src/pages/en/work-bendata.jsx. */
-import { PROJECTS, SIZE } from "../src/content/projects.js";
+import { PROJECTS, SIZE, ORDERED } from "../src/content/projects.js";
 
 const BENDATA = {
   slug: "bendata",
@@ -67,15 +67,6 @@ const BENDATA = {
   },
 };
 
-/* the launch home page's work list order */
-const ORDER = [
-  "bendata",
-  "forvalue",
-  "fortheroot",
-  "holo-service",
-  "antigravity-bikes",
-  "shitos-barber",
-];
 const all = [
   BENDATA,
   ...PROJECTS.map((p) => ({
@@ -83,7 +74,7 @@ const all = [
     shots: p.shots.map(([f, , en]) => [f, en, ...SIZE[f]]),
   })),
 ];
-const V1_PROJECTS = ORDER.map((s) => all.find((p) => p.slug === s));
+const V1_PROJECTS = ORDERED.map(({ slug }) => all.find((p) => p.slug === slug)); // the order set in /admin
 /* card tags, taken from each project's approved Stack line */
 const TAGS = {
   bendata: "Shopify, Liquid, HTML, CSS, JavaScript",

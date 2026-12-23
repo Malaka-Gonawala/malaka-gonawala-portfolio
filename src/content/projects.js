@@ -1,4 +1,5 @@
 import ADDED from "./added.json" with { type: "json" };
+import ORDER from "./order.json" with { type: "json" };
 
 /* Project pages other than Bendata. Copy approved by Malaka 2026-11-08 (plan/phase5/*-page.md), links 2026-11-09 (links.md).
    shots: [file, width, height, IT label, EN label]; phone shots first, like the Bendata page. */
@@ -336,3 +337,26 @@ export const PROJECTS = [
 ];
 for (const p of ADDED)
   for (const [f, , , w, h] of p.shots) SIZE[f] = [w, h, "webp"];
+
+/* Bendata has its own hand-written page; this is what other pages show about it */
+export const BENDATA = {
+  slug: "bendata",
+  name: "Bendata",
+  it: {
+    pitch:
+      "Redesign e ricostruzione, pensati prima di tutto per il telefono, del negozio Shopify di Bendata, brand streetwear premium di Milano, per chi acquista drop limitati dallo smartphone.",
+  },
+  en: {
+    pitch:
+      "A mobile-first redesign and rebuild of the Shopify store for Bendata, a premium streetwear brand from Milan, built for shoppers who buy limited clothing drops on their phones.",
+  },
+};
+
+/* Project order (Malaka sets it in /admin): order.json lists slugs; a project missing from it goes last. Used by the home list, menu, v1 cards, sitemap and "Next project". */
+const ALL = [BENDATA, ...PROJECTS];
+export const ORDERED = [
+  ...ORDER.map((s) => ALL.find((p) => p.slug === s)).filter(Boolean),
+  ...ALL.filter((p) => !ORDER.includes(p.slug)),
+];
+export const nextOf = (slug) =>
+  ORDERED[(ORDERED.findIndex((p) => p.slug === slug) + 1) % ORDERED.length];

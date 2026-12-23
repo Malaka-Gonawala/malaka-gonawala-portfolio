@@ -1,3 +1,4 @@
+import { NextProject } from "../../components/ProjectPage.jsx";
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -517,18 +518,7 @@ export default function Page() {
           </details>
         </div>
       </article>{" "}
-      <nav className="nextp3" aria-label="Prossimo progetto">
-        <div className="wrap">
-          <p className="lbl">Prossimo progetto</p>
-          <p className="disp nextp3-h ch">
-            <a href="/lavori/forvalue">ForValue</a>
-          </p>
-          <p>
-            Una demo funzionante di una filiera del legno, dal bosco
-            all'acquirente, in cui ogni lotto ha un QR con tutta la sua storia.
-          </p>
-        </div>
-      </nav>
+      <NextProject lang="it" slug="bendata" />
     </main>
   );
 }

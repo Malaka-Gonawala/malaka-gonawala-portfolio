@@ -1,6 +1,6 @@
 // /api/admin/*: only for Malaka, behind Cloudflare Access. Every request must carry a valid Access JWT.
-// Vars: CF_ACCOUNT_ID, CF_SITE_TAG (stats, below), ACCESS_TEAM (e.g. "name.cloudflareaccess.com"), ACCESS_AUD, GH_REPO ("owner/repo"), GH_BRANCH. Secrets: GITHUB_TOKEN, CF_API_TOKEN.
-import { PROJECTS } from "./content/projects.js";
+// Vars: CF_ACCOUNT_ID, CF_SITE_TAG (stats, below), ACCESS_TEAM (e.g. "name.cloudflareaccess.com"), ACCESS_AUD, GH_REPO ("owner/repo"), GH_BRANCH, GH_API (tests only). Secrets: GITHUB_TOKEN, CF_API_TOKEN.
+import { PROJECTS, BENDATA } from "./content/projects.js";
 
 const json = (body, status = 200) => Response.json(body, { status });
 const b64url = (s) =>
@@ -161,8 +161,7 @@ function check(p) {
 }
 
 async function addProject(req, env) {
-  if (!env.GITHUB_TOKEN || !env.GH_REPO || !env.GH_BRANCH)
-    return json({ error: "not configured" }, 503);
+  if (!ready(env)) return json({ error: "not configured" }, 503);
   let f, p;
   try {
     f = await req.formData();
@@ -196,62 +195,155 @@ async function addProject(req, env) {
   }
 
   // one commit for the whole project (Git Data API), so Workers Builds redeploys once
-  const gh = (path, body, method = body ? "POST" : "GET") =>
-    fetch(`https://api.github.com/repos/${env.GH_REPO}/${path}`, {
-      method,
-      headers: {
-        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-        Accept: "application/vnd.github+json",
-        "User-Agent": "portfolio-admin",
+  try {
+    return await commit(env, async (read) => {
+      const [added, ord] = await Promise.all([read(ADDED), read(ORDER)]);
+      if ([...PROJECTS, ...added].some((x) => x.slug === p.slug))
+        return json({ error: "slug already used" }, 409);
+      const { slug, name, live, code, credit, it, en } = p;
+      added.push({ slug, name, shots, live, code, credit, it, en });
+      ord.push(slug); // a new project goes last until Malaka moves it
+      return {
+        message: `Add project ${name} from /admin`,
+        files: [...files, [ADDED, enc(added)], [ORDER, enc(ord)]],
+        ok: { slug },
+      };
+    });
+  } catch (e) {
+    console.error("admin commit failed", e.message);
+    return json({ error: "github failed" }, 502);
+  }
+}
+
+/* ---------- GitHub (Git Data API) ---------- */
+const ADDED = "src/content/added.json",
+  ORDER = "src/content/order.json";
+const enc = (x) => new TextEncoder().encode(JSON.stringify(x, null, 2) + "\n");
+const gh =
+  (env) =>
+  (path, body, method = body ? "POST" : "GET") =>
+    fetch(
+      `${env.GH_API || "https://api.github.com"}/repos/${env.GH_REPO}/${path}`,
+      {
+        method,
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          Accept: "application/vnd.github+json",
+          "User-Agent": "portfolio-admin",
+        },
+        body: body && JSON.stringify(body),
       },
-      body: body && JSON.stringify(body),
-    }).then(async (r) => {
+    ).then(async (r) => {
       if (!r.ok) throw new Error(`${path} ${r.status}`);
       return r.json();
     });
-  const ADDED = "src/content/added.json";
-  try {
-    const ref = await gh(`git/ref/heads/${env.GH_BRANCH}`);
-    const base = await gh(`git/commits/${ref.object.sha}`);
-    const cur = await gh(`contents/${ADDED}?ref=${ref.object.sha}`);
-    const added = JSON.parse(
-      new TextDecoder().decode(b64url(cur.content.replace(/\n/g, ""))),
-    );
-    if ([...PROJECTS, ...added].some((x) => x.slug === p.slug))
-      return json({ error: "slug already used" }, 409);
-    const { slug, name, live, code, credit, it, en } = p;
-    added.push({ slug, name, shots, live, code, credit, it, en });
-    files.push([
-      ADDED,
-      new TextEncoder().encode(JSON.stringify(added, null, 2) + "\n"),
-    ]);
-    const tree = await gh("git/trees", {
-      base_tree: base.tree.sha,
-      tree: await Promise.all(
-        files.map(async ([path, b]) => ({
-          path,
-          mode: "100644",
-          type: "blob",
-          sha: (
-            await gh("git/blobs", {
-              content: btoa(
-                Array.from(b, (c) => String.fromCharCode(c)).join(""),
-              ),
-              encoding: "base64",
-            })
-          ).sha,
-        })),
+// the branch head, and a reader for its JSON files
+async function head(env) {
+  const g = gh(env);
+  const ref = await g(`git/ref/heads/${env.GH_BRANCH}`);
+  const read = async (path) =>
+    JSON.parse(
+      new TextDecoder().decode(
+        b64url(
+          (await g(`contents/${path}?ref=${ref.object.sha}`)).content.replace(
+            /\n/g,
+            "",
+          ),
+        ),
       ),
-    });
-    const commit = await gh("git/commits", {
-      message: `Add project ${name} from /admin`,
-      tree: tree.sha,
-      parents: [ref.object.sha],
-    });
-    await gh(`git/refs/heads/${env.GH_BRANCH}`, { sha: commit.sha }, "PATCH");
-    return json({ ok: true, commit: commit.sha, slug });
+    );
+  return { g, ref, read };
+}
+// change(read) returns a Response (stop) or { message, files, ok }, written as one commit on top of the head
+async function commit(env, change) {
+  const { g, ref, read } = await head(env);
+  const c = await change(read);
+  if (c instanceof Response) return c;
+  const base = await g(`git/commits/${ref.object.sha}`);
+  const tree = await g("git/trees", {
+    base_tree: base.tree.sha,
+    tree: await Promise.all(
+      c.files.map(async ([path, b]) => ({
+        path,
+        mode: "100644",
+        type: "blob",
+        sha: (
+          await g("git/blobs", {
+            content: btoa(
+              Array.from(b, (x) => String.fromCharCode(x)).join(""),
+            ),
+            encoding: "base64",
+          })
+        ).sha,
+      })),
+    ),
+  });
+  const made = await g("git/commits", {
+    message: c.message,
+    tree: tree.sha,
+    parents: [ref.object.sha],
+  });
+  await g(`git/refs/heads/${env.GH_BRANCH}`, { sha: made.sha }, "PATCH");
+  return json({ ok: true, commit: made.sha, ...c.ok });
+}
+
+/* ---------- project order ---------- */
+// every project in the order of order.json (repo head, so a just-added project shows before the redeploy); missing ones go last
+const listed = (added, order) => {
+  const all = [
+    [BENDATA, "built-in"],
+    ...PROJECTS.filter((p) => !added.some((a) => a.slug === p.slug)).map(
+      (p) => [p, "built-in"],
+    ),
+    ...added.map((p) => [p, "added"]),
+  ].map(([p, source]) => ({ slug: p.slug, title: p.name, source }));
+  return [
+    ...order.map((s) => all.find((p) => p.slug === s)).filter(Boolean),
+    ...all.filter((p) => !order.includes(p.slug)),
+  ];
+};
+const ready = (env) => env.GITHUB_TOKEN && env.GH_REPO && env.GH_BRANCH;
+
+async function projects(env) {
+  if (!ready(env)) return json({ error: "not configured" }, 503);
+  try {
+    const { read } = await head(env);
+    const [added, order] = await Promise.all([read(ADDED), read(ORDER)]);
+    return json({ projects: listed(added, order) });
   } catch (e) {
-    console.error("admin commit failed", e.message);
+    console.error("admin projects failed", e.message);
+    return json({ error: "github failed" }, 502);
+  }
+}
+
+async function setOrder(req, env) {
+  if (!ready(env)) return json({ error: "not configured" }, 503);
+  let want;
+  try {
+    want = (await req.json()).order;
+  } catch {
+    return json({ error: "bad body" }, 400);
+  }
+  if (
+    !Array.isArray(want) ||
+    !want.every((s) => typeof s === "string") ||
+    new Set(want).size !== want.length
+  )
+    return json({ error: "invalid order" }, 400);
+  try {
+    return await commit(env, async (read) => {
+      const [added, order] = await Promise.all([read(ADDED), read(ORDER)]);
+      const now = listed(added, order).map((p) => p.slug);
+      if (want.length !== now.length || !now.every((s) => want.includes(s)))
+        return json({ error: "projects changed" }, 409); // not the same set: reload the list
+      return {
+        message: "Change the project order from /admin",
+        files: [[ORDER, enc(want)]],
+        ok: { order: want },
+      };
+    });
+  } catch (e) {
+    console.error("admin order failed", e.message);
     return json({ error: "github failed" }, 502);
   }
 }
@@ -261,10 +353,13 @@ export async function admin(req, env, url) {
     return json({ error: "forbidden" }, 403);
   if (url.pathname === "/api/admin/stats" && req.method === "GET")
     return stats(env, url);
-  if (url.pathname === "/api/admin/project" && req.method === "POST") {
-    if (req.headers.get("Origin") !== url.origin)
-      return json({ error: "forbidden" }, 403);
+  if (url.pathname === "/api/admin/projects" && req.method === "GET")
+    return projects(env);
+  if (req.method === "POST" && req.headers.get("Origin") !== url.origin)
+    return json({ error: "forbidden" }, 403);
+  if (url.pathname === "/api/admin/project" && req.method === "POST")
     return addProject(req, env);
-  }
+  if (url.pathname === "/api/admin/order" && req.method === "POST")
+    return setOrder(req, env);
   return json({ error: "not found" }, 404);
 }

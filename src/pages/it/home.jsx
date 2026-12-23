@@ -1,3 +1,12 @@
+import { ORDERED } from "../../content/projects.js";
+
+/* the two lists keep their groups; inside each, projects follow the order set in /admin (Bendata stays the featured one) */
+const CLIENT = ["shitos-barber", "holo-service"],
+  SCHOOL = ["forvalue", "fortheroot", "antigravity-bikes"];
+const inOrder = (g) => ORDERED.map((p) => p.slug).filter((s) => g.includes(s));
+const ROWS = [...inOrder(CLIENT), ...inOrder(SCHOOL)];
+const num = (s) => String(ROWS.indexOf(s) + 2).padStart(2, "0");
+
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -109,326 +118,363 @@ export default function Page() {
           </article>{" "}
           <p className="lbl wx-h">Altri lavori per clienti</p>
           <ol className="wx">
-            <li className="wr" id="p6">
-              <details>
-                <summary data-img="/img/shitos-d-640.webp">
-                  <span className="wr-n lbl">02</span>
-                  <img
-                    className="wr-th"
-                    src="/img/shitos-d.jpg"
-                    srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
-                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                    alt=""
-                    loading="lazy"
-                    width="1200"
-                    height="750"
-                  />
-                  <h3 className="wr-h disp">Shitos Barber</h3>
-                  <span className="wr-m">
-                    Barberia a Milano: prezzi, foto e le due sedi
-                  </span>
-                  <span className="wr-x" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </summary>{" "}
-                <div className="wr-b">
-                  <figure className="wr-i sq">
-                    <img
-                      src="/img/shitos-d.jpg"
-                      srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
-                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                      alt=""
-                      loading="lazy"
-                      width="1200"
-                      height="750"
-                    />
-                  </figure>
-                  <div className="wr-t">
-                    <p>
-                      Un sito di una pagina per una barberia di Milano, con
-                      listino prezzi, galleria fotografica e mappa dei due
-                      negozi.
-                    </p>
-                    <ul className="tags">
-                      <li>HTML</li>
-                      <li>CSS</li>
-                      <li>JavaScript</li>
-                    </ul>
-                    <a className="btn btn-p sq" href="/lavori/shitos-barber">
-                      {"Vedi il progetto "}
-                      <span className="ar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                          <path d="M4 12h15m-6-6 6 6-6 6" />
-                        </svg>
-                      </span>
-                      <span className="sr">: Shitos Barber</span>
-                    </a>
-                  </div>
-                </div>
-              </details>
-            </li>
-            <li className="wr" id="p4">
-              <details>
-                <summary data-img="/img/holo-d-640.webp">
-                  <span className="wr-n lbl">03</span>
-                  <img
-                    className="wr-th"
-                    src="/img/holo-d.jpg"
-                    srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
-                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                    alt=""
-                    loading="lazy"
-                    width="1200"
-                    height="750"
-                  />
-                  <h3 className="wr-h disp">Holo Service</h3>
-                  <span className="wr-m">
-                    Impresa di pulizie: servizi e richieste
-                  </span>
-                  <span className="wr-x" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </summary>{" "}
-                <div className="wr-b">
-                  <figure className="wr-i sq">
-                    <img
-                      src="/img/holo-d.jpg"
-                      srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
-                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                      alt=""
-                      loading="lazy"
-                      width="1200"
-                      height="750"
-                    />
-                  </figure>
-                  <div className="wr-t">
-                    <p>
-                      Un sito di una pagina per un'azienda milanese di pulizie e
-                      reception, con un modulo per i preventivi che invia le
-                      richieste direttamente all'email del titolare.
-                    </p>
-                    <ul className="tags">
-                      <li>HTML</li>
-                      <li>CSS</li>
-                      <li>JavaScript</li>
-                    </ul>
-                    <a className="btn btn-p sq" href="/lavori/holo-service">
-                      {"Vedi il progetto "}
-                      <span className="ar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                          <path d="M4 12h15m-6-6 6 6-6 6" />
-                        </svg>
-                      </span>
-                      <span className="sr">: Holo Service</span>
-                    </a>
-                  </div>
-                </div>
-              </details>
-            </li>
+            {inOrder(CLIENT).map(
+              (s) =>
+                ({
+                  "shitos-barber": (
+                    <li className="wr" id="p6" key="shitos-barber">
+                      <details>
+                        <summary data-img="/img/shitos-d-640.webp">
+                          <span className="wr-n lbl">
+                            {num("shitos-barber")}
+                          </span>
+                          <img
+                            className="wr-th"
+                            src="/img/shitos-d.jpg"
+                            srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
+                            sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                            alt=""
+                            loading="lazy"
+                            width="1200"
+                            height="750"
+                          />
+                          <h3 className="wr-h disp">Shitos Barber</h3>
+                          <span className="wr-m">
+                            Barberia a Milano: prezzi, foto e le due sedi
+                          </span>
+                          <span className="wr-x" aria-hidden="true">
+                            <i />
+                            <i />
+                          </span>
+                        </summary>{" "}
+                        <div className="wr-b">
+                          <figure className="wr-i sq">
+                            <img
+                              src="/img/shitos-d.jpg"
+                              srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
+                              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                              alt=""
+                              loading="lazy"
+                              width="1200"
+                              height="750"
+                            />
+                          </figure>
+                          <div className="wr-t">
+                            <p>
+                              Un sito di una pagina per una barberia di Milano,
+                              con listino prezzi, galleria fotografica e mappa
+                              dei due negozi.
+                            </p>
+                            <ul className="tags">
+                              <li>HTML</li>
+                              <li>CSS</li>
+                              <li>JavaScript</li>
+                            </ul>
+                            <a
+                              className="btn btn-p sq"
+                              href="/lavori/shitos-barber"
+                            >
+                              {"Vedi il progetto "}
+                              <span className="ar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                                </svg>
+                              </span>
+                              <span className="sr">: Shitos Barber</span>
+                            </a>
+                          </div>
+                        </div>
+                      </details>
+                    </li>
+                  ),
+                  "holo-service": (
+                    <li className="wr" id="p4" key="holo-service">
+                      <details>
+                        <summary data-img="/img/holo-d-640.webp">
+                          <span className="wr-n lbl">
+                            {num("holo-service")}
+                          </span>
+                          <img
+                            className="wr-th"
+                            src="/img/holo-d.jpg"
+                            srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
+                            sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                            alt=""
+                            loading="lazy"
+                            width="1200"
+                            height="750"
+                          />
+                          <h3 className="wr-h disp">Holo Service</h3>
+                          <span className="wr-m">
+                            Impresa di pulizie: servizi e richieste
+                          </span>
+                          <span className="wr-x" aria-hidden="true">
+                            <i />
+                            <i />
+                          </span>
+                        </summary>{" "}
+                        <div className="wr-b">
+                          <figure className="wr-i sq">
+                            <img
+                              src="/img/holo-d.jpg"
+                              srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
+                              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                              alt=""
+                              loading="lazy"
+                              width="1200"
+                              height="750"
+                            />
+                          </figure>
+                          <div className="wr-t">
+                            <p>
+                              Un sito di una pagina per un'azienda milanese di
+                              pulizie e reception, con un modulo per i
+                              preventivi che invia le richieste direttamente
+                              all'email del titolare.
+                            </p>
+                            <ul className="tags">
+                              <li>HTML</li>
+                              <li>CSS</li>
+                              <li>JavaScript</li>
+                            </ul>
+                            <a
+                              className="btn btn-p sq"
+                              href="/lavori/holo-service"
+                            >
+                              {"Vedi il progetto "}
+                              <span className="ar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                                </svg>
+                              </span>
+                              <span className="sr">: Holo Service</span>
+                            </a>
+                          </div>
+                        </div>
+                      </details>
+                    </li>
+                  ),
+                })[s],
+            )}
           </ol>
           <p className="lbl wx-h">Scuola ed esperimenti</p>
           <ol className="wx">
-            <li className="wr" id="p2">
-              <details>
-                <summary data-img="/img/forvalue-d-640.webp">
-                  <span className="wr-n lbl">04</span>
-                  <img
-                    className="wr-th"
-                    src="/img/forvalue-d.jpg"
-                    srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
-                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                    alt=""
-                    loading="lazy"
-                    width="1200"
-                    height="750"
-                  />
-                  <h3 className="wr-h disp">ForValue</h3>
-                  <span className="wr-m">Scuola, quinta</span>
-                  <span className="wr-x" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </summary>{" "}
-                <div className="wr-b">
-                  <figure className="wr-i sq">
-                    <img
-                      src="/img/forvalue-d.jpg"
-                      srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
-                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                      alt=""
-                      loading="lazy"
-                      width="1200"
-                      height="750"
-                    />
-                  </figure>
-                  <div className="wr-t">
-                    <p>
-                      Una demo funzionante di una filiera del legno, dal bosco
-                      all'acquirente, in cui ogni lotto ha un QR con tutta la
-                      sua storia.
-                    </p>
-                    <ul className="tags">
-                      <li>HTML</li>
-                      <li>CSS</li>
-                      <li>JavaScript</li>
-                    </ul>
-                    <a className="btn btn-p sq" href="/lavori/forvalue">
-                      {"Vedi il progetto "}
-                      <span className="ar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                          <path d="M4 12h15m-6-6 6 6-6 6" />
-                        </svg>
-                      </span>
-                      <span className="sr">: ForValue</span>
-                    </a>
-                  </div>
-                </div>
-              </details>
-            </li>
-            <li className="wr" id="p3">
-              <details>
-                <summary data-img="/img/fortheroot-d-640.webp">
-                  <span className="wr-n lbl">05</span>
-                  <img
-                    className="wr-th"
-                    src="/img/fortheroot-d.jpg"
-                    srcSet="/img/fortheroot-d-320.webp 320w, /img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
-                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                    alt=""
-                    loading="lazy"
-                    width="1200"
-                    height="750"
-                  />
-                  <h3 className="wr-h disp">ForTheRoot</h3>
-                  <span className="wr-m">Scuola, quarta</span>
-                  <span className="wr-x" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </summary>{" "}
-                <div className="wr-b">
-                  <figure className="wr-i sq">
-                    <img
-                      src="/img/fortheroot-d.jpg"
-                      srcSet="/img/fortheroot-d-320.webp 320w, /img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
-                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                      alt=""
-                      loading="lazy"
-                      width="1200"
-                      height="750"
-                      style={{ objectPosition: "left top" }}
-                    />
-                  </figure>
-                  <div className="wr-t">
-                    <p>
-                      Un sito web che insegna le basi della cybersicurezza con
-                      tre minigiochi da giocare.
-                    </p>
-                    <ul className="tags">
-                      <li>HTML</li>
-                      <li>CSS</li>
-                      <li>JavaScript</li>
-                    </ul>
-                    <p className="muted">
-                      {"Realizzato con "}
-                      <a
-                        className="tl"
-                        href="https://github.com/h9go"
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        Hugo Batoon
-                        <span className="ar" aria-hidden="true">
-                          <svg viewBox="0 0 24 24">
-                            <path d="M7 17 17 7M9 7h8v8" />
-                          </svg>
-                        </span>
-                        <span className="sr">
-                          {" "}
-                          (si apre in una nuova scheda)
-                        </span>
-                      </a>
-                    </p>
-                    <a className="btn btn-p sq" href="/lavori/fortheroot">
-                      {"Vedi il progetto "}
-                      <span className="ar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                          <path d="M4 12h15m-6-6 6 6-6 6" />
-                        </svg>
-                      </span>
-                      <span className="sr">: ForTheRoot</span>
-                    </a>
-                  </div>
-                </div>
-              </details>
-            </li>
-            <li className="wr" id="p5">
-              <details>
-                <summary data-img="/img/antigravity-d-640.webp">
-                  <span className="wr-n lbl">06</span>
-                  <img
-                    className="wr-th"
-                    src="/img/antigravity-d.jpg"
-                    srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
-                    sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                    alt=""
-                    loading="lazy"
-                    width="1200"
-                    height="750"
-                  />
-                  <h3 className="wr-h disp">Antigravity Bikes</h3>
-                  <span className="wr-m">
-                    Progetto dimostrativo, senza cliente
-                  </span>
-                  <span className="wr-x" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </summary>{" "}
-                <div className="wr-b">
-                  <figure className="wr-i sq">
-                    <img
-                      src="/img/antigravity-d.jpg"
-                      srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
-                      sizes="auto, (max-width: 53.75em) 100vw, 50vw"
-                      alt=""
-                      loading="lazy"
-                      width="1200"
-                      height="750"
-                    />
-                  </figure>
-                  <div className="wr-t">
-                    <p>
-                      Un sito dimostrativo per una concessionaria di moto, con
-                      catalogo dei modelli, prenotazione di test drive, un
-                      portale di candidature simulato e un profilo utente.
-                    </p>
-                    <ul className="tags">
-                      <li>React</li>
-                      <li>Vite</li>
-                    </ul>
-                    <a
-                      className="btn btn-p sq"
-                      href="/lavori/antigravity-bikes"
-                    >
-                      {"Vedi il progetto "}
-                      <span className="ar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                          <path d="M4 12h15m-6-6 6 6-6 6" />
-                        </svg>
-                      </span>
-                      <span className="sr">: Antigravity Bikes</span>
-                    </a>
-                    <p className="note">
-                      Le foto appartengono ai rispettivi proprietari. Le rimuovo
-                      su richiesta.
-                    </p>
-                  </div>
-                </div>
-              </details>
-            </li>
+            {inOrder(SCHOOL).map(
+              (s) =>
+                ({
+                  forvalue: (
+                    <li className="wr" id="p2" key="forvalue">
+                      <details>
+                        <summary data-img="/img/forvalue-d-640.webp">
+                          <span className="wr-n lbl">{num("forvalue")}</span>
+                          <img
+                            className="wr-th"
+                            src="/img/forvalue-d.jpg"
+                            srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
+                            sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                            alt=""
+                            loading="lazy"
+                            width="1200"
+                            height="750"
+                          />
+                          <h3 className="wr-h disp">ForValue</h3>
+                          <span className="wr-m">Scuola, quinta</span>
+                          <span className="wr-x" aria-hidden="true">
+                            <i />
+                            <i />
+                          </span>
+                        </summary>{" "}
+                        <div className="wr-b">
+                          <figure className="wr-i sq">
+                            <img
+                              src="/img/forvalue-d.jpg"
+                              srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
+                              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                              alt=""
+                              loading="lazy"
+                              width="1200"
+                              height="750"
+                            />
+                          </figure>
+                          <div className="wr-t">
+                            <p>
+                              Una demo funzionante di una filiera del legno, dal
+                              bosco all'acquirente, in cui ogni lotto ha un QR
+                              con tutta la sua storia.
+                            </p>
+                            <ul className="tags">
+                              <li>HTML</li>
+                              <li>CSS</li>
+                              <li>JavaScript</li>
+                            </ul>
+                            <a className="btn btn-p sq" href="/lavori/forvalue">
+                              {"Vedi il progetto "}
+                              <span className="ar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                                </svg>
+                              </span>
+                              <span className="sr">: ForValue</span>
+                            </a>
+                          </div>
+                        </div>
+                      </details>
+                    </li>
+                  ),
+                  fortheroot: (
+                    <li className="wr" id="p3" key="fortheroot">
+                      <details>
+                        <summary data-img="/img/fortheroot-d-640.webp">
+                          <span className="wr-n lbl">{num("fortheroot")}</span>
+                          <img
+                            className="wr-th"
+                            src="/img/fortheroot-d.jpg"
+                            srcSet="/img/fortheroot-d-320.webp 320w, /img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
+                            sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                            alt=""
+                            loading="lazy"
+                            width="1200"
+                            height="750"
+                          />
+                          <h3 className="wr-h disp">ForTheRoot</h3>
+                          <span className="wr-m">Scuola, quarta</span>
+                          <span className="wr-x" aria-hidden="true">
+                            <i />
+                            <i />
+                          </span>
+                        </summary>{" "}
+                        <div className="wr-b">
+                          <figure className="wr-i sq">
+                            <img
+                              src="/img/fortheroot-d.jpg"
+                              srcSet="/img/fortheroot-d-320.webp 320w, /img/fortheroot-d-640.webp 640w, /img/fortheroot-d.webp 1200w"
+                              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                              alt=""
+                              loading="lazy"
+                              width="1200"
+                              height="750"
+                              style={{ objectPosition: "left top" }}
+                            />
+                          </figure>
+                          <div className="wr-t">
+                            <p>
+                              Un sito web che insegna le basi della
+                              cybersicurezza con tre minigiochi da giocare.
+                            </p>
+                            <ul className="tags">
+                              <li>HTML</li>
+                              <li>CSS</li>
+                              <li>JavaScript</li>
+                            </ul>
+                            <p className="muted">
+                              {"Realizzato con "}
+                              <a
+                                className="tl"
+                                href="https://github.com/h9go"
+                                target="_blank"
+                                rel="noopener"
+                              >
+                                Hugo Batoon
+                                <span className="ar" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24">
+                                    <path d="M7 17 17 7M9 7h8v8" />
+                                  </svg>
+                                </span>
+                                <span className="sr">
+                                  {" "}
+                                  (si apre in una nuova scheda)
+                                </span>
+                              </a>
+                            </p>
+                            <a
+                              className="btn btn-p sq"
+                              href="/lavori/fortheroot"
+                            >
+                              {"Vedi il progetto "}
+                              <span className="ar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                                </svg>
+                              </span>
+                              <span className="sr">: ForTheRoot</span>
+                            </a>
+                          </div>
+                        </div>
+                      </details>
+                    </li>
+                  ),
+                  "antigravity-bikes": (
+                    <li className="wr" id="p5" key="antigravity-bikes">
+                      <details>
+                        <summary data-img="/img/antigravity-d-640.webp">
+                          <span className="wr-n lbl">
+                            {num("antigravity-bikes")}
+                          </span>
+                          <img
+                            className="wr-th"
+                            src="/img/antigravity-d.jpg"
+                            srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
+                            sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                            alt=""
+                            loading="lazy"
+                            width="1200"
+                            height="750"
+                          />
+                          <h3 className="wr-h disp">Antigravity Bikes</h3>
+                          <span className="wr-m">
+                            Progetto dimostrativo, senza cliente
+                          </span>
+                          <span className="wr-x" aria-hidden="true">
+                            <i />
+                            <i />
+                          </span>
+                        </summary>{" "}
+                        <div className="wr-b">
+                          <figure className="wr-i sq">
+                            <img
+                              src="/img/antigravity-d.jpg"
+                              srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
+                              sizes="auto, (max-width: 53.75em) 100vw, 50vw"
+                              alt=""
+                              loading="lazy"
+                              width="1200"
+                              height="750"
+                            />
+                          </figure>
+                          <div className="wr-t">
+                            <p>
+                              Un sito dimostrativo per una concessionaria di
+                              moto, con catalogo dei modelli, prenotazione di
+                              test drive, un portale di candidature simulato e
+                              un profilo utente.
+                            </p>
+                            <ul className="tags">
+                              <li>React</li>
+                              <li>Vite</li>
+                            </ul>
+                            <a
+                              className="btn btn-p sq"
+                              href="/lavori/antigravity-bikes"
+                            >
+                              {"Vedi il progetto "}
+                              <span className="ar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                                </svg>
+                              </span>
+                              <span className="sr">: Antigravity Bikes</span>
+                            </a>
+                            <p className="note">
+                              Le foto appartengono ai rispettivi proprietari. Le
+                              rimuovo su richiesta.
+                            </p>
+                          </div>
+                        </div>
+                      </details>
+                    </li>
+                  ),
+                })[s],
+            )}
           </ol>
         </div>{" "}
         <figure className="wx-pv" aria-hidden="true">

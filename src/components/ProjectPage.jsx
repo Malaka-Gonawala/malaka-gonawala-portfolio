@@ -1,4 +1,4 @@
-import { PROJECTS, SIZE } from "../content/projects.js";
+import { PROJECTS, SIZE, nextOf } from "../content/projects.js";
 
 /* Project page in the Bendata layout (case3), for the projects in content/projects.js. */
 const T = {
@@ -38,17 +38,6 @@ const T = {
     links: "Links",
     next: "Next project",
   },
-};
-const BENDATA = {
-  name: "Bendata",
-  it: [
-    "/lavori/bendata",
-    "Redesign e ricostruzione, pensati prima di tutto per il telefono, del negozio Shopify di Bendata, brand streetwear premium di Milano, per chi acquista drop limitati dallo smartphone.",
-  ],
-  en: [
-    "/en/work/bendata",
-    "A mobile-first redesign and rebuild of the Shopify store for Bendata, a premium streetwear brand from Milan, built for shoppers who buy limited clothing drops on their phones.",
-  ],
 };
 
 const Arrow = ({ d = "M7 17 17 7M9 7h8v8" }) => (
@@ -101,10 +90,6 @@ export default function ProjectPage({ lang, slug }) {
   const i = PROJECTS.findIndex((p) => p.slug === slug);
   const p = PROJECTS[i];
   const c = p[lang];
-  const n = PROJECTS[i + 1];
-  const [nextHref, nextPitch] = n
-    ? [projectPath(lang, n.slug), n[lang].pitch]
-    : BENDATA[lang];
   const phones = p.shots.filter((s) => s[0].includes("-p")).length;
   const total = String(p.shots.length).padStart(2, "0");
   const chaps = String(c.chaps.length).padStart(2, "0");
@@ -255,18 +240,24 @@ export default function ProjectPage({ lang, slug }) {
           </details>
         </div>
       </article>
-      <nav className="nextp3" aria-label={t.next}>
-        <div className="wrap">
-          <p className="lbl">{t.next}</p>
-          <p
-            className="disp nextp3-h ch"
-            style={{ "--len": (n ? n.name : BENDATA.name).length }}
-          >
-            <a href={nextHref}>{n ? n.name : BENDATA.name}</a>
-          </p>
-          <p>{nextPitch}</p>
-        </div>
-      </nav>
+      <NextProject lang={lang} slug={slug} />
     </main>
+  );
+}
+
+/* "Next project": the project after this one in the order set in /admin, the last one wraps to the first */
+export function NextProject({ lang, slug }) {
+  const t = T[lang],
+    n = nextOf(slug);
+  return (
+    <nav className="nextp3" aria-label={t.next}>
+      <div className="wrap">
+        <p className="lbl">{t.next}</p>
+        <p className="disp nextp3-h ch" style={{ "--len": n.name.length }}>
+          <a href={projectPath(lang, n.slug)}>{n.name}</a>
+        </p>
+        <p>{n[lang].pitch}</p>
+      </div>
+    </nav>
   );
 }
