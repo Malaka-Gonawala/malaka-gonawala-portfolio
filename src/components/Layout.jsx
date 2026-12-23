@@ -1,5 +1,5 @@
 import { HEAD_JS, LOADER_CSS, LOADER_JS, PT_JS } from "./inline.js";
-import { ORDERED } from "../content/projects.js";
+import { PROJECTS as OTHERS } from "../content/projects.js";
 
 const SITE = "https://malakagonawala.dev";
 const GH = "https://github.com/Malaka-Gonawala";
@@ -84,6 +84,8 @@ const T = {
   },
 };
 const NAV_KEYS = ["work", "lab", "about", "resume", "packages"];
+const PROJECTS = ["Bendata", ...OTHERS.map((p) => p.name)];
+const SLUGS = ["bendata", ...OTHERS.map((p) => p.slug)];
 const home = (lang) => (lang === "it" ? "/" : "/en/");
 const n2 = (i) => String(i + 1).padStart(2, "0");
 /* one page numbering everywhere (Malaka 12-22): 00 privacy/accessibility, 01 home, 02 work ... 07 contact */
@@ -257,9 +259,9 @@ function Menu({ lang, page, alt }) {
           </a>
           <p className="lbl">{t.work}</p>
           <ul className="mn-pj">
-            {ORDERED.map(({ slug, name }, i) => (
-              <li key={slug}>
-                <a href={t.projects + slug}>
+            {PROJECTS.map((name, i) => (
+              <li key={name}>
+                <a href={t.projects + SLUGS[i]}>
                   <span className="n">{n2(i)}</span>
                   {name}
                 </a>

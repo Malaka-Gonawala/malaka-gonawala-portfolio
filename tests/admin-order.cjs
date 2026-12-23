@@ -7,15 +7,19 @@ const http = require("http"),
 const ROOT = path.join(__dirname, ".."),
   BASE = "http://localhost:4177";
 
-// the repo at the branch head: one project added from /admin, not yet in order.json
-const ORDER = [
-  "bendata",
-  "shitos-barber",
-  "holo-service",
-  "forvalue",
-  "fortheroot",
-  "antigravity-bikes",
+// the repo at the branch head: groups as seeded, and one project added from /admin that is in no group yet
+const GROUPS = [
+  { name: "Lavori selezionati", slugs: ["bendata"] },
+  {
+    name: "Altri lavori per clienti",
+    slugs: ["shitos-barber", "holo-service"],
+  },
+  {
+    name: "Scuola ed esperimenti",
+    slugs: ["forvalue", "fortheroot", "antigravity-bikes"],
+  },
 ];
+const ORDER = GROUPS.flatMap((g) => g.slugs);
 const ADDED = [{ slug: "zz-test", name: "ZZ Test" }];
 const b64 = (x) => Buffer.from(JSON.stringify(x)).toString("base64");
 const calls = [],
@@ -37,7 +41,7 @@ const api = http.createServer((req, res) => {
         : u === "contents/src/content/added.json?ref=head1"
           ? { content: b64(ADDED) }
           : u === "contents/src/content/order.json?ref=head1"
-            ? { content: b64(ORDER) }
+            ? { content: b64(GROUPS) }
             : u === "git/commits/head1"
               ? { tree: { sha: "tree1" } }
               : u === "git/blobs"
@@ -110,18 +114,25 @@ const call = (p, body, origin = BASE) =>
     }
     // list
     let r = await call("/api/admin/projects");
-    const slugs = r.projects?.map((p) => p.slug);
+    const shape = r.groups?.map((g) => [g.name, g.projects.map((p) => p.slug)]);
     check(
-      "list follows order.json, the unlisted added project last",
-      JSON.stringify(slugs) === JSON.stringify([...ORDER, "zz-test"]),
+      "list = the groups in order; the project in no group joins the last group",
+      JSON.stringify(shape) ===
+        JSON.stringify(
+          GROUPS.map((g, i) => [
+            g.name,
+            i === 2 ? [...g.slugs, "zz-test"] : g.slugs,
+          ]),
+        ),
       JSON.stringify(r),
     );
+    const flat = r.groups?.flatMap((g) => g.projects) ?? [];
     check(
       "list carries title and source",
-      r.projects?.[0].title === "Bendata" &&
-        r.projects[0].source === "built-in" &&
-        r.projects.at(-1).title === "ZZ Test" &&
-        r.projects.at(-1).source === "added",
+      flat[0]?.title === "Bendata" &&
+        flat[0].source === "built-in" &&
+        flat.at(-1).title === "ZZ Test" &&
+        flat.at(-1).source === "added",
     );
     check(
       "token sent as Bearer",
@@ -129,50 +140,60 @@ const call = (p, body, origin = BASE) =>
     );
     check("listing writes nothing", !calls.some((c) => c.m !== "GET"));
 
-    // bad orders
+    // refused saves
     const all = [...ORDER, "zz-test"];
+    const g = (...lists) => lists.map(([name, slugs]) => ({ name, slugs }));
+    const ok3 = () => g(["A", all.slice(0, 2)], ["B", all.slice(2)]);
+    const post = (groups, origin) =>
+      call("/api/admin/order", { groups }, origin).then((x) => x.status);
     const n0 = calls.length;
+    for (const [name, groups, code, origin] of [
+      ["POST without same-site Origin", ok3(), 403, ""],
+      ["not a list", "A", 400],
+      ["no groups", [], 400],
+      ["empty name", g(["  ", all]), 400],
+      ["name over 60 characters", g(["x".repeat(61), all]), 400],
+      [
+        "two groups with the same name",
+        g(["A", all.slice(0, 2)], ["a ", all.slice(2)]),
+        400,
+      ],
+      ["slugs not a list", [{ name: "A", slugs: "bendata" }], 400],
+      ["the same project twice", g(["A", all], ["B", ["forvalue"]]), 400],
+      [
+        "more than 20 groups",
+        g(["A", all], ...Array.from({ length: 20 }, (_, i) => ["E" + i, []])),
+        400,
+      ],
+      ["a project missing", g(["A", all.slice(1)]), 409],
+      ["an unknown project", g(["A", [...all, "nope"]]), 409],
+    ])
+      check(`${name}: ${code}`, (await post(groups, origin)) === code);
     check(
-      "POST without same-site Origin: 403",
-      (await call("/api/admin/order", { order: all }, "")).status === 403,
-    );
-    check(
-      "not a list: 400",
-      (await call("/api/admin/order", { order: "bendata" })).status === 400,
-    );
-    check(
-      "duplicate slug: 400",
-      (await call("/api/admin/order", { order: [...all.slice(1), "forvalue"] }))
-        .status === 400,
-    );
-    check(
-      "missing project: 409",
-      (await call("/api/admin/order", { order: all.slice(1) })).status === 409,
-    );
-    check(
-      "unknown project: 409",
-      (await call("/api/admin/order", { order: [...all.slice(1), "nope"] }))
-        .status === 409,
-    );
-    check(
-      "no commit for a refused order",
+      "no commit for a refused save",
       !calls.slice(n0).some((c) => c.m !== "GET"),
     );
 
-    // good order: one commit with order.json only
-    const want = [...all].reverse();
+    // one save: rename, reorder, add a group (empty, kept) and drop an empty one, move projects
+    const want = g(
+      ["Clienti", [all[2], all[0], all[1]]],
+      ["Nuovo gruppo", []],
+      ["Scuola", all.slice(3).reverse()],
+    );
     const n1 = calls.length;
-    r = await call("/api/admin/order", { order: want });
+    r = await call("/api/admin/order", {
+      groups: [{ ...want[0], name: "  Clienti " }, ...want.slice(1)],
+    });
     const w1 = calls.slice(n1);
     const bl = w1.filter((c) => c.u === "git/blobs"),
       tree = w1.find((c) => c.u === "git/trees"),
       commit = w1.find((c) => c.u === "git/commits" && c.m === "POST"),
       ref = w1.find((c) => c.u === "git/refs/heads/main");
     check(
-      "new order: 200 with the commit",
+      "save: 200 with the commit (names trimmed)",
       r.status === 200 &&
         r.commit === "commit2" &&
-        JSON.stringify(r.order) === JSON.stringify(want),
+        JSON.stringify(r.groups) === JSON.stringify(want),
       JSON.stringify(r),
     );
     check(
@@ -266,8 +287,13 @@ const call = (p, body, origin = BASE) =>
       JSON.stringify(t2.map((e) => e.path)),
     );
     check(
-      "add project: slug appended to order.json",
-      JSON.stringify(orderNow) === JSON.stringify([...ORDER, "yy-new"]),
+      "add project: slug appended to the last group",
+      JSON.stringify(orderNow) ===
+        JSON.stringify(
+          GROUPS.map((g, i) =>
+            i === 2 ? { ...g, slugs: [...g.slugs, "yy-new"] } : g,
+          ),
+        ),
       JSON.stringify(orderNow),
     );
     check(
@@ -288,10 +314,7 @@ const call = (p, body, origin = BASE) =>
         path.join(C, "added.json"),
         JSON.stringify(addedNow.filter((p) => p.slug === "yy-new")),
       );
-      fs.writeFileSync(
-        path.join(C, "order.json"),
-        JSON.stringify(orderNow.filter((s) => s !== "zz-test")),
-      );
+      fs.writeFileSync(path.join(C, "order.json"), JSON.stringify(orderNow));
       for (const f of ["yy-new-d1.webp", "yy-new-d1-640.webp"])
         fs.copyFileSync(path.join(IMG, "shitos-d1.webp"), path.join(IMG, f));
       execSync("npm run build", { cwd: ROOT, stdio: "ignore" });

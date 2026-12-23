@@ -202,7 +202,7 @@ async function addProject(req, env) {
         return json({ error: "slug already used" }, 409);
       const { slug, name, live, code, credit, it, en } = p;
       added.push({ slug, name, shots, live, code, credit, it, en });
-      ord.push(slug); // a new project goes last until Malaka moves it
+      ord.at(-1).slugs.push(slug); // a new project goes last, in the last group, until Malaka moves it
       return {
         message: `Add project ${name} from /admin`,
         files: [...files, [ADDED, enc(added)], [ORDER, enc(ord)]],
@@ -287,20 +287,29 @@ async function commit(env, change) {
   return json({ ok: true, commit: made.sha, ...c.ok });
 }
 
-/* ---------- project order ---------- */
-// every project in the order of order.json (repo head, so a just-added project shows before the redeploy); missing ones go last
-const listed = (added, order) => {
-  const all = [
+/* ---------- project order (groups) ---------- */
+// order.json = [{ name, slugs }]: groups in order, each with its projects in order. Read at the repo head, so a just-added project shows before the redeploy.
+const LIMIT = { max: 20, name: 60 };
+const catalogue = (added) =>
+  [
     [BENDATA, "built-in"],
     ...PROJECTS.filter((p) => !added.some((a) => a.slug === p.slug)).map(
       (p) => [p, "built-in"],
     ),
     ...added.map((p) => [p, "added"]),
   ].map(([p, source]) => ({ slug: p.slug, title: p.name, source }));
-  return [
-    ...order.map((s) => all.find((p) => p.slug === s)).filter(Boolean),
-    ...all.filter((p) => !order.includes(p.slug)),
-  ];
+// every group with its projects; a project in no group joins the last group
+const listed = (added, groups) => {
+  const all = catalogue(added),
+    seen = groups.flatMap((g) => g.slugs),
+    out = groups.map((g) => ({
+      name: g.name,
+      projects: g.slugs
+        .map((s) => all.find((p) => p.slug === s))
+        .filter(Boolean),
+    }));
+  out.at(-1).projects.push(...all.filter((p) => !seen.includes(p.slug)));
+  return out;
 };
 const ready = (env) => env.GITHUB_TOKEN && env.GH_REPO && env.GH_BRANCH;
 
@@ -308,38 +317,51 @@ async function projects(env) {
   if (!ready(env)) return json({ error: "not configured" }, 503);
   try {
     const { read } = await head(env);
-    const [added, order] = await Promise.all([read(ADDED), read(ORDER)]);
-    return json({ projects: listed(added, order) });
+    const [added, groups] = await Promise.all([read(ADDED), read(ORDER)]);
+    return json({ groups: listed(added, groups) });
   } catch (e) {
     console.error("admin projects failed", e.message);
     return json({ error: "github failed" }, 502);
   }
 }
 
+// one save for every change (add, rename, reorder or delete an empty group, move projects): the whole list of groups
 async function setOrder(req, env) {
   if (!ready(env)) return json({ error: "not configured" }, 503);
   let want;
   try {
-    want = (await req.json()).order;
+    want = (await req.json()).groups;
   } catch {
     return json({ error: "bad body" }, 400);
   }
+  const names = Array.isArray(want)
+    ? want.map((g) => (typeof g?.name === "string" ? g.name.trim() : ""))
+    : [];
+  const slugs = Array.isArray(want) ? want.flatMap((g) => g?.slugs) : [];
   if (
     !Array.isArray(want) ||
-    !want.every((s) => typeof s === "string") ||
-    new Set(want).size !== want.length
+    want.length < 1 ||
+    want.length > LIMIT.max ||
+    names.some((n) => !n || n.length > LIMIT.name) ||
+    new Set(names.map((n) => n.toLowerCase())).size !== names.length ||
+    !want.every((g) => Array.isArray(g.slugs)) ||
+    !slugs.every((s) => typeof s === "string") ||
+    new Set(slugs).size !== slugs.length
   )
-    return json({ error: "invalid order" }, 400);
+    return json({ error: "invalid groups" }, 400);
+  const groups = want.map((g, i) => ({ name: names[i], slugs: g.slugs }));
   try {
     return await commit(env, async (read) => {
-      const [added, order] = await Promise.all([read(ADDED), read(ORDER)]);
-      const now = listed(added, order).map((p) => p.slug);
-      if (want.length !== now.length || !now.every((s) => want.includes(s)))
-        return json({ error: "projects changed" }, 409); // not the same set: reload the list
+      const [added, cur] = await Promise.all([read(ADDED), read(ORDER)]);
+      const now = listed(added, cur).flatMap((g) =>
+        g.projects.map((p) => p.slug),
+      );
+      if (slugs.length !== now.length || !now.every((s) => slugs.includes(s)))
+        return json({ error: "projects changed" }, 409); // not the same projects: reload the list
       return {
-        message: "Change the project order from /admin",
-        files: [[ORDER, enc(want)]],
-        ok: { order: want },
+        message: "Change the project groups and order from /admin",
+        files: [[ORDER, enc(groups)]],
+        ok: { groups },
       };
     });
   } catch (e) {

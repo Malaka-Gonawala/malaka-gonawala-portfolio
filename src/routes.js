@@ -19,7 +19,7 @@ import en_packages from "./pages/en/packages.jsx";
 import en_privacy from "./pages/en/privacy.jsx";
 import en_resume from "./pages/en/resume.jsx";
 import en_work_bendata from "./pages/en/work-bendata.jsx";
-import { PROJECTS, ORDERED } from "./content/projects.js";
+import { PROJECTS } from "./content/projects.js";
 import { SettingsIt, SettingsEn } from "./components/SettingsPage.jsx";
 
 export default [
@@ -234,7 +234,7 @@ export default [
     Page: en_work_bendata,
   },
   /* the other project pages, in the Bendata layout (components/ProjectPage.jsx) */
-  ...ORDERED.filter((p) => PROJECTS.includes(p)).flatMap((p) =>
+  ...PROJECTS.flatMap((p) =>
     ["it", "en"].map((lang) => {
       const [here, there] =
         lang === "it" ? ["/lavori/", "/en/work/"] : ["/en/work/", "/lavori/"];

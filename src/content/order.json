@@ -1,8 +1,11 @@
 [
-  "bendata",
-  "shitos-barber",
-  "holo-service",
-  "forvalue",
-  "fortheroot",
-  "antigravity-bikes"
+  { "name": "Lavori selezionati", "slugs": ["bendata"] },
+  {
+    "name": "Altri lavori per clienti",
+    "slugs": ["shitos-barber", "holo-service"]
+  },
+  {
+    "name": "Scuola ed esperimenti",
+    "slugs": ["forvalue", "fortheroot", "antigravity-bikes"]
+  }
 ]

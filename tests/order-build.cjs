@@ -1,5 +1,7 @@
-// Project order (src/content/order.json) drives the build: builds once with a shuffled order and checks every place that uses it,
-// then puts order.json back and rebuilds. Run: node tests/order-build.cjs (no server needed).
+// Project order (src/content/order.json, groups of slugs) drives only "Next project" on the project pages.
+// Builds once as is, once with shuffled groups: the next links follow the new order across the groups (and wrap),
+// while home, menu, v1 cards and sitemap stay byte for byte the same. Then puts order.json back and rebuilds.
+// Run: node tests/order-build.cjs (no server needed).
 const fs = require("fs"),
   path = require("path"),
   { execSync } = require("child_process");
@@ -8,13 +10,12 @@ const ROOT = path.join(__dirname, ".."),
   DIST = path.join(ROOT, "dist");
 const saved = fs.readFileSync(FILE, "utf8");
 const TEST = [
-  "fortheroot",
-  "holo-service",
-  "bendata",
-  "antigravity-bikes",
-  "shitos-barber",
-  "forvalue",
+  { name: "Uno", slugs: ["fortheroot", "holo-service"] },
+  { name: "Vuoto", slugs: [] },
+  { name: "Due", slugs: ["bendata", "antigravity-bikes", "shitos-barber"] },
+  { name: "Tre", slugs: ["forvalue"] },
 ];
+const FLAT = TEST.flatMap((g) => g.slugs);
 const NAME = {
   bendata: "Bendata",
   "shitos-barber": "Shitos Barber",
@@ -23,6 +24,13 @@ const NAME = {
   fortheroot: "ForTheRoot",
   "antigravity-bikes": "Antigravity Bikes",
 };
+const SAME = [
+  "index.html",
+  "en/index.html",
+  "v1/index.html",
+  "sitemap.xml",
+  "chi-sono.html",
+];
 let fails = 0;
 const check = (name, ok, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${ok ? "" : "  " + detail}`);
@@ -32,14 +40,16 @@ const read = (f) => fs.readFileSync(path.join(DIST, f), "utf8");
 const build = () => execSync("npm run build", { cwd: ROOT, stdio: "ignore" });
 
 try {
+  build();
+  const before = Object.fromEntries(SAME.map((f) => [f, read(f)]));
   fs.writeFileSync(FILE, JSON.stringify(TEST) + "\n");
   build();
   for (const [lang, dir] of [
     ["it", "lavori"],
     ["en", "en/work"],
   ])
-    TEST.forEach((s, i) => {
-      const n = TEST[(i + 1) % TEST.length];
+    FLAT.forEach((s, i) => {
+      const n = FLAT[(i + 1) % FLAT.length];
       const nav = read(`${dir}/${s}.html`).match(
         /<nav class="nextp3"[^]*?<\/nav>/,
       )?.[0];
@@ -49,50 +59,8 @@ try {
         nav,
       );
     });
-  for (const f of ["index.html", "en/index.html"]) {
-    const menu = [
-      ...read(f)
-        .match(/<ul class="mn-pj">[^]*?<\/ul>/)[0]
-        .matchAll(/\/(?:lavori|en\/work)\/([a-z-]+)/g),
-    ].map((m) => m[1]);
-    check(`${f}: menu follows the order`, menu.join() === TEST.join(), menu);
-  }
-  // home: groups stay, rows inside each group follow the order, numbers follow the rows
-  const home = read("index.html");
-  const rows = [
-    ...home.matchAll(
-      /<li class="wr" id="p\d">[^]*?wr-n lbl">(\d\d)<[^]*?\/lavori\/([a-z-]+)"/g,
-    ),
-  ].map((m) => [m[2], m[1]]);
-  check(
-    "home rows: clients then school, each in the new order, numbered 02-06",
-    JSON.stringify(rows) ===
-      JSON.stringify([
-        ["holo-service", "02"],
-        ["shitos-barber", "03"],
-        ["fortheroot", "04"],
-        ["antigravity-bikes", "05"],
-        ["forvalue", "06"],
-      ]),
-    JSON.stringify(rows),
-  );
-  const v1 = [...read("v1/index.html").matchAll(/card__title">([^<]+)</g)].map(
-    (m) => m[1],
-  );
-  check(
-    "v1 project cards follow the order (experiments after)",
-    v1.slice(0, TEST.length).join() === TEST.map((s) => NAME[s]).join(),
-    v1,
-  );
-  const map = [...read("sitemap.xml").matchAll(/\/lavori\/([a-z-]+)</g)].map(
-    (m) => m[1],
-  );
-  check(
-    "sitemap project pages follow the order (Bendata's own entry stays first)",
-    map.filter((s) => s !== "bendata").join() ===
-      TEST.filter((s) => s !== "bendata").join(),
-    map,
-  );
+  for (const f of SAME)
+    check(`${f} unchanged by the order`, read(f) === before[f]);
 } finally {
   fs.writeFileSync(FILE, saved);
   build();

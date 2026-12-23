@@ -352,11 +352,13 @@ export const BENDATA = {
   },
 };
 
-/* Project order (Malaka sets it in /admin): order.json lists slugs; a project missing from it goes last. Used by the home list, menu, v1 cards, sitemap and "Next project". */
-const ALL = [BENDATA, ...PROJECTS];
+/* Project order, set by Malaka in /admin: order.json is a list of groups ({ name, slugs }), read as one list across the groups.
+   It drives only "Next project" on the project pages; a project missing from it goes last. */
+const ALL = [BENDATA, ...PROJECTS],
+  FLAT = ORDER.flatMap((g) => g.slugs);
 export const ORDERED = [
-  ...ORDER.map((s) => ALL.find((p) => p.slug === s)).filter(Boolean),
-  ...ALL.filter((p) => !ORDER.includes(p.slug)),
+  ...FLAT.map((s) => ALL.find((p) => p.slug === s)).filter(Boolean),
+  ...ALL.filter((p) => !FLAT.includes(p.slug)),
 ];
 export const nextOf = (slug) =>
   ORDERED[(ORDERED.findIndex((p) => p.slug === slug) + 1) % ORDERED.length];
