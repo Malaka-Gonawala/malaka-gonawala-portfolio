@@ -152,7 +152,7 @@ const call = (p, body, origin = BASE) =>
       ["not a list", "A", 400],
       ["no groups", [], 400],
       ["empty name", g(["  ", all]), 400],
-      ["name over 60 characters", g(["x".repeat(61), all]), 400],
+      ["name over 40 characters", g(["x".repeat(41), all]), 400],
       [
         "two groups with the same name",
         g(["A", all.slice(0, 2)], ["a ", all.slice(2)]),

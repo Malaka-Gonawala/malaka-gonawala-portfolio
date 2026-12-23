@@ -289,7 +289,7 @@ async function commit(env, change) {
 
 /* ---------- project order (groups) ---------- */
 // order.json = [{ name, slugs }]: groups in order, each with its projects in order. Read at the repo head, so a just-added project shows before the redeploy.
-const LIMIT = { max: 20, name: 60 };
+const LIMIT = { max: 20, name: 40 };
 const catalogue = (added) =>
   [
     [BENDATA, "built-in"],
