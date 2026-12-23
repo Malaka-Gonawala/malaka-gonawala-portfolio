@@ -7060,3 +7060,16 @@ html.z a.tl {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* one-word page titles fit the phone width at every text size (unchanged from 560 px up) */
+.stg .page-t {
+  font-size: min(
+    clamp(min(4.5rem, 18.5vw), 15vw, 14rem),
+    (100vw - 3.5rem) / 5.1
+  );
+}
+.legal3 .page-t {
+  font-size: min(
+    clamp(min(4.5rem, 17.5vw), 17vw, 20rem),
+    (100vw - 3.5rem) / 5.6
+  );
+}
