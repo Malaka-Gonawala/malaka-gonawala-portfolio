@@ -21,6 +21,8 @@
       "/pacchetti",
       "/contatti",
       "/privacy",
+      "/impostazioni",
+      "/admin*",
       "/accessibilita",
       "/en/*",
     ],

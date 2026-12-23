@@ -20,6 +20,7 @@ import en_privacy from "./pages/en/privacy.jsx";
 import en_resume from "./pages/en/resume.jsx";
 import en_work_bendata from "./pages/en/work-bendata.jsx";
 import { PROJECTS } from "./content/projects.js";
+import { SettingsIt, SettingsEn } from "./components/SettingsPage.jsx";
 
 export default [
   {
@@ -108,6 +109,24 @@ export default [
     desc: "Prezzi chiari, niente sorprese. Scegli quello che ti somiglia di più: poi ci parliamo.",
     label: ["06", "Pacchetti"],
     Page: it_pacchetti,
+  },
+  {
+    path: "/impostazioni",
+    lang: "it",
+    alt: "/en/settings",
+    page: "settings",
+    title: "Impostazioni · Malaka Gonawala",
+    desc: "Scegli come vedere il sito. Le scelte restano salvate nel tuo browser, su questo dispositivo.",
+    Page: SettingsIt,
+  },
+  {
+    path: "/en/settings",
+    lang: "en",
+    alt: "/impostazioni",
+    page: "settings",
+    title: "Settings · Malaka Gonawala",
+    desc: "Choose how the site looks for you. Your choices are saved in your browser, on this device.",
+    Page: SettingsEn,
   },
   {
     path: "/privacy",

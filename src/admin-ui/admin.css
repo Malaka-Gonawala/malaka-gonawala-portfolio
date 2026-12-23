@@ -1,0 +1,277 @@
+/* /admin, look A2 (review lab, Malaka 12-23): cards, bar chart, tabs. Uses the site's colours and fonts. */
+body.adm {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-b);
+}
+.adm * {
+  box-sizing: border-box;
+}
+.adm h1,
+.adm h2 {
+  margin: 0;
+}
+.adm :where(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.adm button {
+  cursor: pointer;
+}
+.a-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.a-mk {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+[data-theme="dark"] .mk-l,
+[data-theme="light"] .mk-d {
+  display: none;
+}
+.a-top h1 {
+  font: 800 1.6rem/1 var(--f-d);
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.a-top .sp {
+  flex: 1;
+}
+.a-out {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--line-s);
+  padding: 0 0.9rem;
+  --r: 0.6rem;
+  font: 500 0.8125rem/1 var(--f-m);
+  color: var(--fg);
+  text-decoration: none;
+}
+.a-wrap {
+  padding: 1.25rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.a-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 0;
+}
+.a-tab {
+  min-height: 2.75rem;
+  border: 1px solid var(--line-s);
+  background: 0 0;
+  padding: 0 1rem;
+  --r: 0.7rem;
+  font: 500 0.8125rem/1 var(--f-m);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.a-tab[aria-selected="true"],
+.a-tab[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.a-rng {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.lb {
+  font: 500 0.75rem/1.2 var(--f-m);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mut);
+  margin-bottom: 0.4rem;
+}
+.num {
+  font: 800 clamp(2rem, 9vw, 3rem)/1 var(--f-d);
+  font-stretch: 75%;
+}
+.crd {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 1rem 1.1rem;
+  --r: 1.1rem;
+}
+.a-big {
+  margin-bottom: 1rem;
+}
+.a-kpi {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 0.8rem;
+}
+.a-big rect {
+  fill: var(--cr, #b30000);
+}
+.a-ax {
+  display: flex;
+  justify-content: space-between;
+  font: 400 0.75rem/1 var(--f-m);
+  color: var(--mut);
+  margin-top: 0.4rem;
+}
+.a-msg {
+  margin: 0;
+  font: 400 1rem/1.4 var(--f-b);
+}
+.a-sub {
+  margin-top: 1.2rem;
+}
+.rowb {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.rowb .t {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 400 0.9375rem/1.2 var(--f-b);
+  margin-bottom: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.rowb .t b {
+  font: 500 0.875rem/1 var(--f-m);
+}
+.bar {
+  height: 0.5rem;
+  background: var(--line);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--cr, #b30000);
+}
+.g {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .g2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .g3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.f-g {
+  display: block;
+  margin: 0 0 1.1rem;
+}
+.f-l {
+  display: block;
+  font: 500 0.8125rem/1.2 var(--f-m);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+.f-h {
+  display: block;
+  font: 400 0.875rem/1.4 var(--f-b);
+  color: var(--mut);
+  margin-bottom: 0.45rem;
+}
+.f-i {
+  min-height: 2.75rem;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line-s);
+  padding: 0.7rem 0.9rem;
+  --r: 0.7rem;
+  font: 400 1rem/1.3 var(--f-b);
+}
+textarea.f-i {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+.f-i::placeholder {
+  color: var(--mut);
+}
+.f-sec {
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--line);
+}
+.crd.f-sec {
+  padding: 1.2rem 1.1rem;
+  margin: 1rem 0;
+}
+.f-sec h2 {
+  font: 800 1.5rem/1 var(--f-d);
+  font-stretch: 75%;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.f-lang {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.blk.crd {
+  margin-bottom: 1rem;
+}
+.btn-a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--line-s);
+  background: 0 0;
+  padding: 0 1.3rem;
+  --r: 0.8rem;
+  font: 600 1rem/1 var(--f-b);
+}
+.btn-a.p {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.btn-a:disabled {
+  opacity: 0.5;
+}
+.a-act {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.add {
+  min-height: 2.75rem;
+  border: 1px dashed var(--line-s);
+  background: 0 0;
+  padding: 0 1rem;
+  --r: 0.7rem;
+  font: 500 0.875rem/1 var(--f-b);
+  margin: 0.3rem 0 1rem;
+}
+.ok {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--cr, #b30000);
+  --r: 0.8rem;
+  margin: 1rem 0 0;
+  font: 400 1rem/1.3 var(--f-b);
+}
+.ok.bad {
+  border-width: 2px;
+}
+.a-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+[hidden] {
+  display: none !important;
+}

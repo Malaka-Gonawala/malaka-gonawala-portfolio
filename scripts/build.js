@@ -3,6 +3,7 @@ import { build } from "vite";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { v1Cards, v1Pages } from "./v1-pages.js";
+import { adminPage } from "../src/admin-ui/page.js";
 
 await build();
 await build({
@@ -43,6 +44,8 @@ for (const { path, html } of render(assets)) {
   );
   if (!path.endsWith("404")) urls.push(SITE + path);
 }
+/* /admin: not a route, not in the sitemap, linked from nowhere; the Worker serves it only through Cloudflare Access */
+await writeFile("dist/admin.html", await adminPage(assets.css));
 await writeFile(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`,

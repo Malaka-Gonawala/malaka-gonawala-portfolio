@@ -6761,3 +6761,207 @@ picture > source {
 .case3 > .facts3:last-child {
   padding-bottom: calc(var(--sec) / 2);
 }
+
+/* ===== Release 2: settings (page look S4 "With preview", menu row L1, footer link L4; Malaka 12-23) ===== */
+/* choices from the settings page, set on <html> by the head script */
+html.hc {
+  --mut: var(--fg);
+  --line: var(--fg);
+  --line-s: var(--fg);
+  --card: var(--bg);
+}
+html.hc[data-theme="dark"] {
+  --red-t: #e8e03a;
+}
+html.hc[data-theme="light"] {
+  --red-t: #2338c9;
+}
+html.hc .bgc {
+  display: none !important;
+}
+html.hc body,
+html.hc :where(p, li, small, .lede, .lbl, .stg-ds) {
+  font-weight: 500;
+  opacity: 1 !important;
+}
+html.hc :where(a:not(.btn)),
+html.ul :where(a:not(.btn)) {
+  text-decoration: underline !important;
+  text-decoration-color: currentColor !important;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+html.hc :where(.btn, .stg-sg button, .stg-rs) {
+  border-width: 2px !important;
+  border-style: solid;
+}
+html.hc :where(hr, .ft-in, .ft-grid, .ft-col li, .stg-it) {
+  border-color: var(--fg) !important;
+}
+html.nocur .mc {
+  display: none !important;
+}
+html.rm *,
+html.rm *::before,
+html.rm *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* menu row L1 */
+.mn-lk {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2.75rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0;
+  margin: 0 0 1.5rem;
+  color: var(--fg);
+  text-decoration: none;
+  font: 500 0.875rem/1.2 var(--f-m);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mn-lk svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--red-t);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.mn-lk i {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  font-style: normal;
+}
+
+/* the page */
+.stg button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.stg .lede {
+  max-width: 34rem;
+}
+.stg-cols {
+  display: grid;
+  gap: 1.5rem;
+}
+.stg-lb {
+  display: block;
+  font: 500 0.875rem/1.25 var(--f-m);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stg-ds {
+  display: block;
+  margin-top: 0.3rem;
+  font: 400 1rem/1.4 var(--f-b);
+  color: var(--mut);
+}
+.stg-it {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+.stg-sg {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.stg-sg button,
+.stg-rs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.95rem;
+  background: none;
+  border: 1px solid var(--line-s);
+  --r: 0.7rem;
+  font: 500 0.875rem/1 var(--f-m);
+  white-space: nowrap;
+}
+.stg-sg button[aria-pressed="true"],
+.stg-cf [data-a="yes"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  font-weight: 700;
+}
+.stg-sg button[aria-pressed="true"]::before {
+  content: "\2713\00a0";
+}
+.stg-rb {
+  margin-top: 2.2rem;
+}
+.stg-rs {
+  padding: 0 1.1rem;
+  border-color: var(--red-t);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stg-cf {
+  border: 1px solid var(--red-t);
+  --r: 1rem;
+  padding: 1.1rem;
+  max-width: 34rem;
+}
+.stg-cf p {
+  margin: 0 0 0.9rem;
+}
+.stg-st {
+  margin: 1rem 0 0;
+  font: 500 0.875rem/1.3 var(--f-m);
+  color: var(--red-t);
+}
+.stg-pv {
+  display: block;
+  border: 1px solid var(--line-s);
+  background: var(--card);
+  --r: 1.1rem;
+  padding: 1.4rem;
+}
+.stg-pv .stg-lb {
+  color: var(--red-t);
+  margin-bottom: 0.8rem;
+}
+.stg-pv p {
+  margin: 0 0 1rem;
+  font: 400 1.25rem/1.35 var(--f-b);
+}
+.stg-pv a:not(.btn) {
+  color: var(--fg);
+}
+@media (min-width: 560px) {
+  .stg-it {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+@media (min-width: 960px) {
+  .stg-cols {
+    grid-template-columns: 1fr 19rem;
+    gap: 3rem;
+    align-items: start;
+  }
+  .stg-pv {
+    position: sticky;
+    top: 6rem;
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

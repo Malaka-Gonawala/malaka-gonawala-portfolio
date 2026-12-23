@@ -1,6 +1,6 @@
 // /api/contact (contact form), /api/chat (AI assistant, chat.js), /api/admin/* (admin.js), and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
-import { admin } from "./admin.js";
+import { admin, verified } from "./admin.js";
 import { chat } from "./chat.js";
 
 const ok = (status = 200) =>
@@ -72,6 +72,13 @@ const page = async (req, env, url) => {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // /admin: only through Cloudflare Access; anyone else gets the ordinary 404 page, so nothing shows that it exists
+    if (url.pathname.startsWith("/admin")) {
+      if (await verified(req, env, url))
+        return env.ASSETS.fetch(new URL("/admin", url));
+      const r = await env.ASSETS.fetch(new URL("/404", url));
+      return new Response(r.body, { status: 404, headers: r.headers });
+    }
     if (!url.pathname.startsWith("/api/")) return page(req, env, url);
     if (url.pathname.startsWith("/api/admin/")) return admin(req, env, url);
     if (!["/api/contact", "/api/chat"].includes(url.pathname)) return ok(404);

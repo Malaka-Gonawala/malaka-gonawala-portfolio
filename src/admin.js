@@ -9,7 +9,7 @@ const b64url = (s) =>
   );
 
 let certs; // cached per Worker instance
-async function verified(req, env, url) {
+export async function verified(req, env, url) {
   // local dev only: DEV_ADMIN=1 in .dev.vars skips Access, and only on localhost
   if (env.DEV_ADMIN === "1" && url.hostname === "localhost") return true;
   const jwt = req.headers.get("Cf-Access-Jwt-Assertion");
