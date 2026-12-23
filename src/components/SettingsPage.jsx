@@ -1,6 +1,6 @@
 /* Settings page (/impostazioni, /en/settings), look S4 "With preview" (Malaka 12-23).
    Copy: r2-copy-critic.md section 6 with the r2-italian-check.md fixes; theme option "Automatico" / "Auto".
-   Buttons carry data-k (setting) and data-v (value); site.js reads and saves them, the head script applies them on every page. */
+   Buttons carry data-k (setting) and data-v (value); on/off rows are one switch with data-on/data-off; site.js reads and saves them, the head script applies them on every page. */
 const S = {
   it: {
     h: "Impostazioni",
@@ -161,17 +161,8 @@ const S = {
     ],
   },
 };
-// "no…" settings switch something off, so their "On" is value 0
-const yesNo = (k, t) =>
-  k.startsWith("no")
-    ? [
-        ["0", t.on],
-        ["1", t.off],
-      ]
-    : [
-        ["1", t.on],
-        ["0", t.off],
-      ];
+// on/off switch values [on, off]: "no…" settings switch something off, so their "on" is value 0
+const yesNo = (k) => (k.startsWith("no") ? ["0", "1"] : ["1", "0"]);
 
 function Settings({ lang }) {
   const t = S[lang];
@@ -187,13 +178,22 @@ function Settings({ lang }) {
         <div className="stg-cols">
           <aside className="stg-pv sq" aria-label={t.prev}>
             <span className="stg-lb">{t.prev}</span>
-            <p>{t.prevP}</p>
-            <p>
-              <a href={t.prevL[0]}>{t.prevL[1]}</a>
-            </p>
-            <a className="btn btn-p sq" href={t.prevB[0]}>
-              <span>{t.prevB[1]}</span>
-            </a>
+            <div className="stg-fr sq">
+              <div className="stg-bar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+              <div className="stg-bd">
+                <p>{t.prevP}</p>
+                <p>
+                  <a href={t.prevL[0]}>{t.prevL[1]}</a>
+                </p>
+                <a className="btn btn-p sq" href={t.prevB[0]}>
+                  <span>{t.prevB[1]}</span>
+                </a>
+              </div>
+            </div>
           </aside>
           <div>
             {t.items.map(([k, label, desc, opts]) => (
@@ -204,24 +204,42 @@ function Settings({ lang }) {
                   </span>
                   <span className="stg-ds">{desc}</span>
                 </span>
-                <span
-                  className="stg-sg"
-                  role="group"
-                  aria-labelledby={`stg-${k}`}
-                >
-                  {(opts ?? yesNo(k, t)).map(([v, name]) => (
-                    <button
-                      key={v}
-                      className="sq"
-                      type="button"
-                      data-k={k}
-                      data-v={v}
-                      aria-pressed="false"
-                    >
-                      {name}
-                    </button>
-                  ))}
-                </span>
+                {opts ? (
+                  <span
+                    className="stg-sg"
+                    role="group"
+                    aria-labelledby={`stg-${k}`}
+                  >
+                    {opts.map(([v, name]) => (
+                      <button
+                        key={v}
+                        className="sq"
+                        type="button"
+                        data-k={k}
+                        data-v={v}
+                        aria-pressed="false"
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </span>
+                ) : (
+                  <button
+                    className="stg-sw"
+                    type="button"
+                    role="switch"
+                    aria-checked="false"
+                    aria-labelledby={`stg-${k}`}
+                    data-k={k}
+                    data-on={yesNo(k)[0]}
+                    data-off={yesNo(k)[1]}
+                  >
+                    <span className="sq">
+                      <i>{t.off}</i>
+                      <i>{t.on}</i>
+                    </span>
+                  </button>
+                )}
               </div>
             ))}
             <div className="stg-rb">

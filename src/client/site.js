@@ -2888,7 +2888,8 @@ document.addEventListener("click", (e) => {
             : k === "lang"
               ? html.lang
               : String(S[k] || 0);
-      b.setAttribute("aria-pressed", b.dataset.v === v);
+      if (b.dataset.on) b.setAttribute("aria-checked", b.dataset.on === v);
+      else b.setAttribute("aria-pressed", b.dataset.v === v);
     });
   };
   apply(get());
@@ -2898,7 +2899,10 @@ document.addEventListener("click", (e) => {
   pg.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    const { k, v, a } = b.dataset;
+    const { k, a } = b.dataset,
+      v = b.dataset.on
+        ? b.dataset[b.getAttribute("aria-checked") === "true" ? "off" : "on"]
+        : b.dataset.v;
     st.textContent = "";
     if (a) {
       cf.hidden = a !== "ask";

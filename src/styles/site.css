@@ -6939,13 +6939,103 @@ html.rm *::after {
   margin-bottom: 0.8rem;
 }
 .stg-pv p {
-  margin: 0 0 1rem;
-  font: 400 1.25rem/1.35 var(--f-b);
+  margin: 0 0 0.8rem;
+  font: 400 1.125rem/1.35 var(--f-b);
+}
+/* Y1: the preview sits in a small browser frame */
+.stg-fr {
+  border: 1px solid var(--line-s);
+  background: var(--bg);
+  --r: 0.7rem;
+  overflow: hidden;
+}
+.stg-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--line-s);
+}
+.stg-bar i {
+  display: block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--line-s);
+}
+.stg-bar i:first-child {
+  background: var(--red-t);
+  border-color: var(--red-t);
+}
+.stg-bd {
+  padding: 1.1rem 1rem 1.2rem;
+}
+.stg-bd p:first-child {
+  font: 800 1.5rem/1.05 var(--f-d);
+  text-transform: uppercase;
+  font-stretch: 75%;
+}
+.stg-bd .btn {
+  margin-top: 0.2rem;
+}
+/* K3: one sliding switch per on/off row, "off | on", the fill slides to the current half */
+.stg-sw {
+  justify-self: start;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: 500 0.875rem/1 var(--f-m);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stg-sw > span {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line-s);
+  --r: 0.8rem;
+  overflow: hidden;
+}
+.stg-sw > span::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: var(--fg);
+  transition: transform 0.2s;
+}
+.stg-sw[aria-checked="true"] > span::before {
+  transform: translateX(100%);
+}
+.stg-sw i {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  min-height: 2.75rem;
+  font-style: normal;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.stg-sw[aria-checked="false"] i:first-child,
+.stg-sw[aria-checked="true"] i:last-child {
+  color: var(--bg);
+  font-weight: 700;
+}
+html.hc .stg-sw > span {
+  border-width: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-sw *,
+  .stg-sw ::before {
+    transition: none;
+  }
 }
 .stg-pv a:not(.btn) {
   color: var(--fg);
 }
 @media (min-width: 560px) {
+  .stg-sw {
+    justify-self: end;
+  }
   .stg-it {
     grid-template-columns: 1fr auto;
     align-items: center;

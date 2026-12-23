@@ -18,9 +18,19 @@ const check = (name, ok, detail = "") => {
   const errs = [];
   p.on("pageerror", (e) => errs.push(e.message));
   const cls = () => p.evaluate(() => document.documentElement.className);
-  const press = (k, v) => p.click(`[data-k="${k}"][data-v="${v}"]`);
+  // on/off rows are one switch (data-on/data-off values); the others are button groups
   const pressed = (k) =>
-    p.getAttribute(`[data-k="${k}"][aria-pressed="true"]`, "data-v");
+    p.evaluate((k) => {
+      const s = document.querySelector(`[role=switch][data-k="${k}"]`);
+      if (s) return s.dataset[s.ariaChecked === "true" ? "on" : "off"];
+      return document.querySelector(`[data-k="${k}"][aria-pressed="true"]`)
+        ?.dataset.v;
+    }, k);
+  const press = async (k, v) => {
+    const s = await p.$(`[role=switch][data-k="${k}"]`);
+    if (!s) return p.click(`[data-k="${k}"][data-v="${v}"]`);
+    if ((await pressed(k)) !== v) await s.click();
+  };
 
   await p.goto(BASE + "/impostazioni");
   check(
