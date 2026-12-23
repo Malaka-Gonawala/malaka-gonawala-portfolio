@@ -125,7 +125,7 @@ export default function Page() {
                     Contatti
                   </a>
                   {
-                    " viene inviato tramite Cloudflare. Quello che scrivi (nome, email, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti."
+                    " viene inviato tramite Cloudflare. Quello che scrivi (nome, email, indirizzo del tuo sito, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti."
                   }
                 </p>
               </div>

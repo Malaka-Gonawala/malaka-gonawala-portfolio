@@ -116,7 +116,7 @@ export default function Page() {
                       />
                       <span>
                         <b>Holo Service</b>
-                        <small>sito di un’azienda di pulizie</small>
+                        <small>sito di un'azienda di pulizie</small>
                       </span>
                     </a>
                   </li>
@@ -156,7 +156,7 @@ export default function Page() {
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Tutto ciò che c’è nel Sito vetrina</li>
+                <li>Tutto ciò che c'è nel Sito vetrina</li>
                 <li>
                   Fino a 5 pagine: home, chi siamo, servizi, galleria, contatti
                 </li>
@@ -420,7 +420,7 @@ export default function Page() {
             <li>
               <b>Manutenzione, facoltativa:</b>
               {
-                " 100 € all’anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico."
+                " 100 € all'anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico."
               }
             </li>
             <li>Le revisioni oltre le due incluse si pagano a parte.</li>
