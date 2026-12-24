@@ -92,7 +92,7 @@ const check = (name, ok, detail = "") => {
   const order = (p) =>
     p.$$eval(".pj-gsec", (s) =>
       s.map((x) => [
-        x.querySelector("h3")?.textContent,
+        x.querySelector("h2")?.textContent,
         [...x.querySelectorAll(".pj-row")].map((r) => r.dataset.slug),
       ]),
     );
@@ -236,7 +236,7 @@ const check = (name, ok, detail = "") => {
     gap: !!document.querySelector(
       ".pj-gsec:nth-child(2) .pj-list > .pj-gap:first-child",
     ),
-    target: document.querySelector(".pj-gsec.is-target h3")?.textContent,
+    target: document.querySelector(".pj-gsec.is-target h2")?.textContent,
     outline: getComputedStyle(document.querySelector(".pj-gsec.is-target"))
       .outlineWidth,
     fill: getComputedStyle(document.querySelector(".pj-gsec.is-target"))
@@ -293,7 +293,7 @@ const check = (name, ok, detail = "") => {
   await p.keyboard.press("Enter");
   check(
     "rename",
-    (await p.textContent(".pj-gsec:last-of-type h3")) === "Lab nuovo" &&
+    (await p.textContent(".pj-gsec:last-of-type h2")) === "Lab nuovo" &&
       (await live(p)) === "Gruppo «Lab» rinominato in «Lab nuovo».",
   );
   await p.click(".pj-gsec:last-of-type [data-gmv='-1']");

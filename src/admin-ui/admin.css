@@ -306,7 +306,7 @@ textarea.f-i {
   padding-bottom: 0.5rem;
   margin-bottom: 0.7rem;
 }
-.pj-gh h3 {
+.pj-gh h2 {
   margin: 0;
   font: 800 1.5rem/1.1 var(--f-d);
   font-stretch: 75%;
@@ -392,7 +392,7 @@ textarea.f-i {
 }
 .pj-bd.pj-new {
   border-color: var(--cr, #b30000);
-  color: var(--cr, #b30000);
+  color: color-mix(in srgb, var(--cr, #b30000) 55%, var(--fg));
 }
 .pj-b {
   min-width: 2.75rem;
@@ -491,7 +491,7 @@ textarea.f-i {
   width: 100%;
   border: 1px dashed var(--cr, #b30000);
   background: transparent;
-  color: var(--cr, #b30000);
+  color: color-mix(in srgb, var(--cr, #b30000) 55%, var(--fg));
   --r: 1rem;
   font: 500 0.8125rem/1 var(--f-m);
   text-transform: uppercase;
@@ -623,7 +623,7 @@ textarea.f-i {
   .pj-bar .btn-a {
     padding: 0 0.9rem;
   }
-  .pj-gh h3 {
+  .pj-gh h2 {
     flex-basis: 100%;
   }
 }
