@@ -406,14 +406,20 @@ export default function Page() {
               <span className="lbl">02</span>Rispondo entro 24 ore
             </li>
             <li>
-              <span className="lbl">03</span>Acconto del 50% e iniziamo
+              <span className="lbl">03</span>Videochiamata per capire cosa ti
+              serve
             </li>
             <li>
-              <span className="lbl">04</span>2 revisioni, poi il saldo
+              <span className="lbl">04</span>Contratto e acconto del 50%, poi
+              inizio
             </li>
             <li>
-              <span className="lbl">05</span>Dopo il saldo ti consegno il sito,
-              i file e gli accessi
+              <span className="lbl">05</span>Una videochiamata a settimana sui
+              progressi
+            </li>
+            <li>
+              <span className="lbl">06</span>Sito online, saldo e consegna di
+              tutto: dominio, codice e accessi
             </li>
           </ol>
           <ul className="pk-add">
@@ -423,7 +429,9 @@ export default function Page() {
                 " 100 € all'anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico."
               }
             </li>
-            <li>Le revisioni oltre le due incluse si pagano a parte.</li>
+            <li>
+              Dopo le due revisioni incluse, le modifiche costano 30 € l'ora.
+            </li>
             <li>
               Pagine in più o altre personalizzazioni? Ne parliamo insieme dopo
               la tua richiesta.

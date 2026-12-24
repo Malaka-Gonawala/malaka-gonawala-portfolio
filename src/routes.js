@@ -9,6 +9,7 @@ import it_lab from "./pages/it/lab.jsx";
 import it_lavori_bendata from "./pages/it/lavori-bendata.jsx";
 import it_pacchetti from "./pages/it/pacchetti.jsx";
 import it_privacy from "./pages/it/privacy.jsx";
+import it_faq from "./pages/it/faq.jsx";
 import en_home from "./pages/en/home.jsx";
 import en_e404 from "./pages/en/404.jsx";
 import en_about from "./pages/en/about.jsx";
@@ -17,6 +18,7 @@ import en_contact from "./pages/en/contact.jsx";
 import en_lab from "./pages/en/lab.jsx";
 import en_packages from "./pages/en/packages.jsx";
 import en_privacy from "./pages/en/privacy.jsx";
+import en_faq from "./pages/en/faq.jsx";
 import en_resume from "./pages/en/resume.jsx";
 import en_work_bendata from "./pages/en/work-bendata.jsx";
 import { PROJECTS } from "./content/projects.js";
@@ -119,6 +121,16 @@ export default [
     Page: it_privacy,
   },
   {
+    path: "/faq",
+    lang: "it",
+    alt: "/en/faq",
+    page: "faq",
+    title: "Domande frequenti · Malaka Gonawala",
+    desc: "Risposte rapide su prezzi, tempi e come lavoro.",
+    label: ["08", "FAQ"],
+    Page: it_faq,
+  },
+  {
     path: "/en/",
     lang: "en",
     alt: "/",
@@ -193,6 +205,16 @@ export default [
     title: "Privacy · Malaka Gonawala",
     desc: "Here I explain simply what data this site collects and why.",
     Page: en_privacy,
+  },
+  {
+    path: "/en/faq",
+    lang: "en",
+    alt: "/faq",
+    page: "faq",
+    title: "Frequently asked questions · Malaka Gonawala",
+    desc: "Quick answers on prices, timing and how I work.",
+    label: ["08", "FAQ"],
+    Page: en_faq,
   },
   {
     path: "/en/resume",

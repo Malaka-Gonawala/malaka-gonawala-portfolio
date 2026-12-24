@@ -2052,6 +2052,9 @@ fieldset {
   cursor: pointer;
   user-select: none;
 }
+x-os::before {
+  content: "0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9\00000A0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9";
+}
 .gl .o {
   color: transparent;
   -webkit-text-stroke: max(2px, 0.012em) var(--red-t);
@@ -2995,6 +2998,9 @@ body[data-page="home"] .ft {
   margin-left: -0.03em;
   user-select: none;
 }
+x-os::before {
+  content: "0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9\00000A0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9";
+}
 .sl,
 .sl .b {
   display: block;
@@ -3088,6 +3094,9 @@ body[data-page="home"] .ft {
 }
 .screens3 .strip img {
   user-select: none;
+}
+x-os::before {
+  content: "0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9\00000A0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9";
 }
 .chaps {
   padding-top: var(--sec);
@@ -5506,7 +5515,7 @@ a.tl {
 }
 .pk-st {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -5640,7 +5649,7 @@ a.tl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   column-gap: 2rem;
-  margin: 0 0 1.5rem;
+  margin: 0 0 clamp(3rem, 6vw, 5rem); /* room above the cards and the Consigliato tag (Malaka 12-23) */
 }
 .pk-sum a {
   display: flex;
@@ -6784,4 +6793,50 @@ picture > source {
 /* inline code in page copy (e.g. the mg-lang cookie on Privacy) */
 main code {
   font-family: var(--f-m);
+}
+
+/* odometer digits: the real digit keeps the width and baseline, a strip of digits rolls over it */
+x-od {
+  position: relative;
+  display: inline-block;
+  /* the window keeps the line's own height, so nothing around it moves when the roll ends */
+  clip-path: inset(0); /* clips the strip; overflow would move the baseline */
+}
+x-ob {
+  color: transparent; /* still read by screen readers and copied */
+}
+x-os {
+  position: absolute;
+  inset: calc(50% - 0.75em) 0 auto; /* rows 1.5em apart, each centred in the window: a gap between digits as they pass */
+  line-height: 1.5em;
+  white-space: pre;
+  text-align: center;
+  user-select: none;
+}
+x-os::before {
+  content: "0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9\00000A0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9";
+}
+/* typed text keeps natural-width digits: fixed-width ones open gaps that read as spaces in an email */
+html input,
+html textarea,
+html .ct3-o {
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-variant-numeric: normal !important;
+}
+
+/* FAQ: questions open like the package details; one even rhythm, no doubled rules between groups */
+.lgs > div:has(> .fq-d) {
+  gap: 0;
+}
+.lgs > div:has(> .fq-d) > h2 {
+  margin-bottom: 1rem;
+}
+.fq-q {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  padding-block: 0.6rem;
+}
+.fq-d > p {
+  margin: 0 0 1.25rem;
+  max-width: 60ch;
 }
