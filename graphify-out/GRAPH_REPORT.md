@@ -1,7 +1,7 @@
 # Graph Report - malaka-gonawala-portfolio  (2026-12-24)
 
 ## Corpus Check
-- 691 files · ~1,392,817 words
+- 691 files · ~1,392,796 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 296 file(s) not represented in the graph (top: .avif 135, .csv 37, .woff2 32)
 - WARNING: 296 of 1191 files seen (25%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `aea2ad50`
+- Built from commit: `5d951eb1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
