@@ -7597,3 +7597,160 @@ html .ct3-o {
     padding-right: 3.75rem;
   }
 }
+
+/* copy-email button (CE6, Malaka 12-24): tooltip on hover and focus, the words on touch, 44 px or larger hit area */
+.cpm-r {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cpm {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  place-items: center;
+  gap: 0.55rem;
+  flex: none;
+  min-width: var(--bs, 2.75rem);
+  height: var(--bs, 2.75rem);
+  padding: 0 0.3rem;
+  color: var(--mut);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s;
+}
+.cpm:hover,
+.cpm:focus-visible {
+  color: var(--fg);
+}
+.cpm:focus-visible {
+  outline: 2px solid var(--red-t);
+  outline-offset: 3px;
+}
+.cpm svg {
+  width: var(--gs, 1.25rem);
+  height: var(--gs, 1.25rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.cpm-c {
+  transition: opacity 0.15s;
+}
+.cpm-k {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.is-ok > .cpm {
+  color: var(--red-t);
+}
+.is-ok .cpm-c {
+  opacity: 0;
+}
+.is-ok .cpm-k {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.28s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cpm-t {
+  display: none;
+  font: 500 0.8125rem/1 var(--f-m);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cpm-t b {
+  grid-area: 1/1;
+  font: inherit;
+}
+.cpm-t b + b,
+.is-ok .cpm-t b:first-child {
+  opacity: 0;
+}
+.is-ok .cpm-t b + b {
+  opacity: 1;
+}
+.cpm-tip {
+  display: grid;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.35rem);
+  padding: 0.55rem 0.7rem;
+  background: var(--fg);
+  color: var(--bg);
+  --r: 0.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 0.3rem);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+.cpm-tip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: var(--fg);
+}
+@media (hover: hover) {
+  .cpm:hover .cpm-tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.cpm:focus-visible .cpm-tip,
+.is-ok .cpm-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (hover: none) {
+  .cpm {
+    color: var(--fg);
+  }
+  .cpm-lab {
+    display: grid;
+  }
+  .cpm-tip {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cpm-tip,
+  .is-ok .cpm-k {
+    transition: none;
+  }
+}
+.rm .cpm-tip,
+.rm .is-ok .cpm-k {
+  transition: none;
+}
+/* home: big address, bigger button; on phone the address fills the width, so the button goes under it */
+.ct5 .cpm-r {
+  --bs: 4rem;
+  --gs: 1.9rem;
+}
+@media (max-width: 767px) {
+  .cpm-r {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .ct5 .cpm-r {
+    --bs: 2.75rem;
+    --gs: 1.25rem;
+  }
+  .cpm-t {
+    font-size: 0.9375rem;
+  }
+}

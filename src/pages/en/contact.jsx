@@ -1,3 +1,4 @@
+import { CopyMail } from "../../components/CopyMail.jsx";
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -21,12 +22,13 @@ export default function Page() {
             Five quick questions at most. It is a guided form, not a live chat:
             I read every message myself and reply within 24 hours.
           </p>{" "}
-          <p>
+          <p className="cpm-r">
             <a className="tl" href="mailto:malaka@malakagonawala.dev">
               malaka@
               <wbr />
               malakagonawala.dev
             </a>
+            <CopyMail lang="en" />
           </p>
         </div>{" "}
         <div className="ct3-app sq">

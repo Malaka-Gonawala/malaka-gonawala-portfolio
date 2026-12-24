@@ -3011,3 +3011,26 @@ onLoad(() => {
     io.observe(o);
   });
 });
+
+/* copy-email button (CE6): the Clipboard API copies without a copy event, so the "copied" easter egg only answers a manual copy; works with eggs off */
+document.querySelectorAll(".cpm").forEach((b) => {
+  const w = b.parentNode,
+    live = b.nextElementSibling,
+    mail = w.querySelector("a[href^=mailto]").getAttribute("href").slice(7);
+  let t;
+  b.addEventListener("click", () =>
+    navigator.clipboard?.writeText(mail).then(
+      () => {
+        w.classList.add("is-ok");
+        live.textContent = "";
+        setTimeout(() => (live.textContent = b.dataset.ok), 60);
+        clearTimeout(t);
+        t = setTimeout(() => {
+          w.classList.remove("is-ok");
+          live.textContent = "";
+        }, 1800);
+      },
+      () => {},
+    ),
+  );
+});
