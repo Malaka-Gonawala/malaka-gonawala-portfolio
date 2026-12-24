@@ -7364,3 +7364,8 @@ html.noai .as {
     max-height: 80vh;
   }
 }
+
+/* inline code in page copy (e.g. the mg-lang cookie on Privacy) */
+main code {
+  font-family: var(--f-m);
+}

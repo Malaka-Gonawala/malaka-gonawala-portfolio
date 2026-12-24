@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "src/client/site.js": {
-    "mtime": 1798048794.8466747,
-    "seen": 1798048996.4368627,
-    "ast_hash": "073419ba87e6af6b883530ba08ec08a6",
+    "mtime": 1798127589.657374,
+    "seen": 1798127730.770692,
+    "ast_hash": "a787e97e4f658b5f893cf8b3f678cc7b",
     "semantic_hash": ""
   },
   "src/components/Layout.jsx": {
@@ -1884,9 +1884,9 @@
     "semantic_hash": ""
   },
   "src/pages/en/work-bendata.jsx": {
-    "mtime": 1798054304.8001704,
-    "seen": 1798054491.1117172,
-    "ast_hash": "9f98640f9f43cfc7ed247e700336841a",
+    "mtime": 1798067180.704566,
+    "seen": 1798067223.4450824,
+    "ast_hash": "aa1d46fd259dfb6e373d7d416e6e30a6",
     "semantic_hash": ""
   },
   "src/pages/it/404.jsx": {
@@ -1932,9 +1932,9 @@
     "semantic_hash": ""
   },
   "src/pages/it/lavori-bendata.jsx": {
-    "mtime": 1798054304.799529,
-    "seen": 1798054491.111734,
-    "ast_hash": "e355013d4381246d939fcc78e3ecd8e8",
+    "mtime": 1798067180.6904945,
+    "seen": 1798067223.4450932,
+    "ast_hash": "48c8cd8e405d9743d8bd35a2c4ec39de",
     "semantic_hash": ""
   },
   "src/pages/it/pacchetti.jsx": {

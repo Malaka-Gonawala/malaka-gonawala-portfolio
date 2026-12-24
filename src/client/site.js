@@ -912,10 +912,10 @@ const growKF = (x, y, n, a = 1, b = 0) =>
           scrub: 0.5,
         },
       });
-      tl.to(w1, { xPercent: -8 }, 0)
-        .to(w2, { xPercent: 8 }, 0)
-        .to(seal, { rotate: 60, scale: 1.15 }, 0)
-        .to(".hero-foot", { opacity: 0, y: -40 }, 0);
+      /* the lede and buttons never fade: they stay readable and clickable (Malaka 12-24) */
+      tl.to(w1, { xPercent: -8, duration: 1 }, 0)
+        .to(w2, { xPercent: 8, duration: 1 }, 0)
+        .to(seal, { rotate: 60, scale: 1.15, duration: 1 }, 0);
     }
 
     /* work: cards stack; the one underneath steps back */
