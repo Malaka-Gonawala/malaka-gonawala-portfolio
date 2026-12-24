@@ -6,7 +6,7 @@ export const CHAT = {
     launcher: "Chiedi all'assistente",
     greeting:
       "Ciao! Sono l'assistente IA di Malaka. Posso dirti cosa fa, quanto costa un sito e come contattarlo. Cosa vuoi sapere?",
-    placeholder: "Es. quanto costa un sito per un ristorante?",
+    placeholder: "Es. un sito per il mio bar?",
     decline:
       "Posso rispondere solo a domande su Malaka, sui suoi lavori e sui suoi pacchetti. Per tutto il resto, scrivigli a malaka@malakagonawala.dev.",
     limit:
@@ -25,7 +25,7 @@ export const CHAT = {
     launcher: "Ask the assistant",
     greeting:
       "Hi! I'm Malaka's AI assistant. I can tell you what he does, what a website costs and how to reach him. What would you like to know?",
-    placeholder: "E.g. How much is a website for a restaurant?",
+    placeholder: "e.g. a site for my bar?",
     decline:
       "I can only answer questions about Malaka, his work and his packages. For anything else, email malaka@malakagonawala.dev.",
     limit:
