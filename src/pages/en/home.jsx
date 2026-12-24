@@ -1,3 +1,4 @@
+import { Faq6, How, Trust } from "../../components/HomeMore.jsx";
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -39,6 +40,7 @@ export default function Page() {
             </a>
           </div>
         </div>
+        <Trust lang="en" />
       </section>{" "}
       <section className="work3 work5" id="lavori" aria-labelledby="work-h">
         <div className="wrap sec3">
@@ -547,6 +549,8 @@ export default function Page() {
           </p>
         </div>
       </section>{" "}
+      <How lang="en" />
+      <Faq6 lang="en" />
       <section className="abm wrap" aria-labelledby="about-h">
         <div className="sec3">
           <h2 id="about-h" className="h2 ch">

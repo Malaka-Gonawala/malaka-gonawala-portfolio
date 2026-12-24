@@ -1,3 +1,4 @@
+import { Notes, Steps } from "../../content/howto.jsx";
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -398,45 +399,8 @@ export default function Page() {
         </div>{" "}
         <div className="pk-fl">
           <h2 className="pk-hw lbl">Come funziona</h2>
-          <ol className="pk-st">
-            <li>
-              <span className="lbl">01</span>Scegli un pacchetto e scrivimi
-            </li>
-            <li>
-              <span className="lbl">02</span>Rispondo entro 24 ore
-            </li>
-            <li>
-              <span className="lbl">03</span>Videochiamata per capire cosa ti
-              serve
-            </li>
-            <li>
-              <span className="lbl">04</span>Contratto e acconto del 50%, poi
-              inizio
-            </li>
-            <li>
-              <span className="lbl">05</span>Una videochiamata a settimana sui
-              progressi
-            </li>
-            <li>
-              <span className="lbl">06</span>Sito online, saldo e consegna di
-              tutto: dominio, codice e accessi
-            </li>
-          </ol>
-          <ul className="pk-add">
-            <li>
-              <b>Manutenzione, facoltativa:</b>
-              {
-                " 100 € all'anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico."
-              }
-            </li>
-            <li>
-              Dopo le due revisioni incluse, le modifiche costano 30 € l'ora.
-            </li>
-            <li>
-              Pagine in più o altre personalizzazioni? Ne parliamo insieme dopo
-              la tua richiesta.
-            </li>
-          </ul>
+          <Steps lang="it" className="pk-st" />
+          <Notes lang="it" />
         </div>
       </section>
     </main>

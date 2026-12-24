@@ -35,6 +35,7 @@ const CAV = "https://malaka-gonawala.github.io/Cavalleria_su_due_ruote/";
 export const PROJECTS = [
   {
     slug: "shitos-barber",
+    pkg: "vetrina",
     name: "Shitos Barber",
     shots: [
       ["shitos-p1", "Listino", "Prices"],
@@ -82,6 +83,7 @@ export const PROJECTS = [
   },
   {
     slug: "holo-service",
+    pkg: "vetrina",
     name: "Holo Service",
     shots: [
       ["holo-p1", "Home", "Home"],
@@ -136,6 +138,7 @@ export const PROJECTS = [
   },
   {
     slug: "forvalue",
+    pkg: "completo",
     name: "ForValue",
     shots: [
       ["forvalue-p1", "Accesso", "Login"],
@@ -269,6 +272,7 @@ export const PROJECTS = [
   },
   {
     slug: "antigravity-bikes",
+    pkg: "completo",
     name: "Antigravity Bikes",
     shots: [
       ["antigravity-p1", "Home", "Home"],

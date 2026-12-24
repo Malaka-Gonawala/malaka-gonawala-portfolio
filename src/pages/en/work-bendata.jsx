@@ -1,4 +1,4 @@
-import { NextProject } from "../../components/ProjectPage.jsx";
+import { Cta3, NextProject, See3 } from "../../components/ProjectPage.jsx";
 
 export default function Page() {
   return (
@@ -436,6 +436,7 @@ export default function Page() {
             </ul>
           </div>
         </section>{" "}
+        <Cta3 lang="en" pkg="shopify" />
         <div className="wrap facts3">
           <section>
             <h2 className="lbl">Scope</h2>{" "}
@@ -457,28 +458,6 @@ export default function Page() {
               other desktop screens may still show layout issues.
             </p>
           </section>{" "}
-          <section>
-            <h2 className="lbl">Live store</h2>
-            <p>
-              <a
-                target="_blank"
-                rel="noopener"
-                className="tl big"
-                href="https://officialbendata.com"
-              >
-                officialbendata.com
-                <span className="ar" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M7 17 17 7M9 7h8v8" />
-                  </svg>
-                </span>
-                <span className="sr">{" (opens in a new tab)"}</span>
-              </a>
-            </p>
-            <p className="muted">
-              (currently shows the drop page until the store opens)
-            </p>
-          </section>
           <details className="tech">
             <summary className="btn btn-q sq">Technical details</summary>
             <div className="tech-b">
@@ -513,6 +492,12 @@ export default function Page() {
           </details>
         </div>
       </article>{" "}
+      <See3
+        lang="en"
+        name="Bendata"
+        live="https://officialbendata.com"
+        liveNote="(currently shows the drop page until the store opens)"
+      />
       <NextProject lang="en" slug="bendata" />
     </main>
   );

@@ -1,3 +1,4 @@
+import { Notes, Steps } from "../../content/howto.jsx";
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -397,42 +398,8 @@ export default function Page() {
         </div>{" "}
         <div className="pk-fl">
           <h2 className="pk-hw lbl">How it works</h2>
-          <ol className="pk-st">
-            <li>
-              <span className="lbl">01</span>Pick a package and write to me
-            </li>
-            <li>
-              <span className="lbl">02</span>I reply within 24 hours
-            </li>
-            <li>
-              <span className="lbl">03</span>Video call to work out what you
-              need
-            </li>
-            <li>
-              <span className="lbl">04</span>Contract and 50% deposit, then I
-              start
-            </li>
-            <li>
-              <span className="lbl">05</span>A weekly video call on progress
-            </li>
-            <li>
-              <span className="lbl">06</span>Site online, balance paid, and
-              everything handed over: domain, code and logins
-            </li>
-          </ol>
-          <ul className="pk-add">
-            <li>
-              <b>Maintenance, optional:</b>
-              {
-                " €100 a year. Updates, checks and one small content change a month. Domain and hosting stay with you."
-              }
-            </li>
-            <li>After the two included rounds, changes cost €30 an hour.</li>
-            <li>
-              Extra pages or other changes? We talk them through after your
-              request.
-            </li>
-          </ul>
+          <Steps lang="en" className="pk-st" />
+          <Notes lang="en" />
         </div>
       </section>
     </main>
