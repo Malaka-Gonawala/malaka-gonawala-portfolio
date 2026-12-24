@@ -92,6 +92,16 @@ export default function Page() {
                   Il sito è statico: non ha account, accessi riservati né un
                   database. Le pagine sono uguali per tutti i visitatori.
                 </p>
+                <p>
+                  <strong>Lingua del sito.</strong>
+                  {
+                    " Alla prima visita il sito si apre nella lingua del tuo browser, in italiano o in inglese. Per ricordarla, il sito salva un cookie tecnico, "
+                  }
+                  <code>mg-lang</code>
+                  {
+                    " (serve solo a far funzionare il sito), che contiene soltanto «it» o «en» e dura un anno. Lo salva anche quando cambi lingua con il pulsante IT/EN. Il cookie non ti traccia e non contiene dati personali, e non lo condivido con nessuno. Se lo cancelli dalle impostazioni del browser, alla visita successiva sarà di nuovo il browser a scegliere la lingua."
+                  }
+                </p>
               </div>
             </section>
             <section id="s03" className="lgs rl" aria-labelledby="s03-h">
