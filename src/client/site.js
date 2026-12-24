@@ -2855,7 +2855,11 @@ onLoad(() => {
               duration: 1.2,
               delay: (all.length - 1 - k) * 0.08,
               ease: "power3.out",
-              onComplete: () => s.replaceWith(s.firstChild.textContent),
+              /* the first digit lands last: then the plain number comes back */
+              onComplete: k
+                ? null
+                : () =>
+                    (e.target.textContent = e.target.firstChild.textContent),
             },
           ),
         );
@@ -2875,7 +2879,14 @@ onLoad(() => {
     const old =
       from.length === digits.length ? from : "0".repeat(digits.length);
     let i = 0;
-    o.replaceChildren(
+    /* screen readers get the whole number once, not digit by digit */
+    const sr = d.createElement("span"),
+      vis = d.createElement("span");
+    sr.className = "sr";
+    sr.textContent = to;
+    vis.setAttribute("aria-hidden", "true");
+    vis.style.userSelect = "none";
+    vis.append(
       ...[...to].map((c) => {
         if (!/\d/.test(c)) return c;
         const a = +old[i++],
@@ -2891,6 +2902,7 @@ onLoad(() => {
         return s;
       }),
     );
+    o.replaceChildren(sr, vis);
     io.observe(o);
   });
 });
