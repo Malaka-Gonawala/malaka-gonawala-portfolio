@@ -1,18 +1,25 @@
 // AI assistant wording, IT and EN, in one place.
-// DRAFT: the critic's wording (plan/release2/copy/r2-copy-critic.md, 12-22). It still needs the Italian check (S34) and Malaka's OK (S9) before it ships.
+// Critic wording (plan/release2/copy/r2-copy-critic.md, 12-22) with the Italian check (r2-italian-check.md, S34) applied; chips S34 (review lab round 6).
+// Marked * = not approved yet (chat window labels, EN chips).
 export const CHAT = {
   it: {
     launcher: "Chiedi all'assistente",
     greeting:
       "Ciao! Sono l'assistente IA di Malaka. Posso dirti cosa fa, quanto costa un sito e come contattarlo. Cosa vuoi sapere?",
-    placeholder: "Es. Quanto costa un sito per un ristorante?",
+    placeholder: "Es. quanto costa un sito per un ristorante?",
     decline:
-      "Posso rispondere solo su Malaka, i suoi lavori e i suoi pacchetti. Per altro, scrivigli a malaka@malakagonawala.dev.",
+      "Posso rispondere solo a domande su Malaka, sui suoi lavori e sui suoi pacchetti. Per tutto il resto, scrivigli a malaka@malakagonawala.dev.",
     limit:
-      "Per oggi hai fatto tutte le domande disponibili. Torna domani, o scrivi direttamente a malaka@malakagonawala.dev.",
+      "Hai esaurito le domande disponibili per oggi. Torna domani o scrivi direttamente a malaka@malakagonawala.dev.",
     error:
-      "Non sono riuscito a rispondere. Riprova tra poco, o scrivi a malaka@malakagonawala.dev.",
-    note: "Risposte scritte da un'IA: possono sbagliare. Per avere la certezza, scrivi a malaka@malakagonawala.dev.",
+      "Non è stato possibile rispondere. Riprova tra poco o scrivi a malaka@malakagonawala.dev.",
+    note: "Risposte scritte da un'IA: possono contenere errori. Per una risposta sicura, scrivi a malaka@malakagonawala.dev.",
+    title: "Assistente IA",
+    close: "Chiudi", // *
+    send: "Invia", // *
+    chips: ["Cosa fa Malaka?", "Quanto costa un sito?", "Come lo contatto?"],
+    chipsLabel: "Domande suggerite", // *
+    go: (p) => `Apri la pagina ${p}`, // *
   },
   en: {
     launcher: "Ask the assistant",
@@ -26,5 +33,15 @@ export const CHAT = {
     error:
       "I couldn't answer that. Try again in a moment, or email malaka@malakagonawala.dev.",
     note: "Answers are written by AI and can be wrong. To be sure, email malaka@malakagonawala.dev.",
+    title: "AI assistant",
+    close: "Close", // *
+    send: "Send", // *
+    chips: [
+      "What does Malaka do?",
+      "How much is a website?",
+      "How do I contact him?",
+    ], // *
+    chipsLabel: "Suggested questions", // *
+    go: (p) => `Open the ${p} page`, // *
   },
 };

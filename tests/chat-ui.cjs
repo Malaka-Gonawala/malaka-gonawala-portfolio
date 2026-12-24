@@ -1,0 +1,324 @@
+// The AI assistant in a real browser: launcher, card, robot states, first-open flight, reply pause, chips, keyboard, Settings switch.
+// Run after `npm run build`: node tests/chat-ui.cjs. Serves dist/ itself on port 4192; /api/chat is mocked in the browser (tests/chat.cjs covers the backend).
+const http = require("http"),
+  fs = require("fs"),
+  path = require("path"),
+  { chromium } = require("playwright");
+const DIST = path.join(__dirname, "..", "dist"),
+  BASE = "http://localhost:4192",
+  TYPES = {
+    html: "text/html",
+    js: "text/javascript",
+    css: "text/css",
+    avif: "image/avif",
+    webp: "image/webp",
+    svg: "image/svg+xml",
+    woff2: "font/woff2",
+  };
+const srv = http.createServer((req, res) => {
+  let f = path.join(DIST, decodeURIComponent(req.url.split("?")[0]));
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory())
+    f = path.join(f, "index.html");
+  else if (!fs.existsSync(f) && fs.existsSync(f + ".html")) f += ".html";
+  if (!f.startsWith(DIST) || !fs.existsSync(f)) return res.writeHead(404).end();
+  res
+    .writeHead(200, {
+      "content-type": TYPES[f.split(".").pop()] || "text/plain",
+    })
+    .end(fs.readFileSync(f));
+});
+let fails = 0;
+const check = (name, ok, detail = "") => {
+  console.log(`${ok ? "PASS" : "FAIL"} ${name}${ok ? "" : "  " + detail}`);
+  if (!ok) fails++;
+};
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+(async () => {
+  srv.listen(4192);
+  const b = await chromium.launch();
+  const page = async (o = {}) => {
+    const c = await b.newContext({
+      viewport: o.phone
+        ? { width: 390, height: 844 }
+        : { width: 1280, height: 800 },
+      reducedMotion: o.calm ? "reduce" : "no-preference",
+      colorScheme: "dark",
+    });
+    if (o.init) await c.addInitScript(o.init);
+    const p = await c.newPage();
+    p.errors = [];
+    p.ai = [];
+    p.on("pageerror", (e) => p.errors.push(e.message));
+    p.on(
+      "request",
+      (r) => r.url().includes("/ai/") && p.ai.push(r.url().split("/ai/")[1]),
+    );
+    p.reply = {
+      kind: "answer",
+      reply: "Un sito vetrina parte da 400 €.",
+      url: "/pacchetti",
+      name: "Servizi e prezzi",
+    };
+    p.status = 200;
+    await p.route("**/api/chat", (r) => {
+      p.sent = JSON.parse(r.request().postData());
+      p.at = Date.now();
+      r.fulfill({ status: p.status, json: p.reply });
+    });
+    await p.goto(BASE + (o.path || "/"));
+    if (!o.noai)
+      await p.waitForSelector(".as-l", { state: "attached", timeout: 10e3 });
+    return p;
+  };
+  const head = (p) => p.$eval(".as-h .rbt", (i) => i.src.split("/ai/")[1]);
+  const answers = (p) => p.$$eval(".as .m.a", (m) => m.length);
+
+  /* launcher */
+  let p = await page();
+  check(
+    "launcher: label as title and accessible name",
+    (await p.getAttribute(".as-l", "title")) === "Chiedi all'assistente" &&
+      (await p.textContent(".as-l")).trim() === "Chiedi all'assistente",
+  );
+  check(
+    "launcher: robot still for the theme",
+    (await p.$eval(".as-l .rbt", (i) => i.src)).endsWith(
+      "/ai/dark-Awake-still.avif",
+    ),
+  );
+  check(
+    "only stills load before the chat opens",
+    p.ai.length > 0 && p.ai.every((u) => u.endsWith("-still.avif")),
+    p.ai.join(),
+  );
+  await p.evaluate(() => (document.documentElement.dataset.theme = "light"));
+  await wait(50);
+  check(
+    "robot follows the theme",
+    (await p.$eval(".as-l .rbt", (i) => i.src)).endsWith(
+      "/ai/light-Awake-still.avif",
+    ),
+  );
+  await p.evaluate(() => (document.documentElement.dataset.theme = "dark"));
+
+  /* first open: hero, chips, focus */
+  await p.click(".as-l");
+  check(
+    "open: dialog shown, launcher hidden",
+    (await p.isVisible(".as-p")) &&
+      !(await p.isVisible(".as-l")) &&
+      (await p.getAttribute(".as-l", "aria-expanded")) === "true",
+  );
+  check(
+    "open: focus in the input",
+    await p.evaluate(() => document.activeElement.name === "q"),
+  );
+  check(
+    "Z6a: big robot in the card, header robot hidden",
+    (await p.$(".as-hero .rbt[data-h]")) &&
+      (await p.$eval(".as-h .rbt", (i) => i.style.opacity)) === "0",
+  );
+  check(
+    "hero plays the 192 px Awake loop",
+    (await p.$eval(".as-hero .rbt", (i) => i.src)).endsWith(
+      "/ai/h-dark-Awake.avif",
+    ),
+  );
+  check(
+    "H2 chips: the three S34 questions",
+    (await p.$$eval(".cqs button", (b) => b.map((x) => x.textContent))).join(
+      "|",
+    ) === "Cosa fa Malaka?|Quanto costa un sito?|Come lo contatto?",
+  );
+  await p.type("[name=q]", "Q");
+  check(
+    "typing: Listening",
+    (await p.$eval(".as-hero .rbt", (i) => i.src)).endsWith(
+      "/ai/h-dark-Listening.avif",
+    ),
+  );
+  await p.fill("[name=q]", "");
+  const h0 = await p.$eval(".as-p", (e) => e.offsetHeight);
+
+  /* first question: flight, pause, Pointing */
+  const tSend = Date.now();
+  await p.click(".cqs button >> nth=1");
+  await wait(150);
+  check(
+    "flight: a clone flies to the header",
+    (await p.$$(".as > img.rbt")).length === 1,
+  );
+  check("Thinking at once", (await head(p)).startsWith("dark-Thinking"));
+  await p.waitForFunction(
+    () => document.querySelectorAll(".as .m.a").length === 2,
+    null,
+    { timeout: 5e3 },
+  );
+  const tReply = Date.now();
+  check(
+    "request carries the question and the language",
+    p.sent.lang === "it" &&
+      p.sent.messages.at(-1).content === "Quanto costa un sito?",
+  );
+  check(
+    "reply waits for the landing (0.45 s) plus 200-500 ms",
+    tReply - tSend >= 600 && tReply - tSend <= 1400,
+    tReply - tSend,
+  );
+  await wait(400);
+  check(
+    "hero row gone, header robot shown",
+    !(await p.$(".as-hero")) &&
+      (await p.$eval(".as-h .rbt", (i) => i.style.opacity)) === "",
+  );
+  check(
+    "card did not collapse",
+    (await p.$eval(".as-p", (e) => e.offsetHeight)) >= h0 - 1,
+    h0,
+  );
+  check(
+    "answer with a page: Pointing and the link",
+    (await head(p)).startsWith("dark-Pointing") &&
+      (await p.textContent(".m-go")) === "Apri la pagina Servizi e prezzi" &&
+      (await p.getAttribute(".m-go", "href")) === "/pacchetti",
+  );
+  check("chips gone after the first question", !(await p.$(".cqs")));
+
+  /* later questions: pause from send */
+  for (const [kind, face, reply] of [
+    ["decline", "Declining", "Posso rispondere solo a domande su Malaka."],
+    ["limit", "Tired", "Hai esaurito le domande disponibili per oggi."],
+  ]) {
+    p.reply = { kind, reply };
+    const n = await answers(p),
+      t = Date.now();
+    await p.fill("[name=q]", "altro");
+    await p.press("[name=q]", "Enter");
+    await p.waitForFunction(
+      (n) => document.querySelectorAll(".as .m.a").length === n + 1,
+      n,
+    );
+    const dt = Date.now() - t;
+    check(
+      `${kind}: ${face}, after 200-500 ms`,
+      (await head(p)).startsWith(`dark-${face}`) && dt >= 190 && dt <= 900,
+      `${await head(p)} ${dt}`,
+    );
+  }
+  p.status = 500;
+  p.reply = {};
+  await p.fill("[name=q]", "ancora");
+  await p.press("[name=q]", "Enter");
+  await p.waitForFunction(() =>
+    document
+      .querySelector(".as-log")
+      .lastElementChild.textContent.startsWith("Non è stato possibile"),
+  );
+  check(
+    "error: Offline and the S34 error text",
+    (await head(p)).startsWith("dark-Offline"),
+  );
+  check(
+    "history sent: questions and answers in turn",
+    p.sent.messages.length === 7 &&
+      p.sent.messages.every(
+        (m, i) => m.role === (i % 2 ? "assistant" : "user"),
+      ),
+  );
+
+  /* keyboard */
+  await p.focus(".as-f button");
+  await p.keyboard.press("Tab");
+  check(
+    "Tab stays in the card",
+    await p.evaluate(() => !!document.activeElement.closest(".as-p")),
+  );
+  await p.keyboard.press("Escape");
+  check(
+    "Esc closes and gives focus back to the launcher",
+    !(await p.isVisible(".as-p")) &&
+      (await p.evaluate(() =>
+        document.activeElement.classList.contains("as-l"),
+      )),
+  );
+  check(
+    "replies are in a live region",
+    (await p.getAttribute(".as-log", "aria-live")) === "polite",
+  );
+
+  /* the conversation follows to the next page; the big robot only once per visit */
+  await p.reload();
+  await p.waitForSelector(".as-l", { state: "attached" });
+  await p.click(".as-l");
+  check(
+    "history kept after a reload, no chips, no hero",
+    (await p.$$(".as .m.u")).length === 4 &&
+      !(await p.$(".cqs")) &&
+      !(await p.$(".as-hero")),
+  );
+  check("no page errors", !p.errors.length, p.errors.join());
+  await p.context().close();
+
+  /* reduced motion: no hero, stills only */
+  p = await page({ calm: true, phone: true });
+  await p.click(".as-l");
+  check(
+    "reduced motion: robot starts in the header",
+    !(await p.$(".as-hero")) && (await head(p)) === "dark-Awake-still.avif",
+  );
+  await p.click(".cqs button >> nth=0");
+  await p.waitForFunction(
+    () => document.querySelectorAll(".as .m.a").length === 2,
+  );
+  check(
+    "reduced motion: stills only",
+    p.ai.every((u) => u.endsWith("-still.avif")),
+    p.ai.join(),
+  );
+  check(
+    "phone: card fits the screen",
+    await p.$eval(".as-p", (e) => {
+      const r = e.getBoundingClientRect();
+      return r.left >= 0 && r.right <= 390 && r.top >= 0;
+    }),
+  );
+  await p.context().close();
+
+  /* English page */
+  p = await page({ path: "/en/" });
+  await p.click(".as-l");
+  check(
+    "EN: title and greeting",
+    (await p.textContent(".as-h b")).trim() === "AI assistant" &&
+      (await p.textContent(".as .m.a")).startsWith(
+        "Hi! I'm Malaka's AI assistant.",
+      ),
+  );
+  await p.click(".cqs button >> nth=0");
+  await p.waitForFunction(
+    () => document.querySelectorAll(".as .m.a").length === 2,
+  );
+  check("EN: request in English", p.sent.lang === "en");
+  await p.context().close();
+
+  /* Settings switch off: no launcher, no script */
+  p = await page({
+    noai: true,
+    init: () => localStorage.setItem("mg-set", '{"noai":1}'),
+  });
+  await wait(4000);
+  check(
+    "AI switched off: no launcher, no assistant script",
+    !(await p.$(".as")) &&
+      !(await p.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .some((r) => r.name.includes("assistant")),
+      )),
+  );
+  await b.close();
+  srv.close();
+  console.log(`${fails} failures`);
+  process.exit(fails ? 1 : 0);
+})();

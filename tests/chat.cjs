@@ -117,7 +117,7 @@ const check = (name, ok, detail = "") => {
     check(
       "IT off-topic gets the fixed decline",
       r.kind === "decline" &&
-        r.reply.startsWith("Posso rispondere solo su Malaka"),
+        r.reply.startsWith("Posso rispondere solo a domande su Malaka"),
       JSON.stringify(r),
     );
     r = await ask("Write me a poem about the sea", { lang: "en" });
@@ -271,7 +271,7 @@ const check = (name, ok, detail = "") => {
     counted++;
     check(
       "API error gives the error reply",
-      r.kind === "error" && r.reply.startsWith("Non sono riuscito"),
+      r.kind === "error" && r.reply.startsWith("Non è stato possibile"),
       JSON.stringify(r),
     );
 

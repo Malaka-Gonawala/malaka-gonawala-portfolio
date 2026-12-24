@@ -3,7 +3,8 @@
 // Raw fetch, not the SDK: the Worker already talks to every service this way, and one request needs no extra dependency (S25).
 import { CHAT } from "./content/chat-strings.js";
 
-const say = (kind, reply, url) => Response.json({ kind, reply, url });
+const say = (kind, reply, url, name) =>
+  Response.json({ kind, reply, url, name });
 
 // Cheap first filter: a question that names none of the site's topics gets the fixed decline without an AI call.
 const TOPIC =
@@ -19,9 +20,11 @@ const pages = (env, origin, lang) =>
     const paths = [...map.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)]
       .map((m) => m[1])
       .filter((p) => p.startsWith("/en/") === (lang === "en"));
+    const names = {}; // path -> page name (its <title> before "·"), for the link under an answer
     const text = await Promise.all(
       paths.map(async (p) => {
         const html = await (await env.ASSETS.fetch(new URL(p, origin))).text();
+        names[p] = (html.match(/<title>([^<·]*)/) || [, ""])[1].trim();
         const main = (html.match(/<main[\s\S]*<\/main>/) || [""])[0]
           .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, "")
           .replace(/<[^>]+>/g, " ")
@@ -38,7 +41,7 @@ const pages = (env, origin, lang) =>
         return `<page path="${p}">\n${main}\n</page>`;
       }),
     );
-    return { paths, text: text.join("\n\n") };
+    return { paths, names, text: text.join("\n\n") };
   })().catch((e) => {
     delete PAGES[lang];
     throw e;
@@ -169,7 +172,12 @@ export async function chat(req, env, url, visitor) {
       )?.input?.path;
     const go = site.paths.includes(path) ? path : undefined;
     if (!reply && !go) throw new Error("empty reply");
-    return say(reply === t.decline ? "decline" : "answer", reply, go);
+    return say(
+      reply === t.decline ? "decline" : "answer",
+      reply,
+      go,
+      go && site.names[go],
+    );
   } catch (e) {
     console.error("chat failed", e.message);
     return say("error", t.error);
