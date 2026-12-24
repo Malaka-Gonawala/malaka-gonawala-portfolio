@@ -405,15 +405,19 @@ export default function Page() {
               <span className="lbl">02</span>I reply within 24 hours
             </li>
             <li>
-              <span className="lbl">03</span>50% deposit and we start
+              <span className="lbl">03</span>Video call to work out what you
+              need
             </li>
             <li>
-              <span className="lbl">04</span>2 rounds of changes, then the
-              balance
+              <span className="lbl">04</span>Contract and 50% deposit, then I
+              start
             </li>
             <li>
-              <span className="lbl">05</span>After the final payment I hand over
-              the site, the files and the logins
+              <span className="lbl">05</span>A weekly video call on progress
+            </li>
+            <li>
+              <span className="lbl">06</span>Site online, balance paid, and
+              everything handed over: domain, code and logins
             </li>
           </ol>
           <ul className="pk-add">
@@ -423,7 +427,7 @@ export default function Page() {
                 " €100 a year. Updates, checks and one small content change a month. Domain and hosting stay with you."
               }
             </li>
-            <li>Changes beyond the two included rounds are paid separately.</li>
+            <li>After the two included rounds, changes cost €30 an hour.</li>
             <li>
               Extra pages or other changes? We talk them through after your
               request.

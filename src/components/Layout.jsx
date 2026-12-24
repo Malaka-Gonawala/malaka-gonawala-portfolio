@@ -30,6 +30,7 @@ const T = {
     projects: "/lavori/",
     contact: "/contatti",
     contactName: "Contatti",
+    faq: ["/faq", "FAQ"],
     newTab: " (si apre in una nuova scheda)",
     footer: "Piè di pagina",
     write: "Scrivimi",
@@ -66,6 +67,7 @@ const T = {
     projects: "/en/work/",
     contact: "/en/contact",
     contactName: "Contact",
+    faq: ["/en/faq", "FAQ"],
     newTab: " (opens in a new tab)",
     footer: "Footer",
     write: "Write to me",
@@ -83,12 +85,20 @@ const T = {
     locale: "en_GB",
   },
 };
-const NAV_KEYS = ["work", "lab", "about", "resume", "packages"];
+const NAV_KEYS = [
+  "work",
+  "lab",
+  "about",
+  "resume",
+  "packages",
+  "contact",
+  "faq",
+];
 const PROJECTS = ["Bendata", ...OTHERS.map((p) => p.name)];
 const SLUGS = ["bendata", ...OTHERS.map((p) => p.slug)];
 const home = (lang) => (lang === "it" ? "/" : "/en/");
 const n2 = (i) => String(i + 1).padStart(2, "0");
-/* one page numbering everywhere (Malaka 12-22): 00 privacy/accessibility, 01 home, 02 work ... 07 contact */
+/* one page numbering everywhere (Malaka 12-22): 00 privacy/accessibility, 01 home, 02 work ... 07 contact, 08 faq (12-24) */
 const pn = (i) => String(i + 2).padStart(2, "0");
 
 const Logo = ({ lang }) => (
@@ -233,17 +243,19 @@ function Menu({ lang, page, alt }) {
         </div>
         <nav className="mn-nav" aria-label={t.main}>
           <ul>
-            {t.nav.map(([href, name], i) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  aria-current={NAV_KEYS[i] === page ? "page" : undefined}
-                >
-                  <span className="n">{pn(i)}</span>
-                  <span className="mn-t">{name}</span>
-                </a>
-              </li>
-            ))}
+            {[...t.nav, [t.contact, t.contactName], t.faq].map(
+              ([href, name], i) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    aria-current={NAV_KEYS[i] === page ? "page" : undefined}
+                  >
+                    <span className="n">{pn(i)}</span>
+                    <span className="mn-t">{name}</span>
+                  </a>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
         <div className="mn-side">
@@ -308,14 +320,16 @@ function Footer({ lang, alt }) {
         </Hire>
         <div className="ft-grid">
           <ul className="ft-col">
-            {[...t.nav, [t.contact, t.contactName]].map(([href, name], i) => (
-              <li key={href}>
-                <a href={href}>
-                  <span className="n">{pn(i)}</span>
-                  {name}
-                </a>
-              </li>
-            ))}
+            {[...t.nav, [t.contact, t.contactName], t.faq].map(
+              ([href, name], i) => (
+                <li key={href}>
+                  <a href={href}>
+                    <span className="n">{pn(i)}</span>
+                    {name}
+                  </a>
+                </li>
+              ),
+            )}
           </ul>
           <Contacts t={t} className="ft-col" aria-label={t.reach} />
           <ul className="ft-col">

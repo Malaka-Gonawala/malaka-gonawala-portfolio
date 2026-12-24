@@ -1054,7 +1054,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       );
     }
 
-    /* Bendata: cover grows to full size, chapters light up, numbers count, bars */
+    /* Bendata: cover grows to full size, chapters light up, bars */
     if (d.querySelector(".cover-i"))
       g.fromTo(
         ".cover-i",
@@ -1078,24 +1078,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
         toggleClass: "on",
       }),
     );
-    d.querySelectorAll(".count").forEach((c) => {
-      const raw = c.dataset.v,
-        comma = raw.includes(","),
-        n = parseFloat(raw.replace(",", ".")),
-        dec = (raw.split(/[.,]/)[1] || "").length;
-      const o = { v: 0 };
-      g.to(o, {
-        v: n,
-        duration: 1.6,
-        ease: "power3.out",
-        scrollTrigger: once(c),
-        onUpdate: () => {
-          let s = o.v.toFixed(dec);
-          c.textContent = comma ? s.replace(".", ",") : s;
-        },
-        onComplete: () => (c.textContent = raw),
-      });
-    });
+    /* the results roll like an odometer (end of file) */
     g.utils.toArray(".shot").forEach((s, i) =>
       g.from(s, {
         opacity: 0,
@@ -2956,3 +2939,73 @@ document.addEventListener("click", (e) => {
     apply(S);
   });
 })();
+/* ===== measured results roll like an odometer from the old value to the new one, once, as they come into view (Malaka 12-23; prices, labels and dates stay still); reduced motion keeps plain numbers ===== */
+onLoad(() => {
+  const g = window.gsap,
+    d = document;
+  if (!g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.querySelectorAll("x-od").forEach((s, k, all) =>
+          g.fromTo(
+            s.lastChild,
+            { yPercent: (-s.dataset.a / 20) * 100 },
+            {
+              yPercent: (-s.dataset.b / 20) * 100,
+              duration: 1.2,
+              delay: (all.length - 1 - k) * 0.08,
+              ease: "power3.out",
+              /* the first digit lands last: then the plain number comes back */
+              onComplete: k
+                ? null
+                : () =>
+                    (e.target.textContent = e.target.firstChild.textContent),
+            },
+          ),
+        );
+      }),
+    { threshold: 0.5 },
+  );
+  d.querySelectorAll(".res-v .disp").forEach((o) => {
+    const to = o.textContent.trim(),
+      digits = to.replace(/\D/g, "");
+    /* the "da …" line holds the old value: roll each digit from it when it has as many digits, else spin from 0 */
+    const from = (
+      o
+        .closest("li")
+        ?.querySelector(".res-f")
+        ?.textContent.match(/\d[\d.,]*/)?.[0] || ""
+    ).replace(/\D/g, "");
+    const old =
+      from.length === digits.length ? from : "0".repeat(digits.length);
+    let i = 0;
+    /* screen readers get the whole number once, not digit by digit */
+    const sr = d.createElement("span"),
+      vis = d.createElement("span");
+    sr.className = "sr";
+    sr.textContent = to;
+    vis.setAttribute("aria-hidden", "true");
+    vis.style.userSelect = "none";
+    vis.append(
+      ...[...to].map((c) => {
+        if (!/\d/.test(c)) return c;
+        const a = +old[i++],
+          b = +c;
+        const s = d.createElement("x-od"),
+          v = d.createElement("x-ob"),
+          strip = d.createElement("x-os");
+        v.textContent = c;
+        strip.setAttribute("aria-hidden", "true");
+        s.dataset.a = a;
+        s.dataset.b = b > a ? b : b + 10;
+        s.append(v, strip);
+        return s;
+      }),
+    );
+    o.replaceChildren(sr, vis);
+    io.observe(o);
+  });
+});
