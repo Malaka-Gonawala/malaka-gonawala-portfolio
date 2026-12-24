@@ -6,7 +6,7 @@
     $ = (s, r = d) => r.querySelector(s),
     $$ = (s, r = d) => [...r.querySelectorAll(s)],
     esc = (x) => String(x).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  // Wording: review-lab round13/admin-projects-strings.md + round15/admin-groups-strings.md (critic + S34). * = not in those lists yet.
+  // Wording: review-lab round13/admin-projects-strings.md + round15/admin-groups-strings.md (critic + S34). load and 409 strings: S34 12-24.
   const S = {
     next: "Prossimo progetto",
     inc: "Originale",
@@ -31,7 +31,9 @@
     dup: "Esiste già un gruppo con questo nome. Scegline un altro.",
     expired: "Sessione scaduta. Accedi di nuovo.",
     fail: "Salvataggio non riuscito. I dati sono ancora nel modulo: riprova.",
-    loadErr: "Progetti non disponibili. Riprova tra poco.", // *
+    loadErr: "Progetti non disponibili. Riprova tra poco.",
+    changed:
+      "Le tue modifiche non sono state salvate. Nel frattempo i progetti sono cambiati. Ricarica la pagina e riprova.",
     lift: (n, i, t) =>
       `${n} sollevato. Posizione ${i} di ${t}. Usa le frecce su e giù per spostarlo, Spazio per posarlo ed Esc per annullare.`,
     at: (n, i, t, g) => `${n}: posizione ${i} di ${t}, gruppo «${g}».`,
@@ -212,7 +214,12 @@
         body: JSON.stringify({ groups: plain() }),
       });
       const r = await res.json().catch(() => ({}));
-      if (!res.ok) throw res.status === 403 ? S.expired : S.fail;
+      if (!res.ok)
+        throw res.status === 403
+          ? S.expired
+          : res.status === 409
+            ? S.changed
+            : S.fail;
       init = JSON.stringify(plain());
       state = "build";
       // the redeploy writes its commit to /version.txt: when it matches this save, the site is updated

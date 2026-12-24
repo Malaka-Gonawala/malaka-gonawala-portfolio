@@ -416,6 +416,16 @@ const check = (name, ok, detail = "") => {
       "Sessione scaduta. Accedi di nuovo.",
     ) && !(await p.isDisabled("[data-save]")),
   );
+  await p.context().close();
+  p = await open(THREE, { saveStatus: 409 });
+  await p.click(`${row("bendata")} [data-mv="1"]`);
+  await p.click("[data-save]");
+  await p.waitForSelector(".pj-st .bad");
+  check(
+    "409: projects changed meanwhile",
+    (await p.textContent(".pj-st")) ===
+      "Le tue modifiche non sono state salvate. Nel frattempo i progetti sono cambiati. Ricarica la pagina e riprova.",
+  );
   await b.close();
   srv.close();
   console.log(`${fails} failures`);
