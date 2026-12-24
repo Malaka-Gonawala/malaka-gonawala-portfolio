@@ -131,7 +131,7 @@
   // reads and checks every field; the first problem is shown and focused
   function read() {
     for (const el of $$("[data-max]", f)) {
-      const v = el.value.trim(),
+      const v = el.value.trim().replace(/^__new$/, ""), // the group select's "Aggiungi gruppo" entry is not a group
         bad = !v
           ? !el.hasAttribute("data-opt") &&
             (/^s(it|en)$/.test(el.name)
@@ -178,6 +178,7 @@
     const p = {
       slug: val("slug"),
       name: val("name"),
+      group: val("group"),
       live: val("live"),
       it: lang("it"),
       en: lang("en"),
@@ -254,6 +255,7 @@
       if (res.ok) {
         say(W.saved, 1);
         f.reset();
+        d.dispatchEvent(new Event("pj:added")); // the Projects list reloads (and refills the group select)
       } else
         say(
           res.status === 403

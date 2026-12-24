@@ -46,6 +46,8 @@ for (const { path, html } of render(assets)) {
 }
 /* /admin: not a route, not in the sitemap, linked from nowhere; the Worker serves it only through Cloudflare Access */
 await writeFile("dist/admin.html", await adminPage(assets.css));
+/* the commit this build came from (Workers Builds sets it): /admin waits for it after a save to say the site is updated */
+await writeFile("dist/version.txt", process.env.WORKERS_CI_COMMIT_SHA || "dev");
 await writeFile(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`,

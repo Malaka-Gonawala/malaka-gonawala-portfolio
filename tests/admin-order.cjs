@@ -135,6 +135,12 @@ const call = (p, body, origin = BASE) =>
         flat.at(-1).source === "added",
     );
     check(
+      "list carries each cover (first desktop shot)",
+      flat.map((p) => p.cover).join() ===
+        "bendata-d,shitos-d1,holo-d1,forvalue-d1,fortheroot-d1,antigravity-d1,zz-test-d",
+      flat.map((p) => p.cover).join(),
+    );
+    check(
       "token sent as Bearer",
       calls.every((c) => c.auth === "Bearer gh-test"),
     );
@@ -228,36 +234,42 @@ const call = (p, body, origin = BASE) =>
       chaps: [["Uno", "Testo"]],
       stack: "HTML",
     });
-    const fd = new FormData();
-    fd.append(
-      "project",
-      JSON.stringify({
-        slug: "yy-new",
-        name: "YY New",
-        live: "https://example.com",
-        it: lang("it"),
-        en: lang("en"),
-        shots: [
-          {
-            kind: "d",
-            it: "Home",
-            en: "Home",
-            ai: "Alt it",
-            ae: "Alt en",
-            w: 1280,
-            h: 800,
-          },
-        ],
-      }),
-    );
-    fd.append("img0", webp, "a.webp");
-    fd.append("img0s", webp, "a-640.webp");
+    const form = (extra) => {
+      const fd = new FormData();
+      fd.append(
+        "project",
+        JSON.stringify({
+          ...extra,
+          slug: "yy-new",
+          name: "YY New",
+          live: "https://example.com",
+          it: lang("it"),
+          en: lang("en"),
+          shots: [
+            {
+              kind: "d",
+              it: "Home",
+              en: "Home",
+              ai: "Alt it",
+              ae: "Alt en",
+              w: 1280,
+              h: 800,
+            },
+          ],
+        }),
+      );
+      fd.append("img0", webp, "a.webp");
+      fd.append("img0s", webp, "a-640.webp");
+      return fd;
+    };
+    const addP = (extra) =>
+      fetch(BASE + "/api/admin/project", {
+        method: "POST",
+        headers: { Origin: BASE },
+        body: form(extra),
+      }).then(async (x) => ({ status: x.status, ...(await x.json()) }));
     const n2 = calls.length;
-    r = await fetch(BASE + "/api/admin/project", {
-      method: "POST",
-      headers: { Origin: BASE },
-      body: fd,
-    }).then(async (x) => ({ status: x.status, ...(await x.json()) }));
+    r = await addP();
     const w2 = calls.slice(n2),
       t2 = w2.find((c) => c.u === "git/trees")?.body.tree ?? [],
       file = (p) =>
@@ -300,6 +312,41 @@ const call = (p, body, origin = BASE) =>
       "add project: added.json keeps the old one and adds the new",
       addedNow?.map((p) => p.slug).join() === "zz-test,yy-new",
     );
+    // GP3: the form names a group; an existing one (any case) or a new one made at the end
+    const orderAfter = async (group) => {
+      const n = calls.length,
+        res = await addP({ group }),
+        t = calls.slice(n).find((c) => c.u === "git/trees")?.body.tree ?? [];
+      return [
+        res.status,
+        JSON.parse(
+          Buffer.from(
+            blobs[t.find((e) => e.path === "src/content/order.json")?.sha] ??
+              "",
+            "base64",
+          ).toString() || "null",
+        ),
+      ];
+    };
+    let [st, og] = await orderAfter("altri lavori per clienti");
+    check(
+      "add project: goes last in the group picked",
+      st === 200 &&
+        og[1].slugs.join() === "shitos-barber,holo-service,yy-new" &&
+        og.length === 3,
+      JSON.stringify(og),
+    );
+    [st, og] = await orderAfter(" Lab ");
+    check(
+      "add project: a new group name makes a new group at the end",
+      st === 200 &&
+        og.length === 4 &&
+        og[3].name === "Lab" &&
+        og[3].slugs.join() === "yy-new",
+      JSON.stringify(og),
+    );
+    [st] = await orderAfter("x".repeat(41));
+    check("add project: group name over 40 refused", st === 400, st);
 
     // build what that commit wrote (the new project only) and follow the next links
     process.kill(-w.pid);

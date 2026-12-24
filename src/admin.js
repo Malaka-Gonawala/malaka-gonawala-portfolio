@@ -139,6 +139,7 @@ function check(p) {
     p.slug.length <= 40 &&
     p.slug !== "bendata" &&
     str(p.name, 40) &&
+    (p.group === undefined || str(p.group, LIMIT.name)) &&
     link(p.live) &&
     (p.code === undefined || link(p.code)) &&
     (p.credit === undefined || (str(p.credit[0], 80) && link(p.credit[1]))) &&
@@ -202,7 +203,13 @@ async function addProject(req, env) {
         return json({ error: "slug already used" }, 409);
       const { slug, name, live, code, credit, it, en } = p;
       added.push({ slug, name, shots, live, code, credit, it, en });
-      ord.at(-1).slugs.push(slug); // a new project goes last, in the last group, until Malaka moves it
+      // a new project goes last in the group picked in the form (a new name makes a new group at the end); without one, the last group
+      const g = p.group?.trim().toLowerCase(),
+        grp = g ? ord.find((x) => x.name.toLowerCase() === g) : ord.at(-1);
+      if (grp) grp.slugs.push(slug);
+      else if (ord.length >= LIMIT.max)
+        return json({ error: "too many groups" }, 400);
+      else ord.push({ name: p.group.trim(), slugs: [slug] });
       return {
         message: `Add project ${name} from /admin`,
         files: [...files, [ADDED, enc(added)], [ORDER, enc(ord)]],
@@ -297,7 +304,12 @@ const catalogue = (added) =>
       (p) => [p, "built-in"],
     ),
     ...added.map((p) => [p, "added"]),
-  ].map(([p, source]) => ({ slug: p.slug, title: p.name, source }));
+  ].map(([p, source]) => ({
+    slug: p.slug,
+    title: p.name,
+    source,
+    cover: p.shots?.find((x) => /-d\d*$/.test(x[0]))?.[0] ?? `${p.slug}-d`, // first desktop shot; Bendata's is bendata-d
+  }));
 // every group with its projects; a project in no group joins the last group
 const listed = (added, groups) => {
   const all = catalogue(added),
