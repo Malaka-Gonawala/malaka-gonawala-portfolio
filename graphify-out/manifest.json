@@ -1800,9 +1800,9 @@
     "semantic_hash": ""
   },
   "src/client/site.js": {
-    "mtime": 1798048794.8466747,
-    "seen": 1798048996.4368627,
-    "ast_hash": "073419ba87e6af6b883530ba08ec08a6",
+    "mtime": 1798124137.558141,
+    "seen": 1798124322.9841647,
+    "ast_hash": "2074667c41888f3697e51fcfaab5f447",
     "semantic_hash": ""
   },
   "src/components/Layout.jsx": {
