@@ -2510,6 +2510,7 @@ onLoad(() => {
     [".hero", ""],
     ["#lavori", en ? "Work" : "Lavori"],
     [".pkm", en ? "Packages" : "Pacchetti"],
+    [".hm-how", en ? "Packages" : "Pacchetti"],
     [".hm-fq", "FAQ"],
     [".abm", en ? "About" : "Chi sono"],
     [".ct3", en ? "Contact" : "Contatti"],
