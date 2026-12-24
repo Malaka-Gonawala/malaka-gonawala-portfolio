@@ -103,7 +103,7 @@ const fail = (ctx, msg) => {
                 return (
                   el.getClientRects().length &&
                   !el.matches(
-                    ".chip-r input, .ac-o input, .pc-in, .hero *, .hero, .wx-pv, .wx-pv *, .cpm *",
+                    ".chip-r input, .ac-o input, .pc-in, .hero *, .hero, .wx-pv, .wx-pv *, .cpm *, .sc-line, .hs-sheet",
                   ) &&
                   (parseFloat(s.opacity) < 0.99 ||
                     (s.filter !== "none" &&

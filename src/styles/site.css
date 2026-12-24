@@ -7754,3 +7754,82 @@ html .ct3-o {
     font-size: 0.9375rem;
   }
 }
+
+/* home joins (Malaka 12-24, scroll lab 3): set up by site.js only with motion on; with reduced motion none of these classes exist */
+main {
+  overflow-x: clip; /* clip, not hidden: hidden would stop the sticky heading rows */
+}
+/* Pacchetti and the cream section after it: the page-coloured sheet, the panel-coloured strip behind it and the soft shadow it casts */
+.hs-sheet {
+  position: absolute;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg);
+}
+.hs-desk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hs-dp {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: 0 -6px 44px rgb(0 0 0 / 0.26);
+}
+[data-theme="dark"] .hs-dp:not(.on-panel),
+[data-theme="light"] .hs-dp.on-panel {
+  box-shadow: 0 -6px 44px rgb(0 0 0 / 0.6);
+}
+/* Lavori and Contatti: the heading row waits (sticky) and a line coming up with the section uncovers it */
+.sc-sec {
+  display: flow-root;
+  position: relative;
+  --mid: calc(var(--sec) / 2);
+}
+.sc-up {
+  margin-top: -60vh;
+  clip-path: inset(calc(60vh + var(--mid)) -50vw 0);
+}
+.sc-up::before {
+  content: "";
+  display: block;
+  height: 60vh;
+}
+.sc-up > .sec3 {
+  position: sticky;
+  bottom: 36vh;
+}
+.ct3 .sc-up > .sec3 {
+  bottom: 14vh; /* held lower, so the heading is uncovered before the email comes up */
+}
+@media (min-width: 768px) {
+  .ct3 .sc-up > .sec3 {
+    bottom: 24vh;
+  }
+}
+.sc-line {
+  position: absolute;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  top: var(--mid);
+  height: 1px;
+  background: var(--fg);
+  z-index: 1;
+  pointer-events: none;
+}
+.sc-line::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: clamp(40px, 8vh, 64px);
+  background: linear-gradient(#000, transparent);
+  opacity: 0.16;
+  mask: linear-gradient(#000, transparent);
+}
+[data-theme="dark"] .sc-line::after {
+  opacity: 0.6;
+}
