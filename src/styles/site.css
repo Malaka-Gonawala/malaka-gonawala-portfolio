@@ -7137,6 +7137,10 @@ html.noai .as {
   display: block;
   flex: none;
 }
+/* the robot art fills 88 of the file's 96 px: a 52 px file shows a 48 px robot; trim the empty rows */
+.as-h .rbt {
+  margin: -8px 0 -13px -4px;
+}
 /* launcher: squircle with the robot; hover, focus or tap opens the label to its right (the pill grows to the left) */
 .as-l {
   display: flex;

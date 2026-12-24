@@ -71,7 +71,7 @@ const $ = (s) => box.querySelector(s),
   log = $(".as-log"),
   form = $(".as-f"),
   input = form.q,
-  head = robot(48);
+  head = robot(52);
 btn.prepend(robot(32));
 $(".as-h b").prepend(head);
 

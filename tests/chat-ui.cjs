@@ -180,7 +180,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check(
     "answer with a page: Pointing and the link",
     (await head(p)).startsWith("dark-Pointing") &&
-      (await p.textContent(".m-go")) === "Apri la pagina Servizi e prezzi" &&
+      (await p.textContent(".m-go")) === "Apri la pagina «Servizi e prezzi»" &&
       (await p.getAttribute(".m-go", "href")) === "/pacchetti",
   );
   check("chips gone after the first question", !(await p.$(".cqs")));

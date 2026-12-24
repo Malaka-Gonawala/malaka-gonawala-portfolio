@@ -19,7 +19,7 @@ export const CHAT = {
     send: "Invia", // *
     chips: ["Cosa fa Malaka?", "Quanto costa un sito?", "Come lo contatto?"],
     chipsLabel: "Domande suggerite", // *
-    go: (p) => `Apri la pagina ${p}`, // *
+    go: (p) => `Apri la pagina «${p}»`,
   },
   en: {
     launcher: "Ask the assistant",
@@ -42,6 +42,6 @@ export const CHAT = {
       "How do I contact him?",
     ], // *
     chipsLabel: "Suggested questions", // *
-    go: (p) => `Open the ${p} page`, // *
+    go: (p) => `Open the “${p}” page`,
   },
 };
