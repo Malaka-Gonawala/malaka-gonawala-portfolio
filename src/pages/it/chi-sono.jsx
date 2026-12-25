@@ -322,21 +322,19 @@ export default function Page() {
         )}
       </section>{" "}
       <section className="wrap aiteam" aria-labelledby="ai-h">
-        <div className="sec-h rl">
-          <h2 id="ai-h" className="h2 ai-t">
-            Come uso l'intelligenza artificiale
-          </h2>
+        <details className="ai-more">
+          <summary>
+            <h2 id="ai-h" className="h2 ai-t">
+              Come uso l'intelligenza artificiale
+            </h2>
+            <span className="pk-pm" aria-hidden="true" />
+          </summary>
           <p className="lede">
             Uso l'intelligenza artificiale per bozze, ricerche e codice, non per
             sostituire il mio controllo. Seguo io ogni progetto, dall'inizio
             alla messa online: controllo il codice, verifico il risultato e
             approvo ogni modifica prima della consegna.
           </p>
-        </div>{" "}
-        <details className="ai-more">
-          <summary className="btn btn-q sq">
-            Come funziona, nel dettaglio
-          </summary>
           <ol className="ai-grid">
             <li className="ai sq">
               <span className="lbl">01</span>

@@ -1660,9 +1660,17 @@ html:has(dialog.card[open]) {
   font-size: clamp(1.05rem, 1.3vw, 1.3rem);
 }
 .ai-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--line-s);
   list-style: none;
-  margin-top: 1.5rem;
   cursor: pointer;
+}
+.ai-more > .lede {
+  margin-bottom: var(--gap);
 }
 .ai-more > summary::-webkit-details-marker {
   display: none;
@@ -5610,7 +5618,7 @@ a.tl {
 .pk-pm::after {
   rotate: 90deg;
 }
-.pk-dt[open] .pk-pm::after {
+:is(.pk-dt, .ai-more)[open] .pk-pm::after {
   rotate: 0deg;
 }
 .pk-dt .pk-l {

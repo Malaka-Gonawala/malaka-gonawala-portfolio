@@ -316,19 +316,19 @@ export default function Page() {
         )}
       </section>{" "}
       <section className="wrap aiteam" aria-labelledby="ai-h">
-        <div className="sec-h rl">
-          <h2 id="ai-h" className="h2 ai-t">
-            How I use AI
-          </h2>
+        <details className="ai-more">
+          <summary>
+            <h2 id="ai-h" className="h2 ai-t">
+              How I use AI
+            </h2>
+            <span className="pk-pm" aria-hidden="true" />
+          </summary>
           <p className="lede">
             I use AI for drafts, research and code, not to replace my own
             judgement. I follow every project myself, from the start to going
             live: I check the code, test the result and approve every change
             before delivery.
           </p>
-        </div>{" "}
-        <details className="ai-more">
-          <summary className="btn btn-q sq">How it works, in detail</summary>
           <ol className="ai-grid">
             <li className="ai sq">
               <span className="lbl">01</span>
