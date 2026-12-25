@@ -840,7 +840,11 @@ const growKF = (x, y, n, a = 1, b = 0) =>
     /* split every heading first, then read all line breaks in one layout pass, then build (no read/write ping-pong) */
     const hs = [
       ...d.querySelectorAll(".ch, main h1:not(.hero-name), .ai-t, h2.lbl"),
-    ].map((el) => [el, words(el)]);
+    ]
+      .filter(
+        (el) => !el.closest("#lavori .sec3, .ct5 .sec3"),
+      ) /* home: a line uncovers these two (joins) */
+      .map((el) => [el, words(el)]);
     const rowsOf = hs.map(([, ws]) => {
       /* one line presses in whole; a heading on several lines presses in one line at a time */
       const rows = [];
@@ -2385,25 +2389,10 @@ onLoad(() => {
     h.addEventListener("pointerleave", () => L && set(-1));
   }
 
-  /* 5 packages: an inverted panel that grows to full width as it arrives */
+  /* 5 packages: an inverted panel */
   const pk = $(".pkm");
-  if (pk) {
-    pk.classList.add("inv", "pkm-inv");
-    g.fromTo(
-      pk,
-      { clipPath: "inset(9% 5% 0 5% round 1.25rem)" },
-      {
-        clipPath: "inset(0% 0% 0 0% round 0rem)",
-        ease: "none",
-        scrollTrigger: {
-          trigger: pk,
-          start: "top 95%",
-          end: "top 15%",
-          scrub: true,
-        },
-      },
-    );
-  }
+  pk?.classList.add("inv", "pkm-inv");
+  if (pk) joins(pk);
 
   /* second set (Malaka 12-15) */
   const rec =
@@ -2906,3 +2895,125 @@ onLoad(() => {
     io.observe(o);
   });
 });
+
+/* home joins (Malaka 12-24, scroll lab 3, runs only with motion on). Pacchetti and the cream section after it come up 3 degrees off,
+   smaller and inset, and are square and full width when their top reaches mid-screen; where they are tilted, a strip in the panel colour
+   lies behind the sheet and a soft shadow falls on the section above. Lavori and Contatti: the heading row waits (CSS sticky) and a line
+   coming up with the section uncovers it, then fades. At rest no section keeps a transform (the Bendata pin inside Lavori needs that). */
+function joins(pk) {
+  const g = window.gsap,
+    ST = window.ScrollTrigger,
+    d = document,
+    seg = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a))),
+    el = (c) => {
+      const e = d.createElement("div");
+      e.className = c;
+      e.setAttribute("aria-hidden", "true");
+      return e;
+    };
+  pk.style.paddingBottom =
+    getComputedStyle(
+      pk,
+    ).paddingTop; /* the panel ended exactly on its last button */
+  const S = [
+    [pk, -3],
+    [pk.nextElementSibling, 3],
+  ].map(([s, r]) => {
+    const sh = s.matches(".inv") ? null : el("hs-sheet"),
+      bk = sh && el("hs-desk inv"),
+      dp = el(sh ? "hs-dp on-panel" : "hs-dp");
+    if (sh) {
+      s.prepend(sh);
+      s.style.isolation = "isolate";
+      d.body.append(bk);
+    }
+    d.body.append(dp);
+    s.style.position = "relative";
+    s.style.transformOrigin = "50% 0";
+    return { s, sh, bk, dp, r, y: 0, p: -1 };
+  });
+  const rest = (o) => {
+    o.p = -1;
+    o.s.style.transform = o.s.style.clipPath = o.s.style.zIndex = "";
+    if (o.sh) o.sh.style.cssText = "display:none";
+    if (o.bk) o.bk.style.display = "none";
+    o.dp.style.display = "none";
+  };
+  const run = () =>
+    S.forEach((o) => {
+      const H = innerHeight,
+        p = seg(H - (o.y - scrollY), 0, H * 0.5);
+      if (p === o.p) return;
+      if (p >= 1) return (rest(o), (o.p = 1));
+      o.p = p;
+      const q = 1 - p,
+        x = 5 * q,
+        t = 56 * q,
+        rad = `${20 * q}px ${20 * q}px 0 0`;
+      o.s.style.zIndex = 2;
+      o.s.style.transform = `rotate(${o.r * q}deg) scale(${1 - 0.08 * q})`;
+      o.s.style.clipPath = `inset(${t}px ${x}% 0 ${x}% round ${rad})`;
+      Object.assign(o.dp.style, {
+        display: "block",
+        top: o.y + t + "px",
+        left: x + "%",
+        right: x + "%",
+        height: "120px",
+        borderRadius: rad,
+        transformOrigin: `50% ${-t}px`,
+        transform: o.s.style.transform,
+        opacity: Math.min(1, q * 2.5),
+      });
+      if (o.bk)
+        Object.assign(o.bk.style, {
+          display: "block",
+          top: o.y - 2 + "px",
+          height: H + 2 + "px",
+        });
+      if (o.sh)
+        o.sh.style.cssText = `top:${t}px;left:${x}%;right:${x}%;border-radius:${rad}`;
+    });
+  const measure = () => {
+    S.forEach((o) => {
+      rest(o);
+      o.y = o.s.getBoundingClientRect().top + scrollY;
+    });
+    run();
+  };
+  ST.addEventListener("refreshInit", () => S.forEach(rest));
+  ST.addEventListener("refresh", measure);
+  g.ticker.add(run);
+  measure();
+
+  ["#lavori", ".ct5"].forEach((q) => {
+    const s = d.querySelector(q),
+      row = s?.querySelector(".sec3");
+    if (!row) return;
+    const box = el("sc-up"),
+      l = el("sc-line");
+    box.removeAttribute("aria-hidden");
+    s.classList.add("sc-sec");
+    row.before(box);
+    box.append(row);
+    s.prepend(l);
+    /* the section's top when the waiting row meets its own place: line and shadow are gone exactly then */
+    const at = () =>
+      innerHeight - parseFloat(getComputedStyle(row).bottom) - row.offsetHeight;
+    g.fromTo(
+      l,
+      { opacity: 1, display: "block" },
+      {
+        opacity: 0,
+        display: "none",
+        ease: "none",
+        scrollTrigger: {
+          trigger: s,
+          start: () => "top " + (at() + parseFloat(getComputedStyle(l).top)),
+          end: () => "top " + at(),
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      },
+    );
+  });
+}
