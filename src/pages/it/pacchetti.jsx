@@ -7,8 +7,8 @@ export default function Page() {
             Servizi e prezzi
           </h1>
           <p className="pk-s">
-            Prezzi chiari, niente sorprese. Scegli il pacchetto più adatto a te,
-            poi ne parliamo insieme.
+            Sai quanto spendi prima di iniziare. Scegli il pacchetto più adatto
+            a te, poi ne parliamo insieme.
           </p>
         </div>{" "}
         <ul className="pk-sum" aria-label="Riepilogo dei prezzi">
@@ -53,7 +53,8 @@ export default function Page() {
           <li className="pk-c sq" id="vetrina">
             <h2 className="pk-n disp">Sito vetrina</h2>
             <p className="pk-d">
-              Per chi vuole farsi trovare: ristorante, barbiere, studio.
+              Una pagina per presentare la tua attività e farti trovare. Ideale
+              per ristoranti, barbieri e studi.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
@@ -284,7 +285,8 @@ export default function Page() {
           <li className="pk-c sq pk-wide" id="accessibile">
             <h2 className="pk-n disp">Rendi accessibile il tuo sito</h2>
             <p className="pk-d">
-              Per chi ha già un sito e vuole che tutti possano usarlo.
+              Per chi ha già un sito e vuole che tutti possano usarlo. Non è una
+              certificazione legale di tutto il sito.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
@@ -293,6 +295,7 @@ export default function Page() {
             </p>{" "}
             <ul className="pk-mn">
               <li>Controllo fino a 3 pagine e correggo i problemi</li>
+
               <li>Report prima e dopo, in italiano semplice</li>
               <li>2 revisioni incluse</li>
               <li>I tempi dipendono da quanto sono gravi i problemi</li>
@@ -361,6 +364,14 @@ export default function Page() {
             <dd>
               Dominio e hosting e, per Shopify, il piano, le app, i pagamenti e
               le spedizioni: restano a tuo carico.
+            </dd>
+          </div>
+          <div>
+            <dt className="lbl">Le parole, in breve</dt>
+            <dd>
+              Dominio: l'indirizzo del sito, per esempio iltuonome.it. Hosting:
+              il servizio che tiene il sito online. Revisione: un giro di
+              modifiche che chiedi dopo aver visto il lavoro.
             </dd>
           </div>
         </dl>{" "}

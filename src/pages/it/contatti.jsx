@@ -20,6 +20,10 @@ export default function Page() {
           <p>
             Al massimo cinque domande veloci. È un modulo guidato, non una chat
             dal vivo: leggo io ogni messaggio e rispondo entro 24 ore.
+          </p>
+          <p>
+            Non sai quale sito ti serve? Nessun problema: raccontami della tua
+            attività e ti aiuto a scegliere.
           </p>{" "}
           <p>
             <a className="tl" href="mailto:malaka@malakagonawala.dev">

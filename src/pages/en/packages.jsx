@@ -7,8 +7,8 @@ export default function Page() {
             Services and prices
           </h1>
           <p className="pk-s">
-            Clear prices, no surprises. Pick the one that fits you best, then we
-            talk.
+            You know what you pay before we start. Pick the one that fits you
+            best, then we talk.
           </p>
         </div>{" "}
         <ul className="pk-sum" aria-label="Price summary">
@@ -53,7 +53,8 @@ export default function Page() {
           <li className="pk-c sq" id="vetrina">
             <h2 className="pk-n disp">Showcase site</h2>
             <p className="pk-d">
-              For businesses that want to be found: restaurant, barber, studio.
+              One page to present your business and be found. Ideal for
+              restaurants, barbers and studios.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
@@ -285,7 +286,7 @@ export default function Page() {
             <h2 className="pk-n disp">Make your site accessible</h2>
             <p className="pk-d">
               For businesses that already have a website and want everyone to be
-              able to use it.
+              able to use it. It is not a legal certification of the whole site.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
@@ -294,6 +295,7 @@ export default function Page() {
             </p>{" "}
             <ul className="pk-mn">
               <li>I check up to 3 pages and fix the problems</li>
+
               <li>Before and after report, in plain English</li>
               <li>2 rounds of changes included</li>
               <li>Timing depends on how serious the problems are</li>
@@ -359,6 +361,14 @@ export default function Page() {
             <dd>
               Domain and hosting, and for Shopify the Shopify plan, apps,
               payments and shipping. These stay with you.
+            </dd>
+          </div>
+          <div>
+            <dt className="lbl">The words, in short</dt>
+            <dd>
+              Domain: the site's address, for example yourname.com. Hosting: the
+              service that keeps the site online. Revision: a round of changes
+              you ask for after seeing the work.
             </dd>
           </div>
         </dl>{" "}

@@ -18,7 +18,7 @@ export default function Page() {
           />
         </figure>{" "}
         <p className="stmt big">
-          Sono Malaka Gonawala, sviluppatore front-end. Creo siti web per
+          Sono Malaka Gonawala, sviluppatore di siti web. Creo siti web per
           ristoranti, barbieri e piccoli negozi.
         </p>{" "}
         <p className="lede ab-more">
@@ -27,7 +27,7 @@ export default function Page() {
           }
           <span className="he">l'accessibilità</span>
           {
-            ": un sito accessibile funziona per chiunque, anche per chi usa solo la tastiera o un lettore di schermo."
+            ": un sito accessibile funziona per chiunque, anche per chi usa solo la tastiera o un lettore di schermo (un programma che legge ad alta voce i contenuti)."
           }
         </p>
       </section>{" "}
@@ -324,13 +324,13 @@ export default function Page() {
       <section className="wrap aiteam" aria-labelledby="ai-h">
         <div className="sec-h rl">
           <h2 id="ai-h" className="h2 ai-t">
-            Come uso l'IA
+            Come uso l'intelligenza artificiale
           </h2>
           <p className="lede">
-            Uso un team di agenti IA per scrivere bozze, fare ricerche e
-            scrivere il codice. Le regole le stabilisco io, scelgo tra le
-            opzioni, approvo ogni testo e controllo ogni modifica prima che vada
-            online.
+            Uso l'intelligenza artificiale per bozze, ricerche e codice, non per
+            sostituire il mio controllo. Seguo io ogni progetto, dall'inizio
+            alla messa online: controllo il codice, verifico il risultato e
+            approvo ogni modifica prima della consegna.
           </p>
         </div>{" "}
         <details className="ai-more">

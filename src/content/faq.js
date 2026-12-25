@@ -180,11 +180,11 @@ export const FAQ = [
       {
         it: [
           "Mi troveranno su Google e su Google Maps?",
-          "Su Google sì: preparo il sito perché Google possa trovarlo e mostrarlo, ma nessuno può promettere il primo posto. Su Google Maps la tua attività compare se ha un Profilo dell'attività su Google (Google Business Profile).",
+          "Preparo il sito perché Google possa trovarlo e mostrarlo nei risultati di ricerca, ma nessuno può garantire una posizione precisa. Per comparire su Google Maps serve anche un Profilo dell'attività su Google (Google Business Profile).",
         ],
         en: [
           "Will people find me on Google and Google Maps?",
-          "On Google, yes: I set the site up so Google can find it and show it, but nobody can promise the top spot. On Google Maps you show up if your business has a Google Business Profile.",
+          "I set the site up so Google can find it and show it in search results, but nobody can guarantee a specific position. To appear on Google Maps you also need a Google Business Profile.",
         ],
       },
       {
@@ -200,11 +200,11 @@ export const FAQ = [
       {
         it: [
           "Cosa vuol dire «sito accessibile»?",
-          "Vuol dire che tutti possono usarlo, anche chi usa solo la tastiera o un lettore di schermo. Più persone riescono a usare il tuo sito, più clienti puoi raggiungere. Prendo come riferimento le WCAG 2.2, livello AA.",
+          "Vuol dire che tutti possono usarlo, anche chi usa solo la tastiera o un lettore di schermo, il programma che legge ad alta voce i contenuti. Più persone riescono a usare il tuo sito, più clienti puoi raggiungere. Prendo come riferimento le WCAG 2.2, livello AA: lo standard internazionale per i siti accessibili.",
         ],
         en: [
           'What does "accessible" mean?',
-          "That everyone can use it, even people who use only a keyboard or a screen reader. The more people can use your site, the more customers you can reach. I follow WCAG 2.2, level AA, as my reference.",
+          "That everyone can use it, even people who use only a keyboard or a screen reader, the program that reads the page aloud. The more people can use your site, the more customers you can reach. I follow WCAG 2.2, level AA, the international standard for accessible websites.",
         ],
       },
       {

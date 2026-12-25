@@ -145,8 +145,9 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      A one-page website for a barbershop in Milan, with a price
-                      list, a photo gallery and a map of both shops.
+                      Customers see prices and photos, find both shops on the
+                      map and write on WhatsApp: a one-page website for a
+                      barbershop in Milan.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -203,9 +204,10 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      A one-page website for a Milan cleaning and reception
-                      company, with a quote form that sends requests straight to
-                      the owner's email.
+                      People looking for a cleaning company see the services and
+                      ask for a quote on the site: the request goes straight to
+                      the owner's email. A one-page website for a Milan cleaning
+                      and reception company.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -456,8 +458,8 @@ export default function Page() {
         </div>{" "}
         <div className="wrap">
           <p className="pkm-s">
-            Clear prices, no surprises. Pick the one that fits you best, then we
-            talk.
+            You know what you pay before we start. Pick the one that fits you
+            best, then we talk.
           </p>
           <ol className="pkm-g">
             <li>
@@ -566,7 +568,7 @@ export default function Page() {
           />{" "}
           <div>
             <p className="stmt q2">
-              I'm Malaka Gonawala, a front-end developer. I build websites for
+              I'm Malaka Gonawala, a website developer. I build websites for
               restaurants, barbers and small shops.
             </p>
             <dl className="cv3-dl">

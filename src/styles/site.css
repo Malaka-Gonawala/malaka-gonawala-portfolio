@@ -5675,6 +5675,9 @@ a.tl {
   gap: 0 2rem;
   margin-top: 2rem;
 }
+.pk-terms div:nth-child(3) {
+  grid-column: 1 / -1;
+}
 .pk-terms div,
 .pk-faq dl div {
   padding: 0.9rem 0;

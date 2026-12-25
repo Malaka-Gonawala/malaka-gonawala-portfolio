@@ -43,7 +43,7 @@ export const PROJECTS = [
     it: {
       kick: "Progetto per un cliente",
       pitch:
-        "Un sito di una sola pagina per una barberia di Milano, con listino prezzi, galleria fotografica e mappa delle due sedi.",
+        "I clienti vedono prezzi e foto, trovano le due sedi sulla mappa e scrivono su WhatsApp: un sito di una sola pagina per una barberia di Milano.",
       chaps: [
         ["Contesto", "Progetto per un cliente, in italiano."],
         [
@@ -61,7 +61,7 @@ export const PROJECTS = [
     en: {
       kick: "Client project",
       pitch:
-        "A one-page website for a barbershop in Milan, with a price list, a photo gallery and a map of both shops.",
+        "Customers see prices and photos, find both shops on the map and write on WhatsApp: a one-page website for a barbershop in Milan.",
       chaps: [
         ["Context", "Client project, in Italian."],
         [
@@ -91,7 +91,7 @@ export const PROJECTS = [
     it: {
       kick: "Progetto per un cliente",
       pitch:
-        "Un sito di una sola pagina per un'azienda milanese di pulizie e reception, con un modulo per i preventivi che invia le richieste direttamente all'email del titolare.",
+        "Chi cerca un'impresa di pulizie vede i servizi e chiede un preventivo dal sito: la richiesta arriva direttamente al titolare via email. Un sito di una sola pagina per un'azienda milanese di pulizie e reception.",
       chaps: [
         [
           "Contesto",
@@ -112,7 +112,7 @@ export const PROJECTS = [
     en: {
       kick: "Client project",
       pitch:
-        "A one-page website for a Milan cleaning and reception company, with a quote form that sends requests straight to the owner's email.",
+        "People looking for a cleaning company see the services and ask for a quote on the site: the request goes straight to the owner's email. A one-page website for a Milan cleaning and reception company.",
       chaps: [
         [
           "Context",

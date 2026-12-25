@@ -20,6 +20,10 @@ export default function Page() {
           <p>
             Five quick questions at most. It is a guided form, not a live chat:
             I read every message myself and reply within 24 hours.
+          </p>
+          <p>
+            Not sure what kind of site you need? No problem: tell me about your
+            business and I'll help you choose.
           </p>{" "}
           <p>
             <a className="tl" href="mailto:malaka@malakagonawala.dev">

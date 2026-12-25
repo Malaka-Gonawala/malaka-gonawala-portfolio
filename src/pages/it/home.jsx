@@ -145,9 +145,9 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      Un sito di una sola pagina per una barberia di Milano, con
-                      listino prezzi, galleria fotografica e mappa delle due
-                      sedi.
+                      I clienti vedono prezzi e foto, trovano le due sedi sulla
+                      mappa e scrivono su WhatsApp: un sito di una sola pagina
+                      per una barberia di Milano.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -204,9 +204,10 @@ export default function Page() {
                   </figure>
                   <div className="wr-t">
                     <p>
-                      Un sito di una sola pagina per un'azienda milanese di
-                      pulizie e reception, con un modulo per i preventivi che
-                      invia le richieste direttamente all'email del titolare.
+                      Chi cerca un'impresa di pulizie vede i servizi e chiede un
+                      preventivo dal sito: la richiesta arriva direttamente al
+                      titolare via email. Un sito di una sola pagina per
+                      un'azienda milanese di pulizie e reception.
                     </p>
                     <ul className="tags">
                       <li>HTML</li>
@@ -463,8 +464,8 @@ export default function Page() {
         </div>{" "}
         <div className="wrap">
           <p className="pkm-s">
-            Prezzi chiari, niente sorprese. Scegli il pacchetto più adatto a te,
-            poi ne parliamo insieme.
+            Sai quanto spendi prima di iniziare. Scegli il pacchetto più adatto
+            a te, poi ne parliamo insieme.
           </p>
           <ol className="pkm-g">
             <li>
@@ -573,7 +574,7 @@ export default function Page() {
           />{" "}
           <div>
             <p className="stmt q2">
-              Sono Malaka Gonawala, sviluppatore front-end. Creo siti web per
+              Sono Malaka Gonawala, sviluppatore di siti web. Creo siti web per
               ristoranti, barbieri e piccoli negozi.
             </p>
             <dl className="cv3-dl">
