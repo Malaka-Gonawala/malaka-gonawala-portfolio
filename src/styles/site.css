@@ -6377,6 +6377,12 @@ a.tl {
   opacity: 0;
   color: var(--mut);
 }
+/* narrow phones: the section name would push the header buttons onto a second row (Malaka 12-25) */
+@media (max-width: 26em) {
+  .hd-ch {
+    display: none;
+  }
+}
 .cue {
   position: fixed;
   z-index: 20;
