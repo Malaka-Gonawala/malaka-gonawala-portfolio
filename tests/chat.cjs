@@ -1,4 +1,4 @@
-// AI assistant (/api/chat) test with a mocked Anthropic API: no real calls, no key.
+// AI assistant (/api/chat) test with a mocked Groq API: no real calls, no key.
 // Run after `npm run build`: node tests/chat.cjs. It starts its own wrangler dev (port 4175, fresh local D1) and a fake API on port 4999.
 const http = require("http"),
   { spawn, execSync } = require("child_process"),
@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, ".."),
   BASE = "http://localhost:4175",
   STATE = fs.mkdtempSync(path.join(os.tmpdir(), "chat-d1-"));
 
-// Fake Messages API: records each request; the visitor's last message picks the answer.
+// Fake chat completions API: records each request; the visitor's last message picks the answer.
 const calls = [];
 const api = http.createServer((req, res) => {
   let body = "";
@@ -18,36 +18,29 @@ const api = http.createServer((req, res) => {
     const b = JSON.parse(body);
     calls.push({ headers: req.headers, body: b });
     const q = b.messages.at(-1).content,
-      text = (t) => ({ type: "text", text: t });
+      nav = (path) => [
+        {
+          id: "t1",
+          type: "function",
+          function: { name: "navigate", arguments: JSON.stringify({ path }) },
+        },
+      ];
     if (q.includes("[fail]")) return res.writeHead(500).end("{}");
-    const content = q.includes("[nav]")
-      ? [
-          text("Trovi tutto nella pagina dei pacchetti."),
-          {
-            type: "tool_use",
-            id: "t1",
-            name: "navigate",
-            input: { path: "/pacchetti" },
-          },
-        ]
-      : q.includes("[nav-bad]")
-        ? [
-            {
-              type: "tool_use",
-              id: "t1",
-              name: "navigate",
-              input: { path: "/evil" },
-            },
-          ]
-        : [text(`Risposta di prova (${b.messages.length} messaggi).`)];
-    res.writeHead(200, { "content-type": "application/json" }).end(
-      JSON.stringify({
-        type: "message",
-        role: "assistant",
-        content,
-        stop_reason: content.length > 1 ? "tool_use" : "end_turn",
-      }),
-    );
+    const message = q.includes("[nav]")
+      ? {
+          content: "Trovi tutto nella pagina dei pacchetti.",
+          tool_calls: nav("/pacchetti"),
+        }
+      : q.includes("[nav-only]")
+        ? { content: null, tool_calls: nav("/pacchetti") }
+        : q.includes("[nav-bad]")
+          ? { content: null, tool_calls: nav("/evil") }
+          : {
+              content: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail).`,
+            };
+    res
+      .writeHead(200, { "content-type": "application/json" })
+      .end(JSON.stringify({ choices: [{ message }] }));
   });
 });
 
@@ -92,9 +85,9 @@ const check = (name, ok, detail = "") => {
       "--persist-to",
       STATE,
       "--var",
-      "ANTHROPIC_API_KEY:test-key",
+      "GROQ_API_KEY:test-key",
       "--var",
-      "ANTHROPIC_URL:http://127.0.0.1:4999/v1/messages",
+      "GROQ_URL:http://127.0.0.1:4999/",
       "--var",
       "CHAT_PER_VISITOR:4",
       "--var",
@@ -138,18 +131,19 @@ const check = (name, ok, detail = "") => {
     let c = calls.at(-1);
     check(
       "IT answer comes back",
-      r.kind === "answer" && r.reply.startsWith("Risposta di prova"),
+      r.kind === "answer" &&
+        r.reply === "Risposta di prova (1 messaggi, e-mail).",
       JSON.stringify(r),
     );
     check(
-      "model claude-haiku-5-5, max_tokens 400, key header",
-      c.body.model === "claude-haiku-5-5" &&
-        c.body.max_tokens === 400 &&
-        c.headers["x-api-key"] === "test-key" &&
-        c.headers["anthropic-version"] === "2023-06-01",
+      "model gpt-oss-120b, low reasoning, 800 tokens, key header",
+      c.body.model === "openai/gpt-oss-120b" &&
+        c.body.reasoning_effort === "low" &&
+        c.body.max_completion_tokens === 800 &&
+        c.headers.authorization === "Bearer test-key",
     );
-    const sysIt = c.body.system[0].text,
-      enumIt = c.body.tools[0].input_schema.properties.path.enum;
+    const sysIt = c.body.messages[0].content,
+      enumIt = c.body.tools[0].function.parameters.properties.path.enum;
     check(
       "IT prompt: reply in Italian, Italian pages only",
       sysIt.includes("Always reply in Italian") &&
@@ -169,16 +163,30 @@ const check = (name, ok, detail = "") => {
       enumIt.join(" "),
     );
     check(
-      "system prompt is cached",
-      c.body.system[0].cache_control?.type === "ephemeral",
+      "prompt starts with the home page and fits Groq's free 8,000 tokens a minute",
+      sysIt.indexOf("<page") === sysIt.indexOf('<page path="/">') &&
+        sysIt.length < 15000,
+      `${sysIt.length} characters`,
+    );
+
+    // a named project brings its own page
+    r = await ask("Parlami del sito per il barbiere");
+    counted++;
+    check(
+      "a question about a project gets that project's page",
+      calls
+        .at(-1)
+        .body.messages[0].content.includes(
+          '<page path="/lavori/shitos-barber">',
+        ),
     );
 
     // 3. EN answer
     r = await ask("How much is a website for a restaurant?", { lang: "en" });
     counted++;
     c = calls.at(-1);
-    const sysEn = c.body.system[0].text,
-      enumEn = c.body.tools[0].input_schema.properties.path.enum;
+    const sysEn = c.body.messages[0].content,
+      enumEn = c.body.tools[0].function.parameters.properties.path.enum;
     check(
       "EN prompt: reply in English, English pages only",
       r.kind === "answer" &&
@@ -198,6 +206,15 @@ const check = (name, ok, detail = "") => {
     check(
       "navigate reply returns the page path",
       r.kind === "answer" && r.url === "/pacchetti" && r.reply.length > 0,
+      JSON.stringify(r),
+    );
+    r = await ask("Prezzi? [nav-only]");
+    counted++;
+    check(
+      "navigate without text still gets a reply",
+      r.kind === "answer" &&
+        r.url === "/pacchetti" &&
+        r.reply.startsWith("Apri la pagina"),
       JSON.stringify(r),
     );
     r = await ask("Prezzi? [nav-bad]");
@@ -220,9 +237,9 @@ const check = (name, ok, detail = "") => {
     c = calls.at(-1);
     check(
       "last 6 turns only (5 after trimming to a question)",
-      c.body.messages.length === 5 &&
-        c.body.messages[0].role === "user" &&
-        c.body.messages[0].content.endsWith("4"),
+      c.body.messages.length === 6 &&
+        c.body.messages[1].role === "user" &&
+        c.body.messages[1].content.endsWith("4"),
       JSON.stringify(c.body.messages),
     );
     r = await post([

@@ -1,5 +1,5 @@
-// /api/chat: the AI site assistant (Claude Haiku 5.5 through the Messages API). Nothing the visitor writes is stored.
-// Secret: ANTHROPIC_API_KEY. Vars: CHAT_PER_VISITOR and CHAT_DAILY_CAP (questions per day), ANTHROPIC_URL (local tests only).
+// /api/chat: the AI site assistant (GPT-OSS 120B on Groq, free plan). Nothing the visitor writes is stored.
+// Secret: GROQ_API_KEY. Vars: CHAT_PER_VISITOR and CHAT_DAILY_CAP (questions per day), GROQ_URL (local tests only).
 // Raw fetch, not the SDK: the Worker already talks to every service this way, and one request needs no extra dependency (S25).
 import { CHAT } from "./content/chat-strings.js";
 
@@ -8,7 +8,7 @@ const say = (kind, reply, url, name) =>
 
 // Cheap first filter: a question that names none of the site's topics gets the fixed decline without an AI call.
 const TOPIC =
-  /malaka|gonawala|\bsit[oi]\b|web|pagin|negozi|shop|commerce|prezz|cost|quant|tariff|preventiv|pacchett|vetrina|accessib|wcag|progett|lavor|portfolio|client|contatt|e-?mail|telefon|curricul|\bcv\b|esperienz|competenz|tecnolog|react|tailwind|javascript|\bseo\b|google|temp[io]|settiman|consegn|revision|manutenzion|dominio|hosting|\biva\b|acconto|anticip|pagament|ristorant|\bbar\b|barbier|attività|aziend|bendata|forvalue|fortheroot|holo|shitos|antigravity|\blab\b|esperiment|privacy|cookie|assistent|\bia\b|\bai\b|price|how much|package|store|\bwork|project|hire|contact|resume|skill|experience|deliver|maintenance|domain|deposit|payment|restaurant|business|company|design|\b(ciao|salve|buongiorno|buonasera|grazie|hi|hello|hey|thanks?)\b/i;
+  /malaka|gonawala|\bsit[oi]\b|web|pagin|negozi|shop|commerce|prezz|cost|quant|tariff|preventiv|pacchett|vetrina|accessib|wcag|progett|lavor|portfolio|client|contatt|e-?mail|telefon|curricul|\bcv\b|studi|scuol|school|esperienz|competenz|tecnolog|react|tailwind|javascript|\bseo\b|google|temp[io]|settiman|consegn|revision|manutenzion|dominio|hosting|\biva\b|acconto|anticip|pagament|ristorant|\bbar\b|barbier|attività|aziend|bendata|forvalue|fortheroot|holo|shitos|antigravity|\blab\b|esperiment|privacy|cookie|assistent|\bia\b|\bai\b|price|how much|package|store|\bwork|project|hire|contact|resume|skill|experience|deliver|maintenance|domain|deposit|payment|restaurant|business|company|design|\b(ciao|salve|buongiorno|buonasera|grazie|hi|hello|hey|thanks?)\b/i;
 
 // Site pages as plain text, per language, read once per Worker instance from the built pages (the approved copy, word for word).
 const PAGES = {};
@@ -21,7 +21,8 @@ const pages = (env, origin, lang) =>
       .map((m) => m[1])
       .filter((p) => p.startsWith("/en/") === (lang === "en"));
     const names = {}; // path -> page name (its <title> before "·"), for the link under an answer
-    const text = await Promise.all(
+    const text = {}; // path -> page text
+    await Promise.all(
       paths.map(async (p) => {
         const html = await (await env.ASSETS.fetch(new URL(p, origin))).text();
         names[p] = (html.match(/<title>([^<·]*)/) || [, ""])[1].trim();
@@ -38,20 +39,58 @@ const pages = (env, origin, lang) =>
           )
           .replace(/\s+/g, " ")
           .trim();
-        return `<page path="${p}">\n${main}\n</page>`;
+        text[p] = main;
       }),
     );
-    return { paths, names, text: text.join("\n\n") };
+    return { paths, names, text };
   })().catch((e) => {
     delete PAGES[lang];
     throw e;
   }));
 
+// Groq's free plan takes 8,000 tokens a minute, less than the whole site. So every question gets the home page, which sums up
+// prices, projects, times and contacts (first and always the same, so Groq caches it), plus the pages its topic points to, up to
+// about 12,000 characters. No topic: the FAQ. Project pages come first: a named project is the clearest topic.
+const ROUTES = [
+  [/bendata|streetwear/i, /\/bendata$/],
+  [/shitos|barb/i, /\/shitos-barber$/],
+  [/holo|puliz|cleaning/i, /\/holo-service$/],
+  [/for\s?value|legno|wood/i, /\/forvalue$/],
+  [/for\s?the\s?root|cyber|cibersic/i, /\/fortheroot$/],
+  [/antigravity|\bbik|\bmoto/i, /\/antigravity-bikes$/],
+  [/privacy|cookie|\bdat[ia]\b|gdpr/i, /\/privacy$/],
+  [/\blab\b|esperiment|experiment/i, /\/lab$/],
+  [
+    /studi|scuol|school|universit|\bet[àa]\b|\bage\b|chi è|who is|about (him|malaka)|\bai\b|\bia\b/i,
+    /\/(chi-sono|about)$/,
+  ],
+  [
+    /curricul|\bcv\b|resume|esperienz|experience|competenz|skill|tecnolog|technolog|lingu|language|react|tailwind|javascript|\bphp\b|\bsql\b/i,
+    /\/(curriculum|resume)$/,
+  ],
+  [
+    /prezz|cost|quant|price|how much|pacchett|package|preventiv|quote|shop|negozi|store|revision|manutenz|maintenance|accessib|acconto|deposit|pag(o|a|are|amento)\b|pay/i,
+    /\/(pacchetti|packages)$/,
+  ],
+];
+export const pick = ({ paths, text }, q) => {
+  const home = paths.find((p) => p === "/" || p === "/en/"),
+    out = [home];
+  let size = text[home].length;
+  for (const [topic, page] of [...ROUTES, [/$/, /\/faq$/]]) {
+    const p = topic.test(q) && paths.find((x) => page.test(x));
+    if (!p || size + text[p].length > 12000) continue;
+    out.push(p);
+    size += text[p].length;
+  }
+  return out;
+};
+
 const rules = (
   lang,
   t,
 ) => `You are the AI assistant on malakagonawala.dev, the website of Malaka Gonawala, a web developer.
-- Answer only from the site pages below. If they don't answer the question, say so and suggest emailing malaka@malakagonawala.dev. Never invent prices, times, clients, skills or facts.
+- Answer only from the site pages below (the ones closest to the question, not the whole site). If they don't answer the question, say so and suggest emailing malaka@malakagonawala.dev. Never invent prices, times, clients, skills or facts.
 - Always reply in ${lang === "en" ? "English" : "Italian"}, the language of the page the visitor is on.
 - Talk about Malaka in the third person (${lang === "en" ? '"he"' : '"lui"'}); never speak as him.
 - Keep it short: at most three short sentences, plain text, no Markdown, no lists.
@@ -118,60 +157,66 @@ export async function chat(req, env, url, visitor) {
     all.results[0].n > +(env.CHAT_DAILY_CAP || 100)
   )
     return say("limit", t.limit);
-  if (!env.ANTHROPIC_API_KEY) return say("error", t.error);
+  if (!env.GROQ_API_KEY) return say("error", t.error);
 
   try {
-    const site = await pages(env, url.origin, lang);
+    const site = await pages(env, url.origin, lang),
+      asked = msgs.filter((m) => m.role === "user").map((m) => m.content);
     const res = await fetch(
-      env.ANTHROPIC_URL || "https://api.anthropic.com/v1/messages",
+      env.GROQ_URL || "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
         headers: {
-          "x-api-key": env.ANTHROPIC_API_KEY,
-          "anthropic-version": "2023-06-01",
+          authorization: `Bearer ${env.GROQ_API_KEY}`,
           "content-type": "application/json",
         },
         body: JSON.stringify({
-          model: "claude-haiku-5-5",
-          max_tokens: 400,
-          thinking: { type: "disabled" },
-          // the rules + site pages are the same for every question, so they are cached (cheaper repeat calls)
-          system: [
+          model: "openai/gpt-oss-120b",
+          max_completion_tokens: 800, // includes its short reasoning
+          reasoning_effort: "low",
+          include_reasoning: false,
+          messages: [
             {
-              type: "text",
-              text: rules(lang, t) + site.text,
-              cache_control: { type: "ephemeral" },
+              role: "system",
+              content:
+                rules(lang, t) +
+                pick(site, asked.join(" "))
+                  .map((p) => `<page path="${p}">\n${site.text[p]}\n</page>`)
+                  .join("\n\n"),
             },
+            ...msgs,
           ],
           tools: [
             {
-              name: "navigate",
-              description:
-                "Open a page of this site for the visitor. Use it when that page answers the question better than a short reply.",
-              input_schema: {
-                type: "object",
-                properties: { path: { type: "string", enum: site.paths } },
-                required: ["path"],
+              type: "function",
+              function: {
+                name: "navigate",
+                description:
+                  "Open a page of this site for the visitor. Use it when that page answers the question better than a short reply.",
+                parameters: {
+                  type: "object",
+                  properties: { path: { type: "string", enum: site.paths } },
+                  required: ["path"],
+                },
               },
             },
           ],
-          messages: msgs,
         }),
       },
     );
-    if (!res.ok) throw new Error(`Anthropic ${res.status}`);
-    const r = await res.json();
-    if (r.stop_reason === "refusal") return say("decline", t.decline);
-    const reply = r.content
-        .filter((c) => c.type === "text")
-        .map((c) => c.text)
-        .join("")
-        .trim(),
-      path = r.content.find(
-        (c) => c.type === "tool_use" && c.name === "navigate",
-      )?.input?.path;
-    const go = site.paths.includes(path) ? path : undefined;
-    if (!reply && !go) throw new Error("empty reply");
+    if (!res.ok) throw new Error(`Groq ${res.status}`);
+    const m = (await res.json()).choices[0].message,
+      call = m.tool_calls?.find((c) => c.function.name === "navigate"),
+      path = call && JSON.parse(call.function.arguments).path,
+      go = site.paths.includes(path) ? path : undefined,
+      // GPT-OSS likes special hyphens and spaces; the site's text uses plain ones
+      reply =
+        (m.content || "")
+          .replace(/[\u2010\u2011]/g, "-")
+          .replace(/[\u00a0\u202f]/g, " ")
+          .trim() ||
+        (go && t.go(site.names[go]));
+    if (!reply) throw new Error("empty reply");
     return say(
       reply === t.decline ? "decline" : "answer",
       reply,
