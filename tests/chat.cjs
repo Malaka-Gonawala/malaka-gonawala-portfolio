@@ -24,6 +24,13 @@ const api = http.createServer((req, res) => {
       return res
         .writeHead(429, { "retry-after": q.includes("long") ? "60" : "1" })
         .end("{}");
+    // an answer that isn't JSON: the parse error quotes it
+    if (q.includes("[bad-json]"))
+      return res
+        .writeHead(200, { "content-type": "application/json" })
+        .end(
+          JSON.stringify({ choices: [{ message: { content: "Segreto" } }] }),
+        );
     const answer = q.includes("[nav]")
       ? { reply: "Trovi tutto nella pagina dei pacchetti.", page: "/pacchetti" }
       : q.includes("[nav-only]")
@@ -31,7 +38,7 @@ const api = http.createServer((req, res) => {
         : q.includes("[nav-bad]")
           ? { reply: "Risposta.", page: "/evil" }
           : {
-              reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail).`,
+              reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail, 1\u202f000 €).`,
               page: null,
             };
     const message = { content: JSON.stringify(answer) };
@@ -99,8 +106,10 @@ const check = (name, ok, detail = "") => {
       "--var",
       "CHAT_DAILY_CAP:20",
     ],
-    { cwd: ROOT, stdio: "ignore", detached: true },
+    { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true },
   );
+  let logs = "";
+  for (const s of [w.stdout, w.stderr]) s.on("data", (x) => (logs += x));
   for (let i = 0; i < 60; i++) {
     try {
       await fetch(BASE + "/");
@@ -138,7 +147,7 @@ const check = (name, ok, detail = "") => {
     check(
       "IT answer comes back",
       r.kind === "answer" &&
-        r.reply === "Risposta di prova (1 messaggi, e-mail).",
+        r.reply === "Risposta di prova (1 messaggi, e-mail, 1.000 €).",
       JSON.stringify(r),
     );
     check(
@@ -253,8 +262,10 @@ const check = (name, ok, detail = "") => {
     ]);
     counted++;
     check(
-      "short follow-up passes the filter",
-      r.kind === "answer",
+      "short follow-up passes the filter; only the first message gets the business question",
+      r.kind === "answer" &&
+        /first message/.test(sysIt) &&
+        !/first message/.test(calls.at(-1).body.messages[0].content),
       JSON.stringify(r),
     );
 
@@ -294,6 +305,18 @@ const check = (name, ok, detail = "") => {
       "API error gives the error reply",
       r.kind === "error" && r.reply.startsWith("Non è stato possibile"),
       JSON.stringify(r),
+    );
+
+    r = await ask("Prezzi [bad-json]");
+    counted++;
+    for (let i = 0; i < 20 && !logs.includes("bad JSON"); i++)
+      await new Promise((ok) => setTimeout(ok, 100));
+    check(
+      "an unreadable answer is an error, and the log doesn't quote it",
+      r.kind === "error" &&
+        logs.includes("chat failed bad JSON") &&
+        !/Segreto|Prezzi/.test(logs),
+      logs.slice(-400),
     );
 
     let sent = calls.length;
@@ -370,7 +393,7 @@ const check = (name, ok, detail = "") => {
     check(
       "log totals: each AI call is one answer or error, with its page",
       sum((x) => x.page) === calls.length - 1 && // the [busy] question was sent twice
-        sum((x) => x.kind === "error") === 3 &&
+        sum((x) => x.kind === "error") === 4 &&
         log.rows.some((x) => x.page === "/pacchetti" && x.lang === "it"),
       JSON.stringify(log),
     );
@@ -399,7 +422,38 @@ const check = (name, ok, detail = "") => {
       !/costa|prezzi|Francia/i.test(dump) && /"n":/.test(dump),
       dump.slice(0, 300),
     );
-    // 12. A failed log write doesn't cost the visitor the answer
+    // 12. Daily cleanup (Cron Trigger): old rows go, today's and the last 12 months stay
+    const d1 = (sql) =>
+        JSON.parse(
+          execSync(
+            `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --json --command "${sql}"`,
+            { cwd: ROOT },
+          ),
+        ).map((x) => x.results),
+      ALL =
+        "SELECT * FROM chat_use ORDER BY 1, 2; SELECT * FROM salt; SELECT * FROM chat_log ORDER BY 1, 2, 3, 4",
+      cron = () => fetch(BASE + "/cdn-cgi/local/scheduled");
+    const kept = d1(ALL);
+    d1(
+      `INSERT INTO chat_use VALUES ('${ago(1)}','old',3),('${ago(30)}','*',9); INSERT INTO salt VALUES ('${ago(1)}','x'),('${ago(30)}','y'); INSERT INTO chat_log VALUES ('${ago(367)}','it','answer','/faq',1)`,
+    );
+    let c1 = await cron();
+    check(
+      "daily cleanup: old codes, salts and totals go, the rest stays",
+      c1.ok &&
+        kept.every((t) => t.length) &&
+        JSON.stringify(d1(ALL)) === JSON.stringify(kept),
+      `${c1.status} ${JSON.stringify(d1(ALL))}`,
+    );
+    d1("DELETE FROM chat_use; DELETE FROM salt; DELETE FROM chat_log");
+    c1 = await cron();
+    check(
+      "daily cleanup: an empty database is fine",
+      c1.ok && d1(ALL).every((t) => !t.length) && !/uncaught/i.test(logs),
+      `${c1.status} ${logs.slice(-400)}`,
+    );
+
+    // 13. A failed log write doesn't cost the visitor the answer
     execSync(
       `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --command "DROP TABLE chat_log; DELETE FROM chat_use"`,
       { cwd: ROOT, stdio: "ignore" },

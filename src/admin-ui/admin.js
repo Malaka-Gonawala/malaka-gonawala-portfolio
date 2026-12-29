@@ -294,6 +294,10 @@ const api = async (url, o) => {
     out.className = "ok sq" + (ok ? "" : " bad");
     out.hidden = false;
   };
+  // a filled form asks before the page is left or reloaded (for example to log in again)
+  let dirty = false;
+  f.addEventListener("input", () => (dirty = true));
+  addEventListener("beforeunload", (e) => dirty && e.preventDefault());
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const [bad, el, p, shots] = read();
@@ -331,6 +335,7 @@ const api = async (url, o) => {
       if (res.ok) {
         say(W.saved, 1);
         f.reset();
+        dirty = false;
         d.dispatchEvent(new Event("pj:added")); // the Projects list reloads (and refills the group select)
       } else
         say(

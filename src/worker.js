@@ -1,16 +1,15 @@
 // /api/contact (contact form), /api/chat (AI assistant, chat.js), /api/admin/* (admin.js), and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
 import { admin, verified } from "./admin.js";
-import { chat } from "./chat.js";
+import { chat, old } from "./chat.js";
 
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
 
-// Anonymous visitor id for one day (assistant limits): SHA-256 of IP + browser + day + that day's random salt. The raw IP is never stored, and older salts are deleted.
+// Anonymous visitor id for one day (assistant limits): SHA-256 of IP + browser + day + that day's random salt. The raw IP is never stored, and older salts are deleted (old() in chat.js).
 async function visitor(req, db) {
   const day = new Date().toISOString().slice(0, 10);
-  const [, , salt] = await db.batch([
-    db.prepare("DELETE FROM salt WHERE day < ?").bind(day),
+  const [, salt] = await db.batch([
     db
       .prepare("INSERT OR IGNORE INTO salt VALUES (?, ?)")
       .bind(day, crypto.randomUUID()),
@@ -70,6 +69,10 @@ const page = async (req, env, url) => {
 };
 
 export default {
+  // daily Cron Trigger (wrangler.jsonc): old assistant data goes even on days when nobody asks anything
+  async scheduled(_, env) {
+    await env.DB.batch(old(env.DB));
+  },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // /admin: only through Cloudflare Access; anyone else gets the ordinary 404 page, so nothing shows that it exists
