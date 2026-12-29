@@ -269,7 +269,8 @@ export async function chat(req, env, url, visitor, ctx) {
       reply = String(a.reply || "")
         .replace(/[\u2010\u2011]/g, "-")
         .replace(/[\u00a0\u2009\u202f]/g, " ")
-        .replace(/(\d) (?=\d{3}(?!\d))/g, lang === "en" ? "$1," : "$1.") // 1 000 -> 1.000
+        .replace(/(?<!\d)(\d{1,3}) (\d{3}) ?€/g, "$1.$2 €") // prices as on the site: 1.000 €
+        .replace(/€ ?(\d{1,3}) (\d{3})(?!\d)/g, "€$1,$2") // English: €1,000
         .trim(),
       declined = reply === t.decline,
       // no link to the home page: its name says nothing about the question
