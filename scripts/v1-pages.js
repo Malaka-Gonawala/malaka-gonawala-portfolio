@@ -172,6 +172,7 @@ export const v1Pages = () =>
     <footer><p>© 2026 Malaka Gonawala</p></footer>
     <script src="../js/lenis.min.js" defer></script>
     <script src="../js/page.js" defer></script>
+    <script type="module" src="/v1/app/v1.js"></script>
   </body>
 </html>
 `;

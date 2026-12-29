@@ -127,3 +127,24 @@ header nav ul li:hover .underline,
 a:target-current + .underline {
   width: 100%;
 }
+
+/*-----------------After the time machine: intro done-----------------*/
+.tm header:not(.header-onscroll) {
+  height: 160px;
+}
+.tm .logo {
+  transform: none;
+}
+.tm .nav-ul {
+  opacity: 1;
+  pointer-events: auto;
+}
+.tm .title-rest,
+.tm section {
+  animation-duration: 0s;
+}
+@media (max-width: 760px) {
+  .tm header:not(.header-onscroll) {
+    height: 120px;
+  }
+}

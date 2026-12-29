@@ -1297,3 +1297,36 @@ main .project-page .links p {
 main .project-page p + p {
   margin-top: 0.6rem;
 }
+
+/*--------------------------Time machine: back to today's site---------------------------*/
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(/fonts/jb.woff2) format("woff2");
+}
+.tm-back {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1400; /* above the page, below the skill lightbox */
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ebe0c7;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: #0a0000;
+  color: #ebe0c7;
+  font:
+    500 15px/1 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  cursor: pointer;
+}
+.tm-back:focus-visible {
+  outline: 3px solid #e8e03a;
+  outline-offset: 3px;
+}
+.logo a {
+  touch-action: manipulation; /* a double tap opens the time machine, it doesn't zoom */
+}

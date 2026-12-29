@@ -428,6 +428,7 @@ small {
   padding-block: 1.25rem;
 }
 .logo {
+  touch-action: manipulation; /* a double tap opens the time machine, it doesn't zoom */
   display: block;
   width: 2.75rem;
   height: 2.75rem;
@@ -7854,5 +7855,15 @@ main {
 @media (min-width: 48em) and (max-width: 90em) {
   .legal3 .lg-body {
     padding-right: 2.75rem;
+  }
+}
+
+/* back from the time machine: the page waits for its scroll position (site.js), 1.5 s at most */
+.tm body {
+  animation: tm-in 0.01s 1.5s both;
+}
+@keyframes tm-in {
+  from {
+    visibility: hidden;
   }
 }

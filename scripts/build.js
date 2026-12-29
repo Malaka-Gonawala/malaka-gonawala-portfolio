@@ -68,6 +68,19 @@ for (const [file, html] of v1Pages()) {
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
 }
+/* the old site's way back (time machine) is built on its own, so today's pages carry nothing extra for it */
+await build({
+  base: "/v1/app/",
+  publicDir: false,
+  build: {
+    outDir: "dist/v1/app",
+    manifest: false,
+    rollupOptions: {
+      input: "src/client/v1.js",
+      output: { entryFileNames: "[name].js", manualChunks: undefined },
+    },
+  },
+});
 await rm(".ssr", { recursive: true });
 await rm("dist/.vite", { recursive: true });
 console.log(`${urls.length + 2} pages written to dist/`);

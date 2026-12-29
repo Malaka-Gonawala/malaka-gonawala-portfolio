@@ -6,8 +6,8 @@ const GH = "https://github.com/Malaka-Gonawala";
 const LI = "https://www.linkedin.com/in/malaka-gonawala-a923813a6/";
 const MAIL = "malaka@malakagonawala.dev";
 
-/* Release 2: turn on when the logo double-click rewind to /v1/ ships (shows the two hint lines) */
-export const REWIND = false;
+/* the two hint lines about the time machine (double click on the logo, src/client/time.js) */
+export const REWIND = true;
 
 const T = {
   it: {
