@@ -70,7 +70,7 @@ const page = async (req, env, url) => {
 };
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // /admin: only through Cloudflare Access; anyone else gets the ordinary 404 page, so nothing shows that it exists
     if (url.pathname.startsWith("/admin")) {
@@ -84,7 +84,7 @@ export default {
     if (!["/api/contact", "/api/chat"].includes(url.pathname)) return ok(404);
     if (req.method !== "POST") return ok(405);
     if (req.headers.get("Origin") !== url.origin) return ok(403);
-    if (url.pathname === "/api/chat") return chat(req, env, url, visitor);
+    if (url.pathname === "/api/chat") return chat(req, env, url, visitor, ctx);
 
     let f;
     try {

@@ -1,4 +1,4 @@
-// AI assistant (/api/chat) test with a mocked Anthropic API: no real calls, no key.
+// AI assistant (/api/chat) test with a mocked Groq API: no real calls, no key.
 // Run after `npm run build`: node tests/chat.cjs. It starts its own wrangler dev (port 4175, fresh local D1) and a fake API on port 4999.
 const http = require("http"),
   { spawn, execSync } = require("child_process"),
@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, ".."),
   BASE = "http://localhost:4175",
   STATE = fs.mkdtempSync(path.join(os.tmpdir(), "chat-d1-"));
 
-// Fake Messages API: records each request; the visitor's last message picks the answer.
+// Fake chat completions API: records each request; the visitor's last message picks the answer.
 const calls = [];
 const api = http.createServer((req, res) => {
   let body = "";
@@ -17,37 +17,27 @@ const api = http.createServer((req, res) => {
   req.on("end", () => {
     const b = JSON.parse(body);
     calls.push({ headers: req.headers, body: b });
-    const q = b.messages.at(-1).content,
-      text = (t) => ({ type: "text", text: t });
+    const q = b.messages.at(-1).content;
     if (q.includes("[fail]")) return res.writeHead(500).end("{}");
-    const content = q.includes("[nav]")
-      ? [
-          text("Trovi tutto nella pagina dei pacchetti."),
-          {
-            type: "tool_use",
-            id: "t1",
-            name: "navigate",
-            input: { path: "/pacchetti" },
-          },
-        ]
-      : q.includes("[nav-bad]")
-        ? [
-            {
-              type: "tool_use",
-              id: "t1",
-              name: "navigate",
-              input: { path: "/evil" },
-            },
-          ]
-        : [text(`Risposta di prova (${b.messages.length} messaggi).`)];
-    res.writeHead(200, { "content-type": "application/json" }).end(
-      JSON.stringify({
-        type: "message",
-        role: "assistant",
-        content,
-        stop_reason: content.length > 1 ? "tool_use" : "end_turn",
-      }),
-    );
+    // busy: the first try is refused with a wait of 1 s ([busy]) or 60 s ([busy-long])
+    if (q.includes("[busy") && calls.at(-2)?.body.messages.at(-1).content !== q)
+      return res
+        .writeHead(429, { "retry-after": q.includes("long") ? "60" : "1" })
+        .end("{}");
+    const answer = q.includes("[nav]")
+      ? { reply: "Trovi tutto nella pagina dei pacchetti.", page: "/pacchetti" }
+      : q.includes("[nav-only]")
+        ? { reply: "", page: "/pacchetti" }
+        : q.includes("[nav-bad]")
+          ? { reply: "Risposta.", page: "/evil" }
+          : {
+              reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail).`,
+              page: null,
+            };
+    const message = { content: JSON.stringify(answer) };
+    res
+      .writeHead(200, { "content-type": "application/json" })
+      .end(JSON.stringify({ choices: [{ message }] }));
   });
 });
 
@@ -81,6 +71,13 @@ const check = (name, ok, detail = "") => {
     `npx -y wrangler@4 d1 migrations apply portfolio-site --local --persist-to ${STATE}`,
     { cwd: ROOT, stdio: "ignore" },
   );
+  // two old totals: one past the 12 months, one inside
+  const ago = (n) =>
+    new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  execSync(
+    `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --command "INSERT INTO chat_log VALUES ('${ago(370)}','it','answer','/faq',1),('${ago(360)}','it','answer','/faq',1)"`,
+    { cwd: ROOT, stdio: "ignore" },
+  );
   const w = spawn(
     "npx",
     [
@@ -92,11 +89,13 @@ const check = (name, ok, detail = "") => {
       "--persist-to",
       STATE,
       "--var",
-      "ANTHROPIC_API_KEY:test-key",
+      "GROQ_API_KEY:test-key",
       "--var",
-      "ANTHROPIC_URL:http://127.0.0.1:4999/v1/messages",
+      "GROQ_URL:http://127.0.0.1:4999/",
       "--var",
       "CHAT_PER_VISITOR:4",
+      "--var",
+      "DEV_ADMIN:1",
       "--var",
       "CHAT_DAILY_CAP:20",
     ],
@@ -138,18 +137,19 @@ const check = (name, ok, detail = "") => {
     let c = calls.at(-1);
     check(
       "IT answer comes back",
-      r.kind === "answer" && r.reply.startsWith("Risposta di prova"),
+      r.kind === "answer" &&
+        r.reply === "Risposta di prova (1 messaggi, e-mail).",
       JSON.stringify(r),
     );
     check(
-      "model claude-haiku-5-5, max_tokens 400, key header",
-      c.body.model === "claude-haiku-5-5" &&
-        c.body.max_tokens === 400 &&
-        c.headers["x-api-key"] === "test-key" &&
-        c.headers["anthropic-version"] === "2023-06-01",
+      "model gpt-oss-120b, low reasoning, 500 tokens, key header",
+      c.body.model === "openai/gpt-oss-120b" &&
+        c.body.reasoning_effort === "low" &&
+        c.body.max_completion_tokens === 500 &&
+        c.headers.authorization === "Bearer test-key",
     );
-    const sysIt = c.body.system[0].text,
-      enumIt = c.body.tools[0].input_schema.properties.path.enum;
+    const sysIt = c.body.messages[0].content,
+      enumIt = sysIt.match(/One of: (.*)/)[1].split(" ");
     check(
       "IT prompt: reply in Italian, Italian pages only",
       sysIt.includes("Always reply in Italian") &&
@@ -163,22 +163,36 @@ const check = (name, ok, detail = "") => {
         /malaka@malakagonawala\.dev/.test(sysIt),
     );
     check(
-      "IT navigate list = Italian paths",
+      "IT page list = Italian paths",
       enumIt.includes("/pacchetti") &&
         enumIt.every((p) => !p.startsWith("/en/")),
       enumIt.join(" "),
     );
     check(
-      "system prompt is cached",
-      c.body.system[0].cache_control?.type === "ephemeral",
+      "prompt starts with the home page and fits Groq's free 8,000 tokens a minute",
+      sysIt.indexOf("<page") === sysIt.indexOf('<page path="/">') &&
+        sysIt.length < 15000,
+      `${sysIt.length} characters`,
+    );
+
+    // a named project brings its own page
+    r = await ask("Parlami del sito per il barbiere");
+    counted++;
+    check(
+      "a question about a project gets that project's page",
+      calls
+        .at(-1)
+        .body.messages[0].content.includes(
+          '<page path="/lavori/shitos-barber">',
+        ),
     );
 
     // 3. EN answer
     r = await ask("How much is a website for a restaurant?", { lang: "en" });
     counted++;
     c = calls.at(-1);
-    const sysEn = c.body.system[0].text,
-      enumEn = c.body.tools[0].input_schema.properties.path.enum;
+    const sysEn = c.body.messages[0].content,
+      enumEn = sysEn.match(/One of: (.*)/)[1].split(" ");
     check(
       "EN prompt: reply in English, English pages only",
       r.kind === "answer" &&
@@ -187,24 +201,31 @@ const check = (name, ok, detail = "") => {
         !sysEn.includes('<page path="/pacchetti">'),
     );
     check(
-      "EN navigate list = English paths",
+      "EN page list = English paths",
       enumEn.includes("/en/packages") &&
         enumEn.every((p) => p.startsWith("/en/")),
     );
 
-    // 4. Navigate reply
+    // 4. Reply with a page link
     r = await ask("Quali sono i pacchetti e i prezzi? [nav]");
     counted++;
     check(
-      "navigate reply returns the page path",
+      "the page comes back with the reply",
       r.kind === "answer" && r.url === "/pacchetti" && r.reply.length > 0,
+      JSON.stringify(r),
+    );
+    r = await ask("Prezzi? [nav-only]");
+    counted++;
+    check(
+      "a page without a reply is an error, never a bare link",
+      r.kind === "error" && r.url === undefined,
       JSON.stringify(r),
     );
     r = await ask("Prezzi? [nav-bad]");
     counted++;
     check(
-      "navigate to a path outside the site is dropped",
-      r.kind === "error" && r.url === undefined,
+      "a page outside the site is dropped, the reply stays",
+      r.kind === "answer" && r.reply === "Risposta." && r.url === undefined,
       JSON.stringify(r),
     );
 
@@ -220,9 +241,9 @@ const check = (name, ok, detail = "") => {
     c = calls.at(-1);
     check(
       "last 6 turns only (5 after trimming to a question)",
-      c.body.messages.length === 5 &&
-        c.body.messages[0].role === "user" &&
-        c.body.messages[0].content.endsWith("4"),
+      c.body.messages.length === 6 &&
+        c.body.messages[1].role === "user" &&
+        c.body.messages[1].content.endsWith("4"),
       JSON.stringify(c.body.messages),
     );
     r = await post([
@@ -275,6 +296,23 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
 
+    let sent = calls.length;
+    r = await ask("Prezzi [busy]");
+    counted++;
+    check(
+      "a short wait from Groq is waited once, then answered",
+      r.kind === "answer" && calls.length === sent + 2,
+      JSON.stringify(r),
+    );
+    sent = calls.length;
+    r = await ask("Prezzi [busy-long]");
+    counted++;
+    check(
+      "a long wait from Groq gives the error reply at once",
+      r.kind === "error" && calls.length === sent + 1,
+      JSON.stringify(r),
+    );
+
     // 8. Per-visitor limit (4 a day in this test)
     const before = calls.length;
     const got = [];
@@ -282,13 +320,20 @@ const check = (name, ok, detail = "") => {
       got.push(
         (await ask("Quanto costa un sito?", { ua: "test-visitor-limit" })).kind,
       );
-    counted += 5;
+    counted += 4; // the refused one doesn't count for the site
     check(
       "5th question from one visitor gets the limit reply",
       got.join() === "answer,answer,answer,answer,limit",
       got.join(),
     );
     check("limited question makes no AI call", calls.length === before + 4);
+    r = await ask("Ho una pizzeria, puoi aiutarmi?", { ua: "test-pizzeria" });
+    counted++;
+    check(
+      "a plain question from a business owner reaches the AI",
+      r.kind === "answer",
+      JSON.stringify(r),
+    );
     r = await ask("Quanto costa un sito?", { ua: "test-other-visitor" });
     counted++;
     check(
@@ -319,15 +364,51 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
 
-    // 10. Nothing the visitor wrote is stored
+    // 10. Daily totals for /admin
+    const log = await (await fetch(BASE + "/api/admin/chat?days=7")).json(),
+      sum = (f) => log.rows.filter(f).reduce((t, x) => t + x.n, 0);
+    check(
+      "log totals: each AI call is one answer or error, with its page",
+      sum((x) => x.page) === calls.length - 1 && // the [busy] question was sent twice
+        sum((x) => x.kind === "error") === 3 &&
+        log.rows.some((x) => x.page === "/pacchetti" && x.lang === "it"),
+      JSON.stringify(log),
+    );
+    check(
+      "log totals: declines and refusals have no page",
+      sum((x) => x.kind === "decline" && !x.page && x.lang === "it") === 1 &&
+        sum((x) => x.kind === "limit" && x.page) === 0,
+    );
+    check(
+      "log rows hold only day, language, result, page and count",
+      log.days === 7 &&
+        log.rows.every((x) => Object.keys(x).join() === "day,lang,kind,page,n"),
+    );
+
+    // 11. Nothing the visitor wrote is stored
     const dump = execSync(
-      `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --json --command "SELECT * FROM chat_use"`,
+      `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --json --command "SELECT * FROM chat_use; SELECT * FROM chat_log"`,
       { cwd: ROOT },
     ).toString();
     check(
-      "D1 holds only day, hashed id and count",
+      "totals older than 12 months are deleted",
+      !dump.includes(ago(370)) && dump.includes(ago(360)),
+    );
+    check(
+      "D1 holds no question text",
       !/costa|prezzi|Francia/i.test(dump) && /"n":/.test(dump),
       dump.slice(0, 300),
+    );
+    // 12. A failed log write doesn't cost the visitor the answer
+    execSync(
+      `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --command "DROP TABLE chat_log; DELETE FROM chat_use"`,
+      { cwd: ROOT, stdio: "ignore" },
+    );
+    r = await ask("Quanto costa un sito?", { ua: "test-no-log" });
+    check(
+      "answer still arrives when the log can't be written",
+      r.kind === "answer",
+      JSON.stringify(r),
     );
   } finally {
     process.kill(-w.pid);
