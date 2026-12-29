@@ -17,27 +17,24 @@ const api = http.createServer((req, res) => {
   req.on("end", () => {
     const b = JSON.parse(body);
     calls.push({ headers: req.headers, body: b });
-    const q = b.messages.at(-1).content,
-      nav = (path) => [
-        {
-          id: "t1",
-          type: "function",
-          function: { name: "navigate", arguments: JSON.stringify({ path }) },
-        },
-      ];
+    const q = b.messages.at(-1).content;
     if (q.includes("[fail]")) return res.writeHead(500).end("{}");
-    const message = q.includes("[nav]")
-      ? {
-          content: "Trovi tutto nella pagina dei pacchetti.",
-          tool_calls: nav("/pacchetti"),
-        }
+    // busy: the first try is refused with a wait of 1 s ([busy]) or 60 s ([busy-long])
+    if (q.includes("[busy") && calls.at(-2)?.body.messages.at(-1).content !== q)
+      return res
+        .writeHead(429, { "retry-after": q.includes("long") ? "60" : "1" })
+        .end("{}");
+    const answer = q.includes("[nav]")
+      ? { reply: "Trovi tutto nella pagina dei pacchetti.", page: "/pacchetti" }
       : q.includes("[nav-only]")
-        ? { content: null, tool_calls: nav("/pacchetti") }
+        ? { reply: "", page: "/pacchetti" }
         : q.includes("[nav-bad]")
-          ? { content: null, tool_calls: nav("/evil") }
+          ? { reply: "Risposta.", page: "/evil" }
           : {
-              content: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail).`,
+              reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail).`,
+              page: null,
             };
+    const message = { content: JSON.stringify(answer) };
     res
       .writeHead(200, { "content-type": "application/json" })
       .end(JSON.stringify({ choices: [{ message }] }));
@@ -145,14 +142,14 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
     check(
-      "model gpt-oss-120b, low reasoning, 800 tokens, key header",
+      "model gpt-oss-120b, low reasoning, 500 tokens, key header",
       c.body.model === "openai/gpt-oss-120b" &&
         c.body.reasoning_effort === "low" &&
-        c.body.max_completion_tokens === 800 &&
+        c.body.max_completion_tokens === 500 &&
         c.headers.authorization === "Bearer test-key",
     );
     const sysIt = c.body.messages[0].content,
-      enumIt = c.body.tools[0].function.parameters.properties.path.enum;
+      enumIt = sysIt.match(/One of: (.*)/)[1].split(" ");
     check(
       "IT prompt: reply in Italian, Italian pages only",
       sysIt.includes("Always reply in Italian") &&
@@ -166,7 +163,7 @@ const check = (name, ok, detail = "") => {
         /malaka@malakagonawala\.dev/.test(sysIt),
     );
     check(
-      "IT navigate list = Italian paths",
+      "IT page list = Italian paths",
       enumIt.includes("/pacchetti") &&
         enumIt.every((p) => !p.startsWith("/en/")),
       enumIt.join(" "),
@@ -195,7 +192,7 @@ const check = (name, ok, detail = "") => {
     counted++;
     c = calls.at(-1);
     const sysEn = c.body.messages[0].content,
-      enumEn = c.body.tools[0].function.parameters.properties.path.enum;
+      enumEn = sysEn.match(/One of: (.*)/)[1].split(" ");
     check(
       "EN prompt: reply in English, English pages only",
       r.kind === "answer" &&
@@ -204,33 +201,31 @@ const check = (name, ok, detail = "") => {
         !sysEn.includes('<page path="/pacchetti">'),
     );
     check(
-      "EN navigate list = English paths",
+      "EN page list = English paths",
       enumEn.includes("/en/packages") &&
         enumEn.every((p) => p.startsWith("/en/")),
     );
 
-    // 4. Navigate reply
+    // 4. Reply with a page link
     r = await ask("Quali sono i pacchetti e i prezzi? [nav]");
     counted++;
     check(
-      "navigate reply returns the page path",
+      "the page comes back with the reply",
       r.kind === "answer" && r.url === "/pacchetti" && r.reply.length > 0,
       JSON.stringify(r),
     );
     r = await ask("Prezzi? [nav-only]");
     counted++;
     check(
-      "navigate without text still gets a reply",
-      r.kind === "answer" &&
-        r.url === "/pacchetti" &&
-        r.reply.startsWith("Apri la pagina"),
+      "a page without a reply is an error, never a bare link",
+      r.kind === "error" && r.url === undefined,
       JSON.stringify(r),
     );
     r = await ask("Prezzi? [nav-bad]");
     counted++;
     check(
-      "navigate to a path outside the site is dropped",
-      r.kind === "error" && r.url === undefined,
+      "a page outside the site is dropped, the reply stays",
+      r.kind === "answer" && r.reply === "Risposta." && r.url === undefined,
       JSON.stringify(r),
     );
 
@@ -301,6 +296,23 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
 
+    let sent = calls.length;
+    r = await ask("Prezzi [busy]");
+    counted++;
+    check(
+      "a short wait from Groq is waited once, then answered",
+      r.kind === "answer" && calls.length === sent + 2,
+      JSON.stringify(r),
+    );
+    sent = calls.length;
+    r = await ask("Prezzi [busy-long]");
+    counted++;
+    check(
+      "a long wait from Groq gives the error reply at once",
+      r.kind === "error" && calls.length === sent + 1,
+      JSON.stringify(r),
+    );
+
     // 8. Per-visitor limit (4 a day in this test)
     const before = calls.length;
     const got = [];
@@ -357,8 +369,8 @@ const check = (name, ok, detail = "") => {
       sum = (f) => log.rows.filter(f).reduce((t, x) => t + x.n, 0);
     check(
       "log totals: each AI call is one answer or error, with its page",
-      sum((x) => x.page) === calls.length &&
-        sum((x) => x.kind === "error") === 2 &&
+      sum((x) => x.page) === calls.length - 1 && // the [busy] question was sent twice
+        sum((x) => x.kind === "error") === 3 &&
         log.rows.some((x) => x.page === "/pacchetti" && x.lang === "it"),
       JSON.stringify(log),
     );
