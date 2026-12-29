@@ -1,10 +1,7 @@
-// /api/chat: the AI site assistant (GPT-OSS 120B on Groq, free plan). Nothing the visitor writes is stored.
+// /api/chat: the AI site assistant (GPT-OSS 120B on Groq, free plan). Nothing the visitor writes is stored; only daily totals of the results are (chat_log).
 // Secret: GROQ_API_KEY. Vars: CHAT_PER_VISITOR and CHAT_DAILY_CAP (questions per day), GROQ_URL (local tests only).
 // Raw fetch, not the SDK: the Worker already talks to every service this way, and one request needs no extra dependency (S25).
 import { CHAT } from "./content/chat-strings.js";
-
-const say = (kind, reply, url, name) =>
-  Response.json({ kind, reply, url, name });
 
 // Cheap first filter: a question that names none of the site's topics gets the fixed decline without an AI call.
 const TOPIC =
@@ -112,7 +109,7 @@ Site pages:
 
 `;
 
-export async function chat(req, env, url, visitor) {
+export async function chat(req, env, url, visitor, ctx) {
   if (+req.headers.get("Content-Length") > 8000)
     return Response.json({}, { status: 413 });
   let b;
@@ -143,14 +140,36 @@ export async function chat(req, env, url, visitor) {
     return Response.json({}, { status: 400 });
   msgs = msgs.map(({ role, content }) => ({ role, content }));
 
+  // Every result adds 1 to its daily total, after the answer is sent; a failed write only shows in the logs.
+  const db = env.DB;
+  let page = ""; // the page the question was about, once the AI is asked
+  const say = (kind, reply, url, name) => {
+    const today = new Date(),
+      old = new Date(today),
+      iso = (d) => d.toISOString().slice(0, 10);
+    old.setUTCFullYear(old.getUTCFullYear() - 1);
+    ctx.waitUntil(
+      db
+        .batch([
+          db
+            .prepare(
+              "INSERT INTO chat_log VALUES (?, ?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1",
+            )
+            .bind(iso(today), lang, kind, page),
+          db.prepare("DELETE FROM chat_log WHERE day < ?").bind(iso(old)), // kept for 12 months
+        ])
+        .catch((e) => console.error("chat log failed", e.message)),
+    );
+    return Response.json({ kind, reply, url, name });
+  };
+
   // An on-topic question, or a short follow-up in a conversation that already got an answer.
   const q = msgs.at(-1).content;
   if (!TOPIC.test(q) && !(msgs.length > 1 && q.length <= 80))
     return say("decline", t.decline);
 
   // Counts questions, not messages: per visitor (daily anonymous id) and for the whole site.
-  const db = env.DB,
-    { day, vid } = await visitor(req, db),
+  const { day, vid } = await visitor(req, db),
     use = (id) =>
       db
         .prepare(
@@ -168,7 +187,9 @@ export async function chat(req, env, url, visitor) {
 
   try {
     const site = await pages(env, url.origin, lang),
-      asked = msgs.filter((m) => m.role === "user").map((m) => m.content);
+      asked = msgs.filter((m) => m.role === "user").map((m) => m.content),
+      used = pick(site, asked);
+    page = used[1] || used[0]; // the home page is always first
     const res = await fetch(
       env.GROQ_URL || "https://api.groq.com/openai/v1/chat/completions",
       {
@@ -188,7 +209,7 @@ export async function chat(req, env, url, visitor) {
               role: "system",
               content:
                 rules(lang, t) +
-                pick(site, asked)
+                used
                   .map((p) => `<page path="${p}">\n${site.text[p]}\n</page>`)
                   .join("\n\n"),
             },

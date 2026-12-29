@@ -74,6 +74,13 @@ const check = (name, ok, detail = "") => {
     `npx -y wrangler@4 d1 migrations apply portfolio-site --local --persist-to ${STATE}`,
     { cwd: ROOT, stdio: "ignore" },
   );
+  // two old totals: one past the 12 months, one inside
+  const ago = (n) =>
+    new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  execSync(
+    `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --command "INSERT INTO chat_log VALUES ('${ago(370)}','it','answer','/faq',1),('${ago(360)}','it','answer','/faq',1)"`,
+    { cwd: ROOT, stdio: "ignore" },
+  );
   const w = spawn(
     "npx",
     [
@@ -90,6 +97,8 @@ const check = (name, ok, detail = "") => {
       "GROQ_URL:http://127.0.0.1:4999/",
       "--var",
       "CHAT_PER_VISITOR:4",
+      "--var",
+      "DEV_ADMIN:1",
       "--var",
       "CHAT_DAILY_CAP:20",
     ],
@@ -343,15 +352,51 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
 
-    // 10. Nothing the visitor wrote is stored
+    // 10. Daily totals for /admin
+    const log = await (await fetch(BASE + "/api/admin/chat?days=7")).json(),
+      sum = (f) => log.rows.filter(f).reduce((t, x) => t + x.n, 0);
+    check(
+      "log totals: each AI call is one answer or error, with its page",
+      sum((x) => x.page) === calls.length &&
+        sum((x) => x.kind === "error") === 2 &&
+        log.rows.some((x) => x.page === "/pacchetti" && x.lang === "it"),
+      JSON.stringify(log),
+    );
+    check(
+      "log totals: declines and refusals have no page",
+      sum((x) => x.kind === "decline" && !x.page && x.lang === "it") === 1 &&
+        sum((x) => x.kind === "limit" && x.page) === 0,
+    );
+    check(
+      "log rows hold only day, language, result, page and count",
+      log.days === 7 &&
+        log.rows.every((x) => Object.keys(x).join() === "day,lang,kind,page,n"),
+    );
+
+    // 11. Nothing the visitor wrote is stored
     const dump = execSync(
-      `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --json --command "SELECT * FROM chat_use"`,
+      `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --json --command "SELECT * FROM chat_use; SELECT * FROM chat_log"`,
       { cwd: ROOT },
     ).toString();
     check(
-      "D1 holds only day, hashed id and count",
+      "totals older than 12 months are deleted",
+      !dump.includes(ago(370)) && dump.includes(ago(360)),
+    );
+    check(
+      "D1 holds no question text",
       !/costa|prezzi|Francia/i.test(dump) && /"n":/.test(dump),
       dump.slice(0, 300),
+    );
+    // 12. A failed log write doesn't cost the visitor the answer
+    execSync(
+      `npx -y wrangler@4 d1 execute portfolio-site --local --persist-to ${STATE} --command "DROP TABLE chat_log; DELETE FROM chat_use"`,
+      { cwd: ROOT, stdio: "ignore" },
+    );
+    r = await ask("Quanto costa un sito?", { ua: "test-no-log" });
+    check(
+      "answer still arrives when the log can't be written",
+      r.kind === "answer",
+      JSON.stringify(r),
     );
   } finally {
     process.kill(-w.pid);

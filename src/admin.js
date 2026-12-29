@@ -112,6 +112,18 @@ async function stats(env, url) {
   return json(out);
 }
 
+// Assistant results per day, newest first, from chat_log (chat.js).
+async function chatStats(env, url) {
+  const days = url.searchParams.get("days") === "7" ? 7 : 30,
+    from = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
+  const { results } = await env.DB.prepare(
+    "SELECT day, lang, kind, page, n FROM chat_log WHERE day >= ? ORDER BY day DESC, n DESC",
+  )
+    .bind(from)
+    .all();
+  return json({ from, days, rows: results });
+}
+
 const MAX = { full: 600e3, small: 150e3 }; // bytes per webp: full size and 640 px wide
 const isWebp = (b) =>
   b.length > 12 &&
@@ -387,6 +399,8 @@ export async function admin(req, env, url) {
     return json({ error: "forbidden" }, 403);
   if (url.pathname === "/api/admin/stats" && req.method === "GET")
     return stats(env, url);
+  if (url.pathname === "/api/admin/chat" && req.method === "GET")
+    return chatStats(env, url);
   if (url.pathname === "/api/admin/projects" && req.method === "GET")
     return projects(env);
   if (req.method === "POST" && req.headers.get("Origin") !== url.origin)
