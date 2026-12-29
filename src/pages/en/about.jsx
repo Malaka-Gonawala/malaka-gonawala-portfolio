@@ -18,7 +18,7 @@ export default function Page() {
           />
         </figure>{" "}
         <p className="stmt big">
-          I'm Malaka Gonawala, a front-end developer. I build websites for
+          I'm Malaka Gonawala, a website developer. I build websites for
           restaurants, barbers and small shops.
         </p>{" "}
         <p className="lede ab-more">
@@ -27,7 +27,7 @@ export default function Page() {
           }
           <span className="he">accessibility</span>
           {
-            ": an accessible site works for everyone, including people who use only a keyboard or a screen reader."
+            ": an accessible site works for everyone, including people who use only a keyboard or a screen reader (a program that reads the page aloud)."
           }
         </p>
       </section>{" "}
@@ -316,18 +316,19 @@ export default function Page() {
         )}
       </section>{" "}
       <section className="wrap aiteam" aria-labelledby="ai-h">
-        <div className="sec-h rl">
-          <h2 id="ai-h" className="h2 ai-t">
-            How I use AI
-          </h2>
-          <p className="lede">
-            I use a team of AI agents to draft, research and build. I set the
-            rules, choose between the options, approve every text and check
-            every change before it goes live.
-          </p>
-        </div>{" "}
         <details className="ai-more">
-          <summary className="btn btn-q sq">How it works, in detail</summary>
+          <summary>
+            <h2 id="ai-h" className="h2 ai-t">
+              How I use AI
+            </h2>
+            <span className="pk-pm" aria-hidden="true" />
+          </summary>
+          <p className="lede">
+            I use AI for drafts, research and code, not to replace my own
+            judgement. I follow every project myself, from the start to going
+            live: I check the code, test the result and approve every change
+            before delivery.
+          </p>
           <ol className="ai-grid">
             <li className="ai sq">
               <span className="lbl">01</span>

@@ -3063,7 +3063,7 @@ function joins(pk) {
   const rest = (o) => {
     o.p = -1;
     o.s.style.transform = o.s.style.clipPath = o.s.style.zIndex = "";
-    if (o.sh) o.sh.style.cssText = "top:0;left:0;right:0;opacity:0";
+    if (o.sh) o.sh.style.cssText = "display:none";
     if (o.bk) o.bk.style.display = "none";
     o.dp.style.display = "none";
   };
@@ -3129,13 +3129,14 @@ function joins(pk) {
       innerHeight - parseFloat(getComputedStyle(row).bottom) - row.offsetHeight;
     g.fromTo(
       l,
-      { opacity: 1 },
+      { opacity: 1, display: "block" },
       {
         opacity: 0,
+        display: "none",
         ease: "none",
         scrollTrigger: {
           trigger: s,
-          start: () => "top " + (at() + l.offsetTop),
+          start: () => "top " + (at() + parseFloat(getComputedStyle(l).top)),
           end: () => "top " + at(),
           scrub: true,
           invalidateOnRefresh: true,
