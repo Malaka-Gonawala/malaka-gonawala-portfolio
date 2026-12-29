@@ -61,7 +61,7 @@ const T = {
     want: "I want a site like this",
     from: (n, pr) => `${n} · from ${pr}`,
     terms:
-      "Before we start you get the final price in writing. You pay in two parts: 50% to start, 50% when the work is done. Domain and hosting are not included.",
+      "Before we start you get the final price in writing. You pay in two instalments: 50% to start, 50% when the work is done. Domain and hosting are not included.",
     compare: "Compare the packages",
     see: "See the project",
     try: "01 · Try",
