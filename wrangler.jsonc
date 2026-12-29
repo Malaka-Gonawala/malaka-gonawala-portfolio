@@ -44,6 +44,8 @@
     "CHAT_PER_VISITOR": "10",
     "CHAT_DAILY_CAP": "50",
   },
+  // Every day at 00:05 UTC (01:05 or 02:05 in Rome), just after the UTC day that visitor codes belong to has ended: deletes old assistant data.
+  "triggers": { "crons": ["5 0 * * *"] },
   // AI assistant limits and daily result counts (migrations/).
   "d1_databases": [
     {
