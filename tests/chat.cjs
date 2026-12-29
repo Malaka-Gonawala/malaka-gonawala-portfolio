@@ -38,7 +38,7 @@ const api = http.createServer((req, res) => {
         : q.includes("[nav-bad]")
           ? { reply: "Risposta.", page: "/evil" }
           : {
-              reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail).`,
+              reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail, 1\u202f000 €).`,
               page: null,
             };
     const message = { content: JSON.stringify(answer) };
@@ -147,7 +147,7 @@ const check = (name, ok, detail = "") => {
     check(
       "IT answer comes back",
       r.kind === "answer" &&
-        r.reply === "Risposta di prova (1 messaggi, e-mail).",
+        r.reply === "Risposta di prova (1 messaggi, e-mail, 1.000 €).",
       JSON.stringify(r),
     );
     check(
@@ -262,8 +262,10 @@ const check = (name, ok, detail = "") => {
     ]);
     counted++;
     check(
-      "short follow-up passes the filter",
-      r.kind === "answer",
+      "short follow-up passes the filter; only the first message gets the business question",
+      r.kind === "answer" &&
+        /first message/.test(sysIt) &&
+        !/first message/.test(calls.at(-1).body.messages[0].content),
       JSON.stringify(r),
     );
 
