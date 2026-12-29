@@ -7850,3 +7850,9 @@ main {
 [data-theme="dark"] .sc-line::after {
   opacity: 0.6;
 }
+/* Privacy and Accessibilità: keep the line ends clear of the chat button (tester 12-29) */
+@media (min-width: 48em) and (max-width: 90em) {
+  .legal3 .lg-body {
+    padding-right: 2.75rem;
+  }
+}

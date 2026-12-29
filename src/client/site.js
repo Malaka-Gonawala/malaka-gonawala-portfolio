@@ -523,10 +523,11 @@ const growKF = (x, y, n, a = 1, b = 0) =>
     const links = [...spy.querySelectorAll("a")],
       secs = links.map((a) => d.querySelector(a.getAttribute("href")));
     const body = d.querySelector(".lg-body");
+    /* 180: a click lands a section 96-116px down, and the next one starts at least 120px lower */
     const upd = () => {
       let cur = 0;
       secs.forEach((s, i) => {
-        if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = i;
+        if (s.getBoundingClientRect().top < 180) cur = i;
       });
       links.forEach((a, i) => {
         a.classList.toggle("on", i === cur);
