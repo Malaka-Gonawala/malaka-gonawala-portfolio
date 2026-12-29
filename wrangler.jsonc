@@ -44,12 +44,12 @@
     "CHAT_PER_VISITOR": "10",
     "CHAT_DAILY_CAP": "50",
   },
-  // Visit count (migrations/). LOCAL ONLY for now: replace database_id once Malaka OKs creating the real D1.
+  // AI assistant limits and daily result counts (migrations/).
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "portfolio-site",
-      "database_id": "local-only",
+      "database_id": "17d25433-029c-4e0f-85b0-4f607754a7d2",
     },
   ],
 }
