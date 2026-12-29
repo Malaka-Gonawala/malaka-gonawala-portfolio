@@ -296,7 +296,10 @@ const api = async (url, o) => {
   };
   // a filled form asks before the page is left or reloaded (for example to log in again)
   let dirty = false;
-  f.addEventListener("input", () => (dirty = true));
+  f.addEventListener(
+    "input",
+    () => (dirty = $$("input, textarea", f).some((i) => i.value)),
+  );
   addEventListener("beforeunload", (e) => dirty && e.preventDefault());
   f.addEventListener("submit", async (e) => {
     e.preventDefault();

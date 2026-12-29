@@ -11,6 +11,13 @@
     <link rel="shortcut icon" href="public/img/favicon.png" type="image/png" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/preload.css" />
+    <script>
+      // arriving from the time machine: the page is already on screen, so no intro
+      if (name === "mg-tm") {
+        name = "";
+        document.documentElement.classList.add("tm");
+      }
+    </script>
   </head>
 
   <body>
@@ -560,5 +567,6 @@
     <!-- Script (Lenis self-hosted, MIT, darkroom.engineering) -->
     <script src="js/lenis.min.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script type="module" src="/v1/app/v1.js"></script>
   </body>
 </html>

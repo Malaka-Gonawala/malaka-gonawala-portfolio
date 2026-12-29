@@ -1,3 +1,4 @@
+import { left, twice } from "./time.js";
 /* v2 redesign behaviour. Content is complete without this file; motion only starts from a set state when allowed. */
 /* GSAP set-up runs in its own task after load, so a phone is never blocked by one long task */
 const onLoad = (f) => addEventListener("load", () => setTimeout(f));
@@ -564,6 +565,11 @@ const growKF = (x, y, n, a = 1, b = 0) =>
     HTMLDialogElement.prototype.showModal = function () {
       sm.call(this);
       top();
+      if (this.matches(".rw")) {
+        /* the time machine covers the logo under a still mouse: look again now, and once it has gone */
+        pick(d.elementFromPoint(mx, my));
+        this.addEventListener("close", moved);
+      }
     };
     const dot = cur.querySelector(".cur-d"),
       ring = cur.querySelector(".cur-r"),
@@ -577,7 +583,16 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       rest = 0;
     const set = (el, x, y) =>
       (el.style.transform = `translate3d(${x}px,${y}px,0)`);
-    const states = ["link", "snap", "round", "view", "drag", "look", "text"];
+    const states = [
+      "link",
+      "snap",
+      "round",
+      "view",
+      "drag",
+      "look",
+      "text",
+      "out",
+    ];
     const clear = () => {
       states.forEach((s) => cur.classList.remove(s));
       snapEl = onEl = null;
@@ -588,7 +603,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       clear();
       const zone = t?.closest("[data-cursor]"),
         ctl = t?.closest(
-          ".btn,.tool,.mn-b,.chip-r,.logo,.ft-col a,.bgx button",
+          ".btn,.tool,.mn-b,.chip-r,.logo,.ft-col a,.bgx button,.rw-x",
         ),
         lnk = t?.closest("a,button,label,summary"),
         field = t?.closest("input[type=text],input[type=email],textarea");
@@ -889,8 +904,8 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       const w1 = hn.querySelector(".w1"),
         w2 = hn.querySelector(".w2"),
         seal = hn.querySelector(".seal");
-      if (!html.classList.contains("lx-h")) {
-        /* on a fresh visit the welcome loader is the hero's entrance */
+      if (!html.matches(".lx-h,.tm")) {
+        /* on a fresh visit the welcome loader is the hero's entrance; the time machine has just shown it in place */
         press(w1, { delay: t0 });
         press(w2, { delay: t0 + 0.2 });
         g.from(seal, {
@@ -1681,7 +1696,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       a.setAttribute("aria-current", "page");
       a.addEventListener("click", (e) => e.preventDefault());
     }
-  }); /* on home the logo does nothing (Release 2: double click opens the time machine) */
+  }); /* on home the logo does nothing (a double click opens the time machine) */
   d.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
     if (
@@ -2566,7 +2581,7 @@ onLoad(() => {
   ST.refresh();
 });
 
-/* easter eggs, the five for launch: fast-scroll note, copy-email note, tab away, "Sei qui", stamp on double click. Static, no storage, no network.
+/* easter eggs: fast-scroll note, copy-email note, tab away, "Sei qui", stamp on double click, time machine on the logo. Static, no storage, no network.
    Off when "Hidden surprises" is switched off in Settings. */
 (() => {
   if (document.documentElement.classList.contains("noegg")) return;
@@ -2756,6 +2771,10 @@ onLoad(() => {
       { passive: true },
     );
   addEventListener("scroll", drop, { passive: true });
+
+  /* ---- 6. time machine: double click on the header logo (the first click of an inner page waits a moment, home has nothing to wait for) ---- */
+  const lg = d.querySelector(".hd .logo");
+  twice(lg, lg.pathname === location.pathname ? 450 : 300);
 
   /* ---- 4. stamp: double click (or double tap) an empty spot and a crescent rubber stamp lands there ---- */
   const txt = T(
@@ -3146,3 +3165,21 @@ function joins(pk) {
     );
   });
 }
+
+/* back from the time machine when the browser had to load the page again: to the spot the visitor left, with the entrances already over (runs after every set-up above) */
+if (document.documentElement.classList.contains("tm"))
+  onLoad(() => {
+    const ST = window.ScrollTrigger;
+    const go = () => scrollTo({ top: left().y || 0, behavior: "instant" });
+    go();
+    ST.update();
+    ST.getAll().forEach(
+      (t) => !t.vars.scrub && t.progress && t.animation?.progress(1),
+    );
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        go(); // the browser moves the page a few px when the pinned section settles
+        document.documentElement.classList.remove("tm");
+      }),
+    );
+  });

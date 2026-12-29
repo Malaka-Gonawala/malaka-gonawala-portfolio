@@ -112,6 +112,10 @@ export default function Page() {
                   </a>
                   {` restano salvati nel tuo browser, su questo dispositivo. Non mi vengono inviati. Puoi cancellarli con «Ripristina tutto» nella stessa pagina.`}
                 </p>
+                <p>
+                  <strong>Il vecchio sito.</strong>
+                  {` Se apri il vecchio sito dal logo, la pagina che stavi guardando resta nella scheda del tuo browser, così quando torni ritrovi lo stesso punto. Non viene inviata a nessuno. Di norma si cancella quando chiudi la scheda.`}
+                </p>
               </div>
             </section>
             <section id="s03" className="lgs rl" aria-labelledby="s03-h">
