@@ -1,5 +1,17 @@
 /* /admin (Malaka only, behind Cloudflare Access; the Worker answers 404 to anyone else). Look A2 (Malaka 12-23). Italian only.
    Statistiche: /api/admin/stats (Cloudflare Web Analytics) and /api/admin/chat (assistant results per day). Aggiungi progetto: /api/admin/project (one commit, then the site redeploys). */
+/* every admin API call, here and in projects.js. When the login has expired, Access answers 401 to a request with this header (Cloudflare docs, Session management > AJAX);
+   without it, it redirects to its login page on another domain, which fetch would report as a network error. The Worker itself answers 403. */
+const api = async (url, o) => {
+  const res = await fetch(url, {
+    ...o,
+    headers: { ...o?.headers, "X-Requested-With": "XMLHttpRequest" },
+    redirect: "manual",
+  });
+  res.expired =
+    res.type === "opaqueredirect" || res.status === 401 || res.status === 403;
+  return res;
+};
 (() => {
   const d = document,
     $ = (s, r = d) => r.querySelector(s),
@@ -57,15 +69,17 @@
       day: "2-digit",
       month: "short",
     });
+  let asked; // the period on screen: a late answer for the other one is dropped
   async function stats(days) {
     $$("[data-days]").forEach((b) =>
       b.setAttribute("aria-pressed", b.dataset.days === String(days)),
     );
-    const msg = (t) => (st.innerHTML = `<p class="crd sq a-msg">${t}</p>`);
+    const show = (html) => asked === days && (st.innerHTML = html),
+      msg = (t) => show(`<p class="crd sq a-msg">${t}</p>`);
     let r;
     try {
-      const res = await fetch(`/api/admin/stats?days=${days}`);
-      if (res.status === 403) return msg(W.expired);
+      const res = await api(`/api/admin/stats?days=${days}`);
+      if (res.expired) return msg(W.expired);
       r = await res.json();
       if (!res.ok) throw 0;
     } catch {
@@ -85,25 +99,25 @@
       .join(
         "",
       )}</svg><div class="a-ax"><span>${day(r.daily[0].key)}</span><span>${day(r.daily.at(-1).key)}</span></div>`;
-    st.innerHTML = `<div class="crd sq a-big"><div class="a-kpi"><div><div class="lb">Visite</div><div class="num">${n(r.visits)}</div></div><div><div class="lb">Pagine viste</div><div class="num">${n(r.views)}</div></div></div>${bars}</div><div class="g g3">${card("Pagine più viste", rows(r.pages.slice(0, 5)))}${card(
-      "Da dove arrivano",
-      rows(r.refs, (k) => k || "Diretto"),
-    )}${card("Paese", rows(r.countries.slice(0, 5)) + `<div class="lb a-sub">Dispositivo</div>` + rows(r.devices))}</div>`;
+    show(
+      `<div class="crd sq a-big"><div class="a-kpi"><div><div class="lb">Visite</div><div class="num">${n(r.visits)}</div></div><div><div class="lb">Pagine viste</div><div class="num">${n(r.views)}</div></div></div>${bars}</div><div class="g g3">${card("Pagine più viste", rows(r.pages.slice(0, 5)))}${card(
+        "Da dove arrivano",
+        rows(r.refs, (k) => k || "Diretto"),
+      )}${card("Paese", rows(r.countries.slice(0, 5)) + `<div class="lb a-sub">Dispositivo</div>` + rows(r.devices))}</div>`,
+    );
   }
 
   /* the assistant block has its own box and request, so it still shows when the visits are missing */
   const ch = $("#chat");
-  let asked;
   async function chat(days) {
-    asked = days;
-    const show = (html) => asked === days && (ch.innerHTML = html), // a late answer for the other period is dropped
+    const show = (html) => asked === days && (ch.innerHTML = html),
       msg = (t) => show(`<p class="crd sq a-msg">${t}</p>`);
     let r;
     try {
-      const res = await fetch(`/api/admin/chat?days=${days}`);
-      if (res.status === 403) return msg(W.expired);
+      const res = await api(`/api/admin/chat?days=${days}`);
+      if (res.expired) return msg(W.expired);
       r = await res.json();
-      if (!res.ok) throw 0;
+      if (!res.ok || !r?.rows) throw 0;
     } catch {
       return msg(W.statsErr);
     }
@@ -145,6 +159,7 @@
     );
   }
   const load = (days) => {
+    asked = days;
     stats(days);
     chat(days);
   };
@@ -308,7 +323,7 @@
         fd.append(`img${i}s`, z.small);
       }
       fd.append("project", JSON.stringify(p));
-      const res = await fetch("/api/admin/project", {
+      const res = await api("/api/admin/project", {
         method: "POST",
         body: fd,
       });
@@ -319,7 +334,7 @@
         d.dispatchEvent(new Event("pj:added")); // the Projects list reloads (and refills the group select)
       } else
         say(
-          res.status === 403
+          res.expired
             ? W.expired
             : res.status === 409
               ? W.taken

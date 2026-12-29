@@ -174,8 +174,8 @@
   /* ---------- load and save ---------- */
   async function load() {
     try {
-      const res = await fetch("/api/admin/projects");
-      if (res.status === 403) throw S.expired;
+      const res = await api("/api/admin/projects");
+      if (res.expired) throw S.expired;
       const r = await res.json();
       if (!res.ok) throw 0;
       P = {};
@@ -208,18 +208,14 @@
     state = "saving";
     bar();
     try {
-      const res = await fetch("/api/admin/order", {
+      const res = await api("/api/admin/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ groups: plain() }),
       });
       const r = await res.json().catch(() => ({}));
       if (!res.ok)
-        throw res.status === 403
-          ? S.expired
-          : res.status === 409
-            ? S.changed
-            : S.fail;
+        throw res.expired ? S.expired : res.status === 409 ? S.changed : S.fail;
       init = JSON.stringify(plain());
       state = "build";
       // the redeploy writes its commit to /version.txt: when it matches this save, the site is updated

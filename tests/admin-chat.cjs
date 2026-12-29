@@ -73,13 +73,13 @@ const check = (name, ok, detail = "") => {
         f = path.join(DIST, u.pathname),
         days = +u.searchParams.get("days");
       if (u.pathname === "/api/admin/stats")
-        return r.fulfill({
-          json: o.noVisits ? { setup: false } : visits(days),
-        });
+        return o.stats
+          ? o.stats(r, days)
+          : r.fulfill({ json: o.noVisits ? { setup: false } : visits(days) });
       if (u.pathname === "/api/admin/chat")
         return o.chat ? o.chat(r, days) : r.fulfill({ json: chat(days) });
       if (u.pathname === "/api/admin/projects")
-        return r.fulfill({ json: { groups: [] } });
+        return o.projects ? o.projects(r) : r.fulfill({ json: { groups: [] } });
       return fs.existsSync(f)
         ? r.fulfill({ path: f })
         : r.fulfill({ status: 404, body: "" });
@@ -145,21 +145,30 @@ const check = (name, ok, detail = "") => {
   same("7 giorni", r.num, ["12", "50%"]);
   noErr(p);
 
-  /* a slow 30-day answer must not replace the 7-day one */
-  let slow = false;
-  p = await open({
-    chat: async (x, days) => {
-      if (days === 30 && slow) await new Promise((ok) => setTimeout(ok, 500));
-      await x.fulfill({ json: chat(days) });
-    },
-  });
-  await p.click('[data-days="7"]');
-  await p.waitForTimeout(100);
-  slow = true;
-  await p.click('[data-days="30"]');
-  await p.click('[data-days="7"]');
-  await p.waitForTimeout(800);
-  same("late answer is dropped", (await read(p)).rects.length, 7);
+  /* a slow 30-day answer, good or failed, must not replace the 7-day one, in either block */
+  for (const status of [200, 500]) {
+    let slow = false;
+    const late = (json) => async (x, days) => {
+      const old = days === 30 && slow;
+      if (old) await new Promise((ok) => setTimeout(ok, 500));
+      await x.fulfill({ status: old ? status : 200, json: json(days) });
+    };
+    p = await open({ chat: late(chat), stats: late(visits) });
+    await p.click('[data-days="7"]');
+    await p.waitForTimeout(100);
+    slow = true;
+    await p.click('[data-days="30"]');
+    await p.click('[data-days="7"]');
+    await p.waitForTimeout(800);
+    same(
+      `late ${status} answer is dropped`,
+      [
+        (await read(p)).rects.length,
+        await p.$$eval("#stats rect", (x) => x.length),
+      ],
+      [7, 7],
+    );
+  }
 
   /* no questions, no pages, bad text */
   p = await open({ chat: (x, d) => x.fulfill({ json: chat(d, []) }) });
@@ -187,6 +196,7 @@ const check = (name, ok, detail = "") => {
 
   /* failures stay in this block; the block stays without Cloudflare */
   for (const [status, msg] of [
+    [200, "Statistiche non disponibili. Riprova tra poco."], // an answer without rows
     [500, "Statistiche non disponibili. Riprova tra poco."],
     [403, "Sessione scaduta. Accedi di nuovo."],
   ]) {
@@ -194,6 +204,37 @@ const check = (name, ok, detail = "") => {
     await p.waitForSelector("#stats .num");
     r = await read(p);
     same(`${status}: message here only`, [r.msg, r.visits], [msg, "300"]);
+    noErr(p);
+  }
+
+  /* expired Access login: 401 to our header, or a redirect to the login page. Every admin call says so */
+  const expired = "Sessione scaduta. Accedi di nuovo.";
+  for (const [name, a] of [
+    ["401", { status: 401, body: "" }],
+    [
+      "redirect",
+      { status: 302, headers: { location: "https://login.test/" }, body: "" },
+    ],
+  ]) {
+    const heads = [],
+      out = (x) => (
+        heads.push(x.request().headers()["x-requested-with"]),
+        x.fulfill(a)
+      );
+    p = await open({ chat: out, stats: out, projects: out });
+    await p.waitForSelector("#stats .a-msg");
+    same(
+      `login expired (${name}): Statistiche, Assistente, Progetti`,
+      await p.evaluate(
+        (t) =>
+          [...document.querySelectorAll("main *")].filter(
+            (x) => !x.children.length && x.textContent.trim() === t,
+          ).length,
+        expired,
+      ),
+      3,
+    );
+    same(`header sent (${name})`, heads, Array(3).fill("XMLHttpRequest"));
     noErr(p);
   }
   p = await open({ noVisits: true });
