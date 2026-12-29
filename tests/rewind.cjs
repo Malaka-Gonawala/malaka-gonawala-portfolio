@@ -75,8 +75,56 @@ const check = (name, ok, detail = "") => {
         cdp.send("Input.dispatchTouchEvent", { type, touchPoints: pts });
     await t("touchStart", [{ x: a, y: h }]);
     for (let i = 1; i <= 10; i++) await t("touchMove", [{ x: step(i), y: h }]);
-    await t("touchEnd", []);
+    // the lift can start a page change, which never answers
+    await Promise.race([t("touchEnd", []), p.waitForTimeout(500)]).catch(
+      () => {},
+    );
   };
+  /* where the old site's header and hero stand, in the slider's frame or on the page (its glow and typed line never stand still) */
+  const places = (p, framed) =>
+    p.evaluate(
+      (framed) =>
+        [
+          ...(framed
+            ? document.querySelector(".rw iframe").contentDocument
+            : document
+          ).querySelectorAll("header a, .home h2, .home p, .home a"),
+        ].flatMap((e) => {
+          const r = e.getBoundingClientRect();
+          return [r.x, r.y, r.width].map(Math.round);
+        }),
+      framed,
+    );
+  /* 24 px squares that differ between two screenshots, between `x0` and `x1`; not the bottom strip, where the date, × and chat button sit */
+  const lab = await b.newPage(),
+    differ = (one, two, x0, x1 = 1e4) =>
+      lab.evaluate(
+        async ([one, two, x0, x1]) => {
+          const [A, B] = await Promise.all(
+            [one, two].map(async (s) => {
+              const i = new Image();
+              i.src = "data:image/png;base64," + s;
+              await i.decode();
+              const c = new OffscreenCanvas(i.width, i.height).getContext("2d");
+              c.drawImage(i, 0, 0);
+              return c;
+            }),
+          );
+          const { width: W, height: H } = A.canvas,
+            q = 24,
+            odd = [];
+          for (let y = 0; y + q < H - 130; y += q)
+            for (let x = Math.ceil(x0); x + q < Math.min(W, x1); x += q) {
+              const a = A.getImageData(x, y, q, q).data,
+                b = B.getImageData(x, y, q, q).data;
+              let s = 0;
+              for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]);
+              if (s / (q * q * 3) > 12) odd.push(`${x},${y}`);
+            }
+          return odd;
+        },
+        [one.toString("base64"), two.toString("base64"), x0, x1],
+      );
   const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.png` });
 
   /* there and back by dragging, every size, both themes; the page and spot are the same afterwards */
@@ -124,10 +172,24 @@ const check = (name, ok, detail = "") => {
       await p.waitForTimeout(500);
       await shot(p, n + "-2-middle");
       check(`${n}: the page did not scroll`, (await y(p)) === start);
+      await drag(p, w * 0.8);
+      await p.waitForTimeout(500);
+      const old1 = await p.screenshot(),
+        was = await places(p, true);
       await drag(p, w - 2);
       await at(p, "/v1/");
-      await p.waitForTimeout(700);
+      await p.waitForTimeout(1800);
       await shot(p, n + "-3-old");
+      await p.evaluate(() => document.fonts.ready);
+      const now = await places(p, false),
+        odd = (
+          await differ(old1, await p.screenshot(), 0, w * 0.8 - 60)
+        ).filter((q) => +q.split(",")[1] < 96);
+      check(
+        `${n}: the old site is where the slider showed it, header painted`,
+        was.every((v, i) => Math.abs(v - now[i]) <= 1) && !odd.length,
+        `${was} -> ${now} ${odd.join(" ")}`,
+      );
       check(`${n}: old site at its top`, (await y(p)) <= 1, await y(p));
       await p.evaluate(() => scrollTo({ top: 900, behavior: "instant" }));
       await p.waitForTimeout(300);
@@ -138,10 +200,21 @@ const check = (name, ok, detail = "") => {
       await drag(p, w / 2);
       await p.waitForTimeout(500);
       await shot(p, n + "-5-back-middle");
+      await drag(p, w * 0.2);
+      await p.waitForTimeout(500);
+      const before = await p.screenshot();
       await drag(p, 2);
       await at(p, path);
       await p.waitForTimeout(1200);
+      if (!p.touch) await p.mouse.move(2, h / 2);
+      await p.waitForTimeout(500);
       await shot(p, n + "-6-home");
+      const odd2 = await differ(before, await p.screenshot(), w * 0.2 + 60);
+      check(
+        `${n}: what the slider showed is what you land on`,
+        !odd2.length,
+        odd2.join(" "),
+      );
       check(
         `${n}: same page, same spot`,
         Math.abs((await y(p)) - start) <= 2,

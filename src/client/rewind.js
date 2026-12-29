@@ -6,6 +6,8 @@ import { date, leave, left, old, settings, today } from "./time.js";
 
 const d = document,
   D1 = "19.03.2026",
+  calm =
+    settings().rm || matchMedia("(prefers-reduced-motion: reduce)").matches,
   T =
     d.documentElement.lang === "it"
       ? {
@@ -42,13 +44,20 @@ const load = async (f) => {
   if (!F.querySelector(".logo")) throw 0; // an error page
   const H = F.documentElement;
   F.querySelectorAll("noscript").forEach((e) => e.remove());
+  // fixed parts on their own layer: without it Chrome never paints what was clipped away at first (the header buttons)
   F.head.append(
     Object.assign(F.createElement("style"), {
-      textContent: "*{transition:none!important}",
+      textContent:
+        "*{transition:none!important}header,.sb,.cue{will-change:transform}",
     }),
   );
-  if (!old) H.classList.add("tm");
-  else if (!pic) {
+  if (!old) {
+    H.classList.add("tm");
+    // the line that types itself, as it stands on arrival: its cursor gives it its height
+    F.querySelector(".rotate").innerHTML = calm
+      ? "A Front-End Developer."
+      : '<span class="cursor"></span>';
+  } else if (!pic) {
     // what the head script of today's site does with the visitor's settings
     const S = settings();
     for (const k in S) if (S[k]) H.classList.add(k);
@@ -64,9 +73,7 @@ const load = async (f) => {
 
 export async function open(late) {
   const st = d.createElement("dialog"),
-    s = old ? -1 : 1, // the way the line travels
-    calm =
-      settings().rm || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    s = old ? -1 : 1; // the way the line travels
   st.className = "rw";
   st.innerHTML = `<style>${css}</style><div class="rw-dk"></div><iframe inert aria-hidden="true" tabindex="-1" title=""></iframe><span class="rw-ch" aria-hidden="true">${D1}</span><span class="rw-ch rw-now" aria-hidden="true">${date}</span><div class="rw-ln"></div><button type="button" class="rw-hd" role="slider" aria-label="${T.h}" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M10 6 4 12l6 6M24 6l6 6-6 6"/></svg></button><svg class="rw-ck" viewBox="-60 -60 120 120" width="120" height="120" aria-hidden="true"><circle class="hal" r="41"/><circle class="trk" r="41"/><path/><circle class="bead" r="5.5"/></svg><span class="rw-ch rw-tag" aria-hidden="true">${old ? date : D1}</span><button type="button" class="rw-x" aria-label="${T.x}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>`;
   const [dark, frame, cL, cR, line, h, clock, tag, xb] = [...st.children].slice(
