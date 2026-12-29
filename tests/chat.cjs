@@ -299,13 +299,20 @@ const check = (name, ok, detail = "") => {
       got.push(
         (await ask("Quanto costa un sito?", { ua: "test-visitor-limit" })).kind,
       );
-    counted += 5;
+    counted += 4; // the refused one doesn't count for the site
     check(
       "5th question from one visitor gets the limit reply",
       got.join() === "answer,answer,answer,answer,limit",
       got.join(),
     );
     check("limited question makes no AI call", calls.length === before + 4);
+    r = await ask("Ho una pizzeria, puoi aiutarmi?", { ua: "test-pizzeria" });
+    counted++;
+    check(
+      "a plain question from a business owner reaches the AI",
+      r.kind === "answer",
+      JSON.stringify(r),
+    );
     r = await ask("Quanto costa un sito?", { ua: "test-other-visitor" });
     counted++;
     check(

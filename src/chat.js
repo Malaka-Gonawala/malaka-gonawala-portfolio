@@ -8,7 +8,7 @@ const say = (kind, reply, url, name) =>
 
 // Cheap first filter: a question that names none of the site's topics gets the fixed decline without an AI call.
 const TOPIC =
-  /malaka|gonawala|\bsit[oi]\b|web|pagin|negozi|shop|commerce|prezz|cost|quant|tariff|preventiv|pacchett|vetrina|accessib|wcag|progett|lavor|portfolio|client|contatt|e-?mail|telefon|curricul|\bcv\b|studi|scuol|school|esperienz|competenz|tecnolog|react|tailwind|javascript|\bseo\b|google|temp[io]|settiman|consegn|revision|manutenzion|dominio|hosting|\biva\b|acconto|anticip|pagament|ristorant|\bbar\b|barbier|attività|aziend|bendata|forvalue|fortheroot|holo|shitos|antigravity|\blab\b|esperiment|privacy|cookie|assistent|\bia\b|\bai\b|price|how much|package|store|\bwork|project|hire|contact|resume|skill|experience|deliver|maintenance|domain|deposit|payment|restaurant|business|company|design|\b(ciao|salve|buongiorno|buonasera|grazie|hi|hello|hey|thanks?)\b/i;
+  /malaka|gonawala|\bsit[oi]\b|web|pagin|negozi|shop|commerce|prezz|cost|quant|tariff|preventiv|pacchett|vetrina|accessib|wcag|progett|lavor|portfolio|client|contatt|e-?mail|telefon|curricul|\bcv\b|studi|scuol|school|esperienz|competenz|tecnolog|react|tailwind|javascript|\bseo\b|google|temp[io]|settiman|consegn|revision|manutenzion|dominio|hosting|\biva\b|acconto|anticip|pagament|ristorant|\bbar\b|barbier|attività|aziend|bendata|forvalue|fortheroot|holo|shitos|antigravity|\blab\b|esperiment|privacy|cookie|contratt|contract|ricevut|receipt|fattur|invoice|\blog(o|hi|os)\b|\bapps?\b|\bmenu|orari|esemp|example|pizzer|parrucch|salon|baker|how long|upfront|\bdati\b|personal data|parli|lingu|language|disponib|available|iniziar|dove si trova|where is (he|malaka)|garanzi|warranty|assistent|\bia\b|\bai\b|price|how much|package|store|\bwork|project|hire|contact|resume|skill|experience|deliver|maintenance|domain|deposit|payment|restaurant|business|company|design|\b(ciao|salve|buongiorno|buonasera|grazie|hi|hello|hey|thanks?)\b/i;
 
 // Site pages as plain text, per language, read once per Worker instance from the built pages (the approved copy, word for word).
 const PAGES = {};
@@ -52,7 +52,10 @@ const pages = (env, origin, lang) =>
 // prices, projects, times and contacts (first and always the same, so Groq caches it), plus the pages its topic points to, up to
 // about 12,000 characters. No topic: the FAQ. Project pages come first: a named project is the clearest topic.
 const ROUTES = [
-  [/bendata|streetwear/i, /\/bendata$/],
+  [
+    /bendata|streetwear|\bmoda\b|abbigliament|vestiti|fashion|cloth/i,
+    /\/bendata$/,
+  ],
   [/shitos|barb/i, /\/shitos-barber$/],
   [/holo|puliz|cleaning/i, /\/holo-service$/],
   [/for\s?value|legno|wood/i, /\/forvalue$/],
@@ -61,8 +64,13 @@ const ROUTES = [
   [/privacy|cookie|\bdat[ia]\b|gdpr/i, /\/privacy$/],
   [/\blab\b|esperiment|experiment/i, /\/lab$/],
   [
-    /studi|scuol|school|universit|\bet[àa]\b|\bage\b|chi è|who is|about (him|malaka)|\bai\b|\bia\b/i,
+    /studi|scuol|school|universit|\bet[àa]\b|\bage\b|chi è|who is|about (him|malaka)|\bia\b/i,
     /\/(chi-sono|about)$/,
+  ],
+  [/\bAI\b/, /\/(chi-sono|about)$/], // capitals only: "ai" is also an Italian word
+  [
+    /contratt|contract|ricevut|receipt|fattur|invoice|domini|domain|chatbot|pannello|panel|\bmap|google|orari|hours|cambiar|modificar|update|myself|\blog(o|hi|os)\b|\bfoto|photo|testi\b|texts|prepar|remot/i,
+    /\/faq$/,
   ],
   [
     /curricul|\bcv\b|resume|esperienz|experience|competenz|skill|tecnolog|technolog|lingu|language|react|tailwind|javascript|\bphp\b|\bsql\b/i,
@@ -73,16 +81,18 @@ const ROUTES = [
     /\/(pacchetti|packages)$/,
   ],
 ];
-export const pick = ({ paths, text }, q) => {
+export const pick = ({ paths, text }, asked) => {
   const home = paths.find((p) => p === "/" || p === "/en/"),
     out = [home];
   let size = text[home].length;
-  for (const [topic, page] of [...ROUTES, [/$/, /\/faq$/]]) {
-    const p = topic.test(q) && paths.find((x) => page.test(x));
-    if (!p || size + text[p].length > 12000) continue;
-    out.push(p);
-    size += text[p].length;
-  }
+  // the latest question first, so an older topic never takes its place
+  for (const q of [asked.at(-1), asked.join(" "), null])
+    for (const [topic, page] of q === null ? [[/$/, /\/faq$/]] : ROUTES) {
+      const p = topic.test(q ?? "") && paths.find((x) => page.test(x));
+      if (!p || out.includes(p) || size + text[p].length > 12000) continue;
+      out.push(p);
+      size += text[p].length;
+    }
   return out;
 };
 
@@ -147,14 +157,11 @@ export async function chat(req, env, url, visitor) {
           "INSERT INTO chat_use VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1 RETURNING n",
         )
         .bind(day, id);
-  const [, me, all] = await db.batch([
-    db.prepare("DELETE FROM chat_use WHERE day < ?").bind(day),
-    use(vid),
-    use("*"),
-  ]);
+  await db.prepare("DELETE FROM chat_use WHERE day < ?").bind(day).run();
+  // the site total counts only questions that go to Groq, so one visitor over the limit can't use it up
   if (
-    me.results[0].n > +(env.CHAT_PER_VISITOR || 10) ||
-    all.results[0].n > +(env.CHAT_DAILY_CAP || 100)
+    (await use(vid).first()).n > +(env.CHAT_PER_VISITOR || 10) ||
+    (await use("*").first()).n > +(env.CHAT_DAILY_CAP || 50)
   )
     return say("limit", t.limit);
   if (!env.GROQ_API_KEY) return say("error", t.error);
@@ -170,6 +177,7 @@ export async function chat(req, env, url, visitor) {
           authorization: `Bearer ${env.GROQ_API_KEY}`,
           "content-type": "application/json",
         },
+        signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
           model: "openai/gpt-oss-120b",
           max_completion_tokens: 800, // includes its short reasoning
@@ -180,7 +188,7 @@ export async function chat(req, env, url, visitor) {
               role: "system",
               content:
                 rules(lang, t) +
-                pick(site, asked.join(" "))
+                pick(site, asked)
                   .map((p) => `<page path="${p}">\n${site.text[p]}\n</page>`)
                   .join("\n\n"),
             },
