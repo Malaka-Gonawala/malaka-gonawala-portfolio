@@ -109,6 +109,10 @@ export default function Page() {
                   </a>
                   {` page are saved in your browser, on this device. They aren't sent to me. You can delete them with "Reset all" on the same page.`}
                 </p>
+                <p>
+                  <strong>The old site.</strong>
+                  {` If you open the old site from the logo, the page you were on stays in your browser tab, so you return to the same spot. It isn't sent to anyone. It's normally deleted when you close the tab.`}
+                </p>
               </div>
             </section>
             <section id="s03" className="lgs rl" aria-labelledby="s03-h">
