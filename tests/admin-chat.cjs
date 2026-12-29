@@ -243,6 +243,21 @@ const check = (name, ok, detail = "") => {
     "71%",
   ]);
 
+  /* reloading asks first only when the add form has text in it */
+  p = await open();
+  let asks = 0;
+  p.on("dialog", (x) => (asks++, x.accept()));
+  await p.reload();
+  same("empty form: reload does not ask", asks, 0);
+  await p.click('[data-tab="proj"]');
+  await p.click('[data-go="add"]');
+  await p
+    .locator("form input:not([type]):visible, form textarea:visible")
+    .first()
+    .pressSequentially("a");
+  await p.reload();
+  same("filled form: reload asks", asks, 1);
+
   /* layout and accessibility */
   const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
   for (const phone of [false, true])
