@@ -1,5 +1,5 @@
 /* /admin (Malaka only, behind Cloudflare Access; the Worker answers 404 to anyone else). Look A2 (Malaka 12-23). Italian only.
-   Statistiche: /api/admin/stats (Cloudflare Web Analytics). Aggiungi progetto: /api/admin/project (one commit, then the site redeploys). */
+   Statistiche: /api/admin/stats (Cloudflare Web Analytics) and /api/admin/chat (assistant results per day). Aggiungi progetto: /api/admin/project (one commit, then the site redeploys). */
 (() => {
   const d = document,
     $ = (s, r = d) => r.querySelector(s),
@@ -9,6 +9,7 @@
   // Wording: r2-copy-critic.md section 4. Marked * = new placeholder wording, waiting for the critic.
   const W = {
     empty: "Ancora nessuna visita in questo periodo.",
+    noChat: "Nessuna domanda in questo periodo.",
     notSet:
       "Le statistiche non sono ancora collegate: servono il token e l'ID del sito di Cloudflare Web Analytics.", // *
     statsErr: "Statistiche non disponibili. Riprova tra poco.", // *
@@ -42,13 +43,15 @@
   const st = $("#stats");
   const card = (t, body) =>
     `<div class="crd sq"><div class="lb">${t}</div>${body}</div>`;
-  const rows = (L, name = (k) => k) => {
-    const m = Math.max(1, ...L.map((r) => r.views));
-    return L.map(
+  const rows = (
+    L,
+    name = (k) => k,
+    m = Math.max(1, ...L.map((r) => r.views)),
+  ) =>
+    L.map(
       (r) =>
         `<div class="rowb"><div class="t"><span>${esc(name(r.key))}</span><b>${n(r.views)}</b></div><div class="bar"><i style="width:${Math.round((r.views / m) * 100)}%"></i></div></div>`,
     ).join("");
-  };
   const day = (s) =>
     new Date(s + "T12:00:00Z").toLocaleDateString("it-IT", {
       day: "2-digit",
@@ -87,10 +90,68 @@
       rows(r.refs, (k) => k || "Diretto"),
     )}${card("Paese", rows(r.countries.slice(0, 5)) + `<div class="lb a-sub">Dispositivo</div>` + rows(r.devices))}</div>`;
   }
+
+  /* the assistant block has its own box and request, so it still shows when the visits are missing */
+  const ch = $("#chat");
+  let asked;
+  async function chat(days) {
+    asked = days;
+    const show = (html) => asked === days && (ch.innerHTML = html), // a late answer for the other period is dropped
+      msg = (t) => show(`<p class="crd sq a-msg">${t}</p>`);
+    let r;
+    try {
+      const res = await fetch(`/api/admin/chat?days=${days}`);
+      if (res.status === 403) return msg(W.expired);
+      r = await res.json();
+      if (!res.ok) throw 0;
+    } catch {
+      return msg(W.statsErr);
+    }
+    const sum = (f) => r.rows.filter(f).reduce((t, x) => t + x.n, 0),
+      total = sum(() => true);
+    if (!total) return msg(W.noChat);
+    // the answer leaves out days without questions: they count 0
+    const daily = Array.from({ length: r.days }, (_, i) => {
+        const key = new Date(Date.parse(r.from) + i * 864e5)
+          .toISOString()
+          .slice(0, 10);
+        return [key, sum((x) => x.day === key)];
+      }),
+      m = Math.max(...daily.map((x) => x[1])),
+      w = 320,
+      h = 150,
+      bw = w / daily.length;
+    const bars = `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="none" role="img" aria-label="Domande al giorno">${daily
+      .map(
+        ([k, v], i) =>
+          `<rect x="${i * bw + 1}" y="${h - (v / m) * (h - 4)}" width="${bw - 2}" height="${(v / m) * (h - 4)}"><title>${day(k)}: ${n(v)}</title></rect>`,
+      )
+      .join(
+        "",
+      )}</svg><div class="a-ax"><span>${day(daily[0][0])}</span><span>${day(daily.at(-1)[0])}</span></div>`;
+    const kinds = [
+      ["Con risposta", "answer"],
+      ["Fuori tema", "decline"],
+      ["Oltre il limite", "limit"],
+      ["Errori", "error"],
+    ].map(([key, k]) => ({ key, views: sum((x) => x.kind === k) }));
+    const pages = [...new Set(r.rows.map((x) => x.page))]
+      .filter(Boolean) // no page: the question never reached the AI
+      .map((key) => ({ key, views: sum((x) => x.page === key) }))
+      .sort((a, b) => b.views - a.views)
+      .slice(0, 5);
+    show(
+      `<div class="g g3"><div class="crd sq a-big"><div class="a-kpi"><div><div class="lb">Domande</div><div class="num">${n(total)}</div></div><div><div class="lb">Con risposta</div><div class="num">${Math.round((kinds[0].views / total) * 100)}%</div></div></div>${bars}</div>${card("Esito", rows(kinds, undefined, total))}${pages.length ? card("Di cosa chiedono", rows(pages)) : ""}</div>`,
+    );
+  }
+  const load = (days) => {
+    stats(days);
+    chat(days);
+  };
   $$("[data-days]").forEach((b) =>
-    b.addEventListener("click", () => stats(+b.dataset.days)),
+    b.addEventListener("click", () => load(+b.dataset.days)),
   );
-  stats(30);
+  load(30);
 
   /* ---------- Aggiungi progetto ---------- */
   const f = $("#add"),

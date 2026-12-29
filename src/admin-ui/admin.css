@@ -123,6 +123,22 @@ body.adm {
   color: var(--mut);
   margin-top: 0.4rem;
 }
+/* assistant block under the visit cards (admin-chat preview, Malaka 12-29): its small chart is as tall as the visits chart on phones */
+.a-as {
+  margin-top: 1.2rem;
+}
+.a-as .a-big {
+  margin: 0;
+}
+.a-as svg {
+  display: block;
+  aspect-ratio: 720 / 150;
+}
+@media (min-width: 900px) {
+  .a-as svg {
+    aspect-ratio: 320 / 150;
+  }
+}
 .a-msg {
   margin: 0;
   font: 400 1rem/1.4 var(--f-b);

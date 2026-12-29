@@ -34,6 +34,7 @@ ${cssLinks.map((h) => `<link rel="stylesheet" href="${h}">`).join("")}<style>${c
 <section class="a-wrap" data-pane="main" data-id="stats" aria-label="Statistiche">
 <div class="a-rng" role="group" aria-label="Periodo"><button class="a-tab sq" type="button" data-days="7" aria-pressed="false">7 giorni</button><button class="a-tab sq" type="button" data-days="30" aria-pressed="true">30 giorni</button></div>
 <div id="stats" aria-live="polite"></div>
+<section class="f-sec a-as" aria-labelledby="as-h"><h2 id="as-h">Assistente</h2><div id="chat" aria-live="polite"></div></section>
 </section>
 <section class="a-wrap" id="proj" data-pane="main" data-id="proj" aria-label="Progetti" hidden>
 <div class="pj-h"><div><p>Cambia l'ordine dei progetti: il nuovo ordine vale per tutto il sito, anche per «Prossimo progetto».</p><p>I gruppi servono solo a te: non si vedono sul sito.</p></div><button class="btn-a p sq" type="button" data-go="add">Aggiungi progetto</button></div>
