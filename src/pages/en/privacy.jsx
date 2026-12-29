@@ -3,7 +3,7 @@ export default function Page() {
     <main id="main" tabIndex="-1">
       <section className="wrap legal legal3" aria-labelledby="h1">
         <div className="page-h">
-          <p className="lbl rl">Document · Last updated: 25 December 2026</p>
+          <p className="lbl rl">Document · Last updated: 1 January 2027</p>
           <h1 id="h1" className="disp page-t">
             Privacy
           </h1>
@@ -22,7 +22,7 @@ export default function Page() {
               </li>
               <li>
                 <a href="#s02">
-                  <span className="lbl">02</span>A static site
+                  <span className="lbl">02</span>How the site works
                 </a>
               </li>
               <li>
@@ -37,17 +37,22 @@ export default function Page() {
               </li>
               <li>
                 <a href="#s05">
-                  <span className="lbl">05</span>If you email me
+                  <span className="lbl">05</span>The AI assistant
                 </a>
               </li>
               <li>
                 <a href="#s06">
-                  <span className="lbl">06</span>Rights and retention
+                  <span className="lbl">06</span>If you email me
                 </a>
               </li>
               <li>
                 <a href="#s07">
-                  <span className="lbl">07</span>Last updated
+                  <span className="lbl">07</span>Rights and retention
+                </a>
+              </li>
+              <li>
+                <a href="#s08">
+                  <span className="lbl">08</span>Last updated
                 </a>
               </li>
             </ol>
@@ -83,12 +88,9 @@ export default function Page() {
               </span>
               <div>
                 <h2 id="s02-h" className="h3">
-                  A static site
+                  How the site works
                 </h2>
-                <p>
-                  The site is static: no accounts, no private areas and no
-                  database. Pages are shown as they are.
-                </p>
+                <p>{`You don't need to sign up or create an account to visit the site.`}</p>
                 <p>
                   <strong>Site language.</strong>
                   {
@@ -98,6 +100,14 @@ export default function Page() {
                   {
                     ' (one the site needs to work), which holds only "it" or "en" and lasts one year. It\'s also saved when you switch language with the IT/EN button. The cookie doesn\'t track you and holds no personal data, and I don\'t share it with anyone. If you delete it in your browser settings, the browser picks the language again on your next visit.'
                   }
+                </p>
+                <p>
+                  <strong>Your settings.</strong>
+                  {` The light or dark theme and the choices you make on the `}
+                  <a className="tl" href="/en/settings">
+                    Settings
+                  </a>
+                  {` page are saved in your browser, on this device. They aren't sent to me. You can delete them with "Reset all" on the same page.`}
                 </p>
               </div>
             </section>
@@ -145,6 +155,26 @@ export default function Page() {
               </span>
               <div>
                 <h2 id="s05-h" className="h3">
+                  The AI assistant
+                </h2>
+                {/* Groq paragraph: version A (Zero Data Retention on in Groq). If it stays off, use version B from plan/release2/chat-groq/s34-privacy-page.md */}
+                <p>{`If you use the assistant, your messages are sent to Groq, the US company that runs the AI, to get the answer. I've turned on the option that stops Groq from keeping the messages, and I don't save them either. To prevent abuse there's a daily limit on questions: to count them I use a temporary code, made from your IP address and browser, that changes every day. Your IP address isn't saved. Don't type personal or confidential information in the chat.`}</p>
+                <p>{`A small database keeps the temporary code and the number of questions. Codes from earlier days are deleted when a new question comes in. To see whether the assistant works well, I also keep a daily count of questions by language, site page and result: answered, off topic, limit reached or error. The count contains neither the code nor what you write, and I keep it for 12 months.`}</p>
+                <p>
+                  {`The conversation stays in your browser tab, so it's still there when you change page. It's normally deleted when you close the tab. If you don't want to use the assistant, you can hide it in `}
+                  <a className="tl" href="/en/settings">
+                    Settings
+                  </a>
+                  {`.`}
+                </p>
+              </div>
+            </section>
+            <section id="s06" className="lgs rl" aria-labelledby="s06-h">
+              <span className="lbl lgs-n" aria-hidden="true">
+                06
+              </span>
+              <div>
+                <h2 id="s06-h" className="h3">
                   If you email me
                 </h2>
                 <p>
@@ -158,17 +188,17 @@ export default function Page() {
                 </p>
               </div>
             </section>
-            <section id="s06" className="lgs rl" aria-labelledby="s06-h">
+            <section id="s07" className="lgs rl" aria-labelledby="s07-h">
               <span className="lbl lgs-n" aria-hidden="true">
-                06
+                07
               </span>
               <div>
-                <h2 id="s06-h" className="h3">
+                <h2 id="s07-h" className="h3">
                   Rights and retention
                 </h2>
                 <p>
                   {
-                    "I keep messages for up to 12 months, then delete them. You can ask me at any time to see, correct or delete your data by writing to "
+                    "I keep emails and contact form messages for up to 12 months, then delete them. You can ask me at any time to see, correct or delete your data by writing to "
                   }
                   <a className="tl" href="mailto:malaka@malakagonawala.dev">
                     malaka@
@@ -179,15 +209,15 @@ export default function Page() {
                 </p>
               </div>
             </section>
-            <section id="s07" className="lgs rl" aria-labelledby="s07-h">
+            <section id="s08" className="lgs rl" aria-labelledby="s08-h">
               <span className="lbl lgs-n" aria-hidden="true">
-                07
+                08
               </span>
               <div>
-                <h2 id="s07-h" className="h3">
+                <h2 id="s08-h" className="h3">
                   Last updated
                 </h2>
-                <p>25 December 2026</p>
+                <p>1 January 2027</p>
               </div>
             </section>
           </div>

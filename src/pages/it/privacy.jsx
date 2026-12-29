@@ -4,7 +4,7 @@ export default function Page() {
       <section className="wrap legal legal3" aria-labelledby="h1">
         <div className="page-h">
           <p className="lbl rl">
-            Documento · Ultimo aggiornamento: 25 dicembre 2026
+            Documento · Ultimo aggiornamento: 1 gennaio 2027
           </p>
           <h1 id="h1" className="disp page-t">
             Privacy
@@ -25,7 +25,7 @@ export default function Page() {
               </li>
               <li>
                 <a href="#s02">
-                  <span className="lbl">02</span>Un sito statico
+                  <span className="lbl">02</span>Come funziona il sito
                 </a>
               </li>
               <li>
@@ -40,17 +40,22 @@ export default function Page() {
               </li>
               <li>
                 <a href="#s05">
-                  <span className="lbl">05</span>Se mi scrivi per email
+                  <span className="lbl">05</span>L'assistente IA
                 </a>
               </li>
               <li>
                 <a href="#s06">
-                  <span className="lbl">06</span>Diritti e conservazione
+                  <span className="lbl">06</span>Se mi scrivi per email
                 </a>
               </li>
               <li>
                 <a href="#s07">
-                  <span className="lbl">07</span>Ultimo aggiornamento
+                  <span className="lbl">07</span>Diritti e conservazione
+                </a>
+              </li>
+              <li>
+                <a href="#s08">
+                  <span className="lbl">08</span>Ultimo aggiornamento
                 </a>
               </li>
             </ol>
@@ -86,12 +91,9 @@ export default function Page() {
               </span>
               <div>
                 <h2 id="s02-h" className="h3">
-                  Un sito statico
+                  Come funziona il sito
                 </h2>
-                <p>
-                  Il sito è statico: non ha account, accessi riservati né un
-                  database. Le pagine sono uguali per tutti i visitatori.
-                </p>
+                <p>{`Per visitare il sito non devi registrarti né creare un account.`}</p>
                 <p>
                   <strong>Lingua del sito.</strong>
                   {
@@ -101,6 +103,14 @@ export default function Page() {
                   {
                     " (serve solo a far funzionare il sito), che contiene soltanto «it» o «en» e dura un anno. Lo salva anche quando cambi lingua con il pulsante IT/EN. Il cookie non ti traccia e non contiene dati personali, e non lo condivido con nessuno. Se lo cancelli dalle impostazioni del browser, alla visita successiva sarà di nuovo il browser a scegliere la lingua."
                   }
+                </p>
+                <p>
+                  <strong>Le tue impostazioni.</strong>
+                  {` Il tema chiaro o scuro e le scelte che fai nella pagina `}
+                  <a className="tl" href="/impostazioni">
+                    Impostazioni
+                  </a>
+                  {` restano salvati nel tuo browser, su questo dispositivo. Non mi vengono inviati. Puoi cancellarli con «Ripristina tutto» nella stessa pagina.`}
                 </p>
               </div>
             </section>
@@ -148,6 +158,26 @@ export default function Page() {
               </span>
               <div>
                 <h2 id="s05-h" className="h3">
+                  L'assistente IA
+                </h2>
+                {/* Groq paragraph: version A (Zero Data Retention on in Groq). If it stays off, use version B from plan/release2/chat-groq/s34-privacy-page.md */}
+                <p>{`Se usi l'assistente, i tuoi messaggi vengono inviati a Groq, l'azienda statunitense che fa funzionare l'IA, per ottenere la risposta. Ho attivato l'opzione che impedisce a Groq di conservare i messaggi, e non li salvo nemmeno io. Per evitare abusi c'è un limite giornaliero di domande: per contarle uso un codice temporaneo, ricavato dal tuo indirizzo IP e dal tuo browser, che cambia ogni giorno. Il tuo indirizzo IP non viene salvato. Non scrivere nella chat dati personali o informazioni riservate.`}</p>
+                <p>{`Un piccolo database conserva il codice temporaneo e il numero di domande. I codici dei giorni precedenti vengono cancellati quando arriva una nuova domanda. Per capire se l'assistente funziona bene, tengo anche un conteggio giornaliero delle domande per lingua, pagina del sito e risultato: risposta data, domanda fuori tema, limite raggiunto o errore. Il conteggio non contiene né il codice né quello che scrivi, e lo conservo per 12 mesi.`}</p>
+                <p>
+                  {`La conversazione resta nella scheda del tuo browser, così la ritrovi quando cambi pagina. Di norma si cancella quando chiudi la scheda. Se non vuoi usare l'assistente, puoi nasconderlo nelle `}
+                  <a className="tl" href="/impostazioni">
+                    Impostazioni
+                  </a>
+                  {`.`}
+                </p>
+              </div>
+            </section>
+            <section id="s06" className="lgs rl" aria-labelledby="s06-h">
+              <span className="lbl lgs-n" aria-hidden="true">
+                06
+              </span>
+              <div>
+                <h2 id="s06-h" className="h3">
                   Se mi scrivi per email
                 </h2>
                 <p>
@@ -161,17 +191,17 @@ export default function Page() {
                 </p>
               </div>
             </section>
-            <section id="s06" className="lgs rl" aria-labelledby="s06-h">
+            <section id="s07" className="lgs rl" aria-labelledby="s07-h">
               <span className="lbl lgs-n" aria-hidden="true">
-                06
+                07
               </span>
               <div>
-                <h2 id="s06-h" className="h3">
+                <h2 id="s07-h" className="h3">
                   Diritti e conservazione
                 </h2>
                 <p>
                   {
-                    "Conservo i messaggi al massimo 12 mesi, poi li cancello. Puoi chiedermi in qualsiasi momento di vedere, correggere o cancellare i tuoi dati scrivendo a "
+                    "Conservo le email e i messaggi inviati tramite il modulo di contatto al massimo per 12 mesi, poi li cancello. Puoi chiedermi in qualsiasi momento di vedere, correggere o cancellare i tuoi dati scrivendo a "
                   }
                   <a className="tl" href="mailto:malaka@malakagonawala.dev">
                     malaka@
@@ -182,15 +212,15 @@ export default function Page() {
                 </p>
               </div>
             </section>
-            <section id="s07" className="lgs rl" aria-labelledby="s07-h">
+            <section id="s08" className="lgs rl" aria-labelledby="s08-h">
               <span className="lbl lgs-n" aria-hidden="true">
-                07
+                08
               </span>
               <div>
-                <h2 id="s07-h" className="h3">
+                <h2 id="s08-h" className="h3">
                   Ultimo aggiornamento
                 </h2>
-                <p>25 dicembre 2026</p>
+                <p>1 gennaio 2027</p>
               </div>
             </section>
           </div>
