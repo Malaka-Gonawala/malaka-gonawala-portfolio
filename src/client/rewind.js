@@ -23,6 +23,12 @@ const d = document,
           x: "Close and stay here",
         };
 
+const theme = () => {
+  try {
+    return localStorage.getItem("mg-theme");
+  } catch {} // storage blocked
+};
+
 /* the other site, ready to be seen at the spot where the visitor will land */
 const load = async (f) => {
   const was = left(),
@@ -64,7 +70,7 @@ const load = async (f) => {
     H.style.fontSize = ["", "112.5%", "125%"][S.z || 0];
     H.dataset.bg = "contour";
     H.dataset.theme =
-      localStorage.getItem("mg-theme") ||
+      theme() ||
       (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
   }
   await F.fonts.ready;
@@ -75,6 +81,7 @@ export async function open(late) {
   const st = d.createElement("dialog"),
     s = old ? -1 : 1; // the way the line travels
   st.className = "rw";
+  st.ariaLabel = T.h;
   st.innerHTML = `<style>${css}</style><div class="rw-dk"></div><iframe inert aria-hidden="true" tabindex="-1" title=""></iframe><span class="rw-ch" aria-hidden="true">${D1}</span><span class="rw-ch rw-now" aria-hidden="true">${date}</span><div class="rw-ln"></div><button type="button" class="rw-hd" role="slider" aria-label="${T.h}" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M10 6 4 12l6 6M24 6l6 6-6 6"/></svg></button><svg class="rw-ck" viewBox="-60 -60 120 120" width="120" height="120" aria-hidden="true"><circle class="hal" r="41"/><circle class="trk" r="41"/><path/><circle class="bead" r="5.5"/></svg><span class="rw-ch rw-tag" aria-hidden="true">${old ? date : D1}</span><button type="button" class="rw-x" aria-label="${T.x}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>`;
   const [dark, frame, cL, cR, line, h, clock, tag, xb] = [...st.children].slice(
     1,
@@ -207,8 +214,10 @@ export async function open(late) {
   });
   /* while the page is dark a click anywhere else means never mind; after the first drag only × and Esc do */
   st.addEventListener("pointerdown", (e) => {
-    if (!used && !h.contains(e.target)) land(old);
+    if (!used && !h.contains(e.target) && performance.now() - born > 600)
+      land(old);
   });
+  st.addEventListener("mousedown", (e) => e.preventDefault()); // the handle keeps the focus, so the keys keep working
   xb.addEventListener("click", () => land(old));
   st.addEventListener("cancel", (e) => {
     e.preventDefault();
@@ -245,6 +254,7 @@ export async function open(late) {
   addEventListener("pagehide", off); // the Back button finds the page without the slider
   st.addEventListener("close", off);
 
+  const born = performance.now(); // the rest of a double click is not a "never mind"
   st.showModal();
   h.focus({ preventScroll: true });
   const x0 = old ? W - rest : rest;

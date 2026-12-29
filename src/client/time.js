@@ -87,6 +87,7 @@ export const twice = (a, ms) => {
     if (!e.detail || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    if (e.detail > 2) return; // a third quick click still means the double one
     if (t) {
       t = clearTimeout(t) || 0;
       getSelection().removeAllRanges();

@@ -3170,10 +3170,16 @@ function joins(pk) {
 if (document.documentElement.classList.contains("tm"))
   onLoad(() => {
     const ST = window.ScrollTrigger;
-    scrollTo({ top: left().y || 0, behavior: "instant" });
+    const go = () => scrollTo({ top: left().y || 0, behavior: "instant" });
+    go();
     ST.update();
     ST.getAll().forEach(
       (t) => !t.vars.scrub && t.progress && t.animation?.progress(1),
     );
-    document.documentElement.classList.remove("tm");
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        go(); // the browser moves the page a few px when the pinned section settles
+        document.documentElement.classList.remove("tm");
+      }),
+    );
   });

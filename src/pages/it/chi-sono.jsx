@@ -316,7 +316,7 @@ export default function Page() {
           }
         </p>
         {REWIND && (
-          <p className="wrap lbl gl3-f">
+          <p className="wrap lbl gl3-f tm-hint">
             Vuoi tornare indietro nel tempo? Fai doppio clic sul logo.
           </p>
         )}

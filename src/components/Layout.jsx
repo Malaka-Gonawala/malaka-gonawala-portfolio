@@ -361,7 +361,7 @@ function Footer({ lang, alt }) {
             </span>
           ))}
         </p>
-        {REWIND && <p className="lbl ft-c">{t.rewind}</p>}
+        {REWIND && <p className="lbl ft-c tm-hint">{t.rewind}</p>}
         <p className="lbl ft-c">© 2027 Malaka Gonawala</p>
       </div>
     </footer>

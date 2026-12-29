@@ -7867,3 +7867,7 @@ main {
     visibility: hidden;
   }
 }
+
+.noegg .tm-hint {
+  display: none;
+}

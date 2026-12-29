@@ -19,6 +19,7 @@ const check = (name, ok, detail = "") => {
         viewport: { width: o.w || 1280, height: o.h || 800 },
         colorScheme: o.theme || "dark",
         reducedMotion: o.calm ? "reduce" : "no-preference",
+        forcedColors: o.forced ? "active" : "none",
         hasTouch: touch,
         isMobile: touch,
       });
@@ -34,6 +35,7 @@ const check = (name, ok, detail = "") => {
     p.on("pageerror", (e) => p.errors.push(e.message));
     await p.goto(BASE + path);
     await p.waitForLoadState("load");
+    await p.waitForSelector(".lx", { state: "hidden" }); // the welcome loader covers the logo
     await p.waitForTimeout(o.calm ? 400 : 3200);
     if (o.y)
       await p.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), o.y);
@@ -45,12 +47,19 @@ const check = (name, ok, detail = "") => {
       x = l.x + l.width / 2,
       y = l.y + l.height / 2;
     if (!p.touch) return p.mouse.dblclick(x, y);
-    await p.touchscreen.tap(x, y);
+    // 80 ms apart like a finger, not one waiting for the other's answer
+    const one = p.touchscreen.tap(x, y);
     await p.waitForTimeout(80);
-    await p.touchscreen.tap(x, y);
+    await Promise.all([one, p.touchscreen.tap(x, y)]);
   };
   const LOGO = ".hd .logo",
-    up = (p) => p.waitForSelector(".rw[open]", { timeout: 5000 }),
+    up = (p) =>
+      p.waitForSelector(".rw[open]", { timeout: 5000 }).catch(async (e) => {
+        throw Error(
+          `the slider did not open: ${p.viewportSize().width} ${p.url()} ${p.reqs.slice(-4).map(([u]) => u)}`,
+          { cause: e },
+        );
+      }),
     gone = (p) =>
       p.waitForSelector(".rw", { state: "detached", timeout: 5000 }),
     at = (p, path) =>
@@ -136,6 +145,7 @@ const check = (name, ok, detail = "") => {
       [1280, 800, "light", "/", 0],
       [1280, 800, "dark", "/lavori/bendata", 2000],
       [1920, 1080, "dark", "/", 5000],
+      [1280, 800, "dark", "/en/", 3000],
     ].map(async ([w, h, theme, path, y0]) => {
       const n = `${w}-${theme}${path.replace(/\//g, "-")}`,
         p = await open(path, { w, h, theme, y: y0 }),
@@ -249,6 +259,10 @@ const check = (name, ok, detail = "") => {
           "a stray click after dragging keeps the comparison",
           (await p.locator(".rw[open]").count()) === 1,
         );
+        check(
+          "a stray click leaves the focus on the handle",
+          await p.$eval(".rw-hd", (h) => document.activeElement === h),
+        );
         await p.click(".rw-x");
       },
     ],
@@ -345,9 +359,15 @@ const check = (name, ok, detail = "") => {
 
   /* straight to the old site, without a page to go back to */
   p = await open("/v1/bendata/");
-  await p.click(".tm-back");
+  const back = await p.locator(".tm-back").boundingBox();
+  await p.mouse.click(back.x + 20, back.y + 20);
   await up(p);
+  await p.mouse.click(back.x + 20, back.y + 20); // the second click finds the slider already there
   await p.waitForTimeout(1500);
+  check(
+    "double click on the date button: the slider stays open",
+    (await p.locator(".rw[open]").count()) === 1,
+  );
   await shot(p, "direct-visit");
   await p.keyboard.press("Home");
   await at(p, "/");
@@ -366,6 +386,16 @@ const check = (name, ok, detail = "") => {
   await p.click(LOGO);
   await at(p, "/");
   check("single click on an inner page goes home", true);
+  await p.goto(BASE + "/chi-sono");
+  await p.waitForTimeout(1500);
+  await p.click(LOGO, { clickCount: 3 });
+  await up(p);
+  await p.waitForTimeout(3000);
+  check(
+    "triple click on an inner page opens the slider too",
+    new URL(p.url()).pathname === "/chi-sono" &&
+      (await p.locator(".rw[open]").count()) === 1,
+  );
   await p.context().close();
 
   /* reduced motion: system or Settings */
@@ -383,8 +413,42 @@ const check = (name, ok, detail = "") => {
       xs.every((x) => x === 128),
       xs.join(),
     );
+    await p.keyboard.press("Enter");
+    await at(p, "/v1/");
+    await p.waitForTimeout(600);
+    await p.focus(".tm-back");
+    await p.keyboard.press("Enter");
+    await up(p);
+    await p.waitForTimeout(600);
+    await p.keyboard.press("Enter");
+    check(
+      `reduced motion (${o.calm ? "system" : "Settings"}): there and back with Enter alone`,
+      await at(p, "/").then(
+        () => true,
+        () => false,
+      ),
+    );
     await p.context().close();
   }
+
+  /* forced colours: the line shows and the frame hides the page under it */
+  p = await open("/", { forced: true });
+  await dbl(p, LOGO);
+  await up(p);
+  const forced = await p.evaluate(() =>
+    [".rw-ln", ".rw iframe"].map(
+      (s) => getComputedStyle(document.querySelector(s)).backgroundColor,
+    ),
+  );
+  check(
+    "forced colours: line and frame keep a background",
+    forced[0] !== forced[1] &&
+      !/, 0\)/.test(forced.join().replace(/rgb\([^)]*\)/g, "")),
+    forced.join(),
+  );
+  await p.waitForTimeout(1500);
+  await shot(p, "forced-colours");
+  await p.context().close();
 
   /* the clock ring: mouse only, instead of the site's cursor; not when the custom cursor is off */
   for (const nocur of [0, 1]) {
@@ -455,7 +519,11 @@ const check = (name, ok, detail = "") => {
   p = await open("/", { set: { noegg: 1 } });
   await dbl(p, LOGO);
   await p.waitForTimeout(1500);
-  check("surprises off: nothing opens", !(await p.locator(".rw").count()));
+  check(
+    "surprises off: nothing opens, no hint",
+    !(await p.locator(".rw").count()) &&
+      !(await p.locator(".tm-hint").isVisible()),
+  );
   await p.goto(BASE + "/v1/");
   await p.click(".tm-back");
   await at(p, "/");
