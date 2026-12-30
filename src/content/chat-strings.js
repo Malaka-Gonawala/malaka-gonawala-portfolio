@@ -8,7 +8,7 @@ export const CHAT = {
       "Ciao! Sono l'assistente IA di Malaka. Posso dirti cosa fa, quanto costa un sito e come contattarlo. Cosa vuoi sapere?",
     placeholder: "Es. un sito per il mio bar?",
     decline:
-      "Posso rispondere solo a domande su Malaka, sui suoi lavori e sui suoi pacchetti. Per tutto il resto, scrivigli a malaka@malakagonawala.dev.",
+      "Sono l'assistente IA di questo sito e posso rispondere solo a domande su Malaka, sui suoi lavori e sui suoi pacchetti. Per tutto il resto, scrivigli a malaka@malakagonawala.dev.",
     limit:
       "Hai esaurito le domande disponibili per oggi. Torna domani o scrivi direttamente a malaka@malakagonawala.dev.",
     error:
@@ -27,7 +27,7 @@ export const CHAT = {
       "Hi! I'm Malaka's AI assistant. I can tell you what he does, what a website costs and how to reach him. What would you like to know?",
     placeholder: "e.g. a site for my bar?",
     decline:
-      "I can only answer questions about Malaka, his work and his packages. For anything else, email malaka@malakagonawala.dev.",
+      "I'm this site's AI assistant, and I can only answer questions about Malaka, his work and his packages. For anything else, email malaka@malakagonawala.dev.",
     limit:
       "You've used all of today's questions. Come back tomorrow, or email malaka@malakagonawala.dev.",
     error:

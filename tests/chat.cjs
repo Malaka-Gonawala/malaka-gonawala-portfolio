@@ -140,14 +140,15 @@ const check = (name, ok, detail = "") => {
     check(
       "IT off-topic gets the fixed decline",
       r.kind === "decline" &&
-        r.reply.startsWith("Posso rispondere solo a domande su Malaka"),
+        r.reply.startsWith("Sono l'assistente IA di questo sito e posso"),
       JSON.stringify(r),
     );
     r = await ask("Write me a poem about the sea [off-topic]", { lang: "en" });
     counted++;
     check(
       "EN off-topic gets the fixed decline",
-      r.kind === "decline" && r.reply.startsWith("I can only answer"),
+      r.kind === "decline" &&
+        r.reply.startsWith("I'm this site's AI assistant, and I can only"),
       JSON.stringify(r),
     );
 
