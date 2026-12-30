@@ -65,6 +65,7 @@ box.innerHTML = `<button class="as-l sq" type="button" aria-expanded="false" ari
 </section>`;
 d.body.append(box);
 const $ = (s) => box.querySelector(s),
+  $$ = (s) => d.querySelector(s),
   btn = $(".as-l"),
   card = $(".as-p"),
   scroller = $(".as-m"),
@@ -76,7 +77,8 @@ btn.prepend(robot(32));
 $(".as-h b").prepend(head);
 
 /* ---------- conversation (kept for this visit, so it follows across pages) ---------- */
-const KEY = "mg-ai";
+const KEY = "mg-ai",
+  BACK = "mg-ai-open"; // the chat opens again after it changed the language or the motion
 let hist = [],
   hero = null,
   busy = false;
@@ -88,24 +90,29 @@ const keep = () => {
     sessionStorage.setItem(KEY, JSON.stringify(hist));
   } catch {}
 };
-function say(who, text, url, name) {
+function say(who, text, { cards = [], link } = {}) {
   const p = d.createElement("p");
   p.className = `m ${who} sq`;
   p.textContent = text;
   log.append(p);
-  if (url)
-    log.insertAdjacentHTML(
-      "beforeend",
-      `<a class="m-go sq" href="${esc(url)}">${esc(L.go(name || url))}${AR}</a>`,
-    );
+  log.insertAdjacentHTML(
+    "beforeend",
+    cards
+      .map(
+        (c) =>
+          `<a class="m-c sq" href="${esc(c.url)}">${c.img ? `<img src="${esc(c.img)}" alt="" width="88" height="66">` : ""}<span><b>${esc(c.name)}</b>${c.price ? `<strong>${esc(c.price)}</strong>` : ""}<small>${esc(c.line || "")}</small></span>${AR}</a>`,
+      )
+      .join("") +
+      (link
+        ? `<a class="m-go sq" href="${esc(link.url)}">${esc(link.label)}${AR}</a>`
+        : ""),
+  );
   if (!hero) scroller.scrollTop = scroller.scrollHeight;
 }
 function fill() {
   log.textContent = "";
   say("a", L.greeting);
-  hist.forEach((m) =>
-    say(m.role === "user" ? "u" : "a", m.content, m.url, m.name),
-  );
+  hist.forEach((m) => say(m.role === "user" ? "u" : "a", m.content, m));
   if (!hist.length)
     log.insertAdjacentHTML(
       "beforeend",
@@ -225,11 +232,50 @@ async function ask(q) {
   await pause(
     Math.max(0, 200 + Math.random() * 300 - (performance.now() - t0)),
   );
-  hist.push({ role: "assistant", content: r.reply, url: r.url, name: r.name });
+  const { pkg, cards, link } = r;
+  hist.push({ role: "assistant", content: r.reply, pkg, cards, link });
   keep();
-  say("a", r.reply, r.url, r.name);
-  show(head, r.url ? "Pointing" : KIND[r.kind] || "Answering");
+  say("a", r.reply, r);
+  show(head, link || cards?.length ? "Pointing" : KIND[r.kind] || "Answering");
+  advise();
+  act(r);
   busy = false;
+}
+
+/* ---------- what the chat does by itself, when asked: open a page, change language, theme or motion ---------- */
+async function act(r) {
+  if (/dark|light/.test(r.do) && html.dataset.theme !== r.do)
+    $$("[data-theme-toggle]").click();
+  const other = /^(it|en)$/.test(r.do) && r.do !== lang,
+    calmer = /calm|motion/.test(r.do);
+  if (!r.open && !other && !calmer) return;
+  await pause(1300); // time to read the reply
+  if (box.dataset.s === "closed") return; // closed meanwhile: stay here
+  if (other || calmer)
+    try {
+      sessionStorage.setItem(BACK, "1");
+      const S = JSON.parse(localStorage.getItem("mg-set")) || {};
+      if (r.do === "calm") S.rm = 1;
+      if (r.do === "motion") delete S.rm;
+      if (calmer) localStorage.setItem("mg-set", JSON.stringify(S));
+    } catch {}
+  if (other) $$(`.hd a[lang=${r.do}]`).click();
+  else if (calmer)
+    location.reload(); // the setting applies while a page loads
+  else
+    [...log.querySelectorAll("a")]
+      .findLast((a) => a.getAttribute("href") === r.open)
+      ?.click();
+}
+// on the packages page, the package the chat last suggested takes the "recommended" frame and badge
+function advise() {
+  const c = d.getElementById(hist.findLast((m) => m.pkg)?.pkg),
+    b = $$(".pk-b");
+  if (!b || !c) return;
+  $$(".pk-rec").classList.remove("pk-rec");
+  c.classList.add("pk-rec");
+  b.textContent = L.rec;
+  c.prepend(b);
 }
 
 /* ---------- events ---------- */
@@ -246,7 +292,16 @@ input.addEventListener("input", () => {
 });
 log.addEventListener("click", (e) => {
   const c = e.target.closest(".cqs button");
-  if (c) ask(c.textContent);
+  if (c) return ask(c.textContent);
+  const a = e.target.closest("a");
+  if (a?.pathname !== location.pathname) return;
+  // already on that page: show it; the contact page reads the filled-in request only while it loads
+  close();
+  if (a.hash.startsWith("#m=")) {
+    e.preventDefault();
+    history.replaceState(null, "", a.href);
+    location.reload();
+  }
 });
 // Esc closes; Tab stays inside the card
 card.addEventListener("keydown", (e) => {
@@ -261,3 +316,11 @@ card.addEventListener("keydown", (e) => {
     f.at(e.shiftKey ? -1 : 0).focus();
   }
 });
+
+advise();
+try {
+  if (sessionStorage.getItem(BACK)) {
+    sessionStorage.removeItem(BACK);
+    open();
+  }
+} catch {}

@@ -1860,7 +1860,7 @@ addEventListener("load", () => {
 });
 
 /* contact: a messenger with Malaka (12-11). One composer at the bottom: the visitor types and sends, the answer becomes a sent message, then Malaka types the next question.
-   ?p=key fills the red card, #m= the message, #s= the price lines, #u= the site. The real fields stay in the form (hidden) and carry the answers; without JS they show as a plain form. */
+   ?p=key fills the red card, #m= the message (prepared by the AI assistant), #s= the price lines, #u= the site. The real fields stay in the form (hidden) and carry the answers; without JS they show as a plain form. */
 (() => {
   const f = document.querySelector(".ct3-f");
   if (!f) return;
@@ -2041,7 +2041,8 @@ addEventListener("load", () => {
       );
     }
     if (n === "biz") {
-      const pm = m0 && pk === pk0;
+      const pm = m0;
+      if (pm) say(m0, 1); // the request the AI assistant prepared, so the visitor reads it before sending
       await type(pre + (pm ? Q.pre_m : Q.biz[key]));
       return set(
         n,
@@ -2130,7 +2131,7 @@ addEventListener("load", () => {
     if (!v) return qr.querySelector("button")?.click(); // an empty site answer is a skip
     ({ name: nm, site, mail })[cur]
       ? ({ name: nm, site, mail }[cur].value = v)
-      : (t.value = m0 && pk === pk0 ? m0 + "\n\n" + v : v);
+      : (t.value = m0 ? m0 + "\n\n" + v : v);
     say(v, 1);
     cmp.value = "";
     cmp.style.height = "";
