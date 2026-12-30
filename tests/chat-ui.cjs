@@ -49,6 +49,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const p = await c.newPage();
     p.errors = [];
     p.ai = [];
+    p.seen = []; // every address asked and every body sent, except the mocked chat
+    p.on(
+      "request",
+      (r) =>
+        r.url().includes("/api/chat") ||
+        p.seen.push(decodeURIComponent(r.url() + (r.postData() || ""))),
+    );
     p.on("pageerror", (e) => p.errors.push(e.message));
     p.on(
       "request",
@@ -328,7 +335,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     },
   ];
   const quote = {
-    url: `/contatti?p=vetrina#m=${encodeURIComponent("Ho un bar & vorrei un sito.")}`,
+    url: "/contatti?p=vetrina#modulo",
+    quote: "Ho un bar & vorrei un sito.",
     label: "Apri la richiesta già compilata",
   };
   for (const phone of [false, true]) {
@@ -364,9 +372,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       document.querySelector("#cmp:not([disabled])"),
     );
     check(
-      `${at}: the request is in the form, and not in the address`,
+      `${at}: the request is in the form, and in no request to a server`,
       (await p.inputValue("#msg")) === "Ho un bar & vorrei un sito." &&
-        !p.url().includes("m="),
+        !p.seen.some((u) => /bar|vorrei/.test(u)),
     );
     await p.fill("#cmp", "Anna");
     await p.press("#cmp", "Enter");
@@ -376,12 +384,29 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       ),
     );
     check(`${at}: the visitor reads the request before sending`, true);
+    // a half-written form stays; the button still opens the new request
+    await p.fill("#cmp", "Vorrei anche");
+    await send(p, {
+      link: { url: "/curriculum", label: "x" },
+      open: "/curriculum",
+    });
+    await wait(1800);
+    await send(p, { do: "en" });
+    await wait(1800);
+    check(
+      `${at}: a half-written message is never left by itself`,
+      new URL(p.url()).pathname === "/contatti" &&
+        (await p.inputValue("#cmp")) === "Vorrei anche" &&
+        (await p.textContent(".m-go:last-child")).includes("inglese"),
+      await p.textContent(".m-go:last-child"),
+    );
     // again from the contact page itself
     await p.waitForSelector(".as-l", { state: "attached" });
     await send(p, {
-      link: { ...quote, url: "/contatti#m=Nuova" },
-      open: "/contatti#m=Nuova",
+      link: { ...quote, url: "/contatti#modulo", quote: "Nuova" },
+      open: "/contatti#modulo",
     });
+    await p.click(".m-go >> nth=-1");
     await p.waitForFunction(
       () => document.querySelector("#msg")?.value === "Nuova",
     );
@@ -406,12 +431,43 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await send(p, { do: "calm" });
   await p.waitForSelector("html.rm .as-p:not([hidden])", { timeout: 10e3 });
   check("fewer animations by chat, and the chat opens again", true);
+  // Back returns to the same place; Settings shows the same choice
+  await p.evaluate(() => scrollTo(0, 1500));
+  await wait(300);
+  const y = await p.evaluate(() => scrollY);
+  await send(p, {
+    link: { url: "/impostazioni", label: "x" },
+    open: "/impostazioni",
+  });
+  await p.waitForURL("**/impostazioni");
+  await p.waitForSelector(".stg [role=switch]");
+  check(
+    "Settings agrees with the chat",
+    await p.evaluate(
+      () =>
+        document
+          .querySelector('.stg [data-k="rm"]')
+          .getAttribute("aria-checked") === "true" &&
+        document
+          .querySelector('.stg [data-k="theme"][data-v="light"]')
+          .getAttribute("aria-pressed") === "true",
+    ),
+  );
+  await p.goBack();
+  await wait(1200);
+  check(
+    "Back returns to the same page and place",
+    new URL(p.url()).pathname === "/" &&
+      Math.abs((await p.evaluate(() => scrollY)) - y) < 60,
+    `${p.url()} ${await p.evaluate(() => scrollY)} ${y}`,
+  );
+  await p.waitForSelector(".as-l", { state: "attached" });
   await send(p, { do: "en" });
   await p.waitForURL("**/en/");
   await p.waitForSelector(".as-p:not([hidden])", { timeout: 10e3 });
   check(
     "English by chat: same page, conversation kept",
-    (await p.$$(".as .m.u")).length === 4,
+    (await p.$$(".as .m.u")).length === 5,
   );
   await p.context().close();
 
