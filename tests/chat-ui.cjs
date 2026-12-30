@@ -378,12 +378,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     );
     await p.fill("#cmp", "Anna");
     await p.press("#cmp", "Enter");
-    await p.waitForFunction(() =>
-      [...document.querySelectorAll(".ct3-o")].some((b) =>
-        b.textContent.includes("Ho un bar & vorrei un sito."),
-      ),
+    await p.waitForFunction(
+      () =>
+        document.querySelector("#cmp").value === "Ho un bar & vorrei un sito.",
     );
-    check(`${at}: the visitor reads the request before sending`, true);
+    check(`${at}: the visitor can change the request before sending`, true);
     // a half-written form stays; the button still opens the new request
     await p.fill("#cmp", "Vorrei anche");
     await send(p, {
@@ -414,6 +413,19 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     check(`${at}: no page errors`, !p.errors.length, p.errors.join());
     await p.context().close();
   }
+  // someone already writing the next question stays on the page; a motion choice is saved all the same
+  p = await page();
+  await send(p, { do: "calm" });
+  await p.fill("[name=q]", "E poi");
+  await wait(1800);
+  check(
+    "writing the next question: the page stays, the words too, the choice is saved",
+    new URL(p.url()).pathname === "/" &&
+      (await p.inputValue("[name=q]")) === "E poi" &&
+      !(await p.$("html.rm")) &&
+      (await p.evaluate(() => JSON.parse(localStorage["mg-set"]).rm)) === 1,
+  );
+  await p.context().close();
   p = await page();
   await send(p, { do: "light" });
   await p.waitForFunction(

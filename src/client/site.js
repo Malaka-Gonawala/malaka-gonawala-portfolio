@@ -1908,10 +1908,9 @@ addEventListener("load", () => {
   try {
     s = JSON.parse(h.get("s"));
   } catch (_) {}
-  let m0 = ""; // the request the AI assistant prepared (assistant.js), used once
+  let m0 = ""; // the request the AI assistant prepared (assistant.js), kept until it is sent
   try {
     m0 = sessionStorage.getItem("mg-ai-q") || "";
-    sessionStorage.removeItem("mg-ai-q");
   } catch (_) {}
   const pk0 = map[k] ? k : null,
     u0 = h.get("u") || "";
@@ -2045,24 +2044,13 @@ addEventListener("load", () => {
       );
     }
     if (n === "biz") {
-      const pm = m0;
-      if (pm) say(m0, 1); // the visitor reads the request before sending
-      await type(pre + (pm ? Q.pre_m : Q.biz[key]));
-      return set(
-        n,
-        pm
-          ? [
-              [
-                Q.keep,
-                (l) => {
-                  say(l, 1);
-                  next();
-                },
-              ],
-            ]
-          : [],
-        1,
-      );
+      await type(pre + (m0 ? Q.pre_m : Q.biz[key]));
+      set(n, [], 1);
+      if (m0) {
+        cmp.value = m0; // the request waits in the field, so the visitor can change or delete any of it
+        cmp.dispatchEvent(new Event("input"));
+      }
+      return;
     }
     if (n === "site") {
       await type(Q.site[key] || Q.site.altro);
@@ -2135,7 +2123,7 @@ addEventListener("load", () => {
     if (!v) return qr.querySelector("button")?.click(); // an empty site answer is a skip
     ({ name: nm, site, mail })[cur]
       ? ({ name: nm, site, mail }[cur].value = v)
-      : (t.value = m0 ? m0 + "\n\n" + v : v);
+      : (t.value = v);
     say(v, 1);
     cmp.value = "";
     cmp.style.height = "";
@@ -2209,6 +2197,13 @@ addEventListener("load", () => {
         ? `${M.tick} · ${new Date().toTimeString().slice(0, 5)}`
         : M.no;
       rc.classList.toggle("bad", !good);
+      if (good) {
+        f.reset(); // sent: nothing here is half-written any more
+        try {
+          m0 = "";
+          sessionStorage.removeItem("mg-ai-q");
+        } catch (_) {}
+      }
       await wait(400);
       await type(good ? M.sent : M.fail);
       set(

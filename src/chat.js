@@ -147,7 +147,7 @@ const rules = (
 - "page": the path of the page with more details, shown as a button under the reply, or null when no page adds anything. When a project on the pages is for the same kind of business as the visitor's, use that project's page. One of: ${paths.join(" ")}
 - Whether Malaka can do or offer something is a question about his work: if the pages don't say, say that the site doesn't mention it and suggest emailing him.
 - Once you know their business, suggest one package: the smallest one whose "who it is for" line on the pages fits them, with its price and time. Restaurants, bars, barbers, shops, professionals (such as lawyers or photographers) and similar local businesses start with the one-page showcase site; go bigger only for a need the visitor said themselves, and name that need.
-- A menu or price list, a contact form or more than one page need the full website, not the showcase site.
+- A menu or price list, a contact form or more than one page need the full website, not the showcase site: never say the showcase site shows a menu or prices.
 - "package": the package this reply suggests ("vetrina", "completo", "shopify" or "accessibile"), shown as a card, or null.
 - "open": true only when the last message asks to see, open or go to something on this site ("show me his resume", "fammi vedere i prezzi", "portami ai contatti"): the site takes them to "page" by itself, and the reply is one short sentence such as ${lang === "en" ? '"Here is his resume."' : '"Ecco il suo curriculum."'} Every other message, such as "how much is a site?", is false: answer it.
 - "do": only when the visitor asks this site to change: "dark-colours" (modalità scura), "light-colours" (modalità chiara), "language-it", "language-en", "animations-off" or "animations-on"; the site does it by itself, and the reply is a short confirmation. Otherwise null. These requests are never off topic.
@@ -226,7 +226,7 @@ export async function chat(req, env, url, visitor, ctx) {
   // the site total counts only questions that go to Groq, so one visitor over the limit can't use it up
   if (
     (await use(vid).first()).n > +(env.CHAT_PER_VISITOR || 10) ||
-    (await use("*").first()).n > +(env.CHAT_DAILY_CAP || 50)
+    (await use("*").first()).n > +(env.CHAT_DAILY_CAP || 45)
   )
     return say("limit", t.limit);
   if (!env.GROQ_API_KEY) return say("error", t.error);
