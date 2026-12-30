@@ -257,20 +257,24 @@ async function act(r) {
     $$("[data-theme-toggle]").click();
   const other = /^(it|en)$/.test(r.do) && r.do !== lang,
     calmer = /calm|motion/.test(r.do);
+  if (calmer) calmly(r.do); // saved now, so it counts from the next page even if this one stays
   if (!r.open && !other && !calmer) return;
+  const last = log.lastElementChild;
   await pause(1300); // time to read the reply
-  if (box.dataset.s === "closed") return; // closed meanwhile: stay here
-  if (calmer) calmly(r.do);
-  // a half-written message on the contact page stays: the button is there for when they are ready
+  // closed, writing the next question, or a half-written message on the contact page: stay here, the button is there for later
   if (
-    [...d.querySelectorAll("#cmp, #name, #site, #mail")].some((i) => i.value)
+    box.dataset.s === "closed" ||
+    busy ||
+    [input, ...d.querySelectorAll("#cmp, #name, #site, #mail")].some(
+      (i) => i.value,
+    )
   ) {
     if (!other) return;
     const a = $$(`.hd a[lang=${r.do}]`).cloneNode(true);
     a.className = "m-go sq";
     a.firstChild.remove(); // the letters "EN": the words after them say it
     a.firstChild.className = "";
-    log.append(a);
+    last.after(a);
     scroller.scrollTop = scroller.scrollHeight;
     return;
   }
