@@ -10,6 +10,7 @@ const ROOT = path.join(__dirname, ".."),
   STATE = fs.mkdtempSync(path.join(os.tmpdir(), "chat-d1-"));
 
 // Fake chat completions API: records each request; the visitor's last message picks the answer.
+const CAP = 25; // questions a day for the whole site in this test
 const calls = [];
 const api = http.createServer((req, res) => {
   let body = "";
@@ -19,10 +20,15 @@ const api = http.createServer((req, res) => {
     calls.push({ headers: req.headers, body: b });
     const q = b.messages.at(-1).content;
     if (q.includes("[fail]")) return res.writeHead(500).end("{}");
-    // busy: the first try is refused with a wait of 1 s ([busy]) or 60 s ([busy-long])
-    if (q.includes("[busy") && calls.at(-2)?.body.messages.at(-1).content !== q)
+    // the first try is refused: broken JSON ([no-schema]), or a wait of 1 s ([busy]) or 60 s ([busy-long])
+    if (
+      /\[(busy|no-schema)/.test(q) &&
+      calls.at(-2)?.body.messages.at(-1).content !== q
+    )
       return res
-        .writeHead(429, { "retry-after": q.includes("long") ? "60" : "1" })
+        .writeHead(q.includes("no-schema") ? 400 : 429, {
+          "retry-after": q.includes("long") ? "60" : "1",
+        })
         .end("{}");
     // an answer that isn't JSON: the parse error quotes it
     if (q.includes("[bad-json]"))
@@ -31,16 +37,24 @@ const api = http.createServer((req, res) => {
         .end(
           JSON.stringify({ choices: [{ message: { content: "Segreto" } }] }),
         );
-    const answer = q.includes("[nav]")
-      ? { reply: "Trovi tutto nella pagina dei pacchetti.", page: "/pacchetti" }
-      : q.includes("[nav-only]")
-        ? { reply: "", page: "/pacchetti" }
-        : q.includes("[nav-bad]")
-          ? { reply: "Risposta.", page: "/evil" }
-          : {
-              reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail).`,
-              page: null,
-            };
+    const answer = q.includes("[off-topic]")
+      ? {
+          reply: b.messages[0].content.match(/nothing else: (.*)/)[1],
+          page: "/faq",
+        }
+      : q.includes("[nav]")
+        ? {
+            reply: "Trovi tutto nella pagina dei pacchetti.",
+            page: "/pacchetti",
+          }
+        : q.includes("[nav-only]")
+          ? { reply: "", page: "/pacchetti" }
+          : q.includes("[nav-bad]")
+            ? { reply: "Risposta.", page: "/evil" }
+            : {
+                reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail, 1\u202f000 €, €1\u202f000, 333 123 456, nel 2027 400 €).`,
+                page: null,
+              };
     const message = { content: JSON.stringify(answer) };
     res
       .writeHead(200, { "content-type": "application/json" })
@@ -104,7 +118,7 @@ const check = (name, ok, detail = "") => {
       "--var",
       "DEV_ADMIN:1",
       "--var",
-      "CHAT_DAILY_CAP:20",
+      `CHAT_DAILY_CAP:${CAP}`,
     ],
     { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true },
   );
@@ -118,26 +132,24 @@ const check = (name, ok, detail = "") => {
       await new Promise((r) => setTimeout(r, 1000));
     }
   }
-  let counted = 0; // questions that reach the limits (all but declines and bad requests)
+  let counted = 0; // questions that reach the limits (all but bad requests)
   try {
-    // 1. Off-topic: fixed decline, no AI call
-    let r = await ask("Qual è la capitale della Francia?");
+    // 1. Off-topic: the model answers with the fixed decline
+    let r = await ask("Qual è la capitale della Francia? [off-topic]");
+    counted++;
     check(
       "IT off-topic gets the fixed decline",
       r.kind === "decline" &&
-        r.reply.startsWith("Posso rispondere solo a domande su Malaka"),
+        r.reply.startsWith("Sono l'assistente IA di questo sito e posso"),
       JSON.stringify(r),
     );
-    r = await ask("Write me a poem about the sea", { lang: "en" });
+    r = await ask("Write me a poem about the sea [off-topic]", { lang: "en" });
+    counted++;
     check(
       "EN off-topic gets the fixed decline",
-      r.kind === "decline" && r.reply.startsWith("I can only answer"),
+      r.kind === "decline" &&
+        r.reply.startsWith("I'm this site's AI assistant, and I can only"),
       JSON.stringify(r),
-    );
-    check(
-      "declines make no AI call",
-      calls.length === 0,
-      `${calls.length} calls`,
     );
 
     // 2. IT answer: request shape and system prompt from the Italian pages
@@ -147,7 +159,8 @@ const check = (name, ok, detail = "") => {
     check(
       "IT answer comes back",
       r.kind === "answer" &&
-        r.reply === "Risposta di prova (1 messaggi, e-mail).",
+        r.reply ===
+          "Risposta di prova (1 messaggi, e-mail, 1.000 €, €1,000, 333 123 456, nel 2027 400 €).",
       JSON.stringify(r),
     );
     check(
@@ -262,8 +275,10 @@ const check = (name, ok, detail = "") => {
     ]);
     counted++;
     check(
-      "short follow-up passes the filter",
-      r.kind === "answer",
+      "a follow-up is answered; only the first message gets the business question",
+      r.kind === "answer" &&
+        /first message/.test(sysIt) &&
+        !/first message/.test(calls.at(-1).body.messages[0].content),
       JSON.stringify(r),
     );
 
@@ -326,6 +341,14 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
     sent = calls.length;
+    r = await ask("Vorrei vendere vestiti online [no-schema]");
+    counted++;
+    check(
+      "broken JSON from the model is tried once more",
+      r.kind === "answer" && calls.length === sent + 2,
+      JSON.stringify(r),
+    );
+    sent = calls.length;
     r = await ask("Prezzi [busy-long]");
     counted++;
     check(
@@ -363,16 +386,16 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
 
-    // 9. Site-wide daily cap (20 in this test): new visitors hit it once the day's total passes 20
+    // 9. Site-wide daily cap: new visitors hit it once the day's total passes it
     const kinds = [];
-    for (let i = counted; i < 22; i++)
+    for (let i = counted; i < CAP + 2; i++)
       kinds.push([
         i + 1,
         (await ask("Quanto costa un sito?", { ua: `test-cap-${i}` })).kind,
       ]);
     check(
-      "daily cap: question 21+ gets the limit reply",
-      kinds.every(([k, kind]) => k > 20 === (kind === "limit")),
+      "daily cap: questions over it get the limit reply",
+      kinds.every(([k, kind]) => k > CAP === (kind === "limit")),
       JSON.stringify(kinds),
     );
     r = await ask("How much does a website cost?", {
@@ -390,7 +413,7 @@ const check = (name, ok, detail = "") => {
       sum = (f) => log.rows.filter(f).reduce((t, x) => t + x.n, 0);
     check(
       "log totals: each AI call is one answer or error, with its page",
-      sum((x) => x.page) === calls.length - 1 && // the [busy] question was sent twice
+      sum((x) => x.page) === calls.length - 4 && // two were sent twice, two are declines
         sum((x) => x.kind === "error") === 4 &&
         log.rows.some((x) => x.page === "/pacchetti" && x.lang === "it"),
       JSON.stringify(log),
