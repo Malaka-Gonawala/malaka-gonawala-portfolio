@@ -296,7 +296,7 @@ const check = (name, ok, detail = "") => {
         r.cards[0].url === "/pacchetti#vetrina" &&
         r.cards[1].name === "Shitos Barber" &&
         r.cards[1].line === "Progetto per un cliente" &&
-        /^\/img\/shitos-d1-320\.webp$/.test(r.cards[1].img) &&
+        /^\/img\/shitos-d-320\.webp$/.test(r.cards[1].img) &&
         !r.link &&
         !r.open,
       JSON.stringify(r),

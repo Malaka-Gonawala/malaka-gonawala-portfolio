@@ -25,10 +25,12 @@ const pages = (env, origin, lang) =>
       .filter((p) => p.startsWith("/en/") === (lang === "en"));
     const names = {}; // path -> page name (its <title> before "·"), for the link under an answer
     const text = {}; // path -> page text
+    let home = ""; // the home page's HTML
     const work = {}; // project page path -> [name, kind of project, picture], for its card
     await Promise.all(
       paths.map(async (p) => {
         const html = await (await env.ASSETS.fetch(new URL(p, origin))).text();
+        if (p === "/" || p === "/en/") home = html;
         names[p] = (html.match(/<title>([^<·]*)/) || ["", ""])[1].trim();
         const main = (html.match(/<main[\s\S]*<\/main>/) || [""])[0]
           .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, "")
@@ -54,6 +56,11 @@ const pages = (env, origin, lang) =>
           ];
       }),
     );
+    // the picture the home page shows for a project, when it has one
+    for (const p in work) {
+      const pic = `/img/${p.split("/").pop().split("-")[0]}-d-320.webp`;
+      if (home.includes(pic)) work[p][2] = pic;
+    }
     return { paths, names, text, work };
   })().catch((e) => {
     delete PAGES[lang];

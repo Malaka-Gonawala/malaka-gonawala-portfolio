@@ -353,7 +353,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       `${at}: the suggested package takes the frame and the badge`,
       (await p.$$(".pk-rec")).length === 1 &&
         (await p.textContent("#vetrina .pk-b")) === "Consigliato per te" &&
-        (await p.$$(".pk-b")).length === 1,
+        (await p.$$(".pk-b")).length === 1 &&
+        (await p.$$(".pk-c .btn-p")).length === 1 &&
+        !!(await p.$("#vetrina .btn-p")),
     );
     // the chat opens the contact page with the request filled in
     await send(p, { link: quote, open: quote.url });

@@ -272,8 +272,16 @@ function advise() {
   const c = d.getElementById(hist.findLast((m) => m.pkg)?.pkg),
     b = $$(".pk-b");
   if (!b || !c) return;
-  $$(".pk-rec").classList.remove("pk-rec");
-  c.classList.add("pk-rec");
+  // its button becomes the main one too
+  for (const [card, on] of [
+    [$$(".pk-rec"), false],
+    [c, true],
+  ]) {
+    card.classList.toggle("pk-rec", on);
+    const go = card.querySelector(".btn").classList;
+    go.toggle("btn-p", on);
+    go.toggle("btn-q", !on);
+  }
   b.textContent = L.rec;
   c.prepend(b);
 }
