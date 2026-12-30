@@ -104,7 +104,7 @@ function say(who, text, { cards = [], link } = {}) {
       )
       .join("") +
       (link
-        ? `<a class="m-go sq" href="${esc(link.url)}">${esc(link.label)}${AR}</a>`
+        ? `<a class="m-go sq" href="${esc(link.url)}"${link.quote ? ` data-q="${esc(link.quote)}"` : ""}>${esc(link.label)}${AR}</a>`
         : ""),
   );
   if (!hero) scroller.scrollTop = scroller.scrollHeight;
@@ -243,6 +243,15 @@ async function ask(q) {
 }
 
 /* ---------- what the chat does by itself, when asked: open a page, change language, theme or motion ---------- */
+// the same saved choice as the "reduce motion" switch in Settings
+function calmly(v) {
+  try {
+    const S = JSON.parse(localStorage.getItem("mg-set")) || {};
+    if (v === "calm") S.rm = 1;
+    else delete S.rm;
+    localStorage.setItem("mg-set", JSON.stringify(S));
+  } catch {}
+}
 async function act(r) {
   if (/dark|light/.test(r.do) && html.dataset.theme !== r.do)
     $$("[data-theme-toggle]").click();
@@ -251,13 +260,23 @@ async function act(r) {
   if (!r.open && !other && !calmer) return;
   await pause(1300); // time to read the reply
   if (box.dataset.s === "closed") return; // closed meanwhile: stay here
+  if (calmer) calmly(r.do);
+  // a half-written message on the contact page stays: the button is there for when they are ready
+  if (
+    [...d.querySelectorAll("#cmp, #name, #site, #mail")].some((i) => i.value)
+  ) {
+    if (!other) return;
+    const a = $$(`.hd a[lang=${r.do}]`).cloneNode(true);
+    a.className = "m-go sq";
+    a.firstChild.remove(); // the letters "EN": the words after them say it
+    a.firstChild.className = "";
+    log.append(a);
+    scroller.scrollTop = scroller.scrollHeight;
+    return;
+  }
   if (other || calmer)
     try {
       sessionStorage.setItem(BACK, "1");
-      const S = JSON.parse(localStorage.getItem("mg-set")) || {};
-      if (r.do === "calm") S.rm = 1;
-      if (r.do === "motion") delete S.rm;
-      if (calmer) localStorage.setItem("mg-set", JSON.stringify(S));
     } catch {}
   if (other) $$(`.hd a[lang=${r.do}]`).click();
   else if (calmer)
@@ -302,10 +321,15 @@ log.addEventListener("click", (e) => {
   const c = e.target.closest(".cqs button");
   if (c) return ask(c.textContent);
   const a = e.target.closest("a");
+  // the contact page (site.js) takes the filled-in request from here
+  if (a?.dataset.q)
+    try {
+      sessionStorage.setItem("mg-ai-q", a.dataset.q);
+    } catch {}
   if (a?.pathname !== location.pathname) return;
-  // already on that page: show it; the contact page reads the filled-in request only while it loads
+  // already on that page: show it; the contact page reads the request only while it loads
   close();
-  if (a.hash.startsWith("#m=")) {
+  if (a.dataset.q) {
     e.preventDefault();
     history.replaceState(null, "", a.href);
     location.reload();

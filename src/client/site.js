@@ -1860,7 +1860,7 @@ addEventListener("load", () => {
 });
 
 /* contact: a messenger with Malaka (12-11). One composer at the bottom: the visitor types and sends, the answer becomes a sent message, then Malaka types the next question.
-   ?p=key fills the red card, #m= the message (prepared by the AI assistant), #s= the price lines, #u= the site. The real fields stay in the form (hidden) and carry the answers; without JS they show as a plain form. */
+   ?p=key fills the red card, #s= the price lines, #u= the site. The real fields stay in the form (hidden) and carry the answers; without JS they show as a plain form. */
 (() => {
   const f = document.querySelector(".ct3-f");
   if (!f) return;
@@ -1908,8 +1908,12 @@ addEventListener("load", () => {
   try {
     s = JSON.parse(h.get("s"));
   } catch (_) {}
+  let m0 = ""; // the request the AI assistant prepared (assistant.js), used once
+  try {
+    m0 = sessionStorage.getItem("mg-ai-q") || "";
+    sessionStorage.removeItem("mg-ai-q");
+  } catch (_) {}
   const pk0 = map[k] ? k : null,
-    m0 = h.get("m") || "",
     u0 = h.get("u") || "";
   const prime = () => {
     pk = pk0;
@@ -2042,7 +2046,7 @@ addEventListener("load", () => {
     }
     if (n === "biz") {
       const pm = m0;
-      if (pm) say(m0, 1); // the request the AI assistant prepared, so the visitor reads it before sending
+      if (pm) say(m0, 1); // the visitor reads the request before sending
       await type(pre + (pm ? Q.pre_m : Q.biz[key]));
       return set(
         n,

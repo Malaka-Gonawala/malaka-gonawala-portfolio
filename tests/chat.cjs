@@ -78,7 +78,7 @@ const api = http.createServer((req, res) => {
                       quote: "Ho un bar & vorrei un sito.",
                     }
                   : q.includes("[dark]")
-                    ? { reply: "Fatto.", page: null, do: "dark" }
+                    ? { reply: "Fatto.", page: null, do: "dark-colours" }
                     : {
                         reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail, 1\u202f000 €, €1\u202f000, 333 123 456, nel 2027 400 €).`,
                         page: null,
@@ -192,10 +192,10 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
     check(
-      "model gpt-oss-120b, low reasoning, 500 tokens, key header",
+      "model gpt-oss-120b, low reasoning, 400 tokens, key header",
       c.body.model === "openai/gpt-oss-120b" &&
         c.body.reasoning_effort === "low" &&
-        c.body.max_completion_tokens === 500 &&
+        c.body.max_completion_tokens === 400 &&
         c.headers.authorization === "Bearer test-key",
     );
     const sysIt = c.body.messages[0].content,
@@ -311,9 +311,9 @@ const check = (name, ok, detail = "") => {
     r = await ask("Vorrei un preventivo per il mio bar [quote]");
     counted++;
     check(
-      "a quote request opens the contact page with the text after the #",
-      r.open ===
-        "/contatti?p=vetrina#m=Ho%20un%20bar%20%26%20vorrei%20un%20sito." &&
+      "a quote request opens the contact page and its text is not in the address",
+      r.open === "/contatti?p=vetrina#modulo" &&
+        r.link.quote === "Ho un bar & vorrei un sito." &&
         r.link.url === r.open &&
         r.reply.startsWith("Ecco la tua richiesta") &&
         !r.cards.length,
