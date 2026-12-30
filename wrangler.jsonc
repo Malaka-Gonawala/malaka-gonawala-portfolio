@@ -57,6 +57,7 @@
   ],
   // TEMP BRANCH ONLY, never merge: test version of Release 2 on workers.dev. Secret GROQ_API_KEY comes from Previews Base.
   // Uses the real, still unused D1; its test rows are deleted before launch. No email binding, so the contact form sends nothing. /admin stays 404.
+  // Test branch only (claude/temp-r2-test): never merge this block.
   "previews": {
     "vars": { "CHAT_PER_VISITOR": "30", "CHAT_DAILY_CAP": "50" },
     "d1_databases": [
