@@ -7321,6 +7321,41 @@ html.noai .as {
   font: 600 0.9375rem/1.2 var(--f-b);
   text-decoration: none;
 }
+/* package and project cards under an answer */
+.as .m-c {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem;
+  --r: 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--line-s);
+  color: var(--fg);
+  text-decoration: none;
+}
+.as .m-c img {
+  width: 5.5rem;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0.4rem;
+}
+.as .m-c span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+  font: 400 0.9375rem/1.3 var(--f-b);
+}
+.as .m-c small {
+  font-size: 0.875rem;
+  color: var(--mut);
+}
+.as .m-c svg {
+  flex: none;
+}
 /* H2: suggested questions as rows */
 .cqs {
   display: flex;
