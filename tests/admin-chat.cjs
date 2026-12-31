@@ -1,4 +1,4 @@
-// /admin "Assistente" block in a real browser: numbers, day bars, outcomes, pages, empty and failed answers, 7/30 giorni.
+// /admin numbers in a real browser: Assistente (numbers, bars, outcomes, pages, empty and failed answers), Velocità, the periods, the start date.
 // Run after `npm run build`: node tests/admin-chat.cjs. dist/ and the admin API are both answered in the browser, no server needed.
 // SHOTS=folder also saves full-page screenshots.
 const fs = require("fs"),
@@ -32,22 +32,42 @@ const chat = (days, rows = ALL) => ({
   days,
   rows: rows.filter((r) => r.day >= iso(days - 1)),
 });
-const visits = (days) => {
+const visits = (days, from) => {
   const daily = [...Array(days)].map((_, i) => ({
     key: iso(days - 1 - i),
     visits: 10 + ((i * 7) % 13),
+    views: 20 + ((i * 7) % 13),
   }));
   return {
     setup: true,
+    from: from || daily[0].key,
     days,
     visits: 300,
     views: 700,
     daily,
-    pages: [{ key: "/", views: 300 }],
-    refs: [{ key: "", views: 200 }],
-    countries: [{ key: "Italia", views: 500 }],
-    devices: [{ key: "mobile", views: 400 }],
+    pages: [{ key: "/", views: 300, visits: 100 }],
+    refs: [{ key: "", views: 200, visits: 90 }],
+    countries: [{ key: "Italia", views: 500, visits: 200 }],
+    devices: [{ key: "mobile", views: 400, visits: 150 }],
   };
+};
+const vit = (lcp, inp, cls) => ({ lcp, inp, cls });
+const speed = {
+  vitals: vit(1834, 230, 0.31),
+  pages: [
+    {
+      key: "/",
+      phone: [88, 100, 96, 100],
+      desk: [97, 100, 96, 100],
+      ...vit(1834, 230, 0),
+    },
+    {
+      key: "/contatti",
+      phone: [null, null, null, null],
+      desk: [45, 90, 90, 90],
+      ...vit(null, null, null),
+    },
+  ],
 };
 let fails = 0;
 const check = (name, ok, detail = "") => {
@@ -71,13 +91,16 @@ const check = (name, ok, detail = "") => {
     await p.route(BASE + "/**", (r) => {
       const u = new URL(r.request().url()),
         f = path.join(DIST, u.pathname),
-        days = +u.searchParams.get("days");
+        q = u.searchParams.get("days"),
+        days = q === "all" ? 363 : +q;
       if (u.pathname === "/api/admin/stats")
         return o.stats
           ? o.stats(r, days)
           : r.fulfill({ json: o.noVisits ? { setup: false } : visits(days) });
       if (u.pathname === "/api/admin/chat")
         return o.chat ? o.chat(r, days) : r.fulfill({ json: chat(days) });
+      if (u.pathname === "/api/admin/speed")
+        return o.speed ? o.speed(r) : r.fulfill({ json: speed });
       if (u.pathname === "/api/admin/projects")
         return o.projects ? o.projects(r) : r.fulfill({ json: { groups: [] } });
       return fs.existsSync(f)
@@ -85,24 +108,25 @@ const check = (name, ok, detail = "") => {
         : r.fulfill({ status: 404, body: "" });
     });
     await p.goto(BASE + "/admin.html");
-    await p.waitForSelector("#chat > *");
+    await p.waitForSelector("#chat > *", { state: "attached" });
+    await p.waitForSelector("#speed > *", { state: "attached" });
+    await p.click(`[data-tab="${o.tab || "chat"}"]`);
     return p;
   };
   const read = (p) =>
     p.evaluate(() => ({
-      cards: [...document.querySelectorAll("#chat .g3 > .crd")].map(
-        (c) => c.querySelector(".lb").textContent,
+      cards: [...document.querySelectorAll("#chat .lb")].map(
+        (x) => x.textContent,
       ),
       num: [...document.querySelectorAll("#chat .num")].map(
         (x) => x.textContent,
       ),
-      rects: [...document.querySelectorAll("#chat rect")].map(
-        (x) => +x.getAttribute("height"),
+      bars: [...document.querySelectorAll("#chat .ch-c i")].map((x) =>
+        parseFloat(x.style.height),
       ),
-      rows: [...document.querySelectorAll("#chat .rowb")].map((x) => [
+      rows: [...document.querySelectorAll("#chat li.rowb")].map((x) => [
         x.querySelector("span").textContent,
         x.querySelector("b").textContent,
-        x.querySelector("i").style.width,
       ]),
       msg: document.querySelector("#chat .a-msg")?.textContent,
       visits: document.querySelector("#stats .num")?.textContent,
@@ -119,30 +143,120 @@ const check = (name, ok, detail = "") => {
   /* 30 days, then 7 */
   let p = await open(),
     r = await read(p);
-  same("three cards", r.cards, ["Domande", "Esito", "Di cosa chiedono"]);
+  same("cards", r.cards, [
+    "Domande",
+    "Con risposta",
+    "Domande al giorno",
+    "Esito",
+    "Di cosa chiedono",
+  ]);
   same("total and answered share", r.num, ["24", "71%"]);
   check(
     "30 bars, empty days at 0",
-    r.rects.length === 30 && r.rects.filter((h) => h > 0).length === 7,
-    r.rects.join(),
+    r.bars.length === 30 && r.bars.filter((h) => h > 0).length === 7,
+    r.bars.join(),
   );
-  same("four outcomes, scaled to all questions", r.rows.slice(0, 4), [
-    ["Con risposta", "17", "71%"],
-    ["Fuori tema", "4", "17%"],
-    ["Oltre il limite", "2", "8%"],
-    ["Errori", "1", "4%"],
+  same("four outcomes", r.rows.slice(0, 4), [
+    ["Con risposta", "17"],
+    ["Fuori tema", "4"],
+    ["Oltre il limite", "2"],
+    ["Errori", "1"],
   ]);
+  await p.hover("#chat li.rowb");
+  same(
+    "details on hover",
+    (await p.innerText("#a-tip")).replace(/\s+/g, " "),
+    "Con rispostaSul totale71%L'assistente ha risposto.",
+  );
   same(
     "top five pages",
     r.rows.slice(4).map((x) => x[0] + " " + x[1]),
     ["/pacchetti 5", "/contatti 5", "/faq 3", "/en/packages 2", "/chi-sono 2"],
   );
-  await p.click('[data-days="7"]');
+  await p.click('[data-id="chat"] [data-days="7"]');
   await p.waitForFunction(
-    () => document.querySelectorAll("#chat rect").length === 7,
+    () => document.querySelectorAll("#chat .ch-c").length === 7,
   );
   r = await read(p);
   same("7 giorni", r.num, ["12", "50%"]);
+  await p.click('[data-id="chat"] [data-days="all"]');
+  await p.waitForSelector("#chat .a-from");
+  r = await read(p);
+  same(
+    "da sempre: one bar per month, 12 of them",
+    [r.bars.length, r.num[0], await p.textContent("#chat .a-from")],
+    [12, "24", "Ultimi 12 mesi"],
+  );
+  same(
+    "the period holds on every page; Velocità has 30 days at most",
+    await p.$$eval("[aria-pressed=true][data-days]", (L) =>
+      L.map((x) => x.dataset.days),
+    ),
+    ["all", "all", "30"],
+  );
+  noErr(p);
+
+  /* the first day, with the Italian article */
+  for (const [from, want] of [
+    ["2027-01-01", "Dal 1º gennaio 2027"],
+    ["2027-01-08", "Dall'8 gennaio 2027"],
+    ["2027-01-11", "Dall'11 gennaio 2027"],
+    ["2027-01-18", "Dal 18 gennaio 2027"],
+  ]) {
+    p = await open({
+      tab: "stats",
+      stats: (x, d) => x.fulfill({ json: visits(d, from) }),
+    });
+    await p.click('[data-id="stats"] [data-days="all"]');
+    same(want, await p.textContent("#stats .a-from"), want);
+  }
+
+  /* Velocità */
+  const sp = (p) =>
+    p.evaluate(() => ({
+      num: [...document.querySelectorAll("#speed .num")].map(
+        (x) => x.textContent,
+      ),
+      words: [...document.querySelectorAll("#speed .a-wd")].map(
+        (x) => x.textContent,
+      ),
+      rows: [...document.querySelectorAll("#speed li.rowb")].map(
+        (x) => x.textContent,
+      ),
+      tip: document.querySelector("#speed li.rowb:last-child")?.dataset.i,
+      msg: document.querySelector("#speed .a-msg")?.textContent,
+    }));
+  p = await open({ tab: "speed" });
+  r = await sp(p);
+  same("speed: numbers", r.num, ["88", "97", "1,8 s", "230 ms", "0,31"]);
+  same("speed: ratings", r.words, [
+    "Da migliorare",
+    "Buono",
+    "Buono",
+    "Da migliorare",
+    "Scarso",
+  ]);
+  same("speed: a page without a score", r.rows, [
+    "/Telefono 88Computer 97",
+    "/contattiTelefono –Computer 45",
+  ]);
+  check(
+    "speed: no data is a dash in the details too",
+    !/null|NaN/.test(r.tip) && r.tip.split("–").length === 7,
+    r.tip,
+  );
+  noErr(p);
+  p = await open({
+    tab: "speed",
+    speed: (x) =>
+      x.fulfill({ json: { vitals: vit(null, null, null), pages: [] } }),
+  });
+  r = await sp(p);
+  same(
+    "speed: Google not connected, no vitals yet",
+    [r.num, r.words, r.rows, r.msg],
+    [["–", "–", "–"], [], [], "Il punteggio di Google non è ancora collegato."],
+  );
   noErr(p);
 
   /* a slow 30-day answer, good or failed, must not replace the 7-day one, in either block */
@@ -154,17 +268,18 @@ const check = (name, ok, detail = "") => {
       await x.fulfill({ status: old ? status : 200, json: json(days) });
     };
     p = await open({ chat: late(chat), stats: late(visits) });
-    await p.click('[data-days="7"]');
+    const pick = (d) => p.click(`[data-id="chat"] [data-days="${d}"]`);
+    await pick(7);
     await p.waitForTimeout(100);
     slow = true;
-    await p.click('[data-days="30"]');
-    await p.click('[data-days="7"]');
+    await pick(30);
+    await pick(7);
     await p.waitForTimeout(800);
     same(
       `late ${status} answer is dropped`,
       [
-        (await read(p)).rects.length,
-        await p.$$eval("#stats rect", (x) => x.length),
+        (await read(p)).bars.length,
+        await p.$$eval("#stats .ch-c", (x) => x.length),
       ],
       [7, 7],
     );
@@ -182,7 +297,10 @@ const check = (name, ok, detail = "") => {
     chat: (x, d) => x.fulfill({ json: chat(d, [R(1, "decline", "", 2)]) }),
   });
   r = await read(p);
-  same("no pages: third card left out", r.cards, ["Domande", "Esito"]);
+  check(
+    "no pages: that card is left out",
+    !r.cards.includes("Di cosa chiedono"),
+  );
   same("nothing answered: 0%", r.num, ["2", "0%"]);
   p = await open({
     chat: (x, d) =>
@@ -201,7 +319,7 @@ const check = (name, ok, detail = "") => {
     [403, "Sessione scaduta. Accedi di nuovo."],
   ]) {
     p = await open({ chat: (x) => x.fulfill({ status, json: {} }) });
-    await p.waitForSelector("#stats .num");
+    await p.waitForSelector("#stats .num", { state: "attached" });
     r = await read(p);
     same(`${status}: message here only`, [r.msg, r.visits], [msg, "300"]);
     noErr(p);
@@ -221,10 +339,10 @@ const check = (name, ok, detail = "") => {
         heads.push(x.request().headers()["x-requested-with"]),
         x.fulfill(a)
       );
-    p = await open({ chat: out, stats: out, projects: out });
-    await p.waitForSelector("#stats .a-msg");
+    p = await open({ chat: out, stats: out, speed: out, projects: out });
+    await p.waitForSelector("#stats .a-msg", { state: "attached" });
     same(
-      `login expired (${name}): Statistiche, Assistente, Progetti`,
+      `login expired (${name}): every page`,
       await p.evaluate(
         (t) =>
           [...document.querySelectorAll("main *")].filter(
@@ -232,9 +350,9 @@ const check = (name, ok, detail = "") => {
           ).length,
         expired,
       ),
-      3,
+      4,
     );
-    same(`header sent (${name})`, heads, Array(3).fill("XMLHttpRequest"));
+    same(`header sent (${name})`, heads, Array(4).fill("XMLHttpRequest"));
     noErr(p);
   }
   p = await open({ noVisits: true });
@@ -260,32 +378,39 @@ const check = (name, ok, detail = "") => {
 
   /* layout and accessibility */
   const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+  const none = {
+    stats: (x) => x.fulfill({ json: { setup: true, views: 0 } }),
+    chat: (x, d) => x.fulfill({ json: chat(d, []) }),
+    speed: (x) =>
+      x.fulfill({ json: { vitals: vit(null, null, null), pages: [] } }),
+  };
   for (const phone of [false, true])
     for (const theme of ["dark", "light"])
       for (const empty of [false, true]) {
-        p = await open({
-          phone,
-          theme,
-          chat: empty && ((x, d) => x.fulfill({ json: chat(d, []) })),
-        });
-        await p.waitForSelector("#stats .num");
+        p = await open({ phone, theme, ...(empty && none) });
         await p.evaluate(() => document.fonts.ready);
-        const name = `${empty ? "empty-" : ""}${phone ? 390 : 1280}-${theme}`;
         await p.evaluate(axe);
-        const o = await p.evaluate(async () => ({
-          side: document.documentElement.scrollWidth > innerWidth,
-          axe: (await axe.run("#chat")).violations.map((v) => v.id),
-        }));
-        check(
-          `${name}: no sideways scroll, axe clean`,
-          !o.side && !o.axe.length,
-          JSON.stringify(o),
-        );
-        if (process.env.SHOTS)
-          await p.screenshot({
-            path: `${process.env.SHOTS}/${name}.png`,
-            fullPage: true,
-          });
+        for (const tab of ["stats", "chat", "speed"]) {
+          await p.click(`[data-tab="${tab}"]`);
+          const name = `${tab}-${empty ? "empty-" : ""}${phone ? 390 : 1280}-${theme}`,
+            o = await p.evaluate(
+              async (t) => ({
+                side: document.documentElement.scrollWidth > innerWidth,
+                axe: (await axe.run("#" + t)).violations.map((v) => v.id),
+              }),
+              tab,
+            );
+          check(
+            `${name}: no sideways scroll, axe clean`,
+            !o.side && !o.axe.length,
+            JSON.stringify(o),
+          );
+          if (process.env.SHOTS)
+            await p.screenshot({
+              path: `${process.env.SHOTS}/${name}.png`,
+              fullPage: true,
+            });
+        }
       }
   await b.close();
   console.log(`${fails} failures`);
