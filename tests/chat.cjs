@@ -20,14 +20,18 @@ const api = http.createServer((req, res) => {
     calls.push({ headers: req.headers, body: b });
     const q = b.messages.at(-1).content;
     if (q.includes("[fail]")) return res.writeHead(500).end("{}");
-    // the first try is refused: broken JSON ([no-schema]), or a wait of 1 s ([busy]) or 60 s ([busy-long])
+    // the first try is refused: broken JSON ([no-schema]), or a wait of 1 s ([busy]), 60 s ([busy-long]) or 6 minutes ([busy-day])
     if (
       /\[(busy|no-schema)/.test(q) &&
       calls.at(-2)?.body.messages.at(-1).content !== q
     )
       return res
         .writeHead(q.includes("no-schema") ? 400 : 429, {
-          "retry-after": q.includes("long") ? "60" : "1",
+          "retry-after": q.includes("long")
+            ? "60"
+            : q.includes("day")
+              ? "356"
+              : "1",
         })
         .end("{}");
     // an answer that isn't JSON: the parse error quotes it
@@ -39,7 +43,7 @@ const api = http.createServer((req, res) => {
         );
     const answer = q.includes("[off-topic]")
       ? {
-          reply: b.messages[0].content.match(/nothing else: (.*)/)[1],
+          reply: b.messages[0].content.match(/nothing else: (.*)\./)[1], // without its full stop, as the model sometimes does
           page: "/faq",
         }
       : q.includes("[nav]")
@@ -462,6 +466,13 @@ const check = (name, ok, detail = "") => {
     check(
       "broken JSON from the model is tried once more",
       r.kind === "answer" && calls.length === sent + 2,
+      JSON.stringify(r),
+    );
+    r = await ask("Prezzi [busy-day]");
+    counted++;
+    check(
+      "Groq's daily limit gives the limit reply",
+      r.kind === "limit" && /per oggi/.test(r.reply),
       JSON.stringify(r),
     );
     sent = calls.length;
