@@ -1,5 +1,5 @@
 /* /admin (Malaka only, behind Cloudflare Access; the Worker answers 404 to anyone else). Look A2 (Malaka 12-23). Italian only.
-   Statistiche: /api/admin/stats (Cloudflare Web Analytics) and /api/admin/chat (assistant results per day). Aggiungi progetto: /api/admin/project (one commit, then the site redeploys). */
+   Statistiche: /api/admin/stats (visits), /api/admin/chat (assistant results per day) and /api/admin/speed (web vitals, Google's page scores): src/stats.js. Aggiungi progetto: /api/admin/project (one commit, then the site redeploys). */
 /* every admin API call, here and in projects.js. When the login has expired, Access answers 401 to a request with this header (Cloudflare docs, Session management > AJAX);
    without it, it redirects to its login page on another domain, which fetch would report as a network error. The Worker itself answers 403. */
 const api = async (url, o) => {
@@ -25,6 +25,7 @@ const api = async (url, o) => {
     notSet:
       "Le statistiche non sono ancora collegate: servono il token e l'ID del sito di Cloudflare Web Analytics.", // *
     statsErr: "Statistiche non disponibili. Riprova tra poco.", // *
+    noScore: "Il punteggio di Google non è ancora collegato.",
     expired: "Sessione scaduta. Accedi di nuovo.",
     saved: "Progetto salvato. Sarà online tra qualche minuto.",
     missing: (f) => `Manca: ${f}.`,
@@ -108,7 +109,7 @@ const api = async (url, o) => {
       ),
       since =
         days === "all"
-          ? `<p class="a-from">Dal ${first(it(r.from, { day: "numeric", month: "long", year: "numeric" }))}</p>`
+          ? `<p class="a-from">${`Dal ${first(it(r.from, { day: "numeric", month: "long", year: "numeric" }))}`.replace(/^Dal (8|11) /, "Dall'$1 ")}</p>`
           : "";
     const more = (x) => [
       [
@@ -223,7 +224,8 @@ const api = async (url, o) => {
     `<div class="a-gr" data-g="${g}"><i></i><i></i><i></i></div><p class="a-wd">${WORD[g]}</p>`;
   const score = (x) => (x >= 90 ? 0 : x >= 50 ? 1 : 2);
   const CAT = ["Prestazioni", "Accessibilità", "Buone pratiche", "SEO"];
-  const cats = (L) => L.map((x, i) => [CAT[i], x]);
+  const val = (x, f = (x) => x) => (x === null ? "–" : f(x)); // no data is never a 0
+  const cats = (L) => L.map((x, i) => [CAT[i], val(x)]);
   async function speed(days) {
     const show = (html) => asked === days && (sp.innerHTML = html),
       msg = (t) => show(`<p class="crd sq a-msg">${t}</p>`);
@@ -238,19 +240,21 @@ const api = async (url, o) => {
     } catch {
       return msg(W.statsErr);
     }
-    const home = r.pages[0];
+    const home = r.pages[0]; // none until PAGESPEED_KEY is set
     show(
-      `<p class="a-src">Test di Google sulla home, una volta al giorno.</p><div class="a-ls">${[
-        ["Home, telefono", home.phone],
-        ["Home, computer", home.desk],
-      ]
-        .map(
-          ([t, L]) =>
-            `<div class="crd sq" role="group" ${info(t, cats(L))}><div class="lb">${t}</div><div class="num">${L[0]}</div>${grade(score(L[0]))}</div>`,
-        )
-        .join(
-          "",
-        )}</div><p class="a-src">Dati delle visite reali, telefono e computer insieme.</p><div class="a-ls a-l3">${VIT.map(
+      `${
+        home
+          ? `<p class="a-src">Test di Google sulla home, una volta al giorno.</p><div class="a-ls">${[
+              ["Home, telefono", home.phone],
+              ["Home, computer", home.desk],
+            ]
+              .map(
+                ([t, L]) =>
+                  `<div class="crd sq" role="group" ${info(t, cats(L))}><div class="lb">${t}</div><div class="num">${val(L[0])}</div>${L[0] === null ? "" : grade(score(L[0]))}</div>`,
+              )
+              .join("")}</div>`
+          : `<p class="crd sq a-msg">${W.noScore}</p>`
+      }<p class="a-src">Dati delle visite reali, telefono e computer insieme.</p><div class="a-ls a-l3">${VIT.map(
         ([t, ab, k, lim, f, note]) => {
           const v = r.vitals[k],
             g = v <= lim[0] ? 0 : v <= lim[1] ? 1 : 2;
@@ -261,19 +265,21 @@ const api = async (url, o) => {
               ["Scarso", `oltre ${f(lim[1])}`],
             ],
             note,
-          )}><div class="lb">${t}</div><div class="num a-n2">${f(v)}</div>${grade(g)}</div>`;
+          )}><div class="lb">${t}</div><div class="num a-n2">${val(v, f)}</div>${v === null ? "" : grade(g)}</div>`;
         },
-      ).join(
-        "",
-      )}</div><div class="crd sq"><div class="lb">Punteggio per pagina</div><div class="rowb a-hd" aria-hidden="true"><span></span><b>Telefono</b><b>Computer</b></div><ul>${r.pages
-        .map(
-          (p) =>
-            `<li class="rowb" ${info(esc(p.key), [
-              ...cats(p.phone).slice(1),
-              ...VIT.map(([t, , k, , f]) => [t, f(p[k])]),
-            ])}><span>${esc(p.key)}</span><b><span class="a-sr">Telefono </span>${p.phone[0]}</b><b><span class="a-sr">Computer </span>${p.desk[0]}</b></li>`,
-        )
-        .join("")}</ul></div>`,
+      ).join("")}</div>${
+        home
+          ? `<div class="crd sq"><div class="lb">Punteggio per pagina</div><div class="rowb a-hd" aria-hidden="true"><span></span><b>Telefono</b><b>Computer</b></div><ul>${r.pages
+              .map(
+                (p) =>
+                  `<li class="rowb" ${info(esc(p.key), [
+                    ...cats(p.phone).slice(1),
+                    ...VIT.map(([t, , k, , f]) => [t, val(p[k], f)]),
+                  ])}><span>${esc(p.key)}</span><b><span class="a-sr">Telefono </span>${val(p.phone[0])}</b><b><span class="a-sr">Computer </span>${val(p.desk[0])}</b></li>`,
+              )
+              .join("")}</ul></div>`
+          : ""
+      }`,
     );
   }
   const load = (days) => {

@@ -2,6 +2,7 @@
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
 import { admin, verified } from "./admin.js";
 import { chat, old } from "./chat.js";
+import { saveVisits, saveScores } from "./stats.js";
 
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
@@ -39,6 +40,7 @@ const page = async (req, env, url) => {
   if (
     res.status !== 200 ||
     !al ||
+    url.search === "?it" || // Google's nightly page test (stats.js)
     /(^|;\s*)mg-lang=/.test(h.get("Cookie") || "") ||
     /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp|inspectiontool/i.test(
       h.get("User-Agent") || "",
@@ -69,9 +71,17 @@ const page = async (req, env, url) => {
 };
 
 export default {
-  // daily Cron Trigger (wrangler.jsonc): old assistant data goes even on days when nobody asks anything
+  // daily Cron Trigger (wrangler.jsonc): old assistant data goes even on days when nobody asks anything; then the numbers for /admin. One failure never stops the others
   async scheduled(_, env) {
-    await env.DB.batch(old(env.DB));
+    const bad = (
+      await Promise.allSettled([
+        env.DB.batch(old(env.DB)),
+        saveVisits(env),
+        saveScores(env),
+      ])
+    ).filter((r) => r.reason);
+    bad.forEach((r) => console.error("nightly job failed", r.reason.message));
+    if (bad.length) throw bad[0].reason; // Cloudflare lists the run as failed
   },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
