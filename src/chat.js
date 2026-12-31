@@ -297,6 +297,9 @@ export async function chat(req, env, url, visitor, ctx) {
                           ? m.page
                           : null,
                       package: m.package,
+                      open: false,
+                      do: null,
+                      quote: null,
                     }),
             })),
           ],
