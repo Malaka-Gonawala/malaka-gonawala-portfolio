@@ -29,7 +29,7 @@ const THREE = [
     projects: [
       P("forvalue", "ForValue", "forvalue-d1"),
       P("fortheroot", "ForTheRoot", "fortheroot-d1"),
-      P("antigravity-bikes", "Antigravity Bikes", "antigravity-d1", "added"),
+      P("antigravity-bikes", "Antigravity Bikes", "not-online-yet", "added"),
     ],
   },
 ];
@@ -387,6 +387,19 @@ const check = (name, ok, detail = "") => {
   );
   await p.click('[data-go="proj"]');
   check("back to the projects", await p.isVisible(".pj-row"));
+  await p.locator(row("antigravity-bikes")).scrollIntoViewIfNeeded();
+  await p.waitForTimeout(400);
+  check(
+    "a picture that is not online yet is an empty box, the others show",
+    await p.$$eval(".pj-row img", (all) =>
+      all.every(
+        (i) =>
+          i.hasAttribute("src") !==
+            !!i.closest('[data-slug="antigravity-bikes"]') &&
+          i.offsetWidth > 40,
+      ),
+    ),
+  );
   check("no page errors", !p.errors.length, p.errors.join());
   await p.context().close();
 
