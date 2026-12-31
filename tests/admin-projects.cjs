@@ -387,14 +387,18 @@ const check = (name, ok, detail = "") => {
   );
   await p.click('[data-go="proj"]');
   check("back to the projects", await p.isVisible(".pj-row"));
-  await p.locator(row("antigravity-bikes")).scrollIntoViewIfNeeded();
-  await p.waitForTimeout(400);
+  for (const r of await p.locator(".pj-row").all()) {
+    await r.scrollIntoViewIfNeeded();
+    await p.waitForTimeout(100);
+  }
+  await p.waitForTimeout(300);
   check(
     "a picture that is not online yet is an empty box, the others show",
     await p.$$eval(".pj-row img", (all) =>
       all.every(
         (i) =>
-          i.hasAttribute("src") !==
+          i.naturalWidth > 0 &&
+          i.src.startsWith("data:") ===
             !!i.closest('[data-slug="antigravity-bikes"]') &&
           i.offsetWidth > 40,
       ),
