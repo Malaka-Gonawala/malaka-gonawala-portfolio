@@ -148,7 +148,7 @@ export default function Page() {
                     Contact
                   </a>
                   {
-                    " page goes through Cloudflare. What you write (name, email, your site address, project type and message) reaches me by email. I use it only to reply to you."
+                    " page goes through Cloudflare. What you write (name, email, your site address, project type and message) reaches me by email. I use it only to reply to you. Until you send the message, your answers stay in your browser tab, so they're still there if you change language or page. They're normally deleted when you close the tab."
                   }
                 </p>
               </div>

@@ -2,6 +2,8 @@ import { left, twice } from "./time.js";
 /* v2 redesign behaviour. Content is complete without this file; motion only starts from a set state when allowed. */
 /* GSAP set-up runs in its own task after load, so a phone is never blocked by one long task */
 const onLoad = (f) => addEventListener("load", () => setTimeout(f));
+/* an email address, checked the same way in worker.js: no two dots in a row, no dot right after the @ or at the end */
+const MAIL = /^(?!.*\.\.)[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 /* rough dry-brush reveal (mask texture in /fx) grown from the press point (x,y): t 0..1, its solid core (55 % of the texture) covers the screen at 1 */
 const grow = (x, y, t) => {
   const w = ((2 * Math.max(x, innerWidth - x)) / 0.55) * t + 1,
@@ -193,7 +195,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
     const fields = [
       ["name", "e_name", (v) => v.trim()],
       ["msg", "e_msg", (v) => v.trim()],
-      ["mail", "e_mail", (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())],
+      ["mail", "e_mail", (v) => MAIL.test(v.trim())],
     ];
     const check = (id, key, ok) => {
       const el = d.getElementById(id),
@@ -1912,6 +1914,19 @@ addEventListener("load", () => {
   try {
     m0 = sessionStorage.getItem("mg-ai-q") || "";
   } catch (_) {}
+  /* the answers stay in this tab until the message is sent or started again, so changing language or page doesn't lose them.
+     mg-form = { name, kind, biz, site, mail, q: the assistant's request that biz answers } */
+  let kept = {};
+  try {
+    kept = JSON.parse(sessionStorage.getItem("mg-form")) || {};
+  } catch (_) {}
+  if (m0 && kept.q !== m0) delete kept.biz; // a new request replaces the old message
+  const keep = (n, v) => {
+    kept = n ? { ...kept, [n]: v, q: m0 } : {};
+    try {
+      sessionStorage.setItem("mg-form", JSON.stringify(kept));
+    } catch (_) {}
+  };
   const pk0 = map[k] ? k : null,
     u0 = h.get("u") || "";
   const prime = () => {
@@ -1923,10 +1938,7 @@ addEventListener("load", () => {
       delete th.dataset.t;
       draw(null);
     }
-    if (m0) {
-      t.maxLength = 6000;
-      t.value = m0;
-    }
+    if (m0) t.value = m0;
     if (u0) site.value = u0;
   };
   let pk;
@@ -1979,14 +1991,10 @@ addEventListener("load", () => {
       "mail",
       "end",
     ].filter(Boolean),
-    ph = {
-      name: nm.placeholder,
-      biz: t.placeholder,
-      site: site.placeholder,
-      mail: mail.placeholder,
-    };
+    field = { name: nm, biz: t, site, mail };
   let cur = null,
-    busy = 1;
+    busy = 1,
+    quiet = 1; // until the visitor answers something
   const set = (n, replies, text) => {
     cur = n;
     qr.innerHTML = "";
@@ -1998,18 +2006,23 @@ addEventListener("load", () => {
       b.className = go ? "ct3-go btn btn-p btn-xl sq" : "chip-r sq";
       b.textContent = l;
       if (go) b.append(f.querySelector(".ct3-send .ar").cloneNode(true));
-      b.onclick = () => !busy && fn(l);
+      b.onclick = () => {
+        if (busy) return;
+        quiet = 0;
+        fn(l);
+      };
       go ? pv.before(b) : qr.append(b);
     }); /* the send button replaces the empty composer, so it is the one thing to press */
     cmp.disabled = !text;
-    cmp.placeholder = text ? ph[n] || Q.wr : Q.pick;
+    cmp.placeholder = text ? field[n].placeholder || Q.wr : Q.pick;
+    if (text) cmp.maxLength = field[n].maxLength; // the same limits as in worker.js
     cmp.inputMode = n === "mail" ? "email" : n === "site" ? "url" : "text";
     cmp.autocomplete = { name: "name", mail: "email", site: "url" }[n] || "off";
     bar.hidden = !(pv.hidden = !f.querySelector(".ct3-go"));
     busy = 0;
     log.setAttribute("aria-busy", "false"); // a busy log is read once Malaka's message lands
 
-    if (cur !== steps[0])
+    if (!quiet)
       (text
         ? cmp
         : f.querySelector(".ct3-go") || qr.querySelector("button")
@@ -2030,21 +2043,24 @@ addEventListener("load", () => {
           .textContent;
     if (n === "name") {
       await type(base("name"));
+      if (n in kept) return put(n, kept[n]);
       return set(n, [], 1);
     }
     if (n === "kind") {
       await type(pre + base("kind"));
+      if (n in kept) return pickKind(kept[n]);
       return set(
         n,
         [...f.querySelectorAll("input[name=tipo]")].map((i) => [
           i.value,
-          (l) => pickKind(i, l),
+          () => pickKind(Object.keys(map).find((x) => map[x][0] === i.value)),
         ]),
         0,
       );
     }
     if (n === "biz") {
       await type(pre + (m0 ? Q.pre_m : Q.biz[key]));
+      if (n in kept) return put(n, kept[n]);
       set(n, [], 1);
       if (m0) {
         cmp.value = m0; // the request waits in the field, so the visitor can change or delete any of it
@@ -2054,23 +2070,12 @@ addEventListener("load", () => {
     }
     if (n === "site") {
       await type(Q.site[key] || Q.site.altro);
-      return set(
-        n,
-        [
-          [
-            Q.skip,
-            (l) => {
-              say(l, 1);
-              site.value = "";
-              next();
-            },
-          ],
-        ],
-        1,
-      );
+      if (n in kept) return put(n, kept[n]);
+      return set(n, [[Q.skip, () => put(n, "")]], 1);
     }
     if (n === "mail") {
       await type(Q.mail);
+      if (n in kept) return put(n, kept[n]);
       return set(n, [], 1);
     }
     await type(fill(Q.end));
@@ -2089,26 +2094,39 @@ addEventListener("load", () => {
       0,
     );
   };
-  const pickKind = async (i, l) => {
+  // v: a package key, or "altro"
+  const pickKind = async (v = "altro") => {
     busy = 1;
-    say(l, 1);
+    pk = v;
+    const i = map[v]
+      ? f.querySelector(`input[name=tipo][value="${map[v][0]}"]`)
+      : [...f.querySelectorAll("input[name=tipo]")].at(-1);
+    say(i.value, 1);
     i.checked = true;
-    pk = Object.keys(map).find((x) => map[x][0] === l) || "altro";
+    keep("kind", v);
     draw(pk, pk === pk0 ? s : null);
     if (map[pk]) {
       log.append(card);
       end();
     } else await type(f.querySelector(".ct2-none .bub p"));
-    next();
+    next("kind");
   };
-  const next = () => ask(steps[steps.indexOf(cur) + 1]);
+  // one written answer, just sent or kept from before; an empty one is a skipped site
+  const put = (n, v) => {
+    field[n].value = v;
+    keep(n, v);
+    if (pk0) keep("kind", pk0);
+    say(v || Q.skip, 1);
+    next(n);
+  };
+  const next = (n) => ask(steps[steps.indexOf(n) + 1]);
   const ok = (n, v) => {
     const e =
       n === "name" && !v
         ? M.e_name
         : n === "biz" && !v
           ? M.e_msg
-          : n === "mail" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+          : n === "mail" && !MAIL.test(v)
             ? M.e_mail
             : "";
     err.hidden = !e;
@@ -2121,13 +2139,10 @@ addEventListener("load", () => {
     const v = cmp.value.trim();
     if (!ok(cur, v)) return cmp.focus();
     if (!v) return qr.querySelector("button")?.click(); // an empty site answer is a skip
-    ({ name: nm, site, mail })[cur]
-      ? ({ name: nm, site, mail }[cur].value = v)
-      : (t.value = v);
-    say(v, 1);
+    quiet = 0;
     cmp.value = "";
     cmp.style.height = "";
-    next();
+    put(cur, v);
   };
   cmp.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
@@ -2147,6 +2162,7 @@ addEventListener("load", () => {
     err.hidden = true;
     prime();
     cur = null;
+    quiet = 1;
     await type(f.querySelector(".ct3-s[data-s=hi] .bub p"));
     if (pk) {
       log.append(card);
@@ -2234,6 +2250,7 @@ addEventListener("load", () => {
     },
     true,
   ); // runs before the plain form's own handler
+  f.addEventListener("reset", () => keep()); // sent, or started again
   f.classList.add("js-chat");
   const go = () =>
     d.querySelector(".is-ld .lx, .pt-in") ? setTimeout(go, 100) : start();

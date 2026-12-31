@@ -160,6 +160,7 @@ export default function Page() {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  maxLength="100"
                   required
                   placeholder="Nome e cognome"
                   aria-describedby="name-e"
@@ -276,7 +277,7 @@ export default function Page() {
               </div>{" "}
               <div className="bub out sq ct3-in">
                 <textarea
-                  maxLength="3000"
+                  maxLength="5000"
                   id="msg"
                   name="message"
                   rows="4"
@@ -312,6 +313,7 @@ export default function Page() {
                   name="sito"
                   type="text"
                   autoComplete="url"
+                  maxLength="300"
                   placeholder="Indirizzo del sito, oppure scrivi «no»"
                 />
               </div>
@@ -341,6 +343,7 @@ export default function Page() {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  maxLength="200"
                   required
                   placeholder="nome@esempio.it"
                   aria-describedby="mail-e"

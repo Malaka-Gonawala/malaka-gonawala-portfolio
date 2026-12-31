@@ -95,15 +95,21 @@ export default {
     } catch {
       return ok(400);
     }
+    // the limits are the maxlength values on the contact page
     const v = (k, max) =>
       String(f.get(k) || "")
+        .replace(/\r\n/g, "\n") // a form sends each new line as two characters: count it as one, like maxlength does
         .trim()
         .slice(0, max);
     if (f.get("botcheck")) return ok(); // honeypot: pretend it worked
     const name = v("name", 100).replace(/\s+/g, " "),
       email = v("email", 200),
       message = v("message", 5000).replace(/<\/?[a-z][^<>]*>/gi, ""); // tags a sender types never show up in the email
-    if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    if (
+      !name ||
+      !message ||
+      !/^(?!.*\.\.)[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)
+    )
       return ok(400);
 
     const tipo = v("tipo", 100).replace(/\s+/g, " "),
