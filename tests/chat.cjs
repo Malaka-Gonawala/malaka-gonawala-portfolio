@@ -540,7 +540,7 @@ const check = (name, ok, detail = "") => {
       sum = (f) => log.rows.filter(f).reduce((t, x) => t + x.n, 0);
     check(
       "log totals: each AI call is one answer or error, with its page",
-      sum((x) => x.page) === calls.length - 4 && // two were sent twice, two are declines
+      sum((x) => x.page) === calls.length - 5 && // two were sent twice, two are declines, one met Groq's daily limit
         sum((x) => x.kind === "error") === 4 &&
         log.rows.some((x) => x.page === "/pacchetti" && x.lang === "it"),
       JSON.stringify(log),
