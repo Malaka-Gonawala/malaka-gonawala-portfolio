@@ -11,7 +11,8 @@ const T = {
     code: "Vedi il codice",
     newTab: " (si apre in una nuova scheda)",
     screens: "Schermate",
-    story: (n) => `Il progetto in ${n} ${n > 1 ? "punti" : "punto"}`,
+    story: (n) =>
+      n > 1 ? `Il progetto in ${n} punti` : "Il progetto in breve",
     phone: "Telefono",
     scroll: "Scorri",
     a11y: "Accessibilità",
@@ -45,7 +46,8 @@ const T = {
     code: "View code",
     newTab: " (opens in a new tab)",
     screens: "Screens",
-    story: (n) => `The project in ${n} ${n > 1 ? "parts" : "part"}`,
+    story: (n) =>
+      n > 1 ? `The project in ${n} parts` : "The project in brief",
     phone: "Phone",
     scroll: "Scroll",
     a11y: "Accessibility",

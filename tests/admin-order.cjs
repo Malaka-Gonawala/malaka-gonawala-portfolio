@@ -388,9 +388,9 @@ const call = (p, body, origin = BASE) =>
         it.includes('class="shot shot-d"') && !it.includes("shot-p"),
       );
       check(
-        "build: one point is singular and keeps its line break",
-        it.includes("Il progetto in 1 punto<") &&
-          en.includes("The project in 1 part<") &&
+        "build: one point reads 'in breve' and keeps its line break",
+        it.includes("Il progetto in breve<") &&
+          en.includes("The project in brief<") &&
           it.includes("Testo\nAltro"),
       );
     } finally {
