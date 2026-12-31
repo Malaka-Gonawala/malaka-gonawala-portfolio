@@ -3147,6 +3147,7 @@ x-os::before {
 }
 .chap-b p {
   max-width: 38em;
+  white-space: pre-line; /* line breaks typed in /admin */
 }
 .chg-grid {
   display: grid;

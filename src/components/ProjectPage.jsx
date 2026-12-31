@@ -11,7 +11,7 @@ const T = {
     code: "Vedi il codice",
     newTab: " (si apre in una nuova scheda)",
     screens: "Schermate",
-    story: (n) => `Il progetto in ${n} punti`,
+    story: (n) => `Il progetto in ${n} ${n > 1 ? "punti" : "punto"}`,
     phone: "Telefono",
     scroll: "Scorri",
     a11y: "Accessibilità",
@@ -45,7 +45,7 @@ const T = {
     code: "View code",
     newTab: " (opens in a new tab)",
     screens: "Screens",
-    story: (n) => `The project in ${n} parts`,
+    story: (n) => `The project in ${n} ${n > 1 ? "parts" : "part"}`,
     phone: "Phone",
     scroll: "Scroll",
     a11y: "Accessibility",
@@ -115,6 +115,9 @@ const Img = ({ file, ...props }) => (
   />
 );
 
+// phone shots end in -p1, -p2…; a project's own address can hold "-p" too (bar-pavia)
+const isPhone = (file) => /-p\d*$/.test(file);
+
 export const projectPath = (lang, slug) => T[lang].base + slug;
 
 export default function ProjectPage({ lang, slug }) {
@@ -122,7 +125,7 @@ export default function ProjectPage({ lang, slug }) {
   const i = PROJECTS.findIndex((p) => p.slug === slug);
   const p = PROJECTS[i];
   const c = p[lang];
-  const phones = p.shots.filter((s) => s[0].includes("-p")).length;
+  const phones = p.shots.filter((s) => isPhone(s[0])).length;
   const total = String(p.shots.length).padStart(2, "0");
   const chaps = String(c.chaps.length).padStart(2, "0");
   return (
@@ -179,9 +182,7 @@ export default function ProjectPage({ lang, slug }) {
             {p.shots.map(([file, it, en, , , ai, ae], k) => (
               <li
                 key={file}
-                className={
-                  "shot " + (file.includes("-p") ? "shot-p" : "shot-d")
-                }
+                className={"shot " + (isPhone(file) ? "shot-p" : "shot-d")}
               >
                 <figure>
                   <div className="frame">

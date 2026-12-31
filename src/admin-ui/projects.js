@@ -64,6 +64,8 @@
     liveEl = $("#pj-live"),
     say = (t) => (liveEl.textContent = t),
     KEY = "mg-admin-groups";
+  /* a new project's picture is online only after the redeploy: an empty box until then, not a broken image */
+  gs.addEventListener("error", (e) => e.target.removeAttribute("src"), true);
   let P = {}, // slug -> { title, source, cover }
     groups = [], // [{ id, name, items: [slug] }]
     init = "[]",
