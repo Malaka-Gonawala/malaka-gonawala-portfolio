@@ -222,6 +222,7 @@ const same = (name, got, want) =>
         { key: day(1), views: 0, visits: 0 },
       ],
     );
+    same("averages start on the first day with visits", r.first, day(9));
     same("top page", r.pages[0], { key: "/", views: 18, visits: 8 });
     r = await get("stats?days=7");
     same("7 days", [r.days, r.from, r.views], [7, day(6), 10]);
@@ -303,6 +304,8 @@ const same = (name, got, want) =>
       { key: "/pacchetti", views: 8, visits: 3 },
       { key: "/faq", views: 2, visits: 1 },
     ]);
+    r = await get("stats?days=7");
+    same("7 days: the first day comes from the database", r.first, day(9));
     fail = "all";
     for (const q of ["stats", "stats?days=all", "speed"]) {
       r = await get(q);
@@ -355,7 +358,9 @@ const same = (name, got, want) =>
       ],
       [first.toISOString().slice(0, 10), day(0)],
     );
+    sql(`INSERT INTO chat_log VALUES ('${day(3)}', 'it', 'answer', '/', 2)`);
     r = await get("chat");
+    same("assistant: first day", r.first, day(3));
     same("assistant, 30 days", [r.from, r.days], [day(29), 30]);
   } finally {
     await stop(w);

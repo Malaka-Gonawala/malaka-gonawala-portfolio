@@ -74,10 +74,11 @@ const api = async (url, o) => {
       .join("")}</ul></div>`;
   const first = (t) => t.replace(/^1 /, "1º "); // Italian writes the first of the month as 1º
   // average per day and the best day, for the big numbers
-  const daily2 = (L) => {
-    const best = L.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const daily2 = (L, from) => {
+    const best = L.reduce((a, b) => (b[1] > a[1] ? b : a)),
+      on = L.filter((x) => !(x[0] < from)); // the average starts on the first day with data
     return [
-      ["Media al giorno", dec(L.reduce((t, x) => t + x[1], 0) / L.length, 1)],
+      ["Media al giorno", dec(on.reduce((t, x) => t + x[1], 0) / on.length, 1)],
       [
         `Giorno migliore: ${first(it(best[0], { day: "numeric", month: "long" }))}`,
         n(best[1]),
@@ -120,13 +121,23 @@ const api = async (url, o) => {
     ];
     show(
       `${kpi(
-        ["Visite", n(r.visits), daily2(r.daily.map((x) => [x.key, x.visits]))],
+        [
+          "Visite",
+          n(r.visits),
+          daily2(
+            r.daily.map((x) => [x.key, x.visits]),
+            r.first,
+          ),
+        ],
         [
           "Pagine viste",
           n(r.views),
           [
             ["Pagine per visita", dec(r.views / (r.visits || 1), 1)],
-            ...daily2(r.daily.map((x) => [x.key, x.views])),
+            ...daily2(
+              r.daily.map((x) => [x.key, x.views]),
+              r.first,
+            ),
           ],
         ],
       )}<div class="crd sq">${bars}${since}</div><div class="a-ls">${list("Pagine più viste", r.pages, more)}${list("Da dove arrivano", r.refs, more, (k) => k || "Diretto")}${list("Paese", r.countries, more)}${list("Dispositivo", r.devices, more)}</div>`,
@@ -177,7 +188,14 @@ const api = async (url, o) => {
     const more = (x) => [[["Sul totale", pct(x.views, total)]], x.note];
     show(
       `${kpi(
-        ["Domande", n(total), daily2(daily.map((x) => [x.key, x.v]))],
+        [
+          "Domande",
+          n(total),
+          daily2(
+            daily.map((x) => [x.key, x.v]),
+            r.first,
+          ),
+        ],
         [
           "Con risposta",
           pct(kinds[0].views, total),

@@ -196,6 +196,34 @@ const check = (name, ok, detail = "") => {
   );
   noErr(p);
 
+  /* the average counts from the first day with data */
+  p = await open({
+    tab: "stats",
+    stats: (x, d) =>
+      x.fulfill({
+        json: {
+          ...visits(d),
+          first: iso(1),
+          daily: visits(d).daily.map((y, i) => ({
+            ...y,
+            visits: i < d - 2 ? 0 : 5,
+          })),
+        },
+      }),
+    chat: (x, d) =>
+      x.fulfill({
+        json: { ...chat(d, [R(1, "answer", "/", 3)]), first: iso(1) },
+      }),
+  });
+  same(
+    "average from the first day: visits, questions",
+    [
+      await p.getAttribute("#stats .crd", "data-i"),
+      await p.getAttribute("#chat .crd", "data-i"),
+    ].map((x) => x.match(/al giorno<em>([^<]*)/)[1]),
+    ["5,0", "1,5"],
+  );
+
   /* the first day, with the Italian article */
   for (const [from, want] of [
     ["2027-01-01", "Dal 1º gennaio 2027"],

@@ -85,6 +85,9 @@ async function visits(env, from, to, limit) {
 
 const lastSaved = async (env) =>
   (await env.DB.prepare("SELECT max(day) d FROM visits").first()).d;
+// the first day of all, so the averages leave out the days before the launch
+const firstDay = async (env, table) =>
+  (await env.DB.prepare(`SELECT min(day) d FROM ${table}`).first()).d;
 const since = (env) => env.STATS_SINCE || "2027-01-01"; // Release 2, when Web Analytics is switched on
 
 // Nightly: saves every finished day that is missing, oldest first, and the last saved day again (a few of its visits can arrive after midnight).
@@ -164,11 +167,15 @@ export async function stats(env, url) {
         r[k] = [...sum.values()].sort((a, b) => b.views - a.views).slice(0, 10);
       }
     }
+    const first = all
+      ? from
+      : (await firstDay(env, "visits")) || r.daily[0]?.key;
     r.daily = filled(from, r.daily);
     const total = (k) => r.daily.reduce((t, d) => t + d[k], 0);
     return json({
       setup: true,
       from,
+      first,
       days: r.daily.length,
       views: total("views"),
       visits: total("visits"),
@@ -193,6 +200,7 @@ export async function chatStats(env, url) {
     .all();
   return json({
     from,
+    first: await firstDay(env, "chat_log"),
     days: (Date.parse(day(0)) - Date.parse(from)) / 864e5 + 1,
     rows: results,
   });
