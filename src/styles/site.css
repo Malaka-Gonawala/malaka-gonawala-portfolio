@@ -3147,6 +3147,7 @@ x-os::before {
 }
 .chap-b p {
   max-width: 38em;
+  white-space: pre-line; /* line breaks typed in /admin */
 }
 .chg-grid {
   display: grid;
@@ -7214,6 +7215,9 @@ html.noai .as {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
+.as:not([data-s="closed"]) {
+  z-index: 70;
+}
 .as:not([data-s="closed"]) .as-l {
   display: none;
 }
@@ -7228,8 +7232,9 @@ html.noai .as {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  width: 380px;
-  max-height: min(600px, calc(100vh - 40px));
+  width: 440px;
+  /* below the header; over it only when the screen is too low */
+  max-height: min(720px, max(24rem, 100vh - var(--hd-h) - 32px), 100vh - 40px);
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -7276,7 +7281,36 @@ html.noai .as {
   flex: 1;
   min-height: 11rem;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 1rem;
+}
+/* the page's own scroll bar, drawn with CSS: a thin line and a red thumb */
+@media (hover: hover) and (pointer: fine) {
+  .as-m::-webkit-scrollbar {
+    width: 16px;
+  }
+  .as-m::-webkit-scrollbar-track {
+    margin: 0.5rem 0;
+    background: linear-gradient(var(--line), var(--line)) center / 2px 100%
+      no-repeat;
+  }
+  .as-m::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    background: var(--red-t) padding-box;
+    border: solid transparent;
+    border-width: 0 3px;
+    border-radius: 8px;
+  }
+  .as-m::-webkit-scrollbar-thumb:hover,
+  .as-m::-webkit-scrollbar-thumb:active {
+    border-width: 0 1px;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  .as-m {
+    scrollbar-width: thin;
+    scrollbar-color: var(--red-t) transparent;
+  }
 }
 .as-hero {
   display: grid;
@@ -7292,8 +7326,8 @@ html.noai .as {
 .as .m {
   margin: 0;
   max-width: 88%;
-  padding: 0.7rem 0.9rem;
-  font: 400 0.9375rem/1.4 var(--f-b);
+  padding: 0.75rem 1rem;
+  font: 400 1rem/1.45 var(--f-b);
   --r: 0.9rem;
   border: 1px solid var(--line);
   overflow-wrap: anywhere;
@@ -7427,7 +7461,7 @@ html.noai .as {
     right: 12px;
     bottom: 12px;
     width: auto;
-    max-height: 80vh;
+    max-height: 88dvh;
   }
 }
 

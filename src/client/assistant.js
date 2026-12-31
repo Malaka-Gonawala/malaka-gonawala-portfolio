@@ -57,7 +57,7 @@ const box = d.createElement("div");
 box.className = "as";
 box.dataset.s = "closed";
 box.innerHTML = `<button class="as-l sq" type="button" aria-expanded="false" aria-controls="as-p" title="${L.launcher}"><span>${L.launcher}</span></button>
-<section class="as-p sq" id="as-p" role="dialog" aria-modal="true" aria-label="${L.title}" hidden>
+<section class="as-p sq" id="as-p" data-lenis-prevent role="dialog" aria-modal="true" aria-label="${L.title}" hidden>
 <div class="as-h"><b>${L.title}</b><button class="as-x sq" type="button" aria-label="${L.close}">${ico("M5 5l14 14M19 5L5 19")}</button></div>
 <div class="as-m"><div class="as-log" aria-live="polite"></div></div>
 <p class="as-n">${L.note}</p>
@@ -219,7 +219,12 @@ async function ask(q) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         lang,
-        messages: hist.map(({ role, content }) => ({ role, content })),
+        messages: hist.map(({ role, content, pkg, cards, link }) => ({
+          role,
+          content,
+          package: pkg,
+          page: (link || cards?.at(-1))?.url,
+        })),
       }),
     });
     r = await res.json();
@@ -339,6 +344,20 @@ log.addEventListener("click", (e) => {
     location.reload();
   }
 });
+// the page behind never scrolls from inside the card (two fingers and Ctrl still zoom)
+for (const n of ["wheel", "touchmove"])
+  card.addEventListener(
+    n,
+    (e) => {
+      if (e.ctrlKey || e.touches?.length > 1) return;
+      if (
+        !scroller.contains(e.target) ||
+        scroller.scrollHeight <= scroller.clientHeight
+      )
+        e.preventDefault();
+    },
+    { passive: false },
+  );
 // Esc closes; Tab stays inside the card
 card.addEventListener("keydown", (e) => {
   if (e.key === "Escape") return close();

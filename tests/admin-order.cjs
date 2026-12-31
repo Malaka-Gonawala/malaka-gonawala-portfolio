@@ -231,7 +231,7 @@ const call = (p, body, origin = BASE) =>
     const lang = (L) => ({
       kick: L,
       pitch: `Pitch ${L}`,
-      chaps: [["Uno", "Testo"]],
+      chaps: [["Uno", "Testo\nAltro"]],
       stack: "HTML",
     });
     const form = (extra) => {
@@ -240,7 +240,7 @@ const call = (p, body, origin = BASE) =>
         "project",
         JSON.stringify({
           ...extra,
-          slug: "yy-new",
+          slug: "yy-prova",
           name: "YY New",
           live: "https://example.com",
           it: lang("it"),
@@ -283,7 +283,7 @@ const call = (p, body, origin = BASE) =>
       orderNow = file("src/content/order.json");
     check(
       "add project: 200 with the commit",
-      r.status === 200 && r.commit === "commit2" && r.slug === "yy-new",
+      r.status === 200 && r.commit === "commit2" && r.slug === "yy-prova",
       JSON.stringify(r),
     );
     check(
@@ -291,8 +291,8 @@ const call = (p, body, origin = BASE) =>
       w2.filter((c) => c.u === "git/commits" && c.m === "POST").length === 1 &&
         JSON.stringify(t2.map((e) => e.path).sort()) ===
           JSON.stringify([
-            "public/img/yy-new-d1-640.webp",
-            "public/img/yy-new-d1.webp",
+            "public/img/yy-prova-d1-640.webp",
+            "public/img/yy-prova-d1.webp",
             "src/content/added.json",
             "src/content/order.json",
           ]),
@@ -303,14 +303,14 @@ const call = (p, body, origin = BASE) =>
       JSON.stringify(orderNow) ===
         JSON.stringify(
           GROUPS.map((g, i) =>
-            i === 2 ? { ...g, slugs: [...g.slugs, "yy-new"] } : g,
+            i === 2 ? { ...g, slugs: [...g.slugs, "yy-prova"] } : g,
           ),
         ),
       JSON.stringify(orderNow),
     );
     check(
       "add project: added.json keeps the old one and adds the new",
-      addedNow?.map((p) => p.slug).join() === "zz-test,yy-new",
+      addedNow?.map((p) => p.slug).join() === "zz-test,yy-prova",
     );
     // GP3: the form names a group; an existing one (any case) or a new one made at the end
     const orderAfter = async (group) => {
@@ -332,7 +332,7 @@ const call = (p, body, origin = BASE) =>
     check(
       "add project: goes last in the group picked",
       st === 200 &&
-        og[1].slugs.join() === "shitos-barber,holo-service,yy-new" &&
+        og[1].slugs.join() === "shitos-barber,holo-service,yy-prova" &&
         og.length === 3,
       JSON.stringify(og),
     );
@@ -342,7 +342,7 @@ const call = (p, body, origin = BASE) =>
       st === 200 &&
         og.length === 4 &&
         og[3].name === "Lab" &&
-        og[3].slugs.join() === "yy-new",
+        og[3].slugs.join() === "yy-prova",
       JSON.stringify(og),
     );
     [st] = await orderAfter("x".repeat(41));
@@ -359,10 +359,10 @@ const call = (p, body, origin = BASE) =>
     try {
       fs.writeFileSync(
         path.join(C, "added.json"),
-        JSON.stringify(addedNow.filter((p) => p.slug === "yy-new")),
+        JSON.stringify(addedNow.filter((p) => p.slug === "yy-prova")),
       );
       fs.writeFileSync(path.join(C, "order.json"), JSON.stringify(orderNow));
-      for (const f of ["yy-new-d1.webp", "yy-new-d1-640.webp"])
+      for (const f of ["yy-prova-d1.webp", "yy-prova-d1-640.webp"])
         fs.copyFileSync(path.join(IMG, "shitos-d1.webp"), path.join(IMG, f));
       execSync("npm run build", { cwd: ROOT, stdio: "ignore" });
       const next = (f) =>
@@ -372,17 +372,30 @@ const call = (p, body, origin = BASE) =>
       check(
         "build: the last project now leads to the new one",
         next("lavori/antigravity-bikes.html").includes(
-          'href="/lavori/yy-new"',
+          'href="/lavori/yy-prova"',
         ) && next("en/work/antigravity-bikes.html").includes(">YY New</a>"),
       );
       check(
         "build: the new one wraps to the first (Bendata)",
-        next("lavori/yy-new.html").includes('href="/lavori/bendata"') &&
-          next("en/work/yy-new.html").includes('href="/en/work/bendata"'),
+        next("lavori/yy-prova.html").includes('href="/lavori/bendata"') &&
+          next("en/work/yy-prova.html").includes('href="/en/work/bendata"'),
+      );
+      const [it, en] = ["lavori", "en/work"].map((d) =>
+        fs.readFileSync(path.join(ROOT, "dist", d, "yy-prova.html"), "utf8"),
+      );
+      check(
+        'build: "-p" in the address does not turn a desktop screenshot into a phone one',
+        it.includes('class="shot shot-d"') && !it.includes("shot-p"),
+      );
+      check(
+        "build: one point reads 'in breve' and keeps its line break",
+        it.includes("Il progetto in breve<") &&
+          en.includes("The project in brief<") &&
+          it.includes("Testo\nAltro"),
       );
     } finally {
       for (const [f, t] of keep) fs.writeFileSync(path.join(C, f), t);
-      for (const f of ["yy-new-d1.webp", "yy-new-d1-640.webp"])
+      for (const f of ["yy-prova-d1.webp", "yy-prova-d1-640.webp"])
         fs.rmSync(path.join(IMG, f), { force: true });
       execSync("npm run build", { cwd: ROOT, stdio: "ignore" });
     }

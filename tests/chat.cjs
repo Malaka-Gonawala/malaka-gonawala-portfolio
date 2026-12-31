@@ -77,12 +77,19 @@ const api = http.createServer((req, res) => {
                       open: true,
                       quote: "Ho un bar & vorrei un sito.",
                     }
-                  : q.includes("[dark]")
-                    ? { reply: "Fatto.", page: null, do: "dark-colours" }
-                    : {
-                        reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail, 1\u202f000 €, €1\u202f000, 333 123 456, nel 2027 400 €).`,
+                  : q.includes("[again]")
+                    ? {
+                        reply: "Ecco.",
                         page: null,
-                      };
+                        package: "vetrina",
+                        open: true,
+                      }
+                    : q.includes("[dark]")
+                      ? { reply: "Fatto.", page: null, do: "dark-colours" }
+                      : {
+                          reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail, 1\u202f000 €, €1\u202f000, 333 123 456, nel 2027 400 €).`,
+                          page: null,
+                        };
     const message = { content: JSON.stringify(answer) };
     res
       .writeHead(200, { "content-type": "application/json" })
@@ -353,6 +360,33 @@ const check = (name, ok, detail = "") => {
         !/first message/.test(calls.at(-1).body.messages[0].content),
       JSON.stringify(r),
     );
+
+    // "show me" with nothing named: the AI is told what the last answer showed, and an older topic gives way to it
+    for (const [lang, first, q, shop] of [
+      ["it", "fammi vedere il curriculum", "fammi vedere", "/pacchetti"],
+      ["en", "show me his resume", "show me", "/en/packages"],
+    ]) {
+      r = await post(
+        [
+          { role: "user", content: first },
+          { role: "assistant", content: "Ok.", page: "/curriculum" },
+          { role: "user", content: "Ho un ristorante" },
+          { role: "assistant", content: "Ok.", package: "vetrina" },
+          { role: "user", content: `${q} [again]` },
+        ],
+        { lang },
+      );
+      counted++;
+      c = calls.at(-1).body.messages;
+      check(
+        `${lang}: "${q}" after a package opens that package`,
+        r.open === `${shop}#vetrina` &&
+          JSON.parse(c[4].content).package === "vetrina" &&
+          c[0].content.match(/<page path="([^"]+)"/g)[1].includes(shop) &&
+          /what your last answer showed/.test(c[0].content),
+        JSON.stringify([r, c.slice(1)]),
+      );
+    }
 
     // 6. Guards
     const n = calls.length;
