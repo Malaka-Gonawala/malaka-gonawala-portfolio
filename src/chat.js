@@ -100,12 +100,12 @@ const ROUTES = [
     /\/(pacchetti|packages)$/,
   ],
 ];
-export const pick = ({ paths, text }, asked) => {
+export const pick = ({ paths, text }, topics) => {
   const home = paths.find((p) => p === "/" || p === "/en/"),
     out = [home];
   let size = text[home].length;
-  // the latest question first, so an older topic never takes its place
-  for (const q of [asked.at(-1), asked.join(" "), null]) {
+  // the latest first, so an older topic never takes its place
+  for (const q of [...topics.reverse(), null]) {
     if (q === null && out.length > 1) break;
     for (const [topic, page] of q === null ? [[/$/, /\/faq$/]] : ROUTES) {
       const p = topic.test(q ?? "") && paths.find((x) => page.test(x));
@@ -149,7 +149,7 @@ const rules = (
 - Once you know their business, suggest one package: the smallest one whose "who it is for" line on the pages fits them, with its price and time. Restaurants, bars, barbers, shops, professionals (such as lawyers or photographers) and similar local businesses start with the one-page showcase site; go bigger only for a need the visitor said themselves, and name that need.
 - A menu or price list, a contact form or more than one page need the full website, not the showcase site: never say the showcase site shows a menu or prices.
 - "package": the package this reply suggests ("vetrina", "completo", "shopify" or "accessibile"), shown as a card, or null.
-- "open": true only when the last message asks to see, open or go to something on this site ("show me his resume", "fammi vedere i prezzi", "portami ai contatti"): the site takes them to "page" by itself, and the reply is one short sentence such as ${lang === "en" ? '"Here is his resume."' : '"Ecco il suo curriculum."'} Every other message, such as "how much is a site?", is false: answer it.
+- "open": true only when the last message asks to see, open or go to something on this site ("show me his resume", "fammi vedere i prezzi", "portami ai contatti"): the site takes them to "page" by itself, and the reply is one short sentence that names what opens, such as ${lang === "en" ? '"Here is his resume."' : '"Ecco il suo curriculum."'} Every other message, such as "how much is a site?", is false: answer it.
 - "do": only when the visitor asks this site to change: "dark-colours" (modalità scura), "light-colours" (modalità chiara), "language-it", "language-en", "animations-off" or "animations-on"; the site does it by itself, and the reply is a short confirmation. Otherwise null. These requests are never off topic.
 - "quote": when the last message asks for a quote, asks to start or accepts your offer to prepare the request, and the visitor has said both their business and what they need: the message to Malaka, in the visitor's first person, one to three sentences, holding only what they said (never a name, email or phone number). They check it, add their contact details and send it themselves. If their business or what they need is missing, ask for it, one question at a time. Null for every other message, also right after a request.
 - You can't send, book or promise anything yourself.
@@ -181,6 +181,9 @@ export async function chat(req, env, url, visitor, ctx) {
     content: String(m?.content ?? "")
       .trim()
       .slice(0, 500),
+    // what an earlier answer showed (assistant.js), so "show me" means that
+    page: i % 2 ? String(m?.page || "").split(/[?#]/)[0] : "",
+    package: Object.hasOwn(PACKAGES, m?.package ?? "") ? m.package : null,
     ok: m?.role === (i % 2 ? "assistant" : "user"),
   }));
   if (
@@ -189,7 +192,6 @@ export async function chat(req, env, url, visitor, ctx) {
     msgs.some((m) => !m.ok || !m.content)
   )
     return Response.json({}, { status: 400 });
-  msgs = msgs.map(({ role, content }) => ({ role, content }));
 
   // Every result adds 1 to its daily total, after the answer is sent; a failed write only shows in the logs.
   const db = env.DB;
@@ -234,7 +236,12 @@ export async function chat(req, env, url, visitor, ctx) {
   try {
     const site = await pages(env, url.origin, lang),
       asked = msgs.filter((m) => m.role === "user").map((m) => m.content),
-      used = pick(site, asked);
+      used = pick(
+        site,
+        msgs.map((m) =>
+          m.role === "user" ? m.content : m.package ? "pacchetti" : m.page,
+        ),
+      );
     page = used[1] || used[0]; // the home page is always first
     const send = () =>
       fetch(env.GROQ_URL || "https://api.groq.com/openai/v1/chat/completions", {
@@ -274,15 +281,24 @@ export async function chat(req, env, url, visitor, ctx) {
 - Always answer with the JSON object (reply, page, package, open, do, quote), never with plain text.${
                   msgs.length === 1
                     ? "\n- This is the visitor's first message. If it is a question about a website or prices (not a request to see a page) and doesn't name their business, answer it and then end the reply by asking what kind of business they have."
-                    : ""
+                    : `\n- A message such as "fammi vedere", "mostramelo", "aprilo" or "show me", with nothing named, means what your last answer showed, never an older topic: "open" is true, with the same "page". If it suggested a package, show that package, not a project: the same "package", "page" null and a reply such as ${lang === "en" ? '"Here is the showcase site."' : '"Ecco il sito vetrina."'}`
                 }`,
             },
             // earlier answers in the shape asked for: shown as plain text, the model copies that and Groq refuses the answer
-            ...msgs.map((m) =>
-              m.role === "assistant"
-                ? { ...m, content: JSON.stringify({ reply: m.content }) }
-                : m,
-            ),
+            ...msgs.map((m) => ({
+              role: m.role,
+              content:
+                m.role === "user"
+                  ? m.content
+                  : JSON.stringify({
+                      reply: m.content,
+                      page:
+                        !m.package && site.paths.includes(m.page)
+                          ? m.page
+                          : null,
+                      package: m.package,
+                    }),
+            })),
           ],
           // always words plus an optional page: with a navigate tool the model sent the link alone
           response_format: {

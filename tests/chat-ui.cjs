@@ -426,6 +426,26 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       (await p.evaluate(() => JSON.parse(localStorage["mg-set"]).rm)) === 1,
   );
   await p.context().close();
+  // the wheel over the window moves the conversation, never the page; earlier answers say what they showed
+  p = await page();
+  await send(p, { pkg: "vetrina", cards, link: undefined });
+  for (const part of [".as-h", ".as-m", ".as-n"]) {
+    const b = await (await p.$(part)).boundingBox();
+    await p.mouse.move(b.x + 40, b.y + b.height / 2);
+    for (let i = 0; i < 12; i++) await p.mouse.wheel(0, 300);
+  }
+  await wait(900);
+  check(
+    "scrolling over the chat leaves the page still",
+    (await p.evaluate(() => scrollY)) === 0,
+  );
+  await send(p, {}, "fammi vedere");
+  check(
+    "the next question says which package was shown",
+    p.sent.messages.at(-2).package === "vetrina",
+    JSON.stringify(p.sent.messages),
+  );
+  await p.context().close();
   p = await page();
   await send(p, { do: "light" });
   await p.waitForFunction(
