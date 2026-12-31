@@ -49,6 +49,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const p = await c.newPage();
     p.errors = [];
     p.ai = [];
+    p.seen = []; // every address asked and every body sent, except the mocked chat
+    p.on(
+      "request",
+      (r) =>
+        r.url().includes("/api/chat") ||
+        p.seen.push(decodeURIComponent(r.url() + (r.postData() || ""))),
+    );
     p.on("pageerror", (e) => p.errors.push(e.message));
     p.on(
       "request",
@@ -57,8 +64,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     p.reply = {
       kind: "answer",
       reply: "Un sito vetrina parte da 400 €.",
-      url: "/pacchetti",
-      name: "Servizi e prezzi",
+      link: { url: "/pacchetti", label: "Apri la pagina «Servizi e prezzi»" },
     };
     p.status = 200;
     await p.route("**/api/chat", (r) => {
@@ -300,6 +306,181 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     () => document.querySelectorAll(".as .m.a").length === 2,
   );
   check("EN: request in English", p.sent.lang === "en");
+  await p.context().close();
+
+  /* cards, and what the chat does by itself */
+  const send = async (p, reply, q = "prova") => {
+    if (!(await p.isVisible(".as-p"))) await p.click(".as-l");
+    const n = await answers(p);
+    p.reply = { kind: "answer", reply: "Ecco.", cards: [], ...reply };
+    await p.fill("[name=q]", q);
+    await p.press("[name=q]", "Enter");
+    await p.waitForFunction(
+      (n) => document.querySelectorAll(".as .m.a").length === n + 1,
+      n,
+    );
+  };
+  const cards = [
+    {
+      name: "Sito vetrina",
+      price: "a partire da 400 €",
+      line: "1 pagina · 2 revisioni",
+      url: "/pacchetti#vetrina",
+    },
+    {
+      name: "Shitos Barber",
+      line: "Progetto per un cliente",
+      img: "/img/shitos-d1-320.webp",
+      url: "/lavori/shitos-barber",
+    },
+  ];
+  const quote = {
+    url: "/contatti?p=vetrina#modulo",
+    quote: "Ho un bar & vorrei un sito.",
+    label: "Apri la richiesta già compilata",
+  };
+  for (const phone of [false, true]) {
+    const at = phone ? "phone" : "desktop";
+    p = await page({ phone, calm: phone });
+    await send(p, { pkg: "vetrina", cards, link: quote });
+    check(
+      `${at}: two cards and one button, inside the chat`,
+      (await p.$$(".m-c")).length === 2 &&
+        (await p.$$(".m-go")).length === 1 &&
+        (await p.$eval(".as-m", (e) => e.scrollWidth <= e.clientWidth)),
+    );
+    await wait(2000);
+    check(
+      `${at}: a plain answer never leaves the page`,
+      new URL(p.url()).pathname === "/",
+    );
+    await p.click(".m-c >> nth=0");
+    await p.waitForURL("**/pacchetti#vetrina");
+    await p.waitForSelector("#vetrina.pk-rec", { timeout: 10e3 });
+    check(
+      `${at}: the suggested package takes the frame and the badge`,
+      (await p.$$(".pk-rec")).length === 1 &&
+        (await p.textContent("#vetrina .pk-b")) === "Consigliato per te" &&
+        (await p.$$(".pk-b")).length === 1 &&
+        (await p.$$(".pk-c .btn-p")).length === 1 &&
+        !!(await p.$("#vetrina .btn-p")),
+    );
+    // the chat opens the contact page with the request filled in
+    await send(p, { link: quote, open: quote.url });
+    await p.waitForURL("**/contatti?p=vetrina*");
+    await p.waitForFunction(() =>
+      document.querySelector("#cmp:not([disabled])"),
+    );
+    check(
+      `${at}: the request is in the form, and in no request to a server`,
+      (await p.inputValue("#msg")) === "Ho un bar & vorrei un sito." &&
+        !p.seen.some((u) => /bar|vorrei/.test(u)),
+    );
+    await p.fill("#cmp", "Anna");
+    await p.press("#cmp", "Enter");
+    await p.waitForFunction(
+      () =>
+        document.querySelector("#cmp").value === "Ho un bar & vorrei un sito.",
+    );
+    check(`${at}: the visitor can change the request before sending`, true);
+    // a half-written form stays; the button still opens the new request
+    await p.fill("#cmp", "Vorrei anche");
+    await send(p, {
+      link: { url: "/curriculum", label: "x" },
+      open: "/curriculum",
+    });
+    await wait(1800);
+    await send(p, { do: "en" });
+    await wait(1800);
+    check(
+      `${at}: a half-written message is never left by itself`,
+      new URL(p.url()).pathname === "/contatti" &&
+        (await p.inputValue("#cmp")) === "Vorrei anche" &&
+        (await p.textContent(".m-go:last-child")).includes("inglese"),
+      await p.textContent(".m-go:last-child"),
+    );
+    // again from the contact page itself
+    await p.waitForSelector(".as-l", { state: "attached" });
+    await send(p, {
+      link: { ...quote, url: "/contatti#modulo", quote: "Nuova" },
+      open: "/contatti#modulo",
+    });
+    await p.click(".m-go >> nth=-1");
+    await p.waitForFunction(
+      () => document.querySelector("#msg")?.value === "Nuova",
+    );
+    check(`${at}: a new request replaces it on the contact page`, true);
+    check(`${at}: no page errors`, !p.errors.length, p.errors.join());
+    await p.context().close();
+  }
+  // someone already writing the next question stays on the page; a motion choice is saved all the same
+  p = await page();
+  await send(p, { do: "calm" });
+  await p.fill("[name=q]", "E poi");
+  await wait(1800);
+  check(
+    "writing the next question: the page stays, the words too, the choice is saved",
+    new URL(p.url()).pathname === "/" &&
+      (await p.inputValue("[name=q]")) === "E poi" &&
+      !(await p.$("html.rm")) &&
+      (await p.evaluate(() => JSON.parse(localStorage["mg-set"]).rm)) === 1,
+  );
+  await p.context().close();
+  p = await page();
+  await send(p, { do: "light" });
+  await p.waitForFunction(
+    () => document.documentElement.dataset.theme === "light",
+  );
+  check("light mode by chat", true);
+  await wait(1200);
+  await send(p, { do: "light" });
+  await wait(500);
+  check(
+    "light mode twice stays light",
+    (await p.evaluate(() => document.documentElement.dataset.theme)) ===
+      "light",
+  );
+  await send(p, { do: "calm" });
+  await p.waitForSelector("html.rm .as-p:not([hidden])", { timeout: 10e3 });
+  check("fewer animations by chat, and the chat opens again", true);
+  // Back returns to the same place; Settings shows the same choice
+  await p.evaluate(() => scrollTo(0, 1500));
+  await wait(300);
+  const y = await p.evaluate(() => scrollY);
+  await send(p, {
+    link: { url: "/impostazioni", label: "x" },
+    open: "/impostazioni",
+  });
+  await p.waitForURL("**/impostazioni");
+  await p.waitForSelector(".stg [role=switch]");
+  check(
+    "Settings agrees with the chat",
+    await p.evaluate(
+      () =>
+        document
+          .querySelector('.stg [data-k="rm"]')
+          .getAttribute("aria-checked") === "true" &&
+        document
+          .querySelector('.stg [data-k="theme"][data-v="light"]')
+          .getAttribute("aria-pressed") === "true",
+    ),
+  );
+  await p.goBack();
+  await wait(1200);
+  check(
+    "Back returns to the same page and place",
+    new URL(p.url()).pathname === "/" &&
+      Math.abs((await p.evaluate(() => scrollY)) - y) < 60,
+    `${p.url()} ${await p.evaluate(() => scrollY)} ${y}`,
+  );
+  await p.waitForSelector(".as-l", { state: "attached" });
+  await send(p, { do: "en" });
+  await p.waitForURL("**/en/");
+  await p.waitForSelector(".as-p:not([hidden])", { timeout: 10e3 });
+  check(
+    "English by chat: same page, conversation kept",
+    (await p.$$(".as .m.u")).length === 5,
+  );
   await p.context().close();
 
   /* Settings switch off: no launcher, no script */

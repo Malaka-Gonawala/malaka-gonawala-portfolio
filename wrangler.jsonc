@@ -43,7 +43,7 @@
     // AI assistant: questions per visitor per day, and for the whole site per day. Secret GROQ_API_KEY is set with `wrangler secret put` (never in the repo).
     // Groq's free plan allows 100 questions and 200,000 tokens a day; one question uses about 4,000.
     "CHAT_PER_VISITOR": "10",
-    "CHAT_DAILY_CAP": "50",
+    "CHAT_DAILY_CAP": "45",
   },
   // Every day at 00:05 UTC (01:05 or 02:05 in Rome), just after the UTC day that visitor codes belong to has ended: deletes old assistant data.
   "triggers": { "crons": ["5 0 * * *"] },

@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, ".."),
   STATE = fs.mkdtempSync(path.join(os.tmpdir(), "chat-d1-"));
 
 // Fake chat completions API: records each request; the visitor's last message picks the answer.
-const CAP = 25; // questions a day for the whole site in this test
+const CAP = 29; // questions a day for the whole site in this test
 const calls = [];
 const api = http.createServer((req, res) => {
   let body = "";
@@ -50,11 +50,39 @@ const api = http.createServer((req, res) => {
         : q.includes("[nav-only]")
           ? { reply: "", page: "/pacchetti" }
           : q.includes("[nav-bad]")
-            ? { reply: "Risposta.", page: "/evil" }
-            : {
-                reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail, 1\u202f000 €, €1\u202f000, 333 123 456, nel 2027 400 €).`,
-                page: null,
-              };
+            ? {
+                reply: "Risposta.",
+                page: "/evil",
+                package: "constructor",
+                do: "rm",
+              }
+            : q.includes("[cards]")
+              ? {
+                  reply: "Ecco.",
+                  page: "/lavori/shitos-barber",
+                  package: "vetrina",
+                  open: false,
+                }
+              : q.includes("[open]")
+                ? {
+                    reply: "Ecco il suo curriculum.",
+                    page: "/curriculum",
+                    open: true,
+                  }
+                : q.includes("[quote]")
+                  ? {
+                      reply: "Pronta.",
+                      page: "/contatti",
+                      package: "vetrina",
+                      open: true,
+                      quote: "Ho un bar & vorrei un sito.",
+                    }
+                  : q.includes("[dark]")
+                    ? { reply: "Fatto.", page: null, do: "dark-colours" }
+                    : {
+                        reply: `Risposta di prova (${b.messages.length - 1}\u202fmessaggi, e\u2011mail, 1\u202f000 €, €1\u202f000, 333 123 456, nel 2027 400 €).`,
+                        page: null,
+                      };
     const message = { content: JSON.stringify(answer) };
     res
       .writeHead(200, { "content-type": "application/json" })
@@ -164,10 +192,10 @@ const check = (name, ok, detail = "") => {
       JSON.stringify(r),
     );
     check(
-      "model gpt-oss-120b, low reasoning, 500 tokens, key header",
+      "model gpt-oss-120b, low reasoning, 400 tokens, key header",
       c.body.model === "openai/gpt-oss-120b" &&
         c.body.reasoning_effort === "low" &&
-        c.body.max_completion_tokens === 500 &&
+        c.body.max_completion_tokens === 400 &&
         c.headers.authorization === "Bearer test-key",
     );
     const sysIt = c.body.messages[0].content,
@@ -193,7 +221,7 @@ const check = (name, ok, detail = "") => {
     check(
       "prompt starts with the home page and fits Groq's free 8,000 tokens a minute",
       sysIt.indexOf("<page") === sysIt.indexOf('<page path="/">') &&
-        sysIt.length < 15000,
+        sysIt.length < 18000,
       `${sysIt.length} characters`,
     );
 
@@ -233,23 +261,67 @@ const check = (name, ok, detail = "") => {
     counted++;
     check(
       "the page comes back with the reply",
-      r.kind === "answer" && r.url === "/pacchetti" && r.reply.length > 0,
+      r.kind === "answer" &&
+        r.link.url === "/pacchetti" &&
+        r.link.label === "Apri la pagina «Pacchetti»" &&
+        r.open === undefined &&
+        r.reply.length > 0,
       JSON.stringify(r),
     );
     r = await ask("Prezzi? [nav-only]");
     counted++;
     check(
       "a page without a reply is an error, never a bare link",
-      r.kind === "error" && r.url === undefined,
+      r.kind === "error" && r.link === undefined,
       JSON.stringify(r),
     );
     r = await ask("Prezzi? [nav-bad]");
     counted++;
     check(
-      "a page outside the site is dropped, the reply stays",
-      r.kind === "answer" && r.reply === "Risposta." && r.url === undefined,
+      "a page, package or action that doesn't exist is dropped, the reply stays",
+      r.kind === "answer" &&
+        r.reply === "Risposta." &&
+        !r.link &&
+        !r.pkg &&
+        !r.do &&
+        !r.cards.length,
       JSON.stringify(r),
     );
+    r = await ask("Un sito per il mio barbiere? [cards]");
+    counted++;
+    check(
+      "package and project come back as cards, with the site's own price and picture",
+      r.pkg === "vetrina" &&
+        r.cards[0].price === "a partire da 400\u00a0€" &&
+        r.cards[0].url === "/pacchetti#vetrina" &&
+        r.cards[1].name === "Shitos Barber" &&
+        r.cards[1].line === "Progetto per un cliente" &&
+        /^\/img\/shitos-d-320\.webp$/.test(r.cards[1].img) &&
+        !r.link &&
+        !r.open,
+      JSON.stringify(r),
+    );
+    r = await ask("Fammi vedere il curriculum [open]");
+    counted++;
+    check(
+      "a request to see a page opens it",
+      r.open === "/curriculum" && r.link.url === "/curriculum",
+      JSON.stringify(r),
+    );
+    r = await ask("Vorrei un preventivo per il mio bar [quote]");
+    counted++;
+    check(
+      "a quote request opens the contact page and its text is not in the address",
+      r.open === "/contatti?p=vetrina#modulo" &&
+        r.link.quote === "Ho un bar & vorrei un sito." &&
+        r.link.url === r.open &&
+        r.reply.startsWith("Ecco la tua richiesta") &&
+        !r.cards.length,
+      JSON.stringify(r),
+    );
+    r = await ask("Modalità scura [dark]");
+    counted++;
+    check("a site change comes back as an action", r.do === "dark" && !r.link);
 
     // 5. Only the last 6 turns go to the model, starting with a question
     const long = [];
