@@ -151,7 +151,7 @@ export default function Page() {
                     Contatti
                   </a>
                   {
-                    " viene inviato tramite Cloudflare. Quello che scrivi (nome, email, indirizzo del tuo sito, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti. Finché non invii il messaggio, le risposte restano nella scheda del tuo browser, così le ritrovi se cambi lingua o pagina. Di norma si cancellano quando chiudi la scheda."
+                    " viene inviato tramite Cloudflare. Quello che scrivi (nome, email, indirizzo del tuo sito, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti. Finché non invii il messaggio, le tue risposte restano nella scheda del tuo browser, così le ritrovi se cambi lingua o pagina. Di norma si cancellano quando chiudi la scheda."
                   }
                 </p>
               </div>
