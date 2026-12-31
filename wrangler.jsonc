@@ -33,13 +33,13 @@
   // Admin (src/admin.js): Cloudflare Access team domain + application AUD, and the repo branch new projects are committed to.
   // GITHUB_TOKEN is a secret (dashboard, or .dev.vars locally). DEV_ADMIN=1 only ever in .dev.vars, and only works on localhost.
   "vars": {
-    "ACCESS_TEAM": "",
-    "ACCESS_AUD": "",
+    "ACCESS_TEAM": "billowing-butterfly-e18a.cloudflareaccess.com",
+    "ACCESS_AUD": "e61b7587e9a691c8294686fef5c1798dff80a21d33438e9b061a0b6513f5f33c",
     "GH_REPO": "Malaka-Gonawala/malaka-gonawala-portfolio",
     "GH_BRANCH": "main",
     // /admin visit stats from Cloudflare Web Analytics: fill in when Web Analytics is on. Secret CF_API_TOKEN (Account Analytics Read) via `wrangler secret put`.
-    "CF_ACCOUNT_ID": "",
-    "CF_SITE_TAG": "",
+    "CF_ACCOUNT_ID": "a15965bdb661157b4d29e29769ae8af2",
+    "CF_SITE_TAG": "c2f89061c73742c88e562b2b89354784",
     // AI assistant: questions per visitor per day, and for the whole site per day. Secret GROQ_API_KEY is set with `wrangler secret put` (never in the repo).
     // Groq's free plan allows 100 questions and 200,000 tokens a day; one question uses about 4,000.
     "CHAT_PER_VISITOR": "10",
