@@ -37,7 +37,7 @@ ${cssLinks.map((h) => `<link rel="stylesheet" href="${h}">`).join("")}<style>${c
 <section class="f-sec a-as" aria-labelledby="as-h"><h2 id="as-h">Assistente</h2><div id="chat" aria-live="polite"></div></section>
 </section>
 <section class="a-wrap" id="proj" data-pane="main" data-id="proj" aria-label="Progetti" hidden>
-<div class="pj-h"><div><p>Cambia l'ordine dei progetti: il nuovo ordine vale per tutto il sito, anche per «Prossimo progetto».</p><p>I gruppi servono solo a te: non si vedono sul sito.</p></div><button class="btn-a p sq" type="button" data-go="add">Aggiungi progetto</button></div>
+<div class="pj-h"><div><p>Cambia l'ordine dei progetti. L'ordine decide solo quale progetto compare come «Prossimo progetto» in fondo alle pagine dei progetti; la home non cambia.</p><p>I gruppi servono solo a te: non si vedono sul sito.</p></div><button class="btn-a p sq" type="button" data-go="add">Aggiungi progetto</button></div>
 <p class="crd sq a-msg" id="pj-msg" hidden></p><div class="pj-gs"></div>
 <div class="pj-bar"><div class="pj-st" role="status"></div><div class="a-act"><button class="btn-a sq" type="button" data-reset disabled>Annulla modifiche</button><button class="btn-a p sq" type="button" data-save disabled>Salva modifiche</button></div></div>
 <p class="a-sr" id="pj-live" aria-live="polite"></p>
