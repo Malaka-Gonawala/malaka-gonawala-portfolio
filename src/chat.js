@@ -269,13 +269,20 @@ export async function chat(req, env, url, visitor, ctx) {
 - Questions about Malaka himself (school, studies, experience, languages) are welcome: answer them, don't decline.
 - If they ask who you are or whether you are a person, don't decline: say you are Malaka's AI assistant.
 - "he", "his", "him", "lui", "suo" or a missing subject ("Come si chiama?") mean Malaka, never you or the visitor: never decline those. A simple question about him (name, age, school) gets a simple answer, and "page" is ${site.paths.find((p) => /chi-sono|about/.test(p))}.
-- You suggest a package and a project on the pages is for the same kind of business (barber: Shitos Barber): set "package" and set "page" to that project, and name it in the reply.${
+- You suggest a package and a project on the pages is for the same kind of business (barber: Shitos Barber): set "package" and set "page" to that project, and name it in the reply.
+- The showcase site has no menu, price list or contact form: never say it does, also for a restaurant or a bar. Someone who asks for one of those gets the full website.
+- Always answer with the JSON object (reply, page, package, open, do, quote), never with plain text.${
                   msgs.length === 1
                     ? "\n- This is the visitor's first message. If it is a question about a website or prices (not a request to see a page) and doesn't name their business, answer it and then end the reply by asking what kind of business they have."
                     : ""
                 }`,
             },
-            ...msgs,
+            // earlier answers in the shape asked for: shown as plain text, the model copies that and Groq refuses the answer
+            ...msgs.map((m) =>
+              m.role === "assistant"
+                ? { ...m, content: JSON.stringify({ reply: m.content }) }
+                : m,
+            ),
           ],
           // always words plus an optional page: with a navigate tool the model sent the link alone
           response_format: {
@@ -329,7 +336,7 @@ export async function chat(req, env, url, visitor, ctx) {
         !declined && a.page !== used[0] && site.paths.includes(a.page)
           ? a.page
           : undefined;
-    if (!reply) throw new Error("empty reply");
+    if (!reply && !a.quote) throw new Error("empty reply"); // with a request, t.ready is the reply
     if (declined) return say("decline", reply);
     const find = (re) => site.paths.find((p) => re.test(p)),
       shop = find(/\/(pacchetti|packages)$/),
