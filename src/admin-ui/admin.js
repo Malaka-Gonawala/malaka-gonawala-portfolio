@@ -53,27 +53,38 @@ const api = async (url, o) => {
 
   /* ---------- Statistiche ---------- */
   const st = $("#stats");
-  const card = (t, body) =>
-    `<div class="crd sq"><div class="lb">${t}</div>${body}</div>`;
-  const rows = (
-    L,
-    name = (k) => k,
-    m = Math.max(1, ...L.map((r) => r.views)),
-  ) =>
-    L.map(
-      (r) =>
-        `<div class="rowb"><div class="t"><span>${esc(name(r.key))}</span><b>${n(r.views)}</b></div><div class="bar"><i style="width:${Math.round((r.views / m) * 100)}%"></i></div></div>`,
-    ).join("");
-  const day = (s) =>
-    new Date(s + "T12:00:00Z").toLocaleDateString("it-IT", {
-      day: "2-digit",
-      month: "short",
+  // the details shown on hover: title, [label, value] lines, an optional sentence
+  const info = (t, L, note) =>
+    `tabindex="0" data-i="${esc(`<b>${t}</b>${L.map(([a, b]) => `<span>${a}<em>${b}</em></span>`).join("")}${note ? `<p>${note}</p>` : ""}`)}"`;
+  const dec = (x, k) =>
+    x.toLocaleString("it-IT", {
+      minimumFractionDigits: k,
+      maximumFractionDigits: k,
     });
+  const pct = (a, b) => `${dec(b ? (a / b) * 100 : 0, 0)}%`;
+  const kpi = (...L) =>
+    `<div class="a-ls">${L.map(([t, v, L]) => `<div class="crd sq" role="group" ${info(t, L)}><div class="lb">${t}</div><div class="num">${v}</div></div>`).join("")}</div>`;
+  const list = (t, L, more, name = (k) => k) =>
+    `<div class="crd sq"><div class="lb">${t}</div><ul>${L.slice(0, 5)
+      .map((r) => {
+        const k = esc(name(r.key));
+        return `<li class="rowb" ${info(k, ...more(r))}><span>${k}</span><b>${n(r.views)}</b></li>`;
+      })
+      .join("")}</ul></div>`;
+  const first = (t) => t.replace(/^1 /, "1º "); // Italian writes the first of the month as 1º
+  // average per day and the best day, for the big numbers
+  const daily2 = (L) => {
+    const best = L.reduce((a, b) => (b[1] > a[1] ? b : a));
+    return [
+      ["Media al giorno", dec(L.reduce((t, x) => t + x[1], 0) / L.length, 1)],
+      [
+        `Giorno migliore: ${first(it(best[0], { day: "numeric", month: "long" }))}`,
+        n(best[1]),
+      ],
+    ];
+  };
   let asked; // the period on screen: a late answer for the other one is dropped
   async function stats(days) {
-    $$("[data-days]").forEach((b) =>
-      b.setAttribute("aria-pressed", b.dataset.days === String(days)),
-    );
     const show = (html) => asked === days && (st.innerHTML = html),
       msg = (t) => show(`<p class="crd sq a-msg">${t}</p>`);
     let r;
@@ -87,23 +98,37 @@ const api = async (url, o) => {
     }
     if (!r.setup) return msg(W.notSet);
     if (!r.views) return msg(W.empty);
-    const m = Math.max(...r.daily.map((x) => x.visits)),
-      w = 720,
-      h = 150,
-      bw = w / r.daily.length;
-    const bars = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Visite al giorno">${r.daily
-      .map(
-        (x, i) =>
-          `<rect x="${i * bw + 2}" y="${h - (x.visits / m) * (h - 4)}" width="${Math.max(bw - 4, 1)}" height="${(x.visits / m) * (h - 4)}"><title>${day(x.key)}: ${n(x.visits)}</title></rect>`,
-      )
-      .join(
-        "",
-      )}</svg><div class="a-ax"><span>${day(r.daily[0].key)}</span><span>${day(r.daily.at(-1).key)}</span></div>`;
+    const bars = plot(
+        r.daily.map((x) => ({
+          key: x.key,
+          v: x.visits,
+          more: [["Pagine viste", x.views]],
+        })),
+        "Visite",
+      ),
+      since =
+        days === "all"
+          ? `<p class="a-from">Dal ${first(it(r.from, { day: "numeric", month: "long", year: "numeric" }))}</p>`
+          : "";
+    const more = (x) => [
+      [
+        ["Visite", n(x.visits)],
+        ["Pagine viste", n(x.views)],
+        ["Sul totale", pct(x.views, r.views)],
+      ],
+    ];
     show(
-      `<div class="crd sq a-big"><div class="a-kpi"><div><div class="lb">Visite</div><div class="num">${n(r.visits)}</div></div><div><div class="lb">Pagine viste</div><div class="num">${n(r.views)}</div></div></div>${bars}</div><div class="g g3">${card("Pagine più viste", rows(r.pages.slice(0, 5)))}${card(
-        "Da dove arrivano",
-        rows(r.refs, (k) => k || "Diretto"),
-      )}${card("Paese", rows(r.countries.slice(0, 5)) + `<div class="lb a-sub">Dispositivo</div>` + rows(r.devices))}</div>`,
+      `${kpi(
+        ["Visite", n(r.visits), daily2(r.daily.map((x) => [x.key, x.visits]))],
+        [
+          "Pagine viste",
+          n(r.views),
+          [
+            ["Pagine per visita", dec(r.views / (r.visits || 1), 1)],
+            ...daily2(r.daily.map((x) => [x.key, x.views])),
+          ],
+        ],
+      )}<div class="crd sq">${bars}${since}</div><div class="a-ls">${list("Pagine più viste", r.pages, more)}${list("Da dove arrivano", r.refs, more, (k) => k || "Diretto")}${list("Paese", r.countries, more)}${list("Dispositivo", r.devices, more)}</div>`,
     );
   }
 
@@ -129,44 +154,145 @@ const api = async (url, o) => {
         const key = new Date(Date.parse(r.from) + i * 864e5)
           .toISOString()
           .slice(0, 10);
-        return [key, sum((x) => x.day === key)];
+        return {
+          key,
+          v: sum((x) => x.day === key),
+          more: [
+            ["Con risposta", sum((x) => x.day === key && x.kind === "answer")],
+          ],
+        };
       }),
-      m = Math.max(...daily.map((x) => x[1])),
-      w = 320,
-      h = 150,
-      bw = w / daily.length;
-    const bars = `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="none" role="img" aria-label="Domande al giorno">${daily
-      .map(
-        ([k, v], i) =>
-          `<rect x="${i * bw + 1}" y="${h - (v / m) * (h - 4)}" width="${bw - 2}" height="${(v / m) * (h - 4)}"><title>${day(k)}: ${n(v)}</title></rect>`,
-      )
-      .join(
-        "",
-      )}</svg><div class="a-ax"><span>${day(daily[0][0])}</span><span>${day(daily.at(-1)[0])}</span></div>`;
+      bars = plot(daily, "Domande");
     const kinds = [
-      ["Con risposta", "answer"],
-      ["Fuori tema", "decline"],
-      ["Oltre il limite", "limit"],
-      ["Errori", "error"],
-    ].map(([key, k]) => ({ key, views: sum((x) => x.kind === k) }));
+      ["Con risposta", "answer", "L'assistente ha risposto."],
+      ["Fuori tema", "decline", "La domanda non riguardava il sito."],
+      ["Oltre il limite", "limit", "Il limite di domande era stato raggiunto."],
+      ["Errori", "error", "C'è stato un errore e la risposta non è arrivata."],
+    ].map(([key, k, note]) => ({ key, note, views: sum((x) => x.kind === k) }));
     const pages = [...new Set(r.rows.map((x) => x.page))]
       .filter(Boolean) // no page: the question never reached the AI
       .map((key) => ({ key, views: sum((x) => x.page === key) }))
-      .sort((a, b) => b.views - a.views)
-      .slice(0, 5);
+      .sort((a, b) => b.views - a.views);
+    const more = (x) => [[["Sul totale", pct(x.views, total)]], x.note];
     show(
-      `<div class="g g3"><div class="crd sq a-big"><div class="a-kpi"><div><div class="lb">Domande</div><div class="num">${n(total)}</div></div><div><div class="lb">Con risposta</div><div class="num">${Math.round((kinds[0].views / total) * 100)}%</div></div></div>${bars}</div>${card("Esito", rows(kinds, undefined, total))}${pages.length ? card("Di cosa chiedono", rows(pages)) : ""}</div>`,
+      `${kpi(
+        ["Domande", n(total), daily2(daily.map((x) => [x.key, x.v]))],
+        [
+          "Con risposta",
+          pct(kinds[0].views, total),
+          [
+            ["Domande con risposta", n(kinds[0].views)],
+            ["Domande totali", n(total)],
+          ],
+        ],
+      )}<div class="crd sq">${bars}${days === "all" ? '<p class="a-from">Ultimi 12 mesi</p>' : ""}</div><div class="a-ls">${list("Esito", kinds, more)}${pages.length ? list("Di cosa chiedono", pages, more) : ""}</div>`,
+    );
+  }
+  /* ---------- Velocità ---------- */
+  // page scores: Google PageSpeed, once a night. Web vitals: real visitors, Cloudflare, 75th percentile. Limits: web.dev/vitals
+  const sp = $("#speed");
+  const VIT = [
+    [
+      "Caricamento",
+      "LCP",
+      "lcp",
+      [2500, 4000],
+      (x) => `${dec(x / 1000, 1)} s`,
+      "Quanto tempo passa prima che si veda il contenuto principale.",
+    ],
+    [
+      "Risposta ai clic",
+      "INP",
+      "inp",
+      [200, 500],
+      (x) => `${dec(x, 0)} ms`,
+      "Quanto tempo passa tra un clic e la reazione della pagina.",
+    ],
+    [
+      "Stabilità",
+      "CLS",
+      "cls",
+      [0.1, 0.25],
+      (x) => dec(x, 2),
+      "Quanto si spostano gli elementi mentre la pagina si carica.",
+    ],
+  ];
+  const WORD = ["Buono", "Da migliorare", "Scarso"];
+  // three steps, the reached one filled: the word says it too, never colour alone
+  const grade = (g) =>
+    `<div class="a-gr" data-g="${g}"><i></i><i></i><i></i></div><p class="a-wd">${WORD[g]}</p>`;
+  const score = (x) => (x >= 90 ? 0 : x >= 50 ? 1 : 2);
+  const CAT = ["Prestazioni", "Accessibilità", "Buone pratiche", "SEO"];
+  const cats = (L) => L.map((x, i) => [CAT[i], x]);
+  async function speed(days) {
+    const show = (html) => asked === days && (sp.innerHTML = html),
+      msg = (t) => show(`<p class="crd sq a-msg">${t}</p>`);
+    let r;
+    try {
+      const res = await api(
+        `/api/admin/speed?days=${days === "all" ? 30 : days}`,
+      );
+      if (res.expired) return msg(W.expired);
+      r = await res.json();
+      if (!res.ok) throw 0;
+    } catch {
+      return msg(W.statsErr);
+    }
+    const home = r.pages[0];
+    show(
+      `<p class="a-src">Test di Google sulla home, una volta al giorno.</p><div class="a-ls">${[
+        ["Home, telefono", home.phone],
+        ["Home, computer", home.desk],
+      ]
+        .map(
+          ([t, L]) =>
+            `<div class="crd sq" role="group" ${info(t, cats(L))}><div class="lb">${t}</div><div class="num">${L[0]}</div>${grade(score(L[0]))}</div>`,
+        )
+        .join(
+          "",
+        )}</div><p class="a-src">Dati delle visite reali, telefono e computer insieme.</p><div class="a-ls a-l3">${VIT.map(
+        ([t, ab, k, lim, f, note]) => {
+          const v = r.vitals[k],
+            g = v <= lim[0] ? 0 : v <= lim[1] ? 1 : 2;
+          return `<div class="crd sq" role="group" ${info(
+            `${t} (${ab})`,
+            [
+              ["Buono", `fino a ${f(lim[0])}`],
+              ["Scarso", `oltre ${f(lim[1])}`],
+            ],
+            note,
+          )}><div class="lb">${t}</div><div class="num a-n2">${f(v)}</div>${grade(g)}</div>`;
+        },
+      ).join(
+        "",
+      )}</div><div class="crd sq"><div class="lb">Punteggio per pagina</div><div class="rowb a-hd" aria-hidden="true"><span></span><b>Telefono</b><b>Computer</b></div><ul>${r.pages
+        .map(
+          (p) =>
+            `<li class="rowb" ${info(esc(p.key), [
+              ...cats(p.phone).slice(1),
+              ...VIT.map(([t, , k, , f]) => [t, f(p[k])]),
+            ])}><span>${esc(p.key)}</span><b><span class="a-sr">Telefono </span>${p.phone[0]}</b><b><span class="a-sr">Computer </span>${p.desk[0]}</b></li>`,
+        )
+        .join("")}</ul></div>`,
     );
   }
   const load = (days) => {
     asked = days;
+    $$("[data-days]").forEach((b) =>
+      b.setAttribute(
+        "aria-pressed",
+        b.dataset.days ===
+          (days === "all" && b.closest('[data-id="speed"]') ? "30" : days),
+      ),
+    );
     stats(days);
     chat(days);
+    speed(days);
   };
   $$("[data-days]").forEach((b) =>
-    b.addEventListener("click", () => load(+b.dataset.days)),
+    b.addEventListener("click", () => load(b.dataset.days)),
   );
-  load(30);
+  load("30");
 
   /* ---------- Aggiungi progetto ---------- */
   const f = $("#add"),

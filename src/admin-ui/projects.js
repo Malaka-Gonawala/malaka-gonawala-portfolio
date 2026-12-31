@@ -117,7 +117,7 @@
         .map((g, gi) => {
           const nm = esc(g.name),
             locked = g.items.length || n === 1;
-          return `<section class="pj-gsec" data-gid="${g.id}" aria-labelledby="gh-${g.id}"><div class="pj-gh">${
+          return `<section class="pj-gsec sq" data-gid="${g.id}" aria-labelledby="gh-${g.id}"><div class="pj-gh">${
             renaming === g.id
               ? nameForm("ren", S.savename, g.name)
               : `<h2 id="gh-${g.id}">${nm}</h2><div class="pj-ga"><button class="pj-b sq" type="button" data-gmv="-1" aria-label="${S.gup(nm)}"${gi ? "" : " disabled"}>${IC.up}</button><button class="pj-b sq" type="button" data-gmv="1" aria-label="${S.gdn(nm)}"${gi < n - 1 ? "" : " disabled"}>${IC.dn}</button><button class="pj-b sq" type="button" data-ren aria-label="${S.ren(nm)}">${S.rename}</button><button class="pj-b sq" type="button" data-del aria-label="${S.delg(nm)}"${locked ? ' aria-disabled="true"' : ""}>${S.del}</button></div>`
