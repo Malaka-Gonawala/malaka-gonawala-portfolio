@@ -9,10 +9,40 @@ const b64url = (s) =>
     c.charCodeAt(0),
   );
 
+/* The login ends with the browser (Malaka 12-31): Cloudflare's own cookie lasts 24 hours, so the panel also needs this one, which has no end date and goes when the browser closes.
+   It is given only right after a login (a token under a minute old). Its value is no secret: the Access token is checked every time. */
+const SESSION = "mg-admin=1; Path=/; HttpOnly; Secure; SameSite=Lax";
+const inSession = (req, who) =>
+  who.dev || /(^|;\s*)mg-admin=1(;|$)/.test(req.headers.get("Cookie") || "");
+// the panel, or a new login when the browser was closed since the last one
+export async function panel(req, env, url, who) {
+  if (!inSession(req, who) && !(who.iat > Date.now() / 1000 - 60)) {
+    const out = "/cdn-cgi/access/logout";
+    return new Response(null, {
+      status: 302,
+      headers: {
+        // back here after logging out, which asks for the login; "?in" = already tried, so it can never go round in circles
+        Location:
+          url.search === "?in"
+            ? out
+            : `${out}?returnTo=${encodeURIComponent(`${url.origin}/admin?in`)}`,
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+  const res = await env.ASSETS.fetch(new URL("/admin", url));
+  if (inSession(req, who)) return res;
+  const headers = new Headers(res.headers);
+  headers.append("Set-Cookie", SESSION);
+  return new Response(res.body, { status: res.status, headers });
+}
+
 let certs; // cached per Worker instance
+// the claims of a valid Access token, or false
 export async function verified(req, env, url) {
   // local dev only: DEV_ADMIN=1 in .dev.vars skips Access, and only on localhost
-  if (env.DEV_ADMIN === "1" && url.hostname === "localhost") return true;
+  if (env.DEV_ADMIN === "1" && url.hostname === "localhost")
+    return { dev: true };
   const jwt = req.headers.get("Cf-Access-Jwt-Assertion");
   if (!jwt || !env.ACCESS_TEAM || !env.ACCESS_AUD) return false;
   try {
@@ -41,11 +71,13 @@ export async function verified(req, env, url) {
       false,
       ["verify"],
     );
-    return await crypto.subtle.verify(
-      "RSASSA-PKCS1-v1_5",
-      key,
-      b64url(sig),
-      new TextEncoder().encode(`${h}.${p}`),
+    return (
+      (await crypto.subtle.verify(
+        "RSASSA-PKCS1-v1_5",
+        key,
+        b64url(sig),
+        new TextEncoder().encode(`${h}.${p}`),
+      )) && claims
     );
   } catch {
     return false;
@@ -323,8 +355,8 @@ async function setOrder(req, env) {
 }
 
 export async function admin(req, env, url) {
-  if (!(await verified(req, env, url)))
-    return json({ error: "forbidden" }, 403);
+  const who = await verified(req, env, url);
+  if (!who || !inSession(req, who)) return json({ error: "forbidden" }, 403);
   if (url.pathname === "/api/admin/stats" && req.method === "GET")
     return stats(env, url);
   if (url.pathname === "/api/admin/chat" && req.method === "GET")
