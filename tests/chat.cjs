@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, ".."),
   STATE = fs.mkdtempSync(path.join(os.tmpdir(), "chat-d1-"));
 
 // Fake chat completions API: records each request; the visitor's last message picks the answer.
-const CAP = 29; // questions a day for the whole site in this test
+const CAP = 35; // questions a day for the whole site in this test
 const calls = [];
 const api = http.createServer((req, res) => {
   let body = "";
@@ -103,7 +103,7 @@ const api = http.createServer((req, res) => {
 
 const post = (
   messages,
-  { lang = "it", ua = `test-${Math.random()}`, origin = BASE, raw } = {},
+  { lang = "it", theme, ua = `test-${Math.random()}`, origin = BASE, raw } = {},
 ) =>
   fetch(BASE + "/api/chat", {
     method: "POST",
@@ -112,7 +112,7 @@ const post = (
       "User-Agent": ua,
       "content-type": "application/json",
     },
-    body: raw ?? JSON.stringify({ lang, messages }),
+    body: raw ?? JSON.stringify({ lang, theme, messages }),
   }).then(async (r) => ({
     status: r.status,
     ...(await r.json().catch(() => ({}))),
@@ -333,6 +333,21 @@ const check = (name, ok, detail = "") => {
     r = await ask("Modalità scura [dark]");
     counted++;
     check("a site change comes back as an action", r.do === "dark" && !r.link);
+    for (const [theme, other] of [
+      ["dark", "light"],
+      ["light", "dark"],
+    ]) {
+      await ask("Cambia tema", { theme });
+      counted++;
+      check(
+        `the AI knows the site is ${theme}, so "change the theme" means ${other}`,
+        calls
+          .at(-1)
+          .body.messages[0].content.includes(
+            `no colour named, means "${other}-colours"`,
+          ),
+      );
+    }
 
     // 5. Only the last 6 turns go to the model, starting with a question
     const long = [];
@@ -399,6 +414,33 @@ const check = (name, ok, detail = "") => {
             Object.keys(JSON.parse(c[i].content)).join() === required.join(),
         ),
         c[2].content + required,
+      );
+    }
+
+    // choosing the suggested package opens the contact page with it, even when the AI only answers in words
+    for (const [lang, q, url] of [
+      [
+        "en",
+        "i choose this how can i contact him",
+        "/en/contact?p=vetrina#modulo",
+      ],
+      ["it", "ok lo prendo", "/contatti?p=vetrina#modulo"],
+      ["en", "if I choose this, how long does it take?", undefined],
+      ["it", "non lo prendo", undefined],
+    ]) {
+      r = await post(
+        [
+          { role: "user", content: "Ho un bar" },
+          { role: "assistant", content: "Ok.", package: "vetrina" },
+          { role: "user", content: q },
+        ],
+        { lang },
+      );
+      counted++;
+      check(
+        `${lang}: "${q}" ${url ? "opens the contact page with the package" : "is only answered"}`,
+        r.open === url && r.link?.url === url,
+        JSON.stringify(r),
       );
     }
 

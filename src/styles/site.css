@@ -7242,9 +7242,11 @@ html.noai .as {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  width: 440px;
+  width: 560px;
   /* below the header; over it only when the screen is too low */
-  max-height: min(720px, max(24rem, 100vh - var(--hd-h) - 32px), 100vh - 40px);
+  --h: min(900px, max(24rem, 100vh - var(--hd-h) - 32px), 100vh - 40px);
+  min-height: min(40rem, var(--h));
+  max-height: var(--h);
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -7289,7 +7291,7 @@ html.noai .as {
 }
 .as-m {
   flex: 1;
-  min-height: 11rem;
+  min-height: min(11rem, 40vh); /* low screens: the field stays inside the window */
   overflow: auto;
   overscroll-behavior: contain;
   padding: 1rem;
@@ -7476,7 +7478,7 @@ html.noai .as {
     right: 12px;
     bottom: 12px;
     width: auto;
-    max-height: 88dvh;
+    --h: 88dvh;
   }
 }
 

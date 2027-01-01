@@ -232,6 +232,7 @@ async function ask(q) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         lang,
+        theme: theme(),
         messages: hist.map(({ role, content, pkg, cards, link }) => ({
           role,
           content,
