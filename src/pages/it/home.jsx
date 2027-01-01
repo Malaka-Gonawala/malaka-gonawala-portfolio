@@ -1,3 +1,5 @@
+import { CopyMail } from "../../components/CopyMail.jsx";
+import { Faq6, How, Trust } from "../../components/HomeMore.jsx";
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -39,6 +41,7 @@ export default function Page() {
             </a>
           </div>
         </div>
+        <Trust lang="it" />
       </section>{" "}
       <section className="work3 work5" id="lavori" aria-labelledby="work-h">
         <div className="wrap sec3">
@@ -555,6 +558,8 @@ export default function Page() {
           </p>
         </div>
       </section>{" "}
+      <How lang="it" />
+      <Faq6 lang="it" />
       <section className="abm wrap" aria-labelledby="about-h">
         <div className="sec3">
           <h2 id="about-h" className="h2 ch">
@@ -619,13 +624,16 @@ export default function Page() {
           </h2>
           <p className="lbl">Rispondo entro 24 ore</p>
         </div>{" "}
-        <a className="mail disp" href="mailto:malaka@malakagonawala.dev">
-          <span className="roll" data-t="malaka@malakagonawala.dev">
-            malaka@
-            <wbr />
-            malakagonawala.dev
-          </span>
-        </a>
+        <div className="cpm-r">
+          <a className="mail disp" href="mailto:malaka@malakagonawala.dev">
+            <span className="roll" data-t="malaka@malakagonawala.dev">
+              malaka@
+              <wbr />
+              malakagonawala.dev
+            </span>
+          </a>
+          <CopyMail lang="it" />
+        </div>
         <p className="ct3-row">
           <a className="btn btn-p btn-xl sq" href="/contatti">
             {"Scrivimi un messaggio "}

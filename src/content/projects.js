@@ -1,3 +1,6 @@
+import ADDED from "./added.json" with { type: "json" };
+import ORDER from "./order.json" with { type: "json" };
+
 /* Project pages other than Bendata. Copy approved by Malaka 2026-11-08 (plan/phase5/*-page.md), links 2026-11-09 (links.md).
    shots: [file, width, height, IT label, EN label]; phone shots first, like the Bendata page. */
 export const SIZE = {
@@ -32,6 +35,7 @@ const CAV = "https://malaka-gonawala.github.io/Cavalleria_su_due_ruote/";
 export const PROJECTS = [
   {
     slug: "shitos-barber",
+    pkg: "vetrina",
     name: "Shitos Barber",
     shots: [
       ["shitos-p1", "Listino", "Prices"],
@@ -79,6 +83,7 @@ export const PROJECTS = [
   },
   {
     slug: "holo-service",
+    pkg: "vetrina",
     name: "Holo Service",
     shots: [
       ["holo-p1", "Home", "Home"],
@@ -133,6 +138,7 @@ export const PROJECTS = [
   },
   {
     slug: "forvalue",
+    pkg: "completo",
     name: "ForValue",
     shots: [
       ["forvalue-p1", "Accesso", "Login"],
@@ -266,6 +272,7 @@ export const PROJECTS = [
   },
   {
     slug: "antigravity-bikes",
+    pkg: "completo",
     name: "Antigravity Bikes",
     shots: [
       ["antigravity-p1", "Home", "Home"],
@@ -329,4 +336,33 @@ export const PROJECTS = [
       note: "Concept project. Bike photos belong to their owners.",
     },
   },
+  /* projects added from /admin (Release 2): same shape, shots carry [file, IT, EN, width, height], images are webp only */
+  ...ADDED,
 ];
+for (const p of ADDED)
+  for (const [f, , , w, h] of p.shots) SIZE[f] = [w, h, "webp"];
+
+/* Bendata has its own hand-written page; this is what other pages show about it */
+export const BENDATA = {
+  slug: "bendata",
+  name: "Bendata",
+  it: {
+    pitch:
+      "Ho ridisegnato e ricostruito il negozio Shopify di Bendata, brand streetwear premium di Milano, pensandolo prima di tutto per chi compra i drop limitati dallo smartphone.",
+  },
+  en: {
+    pitch:
+      "A mobile-first redesign and rebuild of the Shopify store for Bendata, a premium streetwear brand from Milan, built for shoppers who buy limited clothing drops on their phones.",
+  },
+};
+
+/* Project order, set by Malaka in /admin: order.json is a list of groups ({ name, slugs }), read as one list across the groups.
+   It drives only "Next project" on the project pages; a project missing from it goes last. */
+const ALL = [BENDATA, ...PROJECTS],
+  FLAT = ORDER.flatMap((g) => g.slugs);
+export const ORDERED = [
+  ...FLAT.map((s) => ALL.find((p) => p.slug === s)).filter(Boolean),
+  ...ALL.filter((p) => !FLAT.includes(p.slug)),
+];
+export const nextOf = (slug) =>
+  ORDERED[(ORDERED.findIndex((p) => p.slug === slug) + 1) % ORDERED.length];

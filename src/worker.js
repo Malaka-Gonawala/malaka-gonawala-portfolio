@@ -1,13 +1,50 @@
-// Contact form endpoint, and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
+// /api/contact (contact form), /api/chat (AI assistant, chat.js), /api/admin/* (admin.js), and the first-visit language redirect for HTML pages. Everything else is served from dist/ as static assets.
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
+import { admin, verified } from "./admin.js";
+import { chat, old } from "./chat.js";
+
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
+
+// Anonymous visitor id for one day (assistant limits): SHA-256 of IP + browser + day + that day's random salt. The raw IP is never stored, and older salts are deleted (old() in chat.js).
+async function visitor(req, db) {
+  const day = new Date().toISOString().slice(0, 10);
+  const [, salt] = await db.batch([
+    db
+      .prepare("INSERT OR IGNORE INTO salt VALUES (?, ?)")
+      .bind(day, crypto.randomUUID()),
+    db.prepare("SELECT s FROM salt WHERE day = ?").bind(day),
+  ]);
+  const hash = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(
+      (req.headers.get("CF-Connecting-IP") || "") +
+        (req.headers.get("User-Agent") || "") +
+        day +
+        salt.results[0].s,
+    ),
+  );
+  const vid = [...new Uint8Array(hash)]
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join("");
+  return { day, vid };
+}
 
 /* A first visit (no mg-lang cookie) goes to the same page in the language the browser ranks higher of IT and EN; other languages get EN.
    No Accept-Language header (crawlers) or a bot user agent: no redirect, so search engines see every page as it is. */
 const page = async (req, env, url) => {
+  const h = req.headers;
+  // the bare address, opened from outside the site, comes up in the language chosen last time
+  if (
+    url.pathname === "/" &&
+    !/^(same-origin)?$/.test(h.get("Sec-Fetch-Site") || "") && // missing on iPhones before iOS 16.4: no redirect, or the logo on an Italian page would open the English home
+    /(^|;\s*)mg-lang=en/.test(h.get("Cookie") || "")
+  )
+    return new Response(null, {
+      status: 302,
+      headers: { Location: "/en/" + url.search, Vary: "Cookie" },
+    });
   const res = await env.ASSETS.fetch(req),
-    h = req.headers,
     al = h.get("Accept-Language");
   if (
     res.status !== 200 ||
@@ -42,12 +79,25 @@ const page = async (req, env, url) => {
 };
 
 export default {
-  async fetch(req, env) {
+  // daily Cron Trigger (wrangler.jsonc): old assistant data goes even on days when nobody asks anything
+  async scheduled(_, env) {
+    await env.DB.batch(old(env.DB));
+  },
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    // /admin: only through Cloudflare Access; anyone else gets the ordinary 404 page, so nothing shows that it exists
+    if (url.pathname.startsWith("/admin")) {
+      if (await verified(req, env, url))
+        return env.ASSETS.fetch(new URL("/admin", url));
+      const r = await env.ASSETS.fetch(new URL("/404", url));
+      return new Response(r.body, { status: 404, headers: r.headers });
+    }
     if (!url.pathname.startsWith("/api/")) return page(req, env, url);
-    if (url.pathname !== "/api/contact") return ok(404);
+    if (url.pathname.startsWith("/api/admin/")) return admin(req, env, url);
+    if (!["/api/contact", "/api/chat"].includes(url.pathname)) return ok(404);
     if (req.method !== "POST") return ok(405);
     if (req.headers.get("Origin") !== url.origin) return ok(403);
+    if (url.pathname === "/api/chat") return chat(req, env, url, visitor, ctx);
 
     let f;
     try {

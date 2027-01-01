@@ -3,6 +3,7 @@ import { build } from "vite";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { v1Cards, v1Pages } from "./v1-pages.js";
+import { adminPage } from "../src/admin-ui/page.js";
 
 await build();
 await build({
@@ -34,6 +35,7 @@ for (const { path, html } of render(assets)) {
   await writeFile(
     file,
     html
+      .replace(/(\d) €/g, "$1\u00a0€") // a price never breaks across two lines
       .replace(/<link rel="preload"[^>]* as="image"[^>]*\/>/g, "")
       /* every WebP srcset gets an AVIF twin in a <picture>; browsers without AVIF keep the WebP */
       .replace(/<img [^>]*srcSet="([^"]+)"[^>]*>/g, (img, set) => {
@@ -43,6 +45,10 @@ for (const { path, html } of render(assets)) {
   );
   if (!path.endsWith("404")) urls.push(SITE + path);
 }
+/* /admin: not a route, not in the sitemap, linked from nowhere; the Worker serves it only through Cloudflare Access */
+await writeFile("dist/admin.html", await adminPage(assets.css));
+/* the commit this build came from (Workers Builds sets it): /admin waits for it after a save to say the site is updated */
+await writeFile("dist/version.txt", process.env.WORKERS_CI_COMMIT_SHA || "dev");
 await writeFile(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`,
@@ -63,6 +69,19 @@ for (const [file, html] of v1Pages()) {
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
 }
+/* the old site's way back (time machine) is built on its own, so today's pages carry nothing extra for it */
+await build({
+  base: "/v1/app/",
+  publicDir: false,
+  build: {
+    outDir: "dist/v1/app",
+    manifest: false,
+    rollupOptions: {
+      input: "src/client/v1.js",
+      output: { entryFileNames: "[name].js", manualChunks: undefined },
+    },
+  },
+});
 await rm(".ssr", { recursive: true });
 await rm("dist/.vite", { recursive: true });
 console.log(`${urls.length + 2} pages written to dist/`);

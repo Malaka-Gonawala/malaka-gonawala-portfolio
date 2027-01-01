@@ -6,8 +6,8 @@ const GH = "https://github.com/Malaka-Gonawala";
 const LI = "https://www.linkedin.com/in/malaka-gonawala-a923813a6/";
 const MAIL = "malaka@malakagonawala.dev";
 
-/* Release 2: turn on when the logo double-click rewind to /v1/ ships (shows the two hint lines) */
-export const REWIND = false;
+/* the two hint lines about the time machine (double click on the logo, src/client/time.js) */
+export const REWIND = true;
 
 const T = {
   it: {
@@ -37,6 +37,7 @@ const T = {
     idea: "Hai un'idea? Costruiamola ",
     together: "insieme.\u00a0",
     reach: "Altri contatti",
+    settings: ["/impostazioni", "Impostazioni"],
     legal: [
       ["/privacy", "Privacy"],
       ["/accessibilita", "Accessibilità"],
@@ -73,6 +74,7 @@ const T = {
     idea: "Got an idea? Let's build it ",
     together: "together.\u00a0",
     reach: "Other ways to reach me",
+    settings: ["/en/settings", "Settings"],
     legal: [
       ["/en/privacy", "Privacy"],
       ["/en/accessibility", "Accessibility"],
@@ -257,6 +259,16 @@ function Menu({ lang, page, alt }) {
           </ul>
         </nav>
         <div className="mn-side">
+          <a className="mn-lk" href={t.settings[0]}>
+            <i>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7h18M3 17h18" />
+                <path d="M9 4v6M15 14v6" strokeWidth="3" />
+              </svg>
+              <span>{t.settings[1]}</span>
+            </i>
+            <span aria-hidden="true">→</span>
+          </a>
           <p className="lbl">{t.work}</p>
           <ul className="mn-pj">
             {PROJECTS.map((name, i) => (
@@ -321,7 +333,7 @@ function Footer({ lang, alt }) {
           </ul>
           <Contacts t={t} className="ft-col" aria-label={t.reach} />
           <ul className="ft-col">
-            {t.legal.map(([href, name]) => (
+            {[t.settings, ...t.legal].map(([href, name]) => (
               <li key={href}>
                 <a href={href}>{name}</a>
               </li>
@@ -349,8 +361,8 @@ function Footer({ lang, alt }) {
             </span>
           ))}
         </p>
-        {REWIND && <p className="lbl ft-c">{t.rewind}</p>}
-        <p className="lbl ft-c">© 2026 Malaka Gonawala</p>
+        {REWIND && <p className="lbl ft-c tm-hint">{t.rewind}</p>}
+        <p className="lbl ft-c">© 2027 Malaka Gonawala</p>
       </div>
     </footer>
   );

@@ -4,7 +4,7 @@ export default function Page() {
       <section className="wrap legal legal3" aria-labelledby="h1">
         <div className="page-h">
           <p className="lbl rl">
-            Documento · Ultimo aggiornamento: 25 dicembre 2026
+            Documento · Ultimo aggiornamento: 1 gennaio 2027
           </p>
           <h1 id="h1" className="disp page-t">
             Accessibilità
@@ -97,8 +97,18 @@ export default function Page() {
                 <p>
                   <b>Movimento.</b>
                   {
-                    ' Il sito usa animazioni: una schermata di caricamento, le transizioni tra le pagine, un cursore personalizzato e uno sfondo che reagisce al puntatore. Se sul tuo dispositivo è attiva l\'impostazione "riduci movimento", le spengo tutte e la pagina resta ferma.'
+                    " Il sito usa animazioni: una schermata di caricamento, le transizioni tra le pagine, un cursore personalizzato e uno sfondo che reagisce al puntatore. Se sul tuo dispositivo è attiva l'impostazione «riduci movimento», le spengo tutte e la pagina resta ferma."
                   }
+                </p>
+                <p>
+                  <b>Impostazioni.</b>
+                  {
+                    " Puoi ingrandire il testo, aumentare il contrasto, sottolineare i link e fermare le animazioni nella pagina "
+                  }
+                  <a className="tl" href="/impostazioni">
+                    Impostazioni
+                  </a>
+                  .
                 </p>
               </div>
             </section>
@@ -111,7 +121,7 @@ export default function Page() {
                   Cosa non ho ancora fatto
                 </h2>
                 <p>Non ho ancora fatto un audit completo secondo le WCAG.</p>
-                <p>Non ho ancora provato il sito con uno screen reader.</p>
+                <p>Non ho ancora provato il sito con un lettore di schermo.</p>
               </div>
             </section>
             <section id="s04" className="lgs rl" aria-labelledby="s04-h">
@@ -137,7 +147,7 @@ export default function Page() {
                 <h2 id="s05-h" className="h3">
                   Ultimo aggiornamento
                 </h2>
-                <p>25 dicembre 2026</p>
+                <p>1 gennaio 2027</p>
               </div>
             </section>
             <section

@@ -1,8 +1,4 @@
-import { PROJECTS } from "../../content/projects.js";
-import { projectPath } from "../../components/ProjectPage.jsx";
-
-/* the next project is the first in the list, so reordering the list updates this link */
-const next = PROJECTS[0];
+import { Cta3, NextProject, See3 } from "../../components/ProjectPage.jsx";
 
 export default function Page() {
   return (
@@ -445,6 +441,7 @@ export default function Page() {
             </ul>
           </div>
         </section>{" "}
+        <Cta3 lang="it" pkg="shopify" />
         <div className="wrap facts3">
           <section>
             <h2 className="lbl">Ambito del lavoro</h2>{" "}
@@ -467,28 +464,6 @@ export default function Page() {
               avere problemi di layout.
             </p>
           </section>{" "}
-          <section>
-            <h2 className="lbl">Negozio online</h2>
-            <p>
-              <a
-                target="_blank"
-                rel="noopener"
-                className="tl big"
-                href="https://officialbendata.com"
-              >
-                officialbendata.com
-                <span className="ar" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M7 17 17 7M9 7h8v8" />
-                  </svg>
-                </span>
-                <span className="sr">{" (si apre in una nuova scheda)"}</span>
-              </a>
-            </p>
-            <p className="muted">
-              (per ora mostra la pagina del drop fino all'apertura)
-            </p>
-          </section>
           <details className="tech">
             <summary className="btn btn-q sq">Dettagli tecnici</summary>
             <div className="tech-b">
@@ -524,15 +499,13 @@ export default function Page() {
           </details>
         </div>
       </article>{" "}
-      <nav className="nextp3" aria-label="Prossimo progetto">
-        <div className="wrap">
-          <p className="lbl">Prossimo progetto</p>
-          <p className="disp nextp3-h ch" style={{ "--len": next.name.length }}>
-            <a href={projectPath("it", next.slug)}>{next.name}</a>
-          </p>
-          <p>{next.it.pitch}</p>
-        </div>
-      </nav>
+      <See3
+        lang="it"
+        name="Bendata"
+        live="https://officialbendata.com"
+        liveNote="(fino all'apertura mostra la pagina del drop)"
+      />
+      <NextProject lang="it" slug="bendata" />
     </main>
   );
 }

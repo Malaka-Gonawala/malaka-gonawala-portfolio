@@ -1,3 +1,4 @@
+import { left, twice } from "./time.js";
 /* v2 redesign behaviour. Content is complete without this file; motion only starts from a set state when allowed. */
 /* GSAP set-up runs in its own task after load, so a phone is never blocked by one long task */
 const onLoad = (f) => addEventListener("load", () => setTimeout(f));
@@ -523,10 +524,11 @@ const growKF = (x, y, n, a = 1, b = 0) =>
     const links = [...spy.querySelectorAll("a")],
       secs = links.map((a) => d.querySelector(a.getAttribute("href")));
     const body = d.querySelector(".lg-body");
+    /* 180: a click lands a section 96-116px down, and the next one starts at least 120px lower */
     const upd = () => {
       let cur = 0;
       secs.forEach((s, i) => {
-        if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = i;
+        if (s.getBoundingClientRect().top < 180) cur = i;
       });
       links.forEach((a, i) => {
         a.classList.toggle("on", i === cur);
@@ -547,7 +549,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
 
   /* ---------- custom cursor: a top-layer popover; it morphs only after the pointer rests 100 ms on a target ---------- */
   const cur = d.querySelector(".mc");
-  if (cur && fine) {
+  if (cur && fine && !html.classList.contains("nocur")) {
     html.classList.add("has-cur");
     cur.classList.add("off");
     const top = () => {
@@ -563,6 +565,11 @@ const growKF = (x, y, n, a = 1, b = 0) =>
     HTMLDialogElement.prototype.showModal = function () {
       sm.call(this);
       top();
+      if (this.matches(".rw")) {
+        /* the time machine covers the logo under a still mouse: look again now, and once it has gone */
+        pick(d.elementFromPoint(mx, my));
+        this.addEventListener("close", moved);
+      }
     };
     const dot = cur.querySelector(".cur-d"),
       ring = cur.querySelector(".cur-r"),
@@ -576,7 +583,16 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       rest = 0;
     const set = (el, x, y) =>
       (el.style.transform = `translate3d(${x}px,${y}px,0)`);
-    const states = ["link", "snap", "round", "view", "drag", "look", "text"];
+    const states = [
+      "link",
+      "snap",
+      "round",
+      "view",
+      "drag",
+      "look",
+      "text",
+      "out",
+    ];
     const clear = () => {
       states.forEach((s) => cur.classList.remove(s));
       snapEl = onEl = null;
@@ -587,7 +603,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       clear();
       const zone = t?.closest("[data-cursor]"),
         ctl = t?.closest(
-          ".btn,.tool,.mn-b,.chip-r,.logo,.ft-col a,.bgx button",
+          ".btn,.tool,.mn-b,.chip-r,.logo,.ft-col a,.bgx button,.rw-x",
         ),
         lnk = t?.closest("a,button,label,summary"),
         field = t?.closest("input[type=text],input[type=email],textarea");
@@ -888,8 +904,8 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       const w1 = hn.querySelector(".w1"),
         w2 = hn.querySelector(".w2"),
         seal = hn.querySelector(".seal");
-      if (!html.classList.contains("lx-h")) {
-        /* on a fresh visit the welcome loader is the hero's entrance */
+      if (!html.matches(".lx-h,.tm")) {
+        /* on a fresh visit the welcome loader is the hero's entrance; the time machine has just shown it in place */
         press(w1, { delay: t0 });
         press(w2, { delay: t0 + 0.2 });
         g.from(seal, {
@@ -1680,7 +1696,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       a.setAttribute("aria-current", "page");
       a.addEventListener("click", (e) => e.preventDefault());
     }
-  }); /* on home the logo does nothing (Release 2: double click opens the time machine) */
+  }); /* on home the logo does nothing (a double click opens the time machine) */
   d.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
     if (
@@ -1844,7 +1860,7 @@ addEventListener("load", () => {
 });
 
 /* contact: a messenger with Malaka (12-11). One composer at the bottom: the visitor types and sends, the answer becomes a sent message, then Malaka types the next question.
-   ?p=key fills the red card, #m= the message, #s= the price lines, #u= the site. The real fields stay in the form (hidden) and carry the answers; without JS they show as a plain form. */
+   ?p=key fills the red card, #s= the price lines, #u= the site. The real fields stay in the form (hidden) and carry the answers; without JS they show as a plain form. */
 (() => {
   const f = document.querySelector(".ct3-f");
   if (!f) return;
@@ -1892,8 +1908,11 @@ addEventListener("load", () => {
   try {
     s = JSON.parse(h.get("s"));
   } catch (_) {}
+  let m0 = ""; // the request the AI assistant prepared (assistant.js), kept until it is sent
+  try {
+    m0 = sessionStorage.getItem("mg-ai-q") || "";
+  } catch (_) {}
   const pk0 = map[k] ? k : null,
-    m0 = h.get("m") || "",
     u0 = h.get("u") || "";
   const prime = () => {
     pk = pk0;
@@ -2025,23 +2044,13 @@ addEventListener("load", () => {
       );
     }
     if (n === "biz") {
-      const pm = m0 && pk === pk0;
-      await type(pre + (pm ? Q.pre_m : Q.biz[key]));
-      return set(
-        n,
-        pm
-          ? [
-              [
-                Q.keep,
-                (l) => {
-                  say(l, 1);
-                  next();
-                },
-              ],
-            ]
-          : [],
-        1,
-      );
+      await type(pre + (m0 ? Q.pre_m : Q.biz[key]));
+      set(n, [], 1);
+      if (m0) {
+        cmp.value = m0; // the request waits in the field, so the visitor can change or delete any of it
+        cmp.dispatchEvent(new Event("input"));
+      }
+      return;
     }
     if (n === "site") {
       await type(Q.site[key] || Q.site.altro);
@@ -2114,7 +2123,7 @@ addEventListener("load", () => {
     if (!v) return qr.querySelector("button")?.click(); // an empty site answer is a skip
     ({ name: nm, site, mail })[cur]
       ? ({ name: nm, site, mail }[cur].value = v)
-      : (t.value = m0 && pk === pk0 ? m0 + "\n\n" + v : v);
+      : (t.value = v);
     say(v, 1);
     cmp.value = "";
     cmp.style.height = "";
@@ -2188,6 +2197,13 @@ addEventListener("load", () => {
         ? `${M.tick} · ${new Date().toTimeString().slice(0, 5)}`
         : M.no;
       rc.classList.toggle("bad", !good);
+      if (good) {
+        f.reset(); // sent: nothing here is half-written any more
+        try {
+          m0 = "";
+          sessionStorage.removeItem("mg-ai-q");
+        } catch (_) {}
+      }
       await wait(400);
       await type(good ? M.sent : M.fail);
       set(
@@ -2499,6 +2515,8 @@ onLoad(() => {
     [".hero", ""],
     ["#lavori", en ? "Work" : "Lavori"],
     [".pkm", en ? "Packages" : "Pacchetti"],
+    [".hm-how", en ? "Packages" : "Pacchetti"],
+    [".hm-fq", "FAQ"],
     [".abm", en ? "About" : "Chi sono"],
     [".ct3", en ? "Contact" : "Contatti"],
   ].forEach(
@@ -2529,7 +2547,12 @@ onLoad(() => {
         },
       },
     );
-  if (wide && scrollY < 60) {
+  const tr = $(".hm-tr").getBoundingClientRect(); // on a low screen the trust line sits where the cue goes: no cue
+  if (
+    wide &&
+    scrollY < 60 &&
+    (tr.top > innerHeight || tr.bottom < innerHeight - 32)
+  ) {
     const c =
       d.createElement(
         "p",
@@ -2563,8 +2586,10 @@ onLoad(() => {
   ST.refresh();
 });
 
-/* easter eggs, the five for launch: fast-scroll note, copy-email note, tab away, "Sei qui", stamp on double click. Static, no storage, no network. */
+/* easter eggs: fast-scroll note, copy-email note, tab away, "Sei qui", stamp on double click, time machine on the logo. Static, no storage, no network.
+   Off when "Hidden surprises" is switched off in Settings. */
 (() => {
+  if (document.documentElement.classList.contains("noegg")) return;
   const d = document,
     html = d.documentElement,
     it = html.lang === "it",
@@ -2752,6 +2777,10 @@ onLoad(() => {
     );
   addEventListener("scroll", drop, { passive: true });
 
+  /* ---- 6. time machine: double click on the header logo (the first click of an inner page waits a moment, home has nothing to wait for) ---- */
+  const lg = d.querySelector(".hd .logo");
+  twice(lg, lg.pathname === location.pathname ? 450 : 300);
+
   /* ---- 4. stamp: double click (or double tap) an empty spot and a crescent rubber stamp lands there ---- */
   const txt = T(
     "MALAKA GONAWALA · SVILUPPATORE FRONT-END · ",
@@ -2825,6 +2854,107 @@ document.addEventListener("click", (e) => {
   if (a)
     document.cookie = `mg-lang=${a.lang}; path=/; max-age=31536000; samesite=lax; secure`;
 });
+
+/* Settings page: each button saves one choice (localStorage mg-set; theme in mg-theme, language in the mg-lang cookie) and applies it at once.
+   The head script applies the saved choices on every page. */
+(() => {
+  const d = document,
+    html = d.documentElement,
+    pg = d.querySelector(".stg");
+  if (!pg) return;
+  const get = () => {
+    try {
+      return JSON.parse(localStorage.getItem("mg-set")) || {};
+    } catch (_) {
+      return {};
+    }
+  };
+  const ck = "; path=/; samesite=lax; secure",
+    theme = () => {
+      try {
+        return localStorage.getItem("mg-theme") || "auto";
+      } catch (_) {
+        return "auto";
+      }
+    };
+  const apply = (S) => {
+    for (const k of ["rm", "nocur", "hc", "ul", "noegg", "noai", "z"])
+      html.classList.toggle(k, !!S[k]);
+    html.style.fontSize = ["", "112.5%", "125%"][S.z || 0];
+    const t = theme();
+    html.dataset.theme =
+      t === "auto"
+        ? matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark"
+        : t;
+    pg.querySelectorAll("[data-k]").forEach((b) => {
+      const k = b.dataset.k,
+        v =
+          k === "theme"
+            ? theme()
+            : k === "lang"
+              ? html.lang
+              : String(S[k] || 0);
+      if (b.dataset.on) b.setAttribute("aria-checked", b.dataset.on === v);
+      else b.setAttribute("aria-pressed", b.dataset.v === v);
+    });
+  };
+  apply(get());
+  const cf = pg.querySelector(".stg-cf"),
+    ask = pg.querySelector("[data-a=ask]"),
+    st = pg.querySelector(".stg-st");
+  pg.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const { k, a } = b.dataset,
+      v = b.dataset.on
+        ? b.dataset[b.getAttribute("aria-checked") === "true" ? "off" : "on"]
+        : b.dataset.v;
+    st.textContent = "";
+    if (a) {
+      cf.hidden = a !== "ask";
+      ask.hidden = a === "ask";
+      if (a === "ask") {
+        cf.scrollIntoView({ block: "center" });
+        return cf.focus({ preventScroll: true });
+      }
+      if (a === "yes") {
+        try {
+          localStorage.removeItem("mg-set");
+          localStorage.removeItem("mg-theme");
+        } catch (_) {}
+        window.name = window.name.replace(/\|th=\w+$/, "");
+        d.cookie = "mg-lang=; max-age=0" + ck;
+        apply({});
+        st.textContent = st.dataset.done;
+      }
+      return ask.focus();
+    }
+    if (k === "lang") {
+      if (v === html.lang) return;
+      d.cookie = `mg-lang=${v}; max-age=31536000` + ck;
+      return (location.href = new URL(
+        d.querySelector(`link[hreflang="${v}"]`).href,
+      ).pathname);
+    }
+    if (k === "theme") {
+      try {
+        if (v === "auto") localStorage.removeItem("mg-theme");
+        else localStorage.setItem("mg-theme", v);
+      } catch (_) {}
+      window.name = window.name.replace(/\|th=\w+$/, "");
+      return apply(get());
+    }
+    const S = get();
+    if (+v) S[k] = +v;
+    else delete S[k];
+    try {
+      localStorage.setItem("mg-set", JSON.stringify(S));
+    } catch (_) {}
+    apply(S);
+  });
+})();
 /* ===== measured results roll like an odometer from the old value to the new one, once, as they come into view (Malaka 12-23; prices, labels and dates stay still); reduced motion keeps plain numbers ===== */
 onLoad(() => {
   const g = window.gsap,
@@ -2894,6 +3024,29 @@ onLoad(() => {
     o.replaceChildren(sr, vis);
     io.observe(o);
   });
+});
+
+/* copy-email button (CE6): the Clipboard API copies without a copy event, so the "copied" easter egg only answers a manual copy; works with eggs off */
+document.querySelectorAll(".cpm").forEach((b) => {
+  const w = b.parentNode,
+    live = b.nextElementSibling,
+    mail = w.querySelector("a[href^=mailto]").getAttribute("href").slice(7);
+  let t;
+  b.addEventListener("click", () =>
+    navigator.clipboard?.writeText(mail).then(
+      () => {
+        w.classList.add("is-ok");
+        live.textContent = "";
+        setTimeout(() => (live.textContent = b.dataset.ok), 60);
+        clearTimeout(t);
+        t = setTimeout(() => {
+          w.classList.remove("is-ok");
+          live.textContent = "";
+        }, 1800);
+      },
+      () => {},
+    ),
+  );
 });
 
 /* home joins (Malaka 12-24, scroll lab 3, runs only with motion on). Pacchetti and the cream section after it come up 3 degrees off,
@@ -3017,3 +3170,21 @@ function joins(pk) {
     );
   });
 }
+
+/* back from the time machine when the browser had to load the page again: to the spot the visitor left, with the entrances already over (runs after every set-up above) */
+if (document.documentElement.classList.contains("tm"))
+  onLoad(() => {
+    const ST = window.ScrollTrigger;
+    const go = () => scrollTo({ top: left().y || 0, behavior: "instant" });
+    go();
+    ST.update();
+    ST.getAll().forEach(
+      (t) => !t.vars.scrub && t.progress && t.animation?.progress(1),
+    );
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        go(); // the browser moves the page a few px when the pinned section settles
+        document.documentElement.classList.remove("tm");
+      }),
+    );
+  });

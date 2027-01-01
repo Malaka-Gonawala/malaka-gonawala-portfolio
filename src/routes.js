@@ -22,6 +22,7 @@ import en_faq from "./pages/en/faq.jsx";
 import en_resume from "./pages/en/resume.jsx";
 import en_work_bendata from "./pages/en/work-bendata.jsx";
 import { PROJECTS } from "./content/projects.js";
+import { SettingsIt, SettingsEn } from "./components/SettingsPage.jsx";
 
 export default [
   {
@@ -112,6 +113,24 @@ export default [
     Page: it_pacchetti,
   },
   {
+    path: "/impostazioni",
+    lang: "it",
+    alt: "/en/settings",
+    page: "settings",
+    title: "Impostazioni · Malaka Gonawala",
+    desc: "Scegli come vedere il sito. Le scelte restano salvate nel tuo browser, su questo dispositivo.",
+    Page: SettingsIt,
+  },
+  {
+    path: "/en/settings",
+    lang: "en",
+    alt: "/impostazioni",
+    page: "settings",
+    title: "Settings · Malaka Gonawala",
+    desc: "Choose how the site looks for you. Your choices are saved in your browser, on this device.",
+    Page: SettingsEn,
+  },
+  {
     path: "/privacy",
     lang: "it",
     alt: "/en/privacy",
@@ -126,7 +145,7 @@ export default [
     alt: "/en/faq",
     page: "faq",
     title: "Domande frequenti · Malaka Gonawala",
-    desc: "Risposte rapide su prezzi, tempi e come lavoro.",
+    desc: "Risposte rapide su prezzi, tempi e modo di lavorare.",
     label: ["08", "FAQ"],
     Page: it_faq,
   },

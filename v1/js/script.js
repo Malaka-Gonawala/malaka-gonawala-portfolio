@@ -6,6 +6,9 @@
 // Reduced motion: no smooth scroll, no typing, no intro wait
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Shown by the time machine a moment ago (class set in the head): no intro either
+const arrived = document.documentElement.classList.contains("tm");
+
 // Smooth scroll (self-hosted Lenis; if it fails to load, the page still scrolls normally)
 const lenis =
   !calm && window.Lenis
@@ -31,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     () => {
       logo.classList.add("resize");
       nav.classList.add("ul-appear");
-      header.style.animation = "shrink 1s ease-out forwards";
+      if (!arrived) header.style.animation = "shrink 1s ease-out forwards";
       setTimeout(() => {
         header.style.animation = "none";
       }, 1000);
@@ -44,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
         header.classList.toggle("header-onscroll", window.scrollY > 50);
       });
     },
-    calm ? 0 : 2500,
+    calm || arrived ? 0 : 2500,
   );
 });
 
@@ -105,9 +108,12 @@ function startTextAnimation() {
 }
 if (calm) rotate.textContent = arr[0];
 else
-  setTimeout(() => {
-    startTextAnimation();
-  }, 2800);
+  setTimeout(
+    () => {
+      startTextAnimation();
+    },
+    arrived ? 300 : 2800,
+  );
 
 /* Skills lightbox behavior: center clicked skill and reveal transitions */
 document.addEventListener("DOMContentLoaded", () => {
@@ -252,4 +258,18 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && active) closeActive();
   });
+});
+
+// Skill levels legend: opens on hover, keyboard focus, or a tap/click on the ⓘ button
+const infoBlock = document.getElementById("Skill-info-block");
+const infoBtn = document.getElementById("Info");
+infoBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  infoBtn.setAttribute("aria-expanded", infoBlock.classList.toggle("open"));
+});
+document.addEventListener("click", (e) => {
+  if (!infoBlock.contains(e.target)) {
+    infoBlock.classList.remove("open");
+    infoBtn.setAttribute("aria-expanded", "false");
+  }
 });

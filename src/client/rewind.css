@@ -1,0 +1,196 @@
+.rw {
+  all: unset;
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: block;
+  visibility: hidden;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.rw[open] {
+  visibility: visible;
+}
+/* the old site gives every element a 0.01 ms transition under reduced motion: the handle would still be hidden when it gets the focus */
+.rw,
+.rw button {
+  transition: none !important;
+}
+.rw::backdrop {
+  background: none;
+}
+.rw * {
+  box-sizing: border-box;
+  margin: 0;
+}
+.rw iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  max-width: none;
+  border: 0;
+  background: #0a0000; /* forced colours take the old page's background away */
+  pointer-events: none;
+}
+.rw-ln,
+.rw .rw-hd {
+  forced-color-adjust: none;
+}
+.rw-dk {
+  position: absolute;
+  inset: 0;
+  background: #0a0000;
+  opacity: 0;
+}
+.rw-ln {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #ebe0c7;
+  box-shadow: 0 0 0 1px #0a0000;
+  pointer-events: none;
+}
+.rw button {
+  appearance: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.rw .rw-hd {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: #0a0000;
+  color: #efeae7;
+  box-shadow:
+    -8px 0 0 0 #b30000,
+    -6px 0 22px 4px rgba(179, 0, 0, 0.7);
+  cursor: ew-resize;
+  touch-action: none;
+}
+.rw svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+}
+.rw button:focus-visible {
+  outline: 3px solid #e8e03a;
+  outline-offset: 4px;
+}
+.rw-ch {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 8px 12px;
+  background: #0a0000;
+  color: #ebe0c7;
+  font:
+    500 15px/1 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.rw-ch.rw-now {
+  left: auto;
+  right: 74px;
+  bottom: 26px;
+}
+.rw-ch.rw-tag {
+  left: 0;
+  top: 0;
+  bottom: auto;
+  transition: none;
+  border: 1px solid #ebe0c7;
+}
+.rw .rw-x {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ebe0c7;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: #0a0000;
+  color: #ebe0c7;
+}
+
+/* cursor CU1 Clock: the ring around the knob; on today's site .mc makes room for it, elsewhere in the slider .mc keeps its light colours */
+.rw .rw-ck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.rw-ck > * {
+  transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rw-hd:active + .rw-ck > * {
+  scale: 0.94;
+}
+.rw-ck .hal {
+  stroke: rgba(10, 0, 0, 0.7);
+  stroke-width: 5;
+}
+.rw-ck .trk {
+  stroke: #efeae7;
+  stroke-width: 1.5;
+}
+.rw-ck path {
+  stroke: #eb5959;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.rw-ck .bead {
+  fill: #eb5959;
+  stroke: #0a0000;
+  stroke-width: 2;
+}
+.rw-on .rw .rw-ck {
+  opacity: 1;
+}
+.rw-on .rw .rw-hd {
+  cursor: none;
+}
+.rw-on .mc {
+  opacity: 0;
+}
+html:has(.rw[open]) .mc {
+  --fg: #efeae7;
+  --bg: #0a0000;
+  --red-t: #eb5959;
+}
+.mc.out .cur-d {
+  opacity: 0;
+}
+.mc.out .cur-t {
+  opacity: 1;
+}
+.mc.out .cur-t::before,
+.mc.out .cur-t::after {
+  content: "";
+  grid-area: 1/1;
+  width: 2px;
+  height: 17px;
+  background: #efeae7;
+  rotate: 45deg;
+}
+.mc.out .cur-t::after {
+  rotate: -45deg;
+}
