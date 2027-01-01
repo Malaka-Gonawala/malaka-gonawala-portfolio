@@ -503,7 +503,7 @@ export default function Page() {
         lang="it"
         name="Bendata"
         live="https://officialbendata.com"
-        liveNote="(per ora mostra la pagina del drop fino all'apertura)"
+        liveNote="(fino all'apertura mostra la pagina del drop)"
       />
       <NextProject lang="it" slug="bendata" />
     </main>

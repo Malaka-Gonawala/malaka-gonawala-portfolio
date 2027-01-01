@@ -758,7 +758,20 @@ export default function Page() {
           entirely hand-coded, with some AI help.
         </p>{" "}
         <div className="card-a">
-          <span className="lbl">Live after launch</span>
+          <a
+            target="_blank"
+            rel="noopener"
+            className="btn btn-p sq"
+            href="/v1/"
+          >
+            {"Open the live site "}
+            <span className="ar" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </span>
+            <span className="sr">{" (opens in a new tab)"}</span>
+          </a>
           <a
             target="_blank"
             rel="noopener"
