@@ -131,9 +131,10 @@ const DO = {
 const ASKS =
   /\b(show|open|take|bring|go|see|view|visit|apri\w*|mostra\w*|fammi|port[ai]\w*|vai|vad\w*|andare|andiamo|ved\w*|visualizza\w*)\b/i;
 
-// "I choose this" after a suggested package is an order: the contact page opens with it, even when the AI only gives the address
+// "I choose this" after a suggested package is an order: the contact page opens with it, even when the AI only gives the address.
+// Only a message that starts with the choice and says nothing else but "how do I start / contact him": anything more is a question, and the AI answers it
 const CHOOSES =
-  /^(?!.*\b(if|should|which|not|don't|se|quale|non|dovrei)\b).*\b(i(['’]ll| will)? (choose|take|pick|want (this|that|it)\b)|(i(['’]ll| will)|let['’]?s) go (with|for|ahead)|scelgo|ho scelto|lo prendo|prendo (questo|il)|(lo|voglio) (voglio|questo)|procediamo)\b/is;
+  /^(?!.*\b(if|not|but|before|when|how (much|long)|price|includes?|included|se|non|ma|però|prima|quando|quanto|prezzo|inclus[oi])\b)\W*((ok(ay)?|yes|great|perfect|sure|so|well|s[iì]|va bene|perfetto|bene|allora|certo)\W+)*(i(['’]ll| will| want to|['’]d like to)? (choose|take|pick|want|buy|go (with|for)) (this|that|it)( one| package)?|let['’]?s go (ahead|(with|for) (this|that|it)( one)?)|(scelgo|prendo|voglio|ho scelto) quest[oa]|lo (prendo|scelgo|voglio)|procediamo)(?=\s*($|[.,;:!?]|(and )?how\b|(e )?come\b|thanks|grazie|please))/is;
 
 const rules = (
   lang,
