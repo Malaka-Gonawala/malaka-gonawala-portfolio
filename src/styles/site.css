@@ -7231,9 +7231,9 @@ html.noai .as {
     transition: none !important;
   }
 }
-/* phones: on the contact page it would cover the form's buttons */
+/* phones: out of the way while someone uses the contact form, whose buttons it would cover */
 @media (max-width: 53.75em) {
-  html:has(.ct3-f) .as-l {
+  html:has(.ct3-f:focus-within) .as-l {
     display: none;
   }
 }

@@ -409,6 +409,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     check(`${at}: the visitor can change the request before sending`, true);
     // a half-written form stays; the button still opens the new request
     await p.fill("#cmp", "Vorrei anche");
+    check(
+      `${at}: the launcher leaves the form's buttons free on phones`,
+      (await p.locator(".as-l").isVisible()) === !phone,
+    );
+    await p.evaluate(() => document.activeElement.blur()); // a tap outside the form
     await send(p, {
       link: { url: "/curriculum", label: "x" },
       open: "/curriculum",
