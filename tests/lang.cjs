@@ -40,6 +40,10 @@ const check = (name, ok, detail = "") => {
       stay.join(" | "),
     );
   }
+  check(
+    "/: a remembered en opens the English home",
+    (await get("/", "it", "mg-lang=en"))[1] === "/en/",
+  );
   console.log(`${fails} failures`);
   process.exit(fails ? 1 : 0);
 })();
