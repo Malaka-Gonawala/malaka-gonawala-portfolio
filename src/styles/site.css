@@ -122,6 +122,9 @@ html *::after {
   box-sizing: border-box;
 }
 html {
+  font-size: calc(
+    100% * var(--z, 1)
+  ); /* --z = the text size from Impostazioni */
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 1.5rem;
@@ -3585,8 +3588,8 @@ x-os::before {
 html.has-cur .mc {
   display: block;
 }
-html.has-cur,
-html.has-cur * {
+html.has-cur:not(.nocur),
+html.has-cur:not(.nocur) * {
   cursor: none !important;
 }
 .mc > span {
@@ -5163,7 +5166,7 @@ details[open] .wr-x i + i {
 
 @media (min-width: 137.5em) {
   html {
-    font-size: calc(16px + (100vw - 1920px) * 0.006);
+    font-size: calc((16px + (100vw - 1920px) * 0.006) * var(--z, 1));
   }
 }
 

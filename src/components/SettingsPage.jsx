@@ -69,7 +69,7 @@ const S = {
       ],
       [
         "noegg",
-        "Sorprese nascoste",
+        "Sorprese nel sito",
         "Piccoli messaggi e giochi nascosti nel sito.",
       ],
       [
@@ -146,7 +146,7 @@ const S = {
       ],
       [
         "noegg",
-        "Hidden surprises",
+        "Surprises on the site",
         "Small hidden messages and tricks around the site.",
       ],
       [

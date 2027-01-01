@@ -70,6 +70,16 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       });
     }),
   );
+  /* "Automatico": the site follows when the device changes between light and dark */
+  matchMedia("(prefers-color-scheme: light)").addEventListener(
+    "change",
+    (e) => {
+      try {
+        if (localStorage.getItem("mg-theme")) return;
+        html.dataset.theme = e.matches ? "light" : "dark";
+      } catch (_) {}
+    },
+  );
   /* mid-transition Chromium sends clicks to the root, so count clicks that land on a toggle by position */
   d.addEventListener(
     "click",
@@ -549,7 +559,8 @@ const growKF = (x, y, n, a = 1, b = 0) =>
 
   /* ---------- custom cursor: a top-layer popover; it morphs only after the pointer rests 100 ms on a target ---------- */
   const cur = d.querySelector(".mc");
-  if (cur && fine && !html.classList.contains("nocur")) {
+  if (cur && fine) {
+    /* runs with the cursor switched off too (html.nocur hides it), so Impostazioni can switch it on and off at once */
     html.classList.add("has-cur");
     cur.classList.add("off");
     const top = () => {
@@ -2587,11 +2598,11 @@ onLoad(() => {
 });
 
 /* easter eggs: fast-scroll note, copy-email note, tab away, "Sei qui", stamp on double click, time machine on the logo. Static, no storage, no network.
-   Off when "Hidden surprises" is switched off in Settings. */
+   Each one checks off() when it is about to show, so the switch in Settings (html.noegg) works at once. */
 (() => {
-  if (document.documentElement.classList.contains("noegg")) return;
   const d = document,
     html = d.documentElement,
+    off = () => html.classList.contains("noegg"),
     it = html.lang === "it",
     T = (a, b) => (it ? a : b);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -2629,6 +2640,7 @@ onLoad(() => {
     slipT,
     lastNote = 0;
   const nudge = (k, force) => {
+    if (off()) return;
     const n = (seen[k] = (seen[k] || 0) + 1);
     if (
       !force &&
@@ -2710,6 +2722,7 @@ onLoad(() => {
     );
   let bk;
   const away = (on) => {
+    if (off()) return;
     clearTimeout(bk);
     if (on) {
       d.title = "☾ " + T("Torna presto…", "Come back soon…");
@@ -2743,6 +2756,7 @@ onLoad(() => {
   const arm = () => {
     clearTimeout(still);
     still = setTimeout(() => {
+      if (off()) return;
       const h = html.scrollHeight - innerHeight,
         q = h > 0 ? Math.round((scrollY / h) * 100) : 0;
       pin = d.body.appendChild(
@@ -2777,9 +2791,9 @@ onLoad(() => {
     );
   addEventListener("scroll", drop, { passive: true });
 
-  /* ---- 6. time machine: double click on the header logo (the first click of an inner page waits a moment, home has nothing to wait for) ---- */
+  /* ---- 6. time machine: double click on the header logo, only on the home page (Malaka 1-1) ---- */
   const lg = d.querySelector(".hd .logo");
-  twice(lg, lg.pathname === location.pathname ? 450 : 300);
+  if (lg.pathname === location.pathname) twice(lg, 450);
 
   /* ---- 4. stamp: double click (or double tap) an empty spot and a crescent rubber stamp lands there ---- */
   const txt = T(
@@ -2831,7 +2845,7 @@ onLoad(() => {
     }
   };
   d.addEventListener("click", (e) => {
-    if (e.target.closest(live + ",.seal,.ab-p")) {
+    if (off() || e.target.closest(live + ",.seal,.ab-p")) {
       lc = [0, 0, 0];
       return;
     }
@@ -2880,7 +2894,7 @@ document.addEventListener("click", (e) => {
   const apply = (S) => {
     for (const k of ["rm", "nocur", "hc", "ul", "noegg", "noai", "z"])
       html.classList.toggle(k, !!S[k]);
-    html.style.fontSize = ["", "112.5%", "125%"][S.z || 0];
+    html.style.setProperty("--z", ["", "1.125", "1.25"][S.z || 0]);
     const t = theme();
     html.dataset.theme =
       t === "auto"
@@ -2888,6 +2902,9 @@ document.addEventListener("click", (e) => {
           ? "light"
           : "dark"
         : t;
+    mark(S);
+  };
+  const mark = (S) =>
     pg.querySelectorAll("[data-k]").forEach((b) => {
       const k = b.dataset.k,
         v =
@@ -2899,8 +2916,11 @@ document.addEventListener("click", (e) => {
       if (b.dataset.on) b.setAttribute("aria-checked", b.dataset.on === v);
       else b.setAttribute("aria-pressed", b.dataset.v === v);
     });
-  };
   apply(get());
+  /* the theme button in the header and the chat change it too */
+  new MutationObserver(() => mark(get())).observe(html, {
+    attributeFilter: ["data-theme"],
+  });
   const cf = pg.querySelector(".stg-cf"),
     ask = pg.querySelector("[data-a=ask]"),
     st = pg.querySelector(".stg-st");
@@ -2953,6 +2973,24 @@ document.addEventListener("click", (e) => {
       localStorage.setItem("mg-set", JSON.stringify(S));
     } catch (_) {}
     apply(S);
+    if (k === "rm") {
+      /* motion starts and stops while a page loads: load again, in the same place */
+      try {
+        sessionStorage.setItem("mg-rm", scrollY);
+        location.reload();
+      } catch (_) {}
+    }
+  });
+  try {
+    const y = sessionStorage.getItem("mg-rm");
+    if (y) {
+      sessionStorage.removeItem("mg-rm");
+      pg.querySelector("[data-k=rm]").focus({ preventScroll: true });
+      onLoad(() => scrollTo({ top: +y, behavior: "instant" }));
+    }
+  } catch (_) {}
+  cf.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") pg.querySelector("[data-a=no]").click();
   });
 })();
 /* ===== measured results roll like an odometer from the old value to the new one, once, as they come into view (Malaka 12-23; prices, labels and dates stay still); reduced motion keeps plain numbers ===== */
