@@ -7291,7 +7291,10 @@ html.noai .as {
 }
 .as-m {
   flex: 1;
-  min-height: min(11rem, 40vh); /* low screens: the field stays inside the window */
+  min-height: min(
+    11rem,
+    40vh
+  ); /* low screens: the field stays inside the window */
   overflow: auto;
   overscroll-behavior: contain;
   padding: 1rem;
