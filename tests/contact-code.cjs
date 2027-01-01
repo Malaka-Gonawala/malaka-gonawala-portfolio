@@ -103,7 +103,7 @@ const last = () => mails.at(-1).subject.match(/\d{6}/)[0],
     await post("eng@x.it", "", "1.1.1.9", "/en/contact");
     same(
       "English page, English email",
-      mails.at(-1).subject.includes("is your code"),
+      mails.at(-1).subject.includes("is the code to write"),
       true,
     );
     same(
@@ -292,6 +292,7 @@ const last = () => mails.at(-1).subject.match(/\d{6}/)[0],
       await p.click(".ct3-qr button >> nth=0");
       await p.waitForTimeout(600);
       await ready(); // a new code
+      same(`${lang} chat: says it's a new code`, await lastIn(), m.code2);
       await p.fill("#cmp", last().replace(/(...)/, "$1 "));
       await p.press("#cmp", "Enter");
       await p.waitForFunction(
@@ -326,6 +327,11 @@ const last = () => mails.at(-1).subject.match(/\d{6}/)[0],
       );
       await ready();
       await shot("4-week");
+      same(
+        `${lang} chat: the address is a link`,
+        await p.locator(".ct3-log .bub.in a").last().getAttribute("href"),
+        "mailto:malaka@malakagonawala.dev",
+      );
       same(
         `${lang} chat: 4th message, no retry button`,
         await p.locator(".ct3-qr button").allInnerTexts(),

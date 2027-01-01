@@ -1963,13 +1963,21 @@ addEventListener("load", () => {
     wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
   const end = () =>
     log.scrollTo({ top: log.scrollHeight, behavior: calm ? "auto" : "smooth" });
+  const me = "malaka@malakagonawala.dev"; // a link in Malaka's messages
   const say = (x, out) => {
     const b = d.createElement("div"),
       p = d.createElement("p");
     b.className = "bub sq " + (out ? "out ct3-o" : "in");
-    typeof x === "string"
-      ? (p.textContent = x)
-      : p.append(...x.cloneNode(true).childNodes);
+    if (typeof x !== "string") p.append(...x.cloneNode(true).childNodes);
+    else if (out || !x.includes(me)) p.textContent = x;
+    else {
+      const a = d.createElement("a"),
+        [before, after] = x.split(me);
+      a.className = "tl";
+      a.href = "mailto:" + me;
+      a.textContent = me;
+      p.append(before, a, after);
+    }
     b.append(p);
     if (out) log.append(b);
     else {
@@ -2230,7 +2238,13 @@ addEventListener("load", () => {
       if (status === 202 || status === 422) {
         rc.remove();
         code.value = "";
-        await type(status === 202 ? Q.code.replace("{m}", mail.value) : M.bad);
+        await type(
+          status === 422
+            ? M.bad
+            : cur === "code"
+              ? Q.code2
+              : Q.code.replace("{m}", mail.value),
+        );
         return set(
           "code",
           [

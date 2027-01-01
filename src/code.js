@@ -87,7 +87,9 @@ export async function newCode(req, env, email, en) {
     body: JSON.stringify({
       from: "Malaka Gonawala <malaka@malakagonawala.dev>",
       to: [email],
-      subject: en ? `${code} is your code` : `${code} è il tuo codice`,
+      subject: en
+        ? `${code} is the code to write to Malaka`
+        : `${code} è il codice per scrivere a Malaka`,
       text: en
         ? `Hi,\n\nyour code is ${code}. Type it in the chat on the contact page to send me your message. It works for ${MINUTES} minutes.\n\nIf you didn't ask for it, ignore this email: no message is sent without the code.\n\nMalaka Gonawala\nmalakagonawala.dev`
         : `Ciao,\n\nil tuo codice è ${code}. Scrivilo nella chat della pagina Contatti per inviarmi il messaggio. Vale ${MINUTES} minuti.\n\nSe non l'hai chiesto tu, ignora questa email: senza il codice non parte nessun messaggio.\n\nMalaka Gonawala\nmalakagonawala.dev`,
