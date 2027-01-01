@@ -155,7 +155,7 @@ export default function Page() {
                   {`To prevent spam, you get a 6-digit confirmation code by email before the message is sent. Resend, a US company, sends it: to do so it receives your email address, and it keeps the email with the code for 30 days. Your message doesn't go through Resend.`}
                 </p>
                 <p>
-                  {`I accept at most 3 messages in 7 days from each address, and there's also a limit on how many codes can be requested. To count them, a small database keeps two tags, one made from your email address and one from your IP address, but not the addresses themselves. The tags for codes are deleted within 2 days, those for sent messages within 8.`}
+                  {`I accept at most 3 messages in 7 days from each email address, and there's also a limit on how many codes you can ask for. To count them, a small database keeps two identifiers, one made from your email address and one from your IP address, but not the addresses themselves. Identifiers linked to codes are deleted within 2 days, those linked to sent messages within 8.`}
                 </p>
               </div>
             </section>

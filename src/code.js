@@ -74,7 +74,7 @@ export async function newCode(req, env, email, en) {
          AND (SELECT count(*) FROM form_code WHERE who = ?2) < ${PER_IP}
          AND (SELECT count(*) FROM form_code WHERE at >= unixepoch('now', 'start of day')) < ${PER_DAY}`,
     )
-    .bind(id, who, code)
+    .bind(id, who, await tag(env, id + code)) // the code itself isn't stored either
     .run();
   if (!meta.changes) return 503;
   // nothing the visitor typed goes in this email: it can reach someone who never asked for it
@@ -113,7 +113,7 @@ export async function withCode(env, email, code, send) {
     )
     .bind(id)
     .first();
-  if (row?.code !== code) return 422;
+  if (!row || row.code !== (await tag(env, id + code))) return 422;
   // the message takes its place in the week before it leaves, so two at once can't both be the third
   const place = await db
     .prepare(

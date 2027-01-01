@@ -168,8 +168,8 @@ const last = () => mails.at(-1).subject.match(/\d{6}/)[0],
       d1("SELECT * FROM form_code; SELECT * FROM form_sent"),
     );
     same(
-      "no addresses in the database",
-      /@|x\.it|1\.1\.1|2001/.test(dump),
+      "no addresses or codes in the database",
+      /@|x\.it|1\.1\.1|2001/.test(dump) || dump.includes(`"${last()}"`),
       false,
     );
 

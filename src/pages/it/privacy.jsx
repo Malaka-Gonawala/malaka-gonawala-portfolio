@@ -158,7 +158,7 @@ export default function Page() {
                   {`Per evitare lo spam, prima dell'invio ricevi per email un codice di conferma di 6 cifre. Lo spedisce Resend, un'azienda statunitense che per farlo riceve il tuo indirizzo email e conserva l'email con il codice per 30 giorni. Il tuo messaggio non passa da Resend.`}
                 </p>
                 <p>
-                  {`Da ogni indirizzo accetto al massimo 3 messaggi in 7 giorni, e anche i codici che si possono chiedere sono limitati. Per contarli, un piccolo database conserva due sigle, una ricavata dal tuo indirizzo email e una dal tuo indirizzo IP, ma non gli indirizzi stessi. Le sigle dei codici vengono cancellate entro 2 giorni, quelle dei messaggi inviati entro 8.`}
+                  {`Da ogni indirizzo email accetto al massimo 3 messaggi in 7 giorni, e c'è un limite anche ai codici che puoi chiedere. Per contarli, un piccolo database conserva due identificativi, uno ricavato dal tuo indirizzo email e uno dal tuo indirizzo IP, ma non gli indirizzi stessi. Gli identificativi legati ai codici vengono cancellati entro 2 giorni, quelli legati ai messaggi inviati entro 8.`}
                 </p>
               </div>
             </section>
