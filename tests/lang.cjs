@@ -18,7 +18,11 @@ const check = (name, ok, detail = "") => {
   const get = async (p, lang, cookie) => {
     const r = await fetch(BASE + p, {
       redirect: "manual",
-      headers: { "Accept-Language": lang, ...(cookie && { Cookie: cookie }) },
+      headers: {
+        "Sec-Fetch-Site": "none",
+        "Accept-Language": lang,
+        ...(cookie && { Cookie: cookie }),
+      },
     });
     return [r.status, r.headers.get("location")];
   };

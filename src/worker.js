@@ -37,7 +37,7 @@ const page = async (req, env, url) => {
   // the bare address, opened from outside the site, comes up in the language chosen last time
   if (
     url.pathname === "/" &&
-    h.get("Sec-Fetch-Site") !== "same-origin" &&
+    !/^(same-origin)?$/.test(h.get("Sec-Fetch-Site") || "") && // missing on iPhones before iOS 16.4: no redirect, or the logo on an Italian page would open the English home
     /(^|;\s*)mg-lang=en/.test(h.get("Cookie") || "")
   )
     return new Response(null, {
