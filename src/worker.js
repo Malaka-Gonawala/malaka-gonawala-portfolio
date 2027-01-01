@@ -2,6 +2,7 @@
 // MAIL_TO (a verified Email Routing destination) is a secret set in the Cloudflare dashboard.
 import { admin, verified } from "./admin.js";
 import { chat, old } from "./chat.js";
+import { newCode, oldCodes, withCode } from "./code.js";
 
 const ok = (status = 200) =>
   Response.json({ success: status === 200 }, { status });
@@ -79,9 +80,9 @@ const page = async (req, env, url) => {
 };
 
 export default {
-  // daily Cron Trigger (wrangler.jsonc): old assistant data goes even on days when nobody asks anything
+  // daily Cron Trigger (wrangler.jsonc): old assistant and contact form data goes even on days when nobody writes anything
   async scheduled(_, env) {
-    await env.DB.batch(old(env.DB));
+    await env.DB.batch([...old(env.DB), ...oldCodes(env.DB)]);
   },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -105,22 +106,34 @@ export default {
     } catch {
       return ok(400);
     }
+    // the limits are the maxlength values on the contact page
     const v = (k, max) =>
       String(f.get(k) || "")
+        .replace(/\r\n/g, "\n") // a form sends each new line as two characters: count it as one, like maxlength does
         .trim()
         .slice(0, max);
     if (f.get("botcheck")) return ok(); // honeypot: pretend it worked
     const name = v("name", 100).replace(/\s+/g, " "),
       email = v("email", 200),
       message = v("message", 5000).replace(/<\/?[a-z][^<>]*>/gi, ""); // tags a sender types never show up in the email
-    if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    if (
+      !name ||
+      !message ||
+      !/^(?!.*\.\.)[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d-]+(\.[a-z\d-]+)+$/i.test(
+        email,
+      )
+    )
       return ok(400);
+
+    // first the code goes to the visitor's address, then the same form comes back with it (code.js)
+    const en = /\/en(\/|$)/.test(
+        new URL(req.headers.get("Referer") || url).pathname,
+      ),
+      code = v("code", 20).replace(/\D/g, "");
+    if (!code) return ok(await newCode(req, env, email, en));
 
     const tipo = v("tipo", 100).replace(/\s+/g, " "),
       sito = v("sito", 300),
-      en = /\/en(\/|$)/.test(
-        new URL(req.headers.get("Referer") || url).pathname,
-      ),
       o = { timeZone: "Europe/Rome" },
       now = new Date(),
       when = `${now.toLocaleDateString("it-IT", { ...o, dateStyle: "full" })} alle ${now.toLocaleTimeString("it-IT", { ...o, timeStyle: "short" })}`;
@@ -142,22 +155,25 @@ export default {
     const intro = `${name} ti ha scritto dal modulo di contatto del sito ${when}.`,
       end = "Ricorda: hai promesso una risposta entro 24 ore.",
       esc = (x) => x.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-    try {
-      await env.EMAIL.send({
-        to: env.MAIL_TO,
-        from: {
-          email: "malaka@malakagonawala.dev",
-          name: "Malaka Gonawala",
-        },
-        replyTo: { email, name },
-        subject: `Nuova richiesta da ${name}${tipo ? ` · ${tipo}` : ""}`,
-        text: `${intro}\n\n${rows.map(([k, x]) => `${k}: ${x}`).join("\n")}\n\nIl suo messaggio:\n\n${message}\n\n${end}`,
-        html: `<div style="font:16px/1.5 system-ui,sans-serif;max-width:36rem"><p>${esc(intro)}</p><table style="border-collapse:collapse">${rows.map(([k, x]) => `<tr><th style="text-align:left;padding:4px 16px 4px 0;color:#666;font-weight:normal">${k}</th><td style="padding:4px 0">${esc(x)}</td></tr>`).join("")}</table><p style="margin:24px 0 4px;color:#666">Il suo messaggio:</p><blockquote style="margin:0;padding:12px 16px;border-left:3px solid #b30000;background:#f6f1e6;white-space:pre-wrap">${esc(message)}</blockquote><p style="color:#666">${end}</p></div>`,
-      });
-    } catch (e) {
-      console.error("send failed", e.code, e.message);
-      return ok(502);
-    }
-    return ok();
+    const send = async () => {
+      try {
+        await env.EMAIL.send({
+          to: env.MAIL_TO,
+          from: {
+            email: "malaka@malakagonawala.dev",
+            name: "Malaka Gonawala",
+          },
+          replyTo: { email, name },
+          subject: `Nuova richiesta da ${name}${tipo ? ` · ${tipo}` : ""}`,
+          text: `${intro}\n\n${rows.map(([k, x]) => `${k}: ${x}`).join("\n")}\n\nIl suo messaggio:\n\n${message}\n\n${end}`,
+          html: `<div style="font:16px/1.5 system-ui,sans-serif;max-width:36rem"><p>${esc(intro)}</p><table style="border-collapse:collapse">${rows.map(([k, x]) => `<tr><th style="text-align:left;padding:4px 16px 4px 0;color:#666;font-weight:normal">${k}</th><td style="padding:4px 0">${esc(x)}</td></tr>`).join("")}</table><p style="margin:24px 0 4px;color:#666">Il suo messaggio:</p><blockquote style="margin:0;padding:12px 16px;border-left:3px solid #b30000;background:#f6f1e6;white-space:pre-wrap">${esc(message)}</blockquote><p style="color:#666">${end}</p></div>`,
+        });
+      } catch (e) {
+        console.error("send failed", e.code, e.message);
+        return false;
+      }
+      return true;
+    };
+    return ok(await withCode(env, email, code, send));
   },
 };
