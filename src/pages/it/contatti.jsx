@@ -357,7 +357,7 @@ export default function Page() {
               <div className="send">
                 <p className="lbl priv">
                   {
-                    "Uso i tuoi dati solo per risponderti. Prima dell'invio ti mando un codice via email per conferma. "
+                    "Uso i tuoi dati solo per risponderti e per evitare lo spam. Prima dell'invio ti mando un codice via email per conferma. "
                   }
                   <a className="tl" href="/privacy">
                     Privacy
@@ -387,7 +387,7 @@ export default function Page() {
               />
               <p className="ct3-pv lbl" hidden>
                 {
-                  "Uso i tuoi dati solo per risponderti. Prima dell'invio ti mando un codice via email per conferma. "
+                  "Uso i tuoi dati solo per risponderti e per evitare lo spam. Prima dell'invio ti mando un codice via email per conferma. "
                 }
                 <a className="tl" href="/privacy">
                   Privacy

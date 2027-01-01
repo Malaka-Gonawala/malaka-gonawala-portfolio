@@ -246,11 +246,11 @@ export const FAQ = [
       {
         it: [
           "Cosa fai con i dati del modulo?",
-          "Li uso solo per risponderti e li conservo al massimo 12 mesi. Tutti i dettagli sono nella pagina Privacy.",
+          "Li uso solo per risponderti e per evitare lo spam, e li conservo al massimo per 12 mesi. Tutti i dettagli sono nella pagina Privacy.",
         ],
         en: [
           "What do you do with the form data?",
-          "I use them only to reply to you and keep them for 12 months at most. All the details are on the Privacy page.",
+          "I use them only to reply to you and to prevent spam, and keep them for 12 months at most. All the details are on the Privacy page.",
         ],
       },
     ],

@@ -356,7 +356,7 @@ export default function Page() {
               <div className="send">
                 <p className="lbl priv">
                   {
-                    "I use your details only to reply. Before sending, I email you a code to confirm. "
+                    "I use your details only to reply and to prevent spam. Before sending, I email you a code to confirm. "
                   }
                   <a className="tl" href="/en/privacy">
                     Privacy
@@ -382,7 +382,7 @@ export default function Page() {
               <div className="ct3-qr" role="group" aria-label="Quick replies" />
               <p className="ct3-pv lbl" hidden>
                 {
-                  "I use your details only to reply. Before sending, I email you a code to confirm. "
+                  "I use your details only to reply and to prevent spam. Before sending, I email you a code to confirm. "
                 }
                 <a className="tl" href="/en/privacy">
                   Privacy
