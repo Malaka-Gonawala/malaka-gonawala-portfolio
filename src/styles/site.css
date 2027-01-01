@@ -1847,6 +1847,7 @@ html:has(dialog.card[open]) {
 }
 .bub {
   --r: 1.35rem;
+  overflow-wrap: anywhere; /* a long email address */
   max-width: min(34rem, 92%);
   padding: 1rem 1.2rem;
   font-size: 1.1rem;

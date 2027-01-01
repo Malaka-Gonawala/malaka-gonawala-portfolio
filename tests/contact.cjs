@@ -31,7 +31,7 @@ const same = (name, got, want) =>
       const form = r.request().postData();
       p.sent.push(form);
       const code = /name="code"\s+\d{6}/.test(form); // no code yet: one goes out (tests/contact-code.cjs)
-      return r.fulfill({ status: p.down ? 502 : code ? 200 : 202, json: {} });
+      return r.fulfill({ status: p.down ? 502 : code ? 200 : 428, json: {} });
     });
     if (q) {
       await p.goto(BASE + "/privacy");

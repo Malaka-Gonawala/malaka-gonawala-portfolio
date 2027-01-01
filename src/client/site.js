@@ -3,7 +3,7 @@ import { left, twice } from "./time.js";
 /* GSAP set-up runs in its own task after load, so a phone is never blocked by one long task */
 const onLoad = (f) => addEventListener("load", () => setTimeout(f));
 /* an email address, checked the same way in worker.js: no two dots in a row, no dot right after the @ or at the end */
-const MAIL = /^(?!.*\.\.)[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+const MAIL = /^(?!.*\.\.)[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d-]+(\.[a-z\d-]+)+$/i;
 /* rough dry-brush reveal (mask texture in /fx) grown from the press point (x,y): t 0..1, its solid core (55 % of the texture) covers the screen at 1 */
 const grow = (x, y, t) => {
   const w = ((2 * Math.max(x, innerWidth - x)) / 0.55) * t + 1,
@@ -2028,6 +2028,7 @@ addEventListener("load", () => {
       : n === "code"
         ? Q.num
         : field[n].placeholder || Q.wr;
+    f.querySelector("[for=cmp]").textContent = cmp.placeholder; // what a screen reader calls the field
     if (text) cmp.maxLength = n === "code" ? 20 : field[n].maxLength; // the same limits as in worker.js
     cmp.inputMode =
       { mail: "email", site: "url", code: "numeric" }[n] || "text";
@@ -2235,7 +2236,7 @@ addEventListener("load", () => {
         status = r.status;
         good = status === 200;
       } catch (_) {}
-      if (status === 202 || status === 422) {
+      if (status === 428 || status === 422) {
         rc.remove();
         code.value = "";
         await type(

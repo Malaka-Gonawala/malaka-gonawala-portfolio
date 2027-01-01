@@ -109,7 +109,9 @@ export default {
     if (
       !name ||
       !message ||
-      !/^(?!.*\.\.)[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)
+      !/^(?!.*\.\.)[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d-]+(\.[a-z\d-]+)+$/i.test(
+        email,
+      )
     )
       return ok(400);
 

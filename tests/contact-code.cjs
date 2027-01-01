@@ -88,7 +88,7 @@ const last = () => mails.at(-1).subject.match(/\d{6}/)[0],
     same(
       "no code yet: one is sent",
       [await post("anna@x.it"), mails.length],
-      [202, 1],
+      [428, 1],
     );
     same(
       "to that address, with the key",
@@ -142,28 +142,58 @@ const last = () => mails.at(-1).subject.match(/\d{6}/)[0],
     same(
       "one address gets 5 codes a day at most",
       [five, mails.length - n],
-      [[202, 202, 202, 202, 202, 503], 5],
+      [[428, 428, 428, 428, 428, 503], 5],
     );
     const ten = [];
     for (let i = 0; i < 11; i++)
       ten.push(await post(`u${i}@x.it`, "", `2001:db8:1:2::${i + 1}`));
     same(
       "one connection asks for 10 codes a day at most",
-      [ten.filter((x) => x === 202).length, ten[10]],
+      [ten.filter((x) => x === 428).length, ten[10]],
       [10, 503],
     );
     down = true;
-    same("email service down", await post("down@x.it", "", "4.4.4.4"), 502);
+    const failed = [];
+    for (let i = 0; i < 6; i++)
+      failed.push(await post("down@x.it", "", "4.4.4." + i));
+    same("email service down", failed, Array(6).fill(502));
     down = false;
+    same(
+      "codes that never left don't block the address",
+      await post("down@x.it", "", "4.4.4.9"),
+      428,
+    );
     await post("race@x.it", "", "5.5.5.5");
     const both = await Promise.all(
       [1, 2, 3, 4, 5].map(() => post("race@x.it", last(), "5.5.5.5")),
     );
     same(
-      "5 at once: never more than 3",
-      both.filter((x) => x === 200).length <= 3,
-      true,
+      "one code used 5 times at once sends one message",
+      both.filter((x) => x === 200).length,
+      1,
     );
+    n = mails.length;
+    const odd = [];
+    for (const e of [
+      "Click-http://evil.example<victim@gmail.com>",
+      "<victim@gmail.com>",
+      '"a"<victim@gmail.com>',
+      "victim@gmail.com,",
+      "a@x.it,victim@gmail.com",
+      "mailto:victim@gmail.com",
+      "(a)victim@gmail.com",
+      "victim\u200b@gmail.com",
+    ])
+      odd.push(await post(e, "", "9.9.9.9"));
+    same(
+      "only a plain address is accepted",
+      [odd, mails.length - n],
+      [Array(8).fill(400), 0],
+    );
+    const short = [];
+    for (let i = 0; i < 11; i++)
+      short.push(await post(`s${i}@x.it`, "", `2a01:4f8::${i + 1}`));
+    same("a short IPv6 address has the same limit", short[10], 503);
     const dump = JSON.stringify(
       d1("SELECT * FROM form_code; SELECT * FROM form_sent"),
     );
@@ -266,9 +296,13 @@ const last = () => mails.at(-1).subject.match(/\d{6}/)[0],
         [m.code.replace("{m}", "sbagliata@x.it"), 1],
       );
       same(
-        `${lang} chat: the field has the focus`,
-        await p.evaluate(() => document.activeElement.id),
-        "cmp",
+        `${lang} chat: the field has the focus and its own name`,
+        await p.evaluate(() => [
+          document.activeElement.id,
+          document.querySelector("[for=cmp]").textContent ===
+            document.getElementById("cmp").placeholder,
+        ]),
+        ["cmp", true],
       );
       await p.click(".ct3-qr button >> nth=1");
       await ready(); // change email

@@ -36,7 +36,7 @@ const inbox = (email) => {
     host = email
       .slice(at + 1)
       .toLowerCase()
-      .replace("googlemail.com", "gmail.com"),
+      .replace(/^googlemail\.com$/, "gmail.com"),
     name = email.slice(0, at).toLowerCase().replace(/\+.*/, "");
   return `${host === "gmail.com" ? name.replace(/\./g, "") : name}@${host}`;
 };
@@ -51,7 +51,7 @@ const full = async (db, id) =>
       .first()
   ).n >= WEEK;
 
-// Sends a new code. 202: sent, 429: 3 messages this week already, 503: too many codes asked, 502: the email didn't leave
+// Sends a new code. 428: sent (not a 2xx, so a page from before the codes never takes it for "message delivered"), 429: 3 messages this week already, 503: too many codes asked, 502: the email didn't leave
 export async function newCode(req, env, email, en) {
   const db = env.DB,
     id = await tag(env, inbox(email));
@@ -61,25 +61,30 @@ export async function newCode(req, env, email, en) {
     // one home or office shares the first half of an IPv6 address
     who = await tag(
       env,
-      day + (ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip),
+      day +
+        (ip.includes(":")
+          ? ip.replace("::", ":0:0:0:0:").split(":").slice(0, 4).join(":")
+          : ip),
     ),
     code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(
       6,
       "0",
     );
-  const { meta } = await db
+  const row = await db
     .prepare(
       `INSERT INTO form_code (id, who, code, at) SELECT ?1, ?2, ?3, unixepoch()
        WHERE (SELECT count(*) FROM form_code WHERE id = ?1 AND at > unixepoch() - 86400) < ${PER_MAIL}
          AND (SELECT count(*) FROM form_code WHERE who = ?2) < ${PER_IP}
-         AND (SELECT count(*) FROM form_code WHERE at >= unixepoch('now', 'start of day')) < ${PER_DAY}`,
+         AND (SELECT count(*) FROM form_code WHERE at >= unixepoch('now', 'start of day')) < ${PER_DAY}
+       RETURNING rowid r`,
     )
     .bind(id, who, await tag(env, id + code)) // the code itself isn't stored either
-    .run();
-  if (!meta.changes) return 503;
+    .first();
+  if (!row) return 503;
   // nothing the visitor typed goes in this email: it can reach someone who never asked for it
   const r = await fetch(env.RESEND_URL || "https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(10000),
     headers: {
       Authorization: `Bearer ${env.RESEND_KEY}`,
       "Content-Type": "application/json",
@@ -94,26 +99,32 @@ export async function newCode(req, env, email, en) {
         ? `Hi,\n\nyour code is ${code}. Type it in the chat on the contact page to send me your message. It works for ${MINUTES} minutes.\n\nIf you didn't ask for it, ignore this email: no message is sent without the code.\n\nMalaka Gonawala\nmalakagonawala.dev`
         : `Ciao,\n\nil tuo codice è ${code}. Scrivilo nella chat della pagina Contatti per inviarmi il messaggio. Vale ${MINUTES} minuti.\n\nSe non l'hai chiesto tu, ignora questa email: senza il codice non parte nessun messaggio.\n\nMalaka Gonawala\nmalakagonawala.dev`,
     }),
-  });
-  if (r.ok) return 202;
+  }).catch((e) => ({ status: e.name }));
+  if (r.ok) return 428;
   console.error("code not sent", r.status);
+  // it never arrived, so it doesn't count for that address (it still does for the connection and the day)
+  await db
+    .prepare("UPDATE form_code SET id = '' WHERE rowid = ?")
+    .bind(row.r)
+    .run();
   return 502;
 }
 
 // Checks the code, then runs send() and counts the message. 200, 422: wrong or old code, 429: 3 messages this week already, 502: not sent
 export async function withCode(env, email, code, send) {
   const db = env.DB,
-    id = await tag(env, inbox(email));
-  // only the newest code counts, and every try is counted before it is compared
+    id = await tag(env, inbox(email)),
+    hash = await tag(env, id + code);
+  // only the newest code counts; a wrong try is counted and the right code is used up in the same step, so it can't send twice
   const row = await db
     .prepare(
-      `UPDATE form_code SET tries = tries + 1
-       WHERE rowid = (SELECT max(rowid) FROM form_code WHERE id = ?) AND tries < ${TRIES} AND at > unixepoch() - ${MINUTES * 60}
+      `UPDATE form_code SET tries = CASE code WHEN ?2 THEN 99 ELSE tries + 1 END
+       WHERE rowid = (SELECT max(rowid) FROM form_code WHERE id = ?1) AND tries < ${TRIES} AND at > unixepoch() - ${MINUTES * 60}
        RETURNING rowid r, code`,
     )
-    .bind(id)
+    .bind(id, hash)
     .first();
-  if (!row || row.code !== (await tag(env, id + code))) return 422;
+  if (row?.code !== hash) return 422;
   // the message takes its place in the week before it leaves, so two at once can't both be the third
   const place = await db
     .prepare(
@@ -123,14 +134,11 @@ export async function withCode(env, email, code, send) {
     .bind(id)
     .first();
   if (!place) return 429;
-  const sent = await send();
-  await db
-    .prepare(
-      sent
-        ? "UPDATE form_code SET tries = 99 WHERE rowid = ?" // used: the row stays, so it still counts in the limits
-        : "DELETE FROM form_sent WHERE rowid = ?",
-    )
-    .bind(sent ? row.r : place.r)
-    .run();
-  return sent ? 200 : 502;
+  if (await send()) return 200;
+  // not sent: the place in the week is free again and the same code still works
+  await db.batch([
+    db.prepare("DELETE FROM form_sent WHERE rowid = ?").bind(place.r),
+    db.prepare("UPDATE form_code SET tries = 0 WHERE rowid = ?").bind(row.r),
+  ]);
+  return 502;
 }
