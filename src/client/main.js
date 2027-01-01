@@ -2,8 +2,15 @@
 import "../styles/index.css";
 import "./globals.js";
 import "./site.js";
-/* the AI assistant loads once the page is idle (its own chunk), and not at all when it is switched off in Settings */
-if (!document.documentElement.classList.contains("noai"))
-  (window.requestIdleCallback || setTimeout)(() => import("./assistant.js"), {
-    timeout: 3000,
-  });
+/* the AI assistant loads once the page is idle (its own chunk), and not while it is switched off in Settings */
+const html = document.documentElement,
+  on = () => !html.classList.contains("noai"),
+  load = () =>
+    (window.requestIdleCallback || setTimeout)(() => import("./assistant.js"), {
+      timeout: 3000,
+    });
+if (on()) load();
+else
+  new MutationObserver((_, o) => {
+    if (on()) (o.disconnect(), load());
+  }).observe(html, { attributeFilter: ["class"] });

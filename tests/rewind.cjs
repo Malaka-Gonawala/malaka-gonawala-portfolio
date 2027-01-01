@@ -140,10 +140,10 @@ const check = (name, ok, detail = "") => {
   await Promise.all(
     [
       [390, 844, "dark", "/", 3000],
-      [390, 844, "light", "/chi-sono", 1500],
-      [768, 1024, "dark", "/pacchetti", 900],
+      [390, 844, "light", "/en/", 1500],
+      [768, 1024, "dark", "/", 900],
       [1280, 800, "light", "/", 0],
-      [1280, 800, "dark", "/lavori/bendata", 2000],
+      [1280, 800, "dark", "/en/", 2000],
       [1920, 1080, "dark", "/", 5000],
       [1280, 800, "dark", "/en/", 3000],
     ].map(async ([w, h, theme, path, y0]) => {
@@ -337,7 +337,7 @@ const check = (name, ok, detail = "") => {
   await p.context().close();
 
   /* a tap on the handle goes all the way; old logo; English */
-  p = await open("/en/about", { w: 390, h: 844, lang: "en" });
+  p = await open("/en/", { w: 390, h: 844, lang: "en" });
   await dbl(p, LOGO);
   await up(p);
   await p.waitForTimeout(3000);
@@ -353,7 +353,7 @@ const check = (name, ok, detail = "") => {
   );
   await p.waitForTimeout(1000);
   await p.keyboard.press("Enter");
-  await at(p, "/en/about");
+  await at(p, "/en/");
   check("Enter goes all the way back", true);
   await p.context().close();
 
@@ -387,15 +387,16 @@ const check = (name, ok, detail = "") => {
   await at(p, "/");
   check("single click on an inner page goes home", true);
   await p.goto(BASE + "/chi-sono");
-  await p.waitForTimeout(1500);
-  await p.click(LOGO, { clickCount: 3 });
-  await up(p);
-  await p.waitForTimeout(3000);
+  await p.waitForTimeout(3500);
+  check("no hint on an inner page", !(await p.locator(".tm-hint").count()));
+  await dbl(p, LOGO);
+  await at(p, "/");
+  await p.waitForTimeout(2000);
   check(
-    "triple click on an inner page opens the slider too",
-    new URL(p.url()).pathname === "/chi-sono" &&
-      (await p.locator(".rw[open]").count()) === 1,
+    "double click on an inner page only goes home",
+    new URL(p.url()).pathname === "/" && !(await p.locator(".rw").count()),
   );
+  check("the hint is on home", await p.locator(".tm-hint").isVisible());
   await p.context().close();
 
   /* reduced motion: system or Settings */

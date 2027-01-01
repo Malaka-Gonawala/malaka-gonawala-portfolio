@@ -549,7 +549,8 @@ const growKF = (x, y, n, a = 1, b = 0) =>
 
   /* ---------- custom cursor: a top-layer popover; it morphs only after the pointer rests 100 ms on a target ---------- */
   const cur = d.querySelector(".mc");
-  if (cur && fine && !html.classList.contains("nocur")) {
+  if (cur && fine) {
+    /* runs with the cursor switched off too (html.nocur hides it), so Impostazioni can switch it on and off at once */
     html.classList.add("has-cur");
     cur.classList.add("off");
     const top = () => {
@@ -2587,11 +2588,11 @@ onLoad(() => {
 });
 
 /* easter eggs: fast-scroll note, copy-email note, tab away, "Sei qui", stamp on double click, time machine on the logo. Static, no storage, no network.
-   Off when "Hidden surprises" is switched off in Settings. */
+   Each one checks off() when it is about to show, so the switch in Settings (html.noegg) works at once. */
 (() => {
-  if (document.documentElement.classList.contains("noegg")) return;
   const d = document,
     html = d.documentElement,
+    off = () => html.classList.contains("noegg"),
     it = html.lang === "it",
     T = (a, b) => (it ? a : b);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -2629,6 +2630,7 @@ onLoad(() => {
     slipT,
     lastNote = 0;
   const nudge = (k, force) => {
+    if (off()) return;
     const n = (seen[k] = (seen[k] || 0) + 1);
     if (
       !force &&
@@ -2710,6 +2712,7 @@ onLoad(() => {
     );
   let bk;
   const away = (on) => {
+    if (off()) return;
     clearTimeout(bk);
     if (on) {
       d.title = "☾ " + T("Torna presto…", "Come back soon…");
@@ -2743,6 +2746,7 @@ onLoad(() => {
   const arm = () => {
     clearTimeout(still);
     still = setTimeout(() => {
+      if (off()) return;
       const h = html.scrollHeight - innerHeight,
         q = h > 0 ? Math.round((scrollY / h) * 100) : 0;
       pin = d.body.appendChild(
@@ -2777,9 +2781,9 @@ onLoad(() => {
     );
   addEventListener("scroll", drop, { passive: true });
 
-  /* ---- 6. time machine: double click on the header logo (the first click of an inner page waits a moment, home has nothing to wait for) ---- */
+  /* ---- 6. time machine: double click on the header logo, only on the home page (Malaka 1-1) ---- */
   const lg = d.querySelector(".hd .logo");
-  twice(lg, lg.pathname === location.pathname ? 450 : 300);
+  if (lg.pathname === location.pathname) twice(lg, 450);
 
   /* ---- 4. stamp: double click (or double tap) an empty spot and a crescent rubber stamp lands there ---- */
   const txt = T(
@@ -2831,7 +2835,7 @@ onLoad(() => {
     }
   };
   d.addEventListener("click", (e) => {
-    if (e.target.closest(live + ",.seal,.ab-p")) {
+    if (off() || e.target.closest(live + ",.seal,.ab-p")) {
       lc = [0, 0, 0];
       return;
     }
@@ -2880,7 +2884,7 @@ document.addEventListener("click", (e) => {
   const apply = (S) => {
     for (const k of ["rm", "nocur", "hc", "ul", "noegg", "noai", "z"])
       html.classList.toggle(k, !!S[k]);
-    html.style.fontSize = ["", "112.5%", "125%"][S.z || 0];
+    html.style.setProperty("--z", ["", "1.125", "1.25"][S.z || 0]);
     const t = theme();
     html.dataset.theme =
       t === "auto"

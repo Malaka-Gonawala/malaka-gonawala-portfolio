@@ -56,12 +56,92 @@ const check = (name, ok, detail = "") => {
       (await cls()).split(" ").includes(k),
     );
   }
-  await press("z", "2");
+  // the switch works at once: No = the normal cursor everywhere, Sì = ours, also after a load with No
+  const cursor = () =>
+    p.evaluate(() => {
+      const on = (s) => getComputedStyle(document.querySelector(s));
+      return [
+        on("html").cursor,
+        on("main").cursor,
+        on(".stg-sw").cursor,
+        on(".mc").display,
+      ].join();
+    });
   check(
-    "text size Più grande = 125%",
-    (await p.evaluate(() => document.documentElement.style.fontSize)) ===
-      "125%",
+    "cursor No: the normal cursor is back at once",
+    !(await cursor()).includes("none,") && (await cursor()).endsWith(",none"),
+    await cursor(),
   );
+  await press("rm", "0");
+  await p.reload();
+  check(
+    "cursor No: still the normal cursor after a reload",
+    !(await cursor()).includes("none,"),
+    await cursor(),
+  );
+  await press("nocur", "0");
+  check(
+    "cursor Sì after a load with No: ours shows at once",
+    (await cursor()) === "none,none,none,block",
+    await cursor(),
+  );
+  await p.mouse.move(300, 300);
+  await p.mouse.move(400, 320);
+  await p.waitForTimeout(300);
+  check(
+    "cursor Sì: it follows the mouse",
+    await p.evaluate(() => !document.querySelector(".mc.off")),
+  );
+  await press("nocur", "1");
+  await press("rm", "1");
+
+  // surprises and assistant: the switch works at once in both directions (loaded with both off here)
+  const stamp = async () => {
+    await p.mouse.dblclick(1150, 200);
+    await p.waitForTimeout(200);
+    return p.locator(".egg-stamp").count();
+  };
+  await p.evaluate(() => scrollTo(0, 0));
+  check("surprises No: no stamp after a load with No", (await stamp()) === 0);
+  await press("noegg", "0");
+  await p.evaluate(() => scrollTo(0, 0));
+  check("surprises Sì: the stamp is back at once", (await stamp()) === 1);
+  await p.waitForSelector(".egg-stamp", { state: "detached" });
+  await press("noegg", "1");
+  await p.evaluate(() => scrollTo(0, 0));
+  check("surprises No: no stamp at once", (await stamp()) === 0);
+  await p.mouse.move(1170, 220);
+  await p.waitForTimeout(2300);
+  check(
+    "surprises No: no Sei qui",
+    (await p.locator(".egg-pin").count()) === 0,
+  );
+  check("assistant hidden: not loaded", (await p.locator(".as").count()) === 0);
+  await press("noai", "0");
+  await p.waitForSelector(".as", { timeout: 5000 });
+  check("assistant shown at once", await p.locator(".as").first().isVisible());
+  await press("noai", "1");
+
+  // the base text size grows with the window above 2200 px, and the setting multiplies it there too
+  const root = () =>
+    p.evaluate(() =>
+      parseFloat(getComputedStyle(document.documentElement).fontSize),
+    );
+  const was = p.viewportSize();
+  for (const width of [2560, was.width]) {
+    await p.setViewportSize({ width, height: was.height });
+    const px = [];
+    for (const z of ["0", "1", "2"]) {
+      await press("z", z);
+      px.push(await root());
+    }
+    check(
+      `text size at ${width} px: Grande = 112.5%, Più grande = 125% of Normale`,
+      Math.abs(px[1] / px[0] - 1.125) < 0.01 &&
+        Math.abs(px[2] / px[0] - 1.25) < 0.01,
+      px.join(),
+    );
+  }
   await press("theme", "light");
   check(
     "theme Chiaro",
@@ -76,8 +156,7 @@ const check = (name, ok, detail = "") => {
     ["rm", "hc", "ul", "nocur", "noegg", "noai"].every((k) =>
       kept.split(" ").includes(k),
     ) &&
-      (await p.evaluate(() => document.documentElement.style.fontSize)) ===
-        "125%" &&
+      (await root()) === 20 &&
       (await p.evaluate(() => document.documentElement.dataset.theme)) ===
         "light",
     kept,
@@ -140,7 +219,7 @@ const check = (name, ok, detail = "") => {
         () =>
           !localStorage.getItem("mg-set") &&
           !localStorage.getItem("mg-theme") &&
-          !document.documentElement.style.fontSize,
+          !document.documentElement.style.getPropertyValue("--z"),
       )),
     after,
   );
