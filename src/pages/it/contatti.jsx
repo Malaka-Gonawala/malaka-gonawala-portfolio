@@ -35,6 +35,9 @@ export default function Page() {
             <CopyMail lang="it" />
           </p>
         </div>{" "}
+        <noscript>
+          <style>{".ct3-app{display:none}"}</style>
+        </noscript>
         <div className="ct3-app sq">
           <div className="ct3-top">
             <img
@@ -58,10 +61,10 @@ export default function Page() {
               '{"vetrina": ["Sito vetrina", "a partire da 400 €", "in due rate · IVA non applicata"], "completo": ["Sito completo", "a partire da 800 €", "in due rate · IVA non applicata"], "shopify": ["Negozio Shopify", "a partire da 1.000 €", "in due rate · IVA non applicata"], "accessibile": ["Rendi accessibile il tuo sito", "a partire da 300 €", "fino a 3 pagine · IVA non applicata"]}'
             }
             data-q={
-              '{"pre": "Piacere, {n}. ", "biz": {"vetrina": "Per il sito vetrina mi serve conoscerti: che attività hai e dove ti trovano i clienti?", "completo": "Raccontami la tua attività e quali pagine immagini: chi siamo, servizi, galleria, contatti…", "shopify": "Cosa vendi nel tuo negozio e cosa vorresti migliorare?", "accessibile": "Cosa ti preoccupa del sito attuale? Hai notato problemi, o qualcuno te li ha segnalati?", "altro": "Raccontami pure: di cosa hai bisogno?"}, "pre_m": "Questa è la richiesta preparata con l\'assistente. Vuoi aggiungere o correggere qualcosa?", "skip": "Salta", "pick": "Scegli una delle risposte qui sopra", "wr": "Scrivi un messaggio…", "again": "Ricomincia", "send": "Invia il messaggio", "qr": "Risposte rapide", "end": "Grazie, {n}. Ho tutto quello che mi serve: quando vuoi, invia il messaggio e ti rispondo entro 24 ore.", "site": {"shopify": "Qual è l\'indirizzo del tuo negozio Shopify?", "accessibile": "Qual è l\'indirizzo del sito da rendere accessibile?", "altro": "Hai già un sito? Se sì, lasciami l\'indirizzo, altrimenti puoi saltare questo passaggio."}, "mail": "Ultima cosa: a quale email posso risponderti?"}'
+              '{"pre": "Piacere, {n}. ", "biz": {"vetrina": "Per il sito vetrina mi serve conoscerti: che attività hai e dove ti trovano i clienti?", "completo": "Raccontami la tua attività e quali pagine immagini: chi siamo, servizi, galleria, contatti…", "shopify": "Cosa vendi nel tuo negozio e cosa vorresti migliorare?", "accessibile": "Cosa ti preoccupa del sito attuale? Hai notato problemi, o qualcuno te li ha segnalati?", "altro": "Raccontami pure: di cosa hai bisogno?"}, "pre_m": "Questa è la richiesta preparata con l\'assistente. Vuoi aggiungere o correggere qualcosa?", "skip": "Salta", "pick": "Scegli una delle risposte qui sopra", "wr": "Scrivi un messaggio…", "again": "Ricomincia", "send": "Invia il messaggio", "qr": "Risposte rapide", "end": "Grazie, {n}. Ho tutto quello che mi serve: quando vuoi, invia il messaggio e ti rispondo entro 24 ore.", "site": {"shopify": "Qual è l\'indirizzo del tuo negozio Shopify?", "accessibile": "Qual è l\'indirizzo del sito da rendere accessibile?", "altro": "Hai già un sito? Se sì, lasciami l\'indirizzo, altrimenti puoi saltare questo passaggio."}, "mail": "Ultima cosa: a quale email posso risponderti?", "new": "Mandami un nuovo codice", "edit": "Cambia email", "num": "6 cifre", "code": "Manca un passo: il messaggio non è ancora partito. Ti ho mandato un codice di 6 cifre a {m}: scrivilo qui entro 15 minuti e il messaggio mi arriva. Se non vedi il codice, controlla lo spam.", "code2": "Ti ho mandato un nuovo codice. Quello di prima non vale più."}'
             }
             data-msgs={
-              '{"err1": "C\'è 1 campo da correggere.", "errn": "Ci sono {n} campi da correggere.", "e_name": "Scrivi il tuo nome.", "e_msg": "Scrivi un messaggio.", "e_mail": "Inserisci un\'email valida.", "sending": "Invio in corso…", "tick": "✓✓ Consegnato", "sent": "Messaggio inviato. Grazie! Rispondo entro 24 ore.", "fail": "Non sono riuscito a inviare il messaggio. Riprova, oppure scrivimi a malaka@malakagonawala.dev.", "again": "Scrivi un altro messaggio", "no": "Non inviato", "retry": "Riprova", "out": "Messaggio per Malaka"}'
+              '{"err1": "C\'è 1 campo da correggere.", "errn": "Ci sono {n} campi da correggere.", "e_name": "Scrivi il tuo nome.", "e_msg": "Scrivi un messaggio.", "e_mail": "Inserisci un\'email valida.", "sending": "Invio in corso…", "tick": "✓✓ Consegnato", "sent": "Messaggio inviato. Grazie! Rispondo entro 24 ore.", "fail": "Non sono riuscito a inviare il messaggio. Riprova, oppure scrivimi a malaka@malakagonawala.dev.", "again": "Scrivi un altro messaggio", "no": "Non inviato", "retry": "Riprova", "out": "Messaggio per Malaka", "e_code": "Il codice ha 6 cifre.", "bad": "Questo codice non è giusto o è scaduto. Ricontrollalo, oppure premi «Mandami un nuovo codice».", "week": "Questo messaggio non è partito: da questo indirizzo ne ho già ricevuti 3 negli ultimi 7 giorni. Se hai altro da dirmi, scrivimi a malaka@malakagonawala.dev."}'
             }
             action="/api/contact"
             method="post"
@@ -160,6 +163,7 @@ export default function Page() {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  maxLength="100"
                   required
                   placeholder="Nome e cognome"
                   aria-describedby="name-e"
@@ -276,7 +280,7 @@ export default function Page() {
               </div>{" "}
               <div className="bub out sq ct3-in">
                 <textarea
-                  maxLength="3000"
+                  maxLength="5000"
                   id="msg"
                   name="message"
                   rows="4"
@@ -312,7 +316,8 @@ export default function Page() {
                   name="sito"
                   type="text"
                   autoComplete="url"
-                  placeholder="Indirizzo del sito, oppure scrivi «no»"
+                  maxLength="300"
+                  placeholder="Es. iltuosito.it"
                 />
               </div>
             </div>{" "}
@@ -341,16 +346,18 @@ export default function Page() {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  maxLength="200"
                   required
                   placeholder="nome@esempio.it"
                   aria-describedby="mail-e"
                 />
+                <input id="code" name="code" type="hidden" />
               </div>
               <p className="fe" id="mail-e" hidden />{" "}
               <div className="send">
                 <p className="lbl priv">
                   {
-                    "Uso i tuoi dati solo per risponderti. Il modulo viene inviato tramite Cloudflare. "
+                    "Uso i tuoi dati solo per risponderti e per evitare lo spam. Prima dell'invio ti mando un codice via email per conferma. "
                   }
                   <a className="tl" href="/privacy">
                     Privacy
@@ -380,7 +387,7 @@ export default function Page() {
               />
               <p className="ct3-pv lbl" hidden>
                 {
-                  "Uso i tuoi dati solo per risponderti. Il modulo viene inviato tramite Cloudflare. "
+                  "Uso i tuoi dati solo per risponderti e per evitare lo spam. Prima dell'invio ti mando un codice via email per conferma. "
                 }
                 <a className="tl" href="/privacy">
                   Privacy

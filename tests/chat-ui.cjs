@@ -305,7 +305,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await p.waitForFunction(
     () => document.querySelectorAll(".as .m.a:not(.w)").length === 2,
   );
-  check("EN: request in English", p.sent.lang === "en");
+  check(
+    "EN: request in English",
+    p.sent.lang === "en" && p.sent.theme === "dark",
+  );
   await p.context().close();
 
   /* an answer still on its way: dots, also after closing and opening again; a page change keeps the question */

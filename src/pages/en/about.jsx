@@ -1,5 +1,3 @@
-import { REWIND } from "../../components/Layout.jsx";
-
 export default function Page() {
   return (
     <main id="main" tabIndex="-1">
@@ -309,11 +307,6 @@ export default function Page() {
             "The last three steps are goals for the future: I haven't reached them yet."
           }
         </p>
-        {REWIND && (
-          <p className="wrap lbl gl3-f tm-hint">
-            Want to go back in time? Double-click the logo.
-          </p>
-        )}
       </section>{" "}
       <section className="wrap aiteam" aria-labelledby="ai-h">
         <details className="ai-more">

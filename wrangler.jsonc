@@ -29,6 +29,7 @@
     ],
   },
   // MAIL_TO: secret set in the dashboard (Settings > Variables and Secrets)
+  // RESEND_KEY: secret set in the dashboard; sends visitors the contact form code (src/code.js), which Cloudflare's free plan can't
   "send_email": [{ "name": "EMAIL" }],
   // Admin (src/admin.js): Cloudflare Access team domain + application AUD, and the repo branch new projects are committed to.
   // GITHUB_TOKEN is a secret (dashboard, or .dev.vars locally). DEV_ADMIN=1 only ever in .dev.vars, and only works on localhost.
@@ -48,7 +49,7 @@
   // Every day at 00:05 UTC (01:05 or 02:05 in Rome), just after the UTC day that visitor codes belong to has ended: deletes old assistant data, then saves the finished day's visits and Google's page scores for /admin (src/stats.js).
   // Secret PAGESPEED_KEY (Google PageSpeed Insights API) via `wrangler secret put`; without it the scores are skipped.
   "triggers": { "crons": ["5 0 * * *"] },
-  // AI assistant limits and daily result counts (migrations/).
+  // AI assistant limits and daily result counts, contact form codes and limits (migrations/).
   "d1_databases": [
     {
       "binding": "DB",

@@ -4,9 +4,10 @@ import { PROJECTS as OTHERS } from "../content/projects.js";
 const SITE = "https://malakagonawala.dev";
 const GH = "https://github.com/Malaka-Gonawala";
 const LI = "https://www.linkedin.com/in/malaka-gonawala-a923813a6/";
+const IG = "https://www.instagram.com/malaka_gonawala/";
 const MAIL = "malaka@malakagonawala.dev";
 
-/* the two hint lines about the time machine (double click on the logo, src/client/time.js) */
+/* the hint line about the time machine in the home footer (double click on the logo, src/client/time.js) */
 export const REWIND = true;
 
 const T = {
@@ -124,12 +125,9 @@ const Arrow = ({ d }) => (
   </span>
 );
 
-const Contacts = ({ t, ...props }) => (
+const Contacts = ({ t, more = [], ...props }) => (
   <ul {...props}>
-    {[
-      [GH, "GitHub"],
-      [LI, "LinkedIn"],
-    ].map(([href, name]) => (
+    {[[GH, "GitHub"], [LI, "LinkedIn"], ...more].map(([href, name]) => (
       <li key={name}>
         <a href={href} target="_blank" rel="noopener">
           {name} <Arrow d="M7 17 17 7M9 7h8v8" />
@@ -300,7 +298,7 @@ function Menu({ lang, page, alt }) {
   );
 }
 
-function Footer({ lang, alt }) {
+function Footer({ lang, page, alt }) {
   const t = T[lang];
   return (
     <footer className="ft" aria-label={t.footer}>
@@ -331,7 +329,12 @@ function Footer({ lang, alt }) {
               ),
             )}
           </ul>
-          <Contacts t={t} className="ft-col" aria-label={t.reach} />
+          <Contacts
+            t={t}
+            more={[[IG, "Instagram"]]}
+            className="ft-col"
+            aria-label={t.reach}
+          />
           <ul className="ft-col">
             {[t.settings, ...t.legal].map(([href, name]) => (
               <li key={href}>
@@ -361,7 +364,9 @@ function Footer({ lang, alt }) {
             </span>
           ))}
         </p>
-        {REWIND && <p className="lbl ft-c tm-hint">{t.rewind}</p>}
+        {REWIND && page === "home" && (
+          <p className="lbl ft-c tm-hint">{t.rewind}</p>
+        )}
         <p className="lbl ft-c">© 2027 Malaka Gonawala</p>
       </div>
     </footer>
@@ -502,7 +507,7 @@ export default function Layout({ route, assets, children }) {
           <span className="sb-t" />
         </div>
         {children}
-        <Footer lang={lang} alt={alt} />
+        <Footer lang={lang} page={page} alt={alt} />
       </body>
     </html>
   );
