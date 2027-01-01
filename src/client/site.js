@@ -136,7 +136,7 @@ const growKF = (x, y, n, a = 1, b = 0) =>
     b.addEventListener("click", () => {
       const c = d.getElementById(b.dataset.card);
       c.showModal();
-      c._from = b;
+      c._from = d.querySelector(`button[data-card=${b.dataset.card}]`); // a small picture can't take the focus
     }),
   );
   d.querySelectorAll("dialog.card").forEach((c) => {
@@ -712,9 +712,6 @@ const growKF = (x, y, n, a = 1, b = 0) =>
         loop,
       );
     })();
-    d.querySelectorAll("[data-cursor=view][data-href]").forEach((z) =>
-      z.addEventListener("click", () => (location.href = z.dataset.href)),
-    );
   }
 
   /* ---------- 404: digits lean toward the pointer ---------- */
@@ -2941,6 +2938,18 @@ onLoad(() => {
     } else lc = [t, e.clientX, e.clientY];
   });
 })();
+
+/* a click on a picture marked data-cursor="view" does what the link of its block does (Ctrl/Cmd click too). The pictures are decorative
+   (alt=""), so keyboards and screen readers keep the link alone */
+document.addEventListener("click", (e) => {
+  const pic = e.target.closest("[data-cursor=view]:not(a, [data-card])");
+  if (!pic) return;
+  let p = pic,
+    a;
+  while ((p = p.parentElement) && !a)
+    a = p.querySelector("a.btn-p, .gn-c a, .abm-go a");
+  a?.dispatchEvent(new MouseEvent("click", e));
+});
 
 /* the language switch remembers the choice, so the first-visit language redirect (src/worker.js) never overrides it */
 document.addEventListener("click", (e) => {

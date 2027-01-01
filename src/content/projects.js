@@ -347,22 +347,38 @@ export const BENDATA = {
   slug: "bendata",
   name: "Bendata",
   it: {
+    kick: "Progetto per un cliente",
     pitch:
       "Ho ridisegnato e ricostruito il negozio Shopify di Bendata, brand streetwear premium di Milano, pensandolo prima di tutto per chi compra i drop limitati dallo smartphone.",
   },
   en: {
+    kick: "Client project",
     pitch:
       "A mobile-first redesign and rebuild of the Shopify store for Bendata, a premium streetwear brand from Milan, built for shoppers who buy limited clothing drops on their phones.",
   },
 };
 
-/* Project order, set by Malaka in /admin: order.json is a list of groups ({ name, slugs }), read as one list across the groups.
-   It drives only "Next project" on the project pages; a project missing from it goes last. */
+/* Project order, set by Malaka in /admin: order.json is a list of groups ({ name, en, slugs }; name = Italian).
+   It drives the home page and, read as one list across the groups, "Next project"; a project missing from it goes last in the last group. */
 const ALL = [BENDATA, ...PROJECTS],
   FLAT = ORDER.flatMap((g) => g.slugs);
-export const ORDERED = [
-  ...FLAT.map((s) => ALL.find((p) => p.slug === s)).filter(Boolean),
-  ...ALL.filter((p) => !FLAT.includes(p.slug)),
-];
+/* English names of the launch groups, saved before /admin had a field for them */
+const EN = {
+  "Lavori selezionati": "Selected work",
+  "Altri lavori per clienti": "More client work",
+  "Scuola ed esperimenti": "School and experiments",
+};
+export const groupEn = (g) => g.en || EN[g.name] || "";
+export const HOME = ORDER.map((g, i) => ({
+  it: g.name,
+  en: groupEn(g) || g.name,
+  projects: [
+    ...g.slugs.map((s) => ALL.find((p) => p.slug === s)).filter(Boolean),
+    ...(i === ORDER.length - 1
+      ? ALL.filter((p) => !FLAT.includes(p.slug))
+      : []),
+  ],
+})).filter((g) => g.projects.length); // an empty group stays in /admin only
+const ORDERED = HOME.flatMap((g) => g.projects);
 export const nextOf = (slug) =>
   ORDERED[(ORDERED.findIndex((p) => p.slug === slug) + 1) % ORDERED.length];

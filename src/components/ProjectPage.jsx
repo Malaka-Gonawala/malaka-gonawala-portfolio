@@ -155,7 +155,7 @@ export default function ProjectPage({ lang, slug }) {
           </div>
         </header>
         <div className="cover wrap">
-          <figure className="cover-i" data-cursor="look">
+          <figure className="cover-i" data-cursor="view">
             <Img
               file={p.shots.find((s) => s[0].endsWith("-d1"))[0]}
               fetchPriority="high"

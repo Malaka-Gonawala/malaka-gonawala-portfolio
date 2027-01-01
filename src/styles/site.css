@@ -4773,6 +4773,9 @@ body::after {
   padding-bottom: clamp(3rem, 6vw, 6rem);
   border-bottom: 1px solid var(--line);
 }
+[data-cursor="view"] {
+  cursor: pointer;
+}
 .wf-n {
   grid-column: 1/-1;
 }
@@ -6660,9 +6663,9 @@ picture > source {
 .wr-x {
   grid-area: x;
 }
-.wx:last-of-type .wr-h {
+.wx ~ .wx:last-of-type .wr-h {
   font-size: clamp(1.5rem, 3.6vw, 2.75rem);
-} /* school and experiments: one step smaller than client work */
+} /* the last group: one step smaller */
 .wr-th {
   border: 1px solid var(--line-s);
 }
@@ -6672,7 +6675,7 @@ picture > source {
     grid-template-areas: "th n x" "th h x" "th m x";
   }
   .wr-h,
-  .wx:last-of-type .wr-h {
+  .wx ~ .wx:last-of-type .wr-h {
     font-size: 1.75rem;
   }
 }

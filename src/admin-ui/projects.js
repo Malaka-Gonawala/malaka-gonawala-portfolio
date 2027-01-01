@@ -1,7 +1,7 @@
 /* global api */
 /* /admin Progetti (Malaka 12-24, review lab rounds 13, 15, 16): every project in its groups. U6 = drag handle + arrows, I2 = "Aggiungi gruppo" row at the end,
-   DX1 = dragging across a group edge opens a gap where the row will land, GP3 = group select in the add form. The order drives only "Prossimo progetto";
-   the groups are Malaka's own. Changes stay a draft (also in sessionStorage) until "Salva modifiche": one commit through /api/admin/order. */
+   DX1 = dragging across a group edge opens a gap where the row will land, GP3 = group select in the add form. The home page and "Prossimo progetto"
+   follow the saved groups and order. Changes stay a draft (also in sessionStorage) until "Salva modifiche": one commit through /api/admin/order. */
 (() => {
   const d = document,
     $ = (s, r = d) => r.querySelector(s),
@@ -19,6 +19,7 @@
     live: "Il sito è aggiornato.",
     addg: "Aggiungi gruppo",
     nameg: "Nome del gruppo",
+    nameen: "Nome in inglese",
     make: "Crea gruppo",
     cancel: "Annulla",
     rename: "Rinomina",
@@ -29,6 +30,7 @@
       "Il gruppo contiene ancora dei progetti: spostali prima di eliminarlo.",
     lastg: "Non puoi eliminare l'ultimo gruppo rimasto.",
     miss: "Manca: Nome del gruppo.",
+    missen: "Manca: Nome in inglese.",
     dup: "Esiste già un gruppo con questo nome. Scegline un altro.",
     expired: "Sessione scaduta. Accedi di nuovo.",
     fail: "Salvataggio non riuscito. I dati sono ancora nel modulo: riprova.",
@@ -74,7 +76,7 @@
     true,
   );
   let P = {}, // slug -> { title, source, cover }
-    groups = [], // [{ id, name, items: [slug] }]
+    groups = [], // [{ id, name, en, items: [slug] }]
     init = "[]",
     state = "", // "", saving, build, live
     lifted = null,
@@ -89,7 +91,8 @@
     pos = (s) => flat().indexOf(s) + 1,
     G = (s) => groups.find((g) => g.items.includes(s)),
     GI = (id) => groups.find((g) => g.id === id),
-    plain = () => groups.map((g) => ({ name: g.name, slugs: g.items })),
+    plain = () =>
+      groups.map((g) => ({ name: g.name, en: g.en, slugs: g.items })),
     dirty = () => JSON.stringify(plain()) !== init,
     copy = (x) => JSON.parse(JSON.stringify(x)),
     nextOf = (s) => P[flat()[pos(s) % T()]].title,
@@ -103,8 +106,8 @@
           : "";
 
   /* ---------- list ---------- */
-  const nameForm = (id, label, val = "") =>
-    `<form class="pj-nm sq" data-nf="${id}"><label class="f-l" for="pj-nn">${S.nameg}</label><input class="f-i sq" id="pj-nn" maxlength="40" autocomplete="off" value="${esc(val)}" aria-describedby="pj-ne"><p class="pj-err" id="pj-ne" role="alert"></p><div class="row"><button class="btn-a p sq" type="submit">${label}</button><button class="btn-a sq" type="button" data-ncancel>${S.cancel}</button></div></form>`;
+  const nameForm = (id, label, val = "", en = "") =>
+    `<form class="pj-nm sq" data-nf="${id}"><label class="f-l" for="pj-nn">${S.nameg}</label><input class="f-i sq" id="pj-nn" maxlength="40" autocomplete="off" value="${esc(val)}" aria-describedby="pj-ne"><label class="f-l" for="pj-en">${S.nameen}</label><input class="f-i sq" id="pj-en" lang="en" maxlength="40" autocomplete="off" value="${esc(en)}" aria-describedby="pj-ne"><p class="pj-err" id="pj-ne" role="alert"></p><div class="row"><button class="btn-a p sq" type="submit">${label}</button><button class="btn-a sq" type="button" data-ncancel>${S.cancel}</button></div></form>`;
   const row = (slug) => {
     const p = P[slug],
       i = pos(slug),
@@ -120,7 +123,7 @@
             locked = g.items.length || n === 1;
           return `<section class="pj-gsec sq" data-gid="${g.id}" aria-labelledby="gh-${g.id}"><div class="pj-gh">${
             renaming === g.id
-              ? nameForm("ren", S.savename, g.name)
+              ? nameForm("ren", S.savename, g.name, g.en)
               : `<h2 id="gh-${g.id}">${nm}</h2><div class="pj-ga"><button class="pj-b sq" type="button" data-gmv="-1" aria-label="${S.gup(nm)}"${gi ? "" : " disabled"}>${IC.up}</button><button class="pj-b sq" type="button" data-gmv="1" aria-label="${S.gdn(nm)}"${gi < n - 1 ? "" : " disabled"}>${IC.dn}</button><button class="pj-b sq" type="button" data-ren aria-label="${S.ren(nm)}">${S.rename}</button><button class="pj-b sq" type="button" data-del aria-label="${S.delg(nm)}"${locked ? ' aria-disabled="true"' : ""}>${S.del}</button></div>`
           }</div>${note === g.id ? `<p class="pj-note sq" role="status"><i></i>${n === 1 ? S.lastg : S.blocked}</p>` : ""}<ol class="pj-list" aria-labelledby="gh-${g.id}">${
             g.items.map(row).join("") ||
@@ -191,6 +194,7 @@
       groups = r.groups.map((g) => ({
         id: ++gid,
         name: g.name,
+        en: g.en,
         items: g.projects.map((p) => ((P[p.slug] = p), p.slug)),
       }));
       init = JSON.stringify(plain());
@@ -320,6 +324,7 @@
       groups = JSON.parse(init).map((x) => ({
         id: ++gid,
         name: x.name,
+        en: x.en,
         items: x.slugs,
       }));
       naming = renaming = note = lifted = null;
@@ -330,11 +335,13 @@
   root.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target,
-      inp = $("input", f),
-      v = inp.value.trim(),
+      [v, en] = $$("input", f).map((i) => i.value.trim()),
       old = GI(renaming),
-      err = nameErr(v, old);
+      bad = nameErr(v, old),
+      err = bad || (en ? "" : S.missen);
     if (err) {
+      const inp = $(bad ? "#pj-nn" : "#pj-en", f);
+      $$("input", f).forEach((i) => i.removeAttribute("aria-invalid"));
       $(".pj-err", f).textContent = err;
       inp.setAttribute("aria-invalid", "true");
       return inp.focus();
@@ -342,12 +349,13 @@
     if (old) {
       const was = old.name;
       old.name = v;
+      old.en = en;
       renaming = null;
       changed();
       say(S.renamed(was, v));
       focus(`[data-gid="${old.id}"] [data-ren]`);
     } else {
-      groups.push({ id: ++gid, name: v, items: [] });
+      groups.push({ id: ++gid, name: v, en, items: [] });
       naming = false;
       changed();
       say(S.made(v));
@@ -483,12 +491,15 @@
   const sel = $("#grp-s"),
     box = $("#grp .pj-nn"),
     gin = $("#grp-n"),
+    gen = $("#grp-en"),
     gerr = $("#grp-e"),
     made = [];
   function fillSelect(pick) {
     const names = [
         ...groups.map((g) => g.name),
-        ...made.filter((m) => !groups.some((g) => g.name === m)),
+        ...made
+          .map((m) => m.name)
+          .filter((m) => !groups.some((g) => g.name === m)),
       ],
       cur = pick ?? (sel.value === "__new" ? "" : sel.value),
       one = names.length === 1;
@@ -497,7 +508,7 @@
       names
         .map(
           (n) =>
-            `<option${one || n === cur ? " selected" : ""}>${esc(n)}</option>`,
+            `<option data-en="${esc(made.find((m) => m.name === n)?.en ?? "")}"${one || n === cur ? " selected" : ""}>${esc(n)}</option>`,
         )
         .join("") +
       `<option value="__new">${S.addg}</option>`;
@@ -505,8 +516,8 @@
   }
   const closeNew = () => {
     box.hidden = true;
-    gin.value = gerr.textContent = "";
-    gin.removeAttribute("aria-invalid");
+    gin.value = gen.value = gerr.textContent = "";
+    for (const i of [gin, gen]) i.removeAttribute("aria-invalid");
   };
   sel.addEventListener("change", () => {
     box.hidden = sel.value !== "__new";
@@ -514,7 +525,8 @@
   });
   $("#grp [data-mk]").addEventListener("click", () => {
     const v = gin.value.trim(),
-      err = !v
+      en = gen.value.trim(),
+      bad = !v
         ? S.miss
         : [...sel.options].some(
               (o) =>
@@ -523,12 +535,14 @@
             )
           ? S.dup
           : "";
-    if (err) {
-      gerr.textContent = err;
-      gin.setAttribute("aria-invalid", "true");
-      return gin.focus();
+    if (bad || !en) {
+      for (const i of [gin, gen]) i.removeAttribute("aria-invalid");
+      gerr.textContent = bad || S.missen;
+      const i = bad ? gin : gen;
+      i.setAttribute("aria-invalid", "true");
+      return i.focus();
     }
-    made.push(v); // the group is made when the project is published
+    made.push({ name: v, en }); // the group is made when the project is published
     closeNew();
     fillSelect(v);
     sel.focus();

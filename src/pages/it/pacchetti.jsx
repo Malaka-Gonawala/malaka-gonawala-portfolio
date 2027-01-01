@@ -89,7 +89,7 @@ export default function Page() {
                 <p className="lbl pk-h">Esempi</p>
                 <ul className="pk-exl">
                   <li>
-                    <a className="pk-ex" href="/#p6">
+                    <a className="pk-ex" href="/lavori/shitos-barber">
                       <img
                         src="/img/shitos-d.jpg"
                         srcSet="/img/shitos-d-320.webp 320w, /img/shitos-d-640.webp 640w, /img/shitos-d.webp 1200w"
@@ -106,7 +106,7 @@ export default function Page() {
                     </a>
                   </li>
                   <li>
-                    <a className="pk-ex" href="/#p4">
+                    <a className="pk-ex" href="/lavori/holo-service">
                       <img
                         src="/img/holo-d.jpg"
                         srcSet="/img/holo-d-320.webp 320w, /img/holo-d-640.webp 640w, /img/holo-d.webp 1200w"
@@ -173,7 +173,7 @@ export default function Page() {
                 <p className="lbl pk-h">Esempi</p>
                 <ul className="pk-exl">
                   <li>
-                    <a className="pk-ex" href="/#p5">
+                    <a className="pk-ex" href="/lavori/antigravity-bikes">
                       <img
                         src="/img/antigravity-d.jpg"
                         srcSet="/img/antigravity-d-320.webp 320w, /img/antigravity-d-640.webp 640w, /img/antigravity-d.webp 1200w"
@@ -190,7 +190,7 @@ export default function Page() {
                     </a>
                   </li>
                   <li>
-                    <a className="pk-ex" href="/#p2">
+                    <a className="pk-ex" href="/lavori/forvalue">
                       <img
                         src="/img/forvalue-d.jpg"
                         srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"
@@ -320,7 +320,7 @@ export default function Page() {
                 <p className="lbl pk-h">Un esempio</p>
                 <ul className="pk-exl">
                   <li>
-                    <a className="pk-ex" href="/#p2">
+                    <a className="pk-ex" href="/lavori/forvalue">
                       <img
                         src="/img/forvalue-d.jpg"
                         srcSet="/img/forvalue-d-320.webp 320w, /img/forvalue-d-640.webp 640w, /img/forvalue-d.webp 1200w"

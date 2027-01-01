@@ -114,6 +114,11 @@ const call = (p, body, origin = BASE) =>
     }
     // list
     let r = await call("/api/admin/projects");
+    check(
+      "list: the launch groups come with their English names",
+      r.groups?.map((g) => g.en).join() ===
+        "Selected work,More client work,School and experiments",
+    );
     const shape = r.groups?.map((g) => [g.name, g.projects.map((p) => p.slug)]);
     check(
       "list = the groups in order; the project in no group joins the last group",
@@ -164,6 +169,12 @@ const call = (p, body, origin = BASE) =>
         g(["A", all.slice(0, 2)], ["a ", all.slice(2)]),
         400,
       ],
+      [
+        "English name over 40 characters",
+        [{ name: "A", en: "x".repeat(41), slugs: all }],
+        400,
+      ],
+      ["English name not text", [{ name: "A", en: { a: 1 }, slugs: all }], 400],
       ["slugs not a list", [{ name: "A", slugs: "bendata" }], 400],
       ["the same project twice", g(["A", all], ["B", ["forvalue"]]), 400],
       [
@@ -186,9 +197,13 @@ const call = (p, body, origin = BASE) =>
       ["Nuovo gruppo", []],
       ["Scuola", all.slice(3).reverse()],
     );
+    want[0] = { name: "Clienti", en: "Clients", slugs: want[0].slugs };
     const n1 = calls.length;
     r = await call("/api/admin/order", {
-      groups: [{ ...want[0], name: "  Clienti " }, ...want.slice(1)],
+      groups: [
+        { ...want[0], name: "  Clienti ", en: " Clients " },
+        ...want.slice(1),
+      ],
     });
     const w1 = calls.slice(n1);
     const bl = w1.filter((c) => c.u === "git/blobs"),
@@ -313,9 +328,9 @@ const call = (p, body, origin = BASE) =>
       addedNow?.map((p) => p.slug).join() === "zz-test,yy-prova",
     );
     // GP3: the form names a group; an existing one (any case) or a new one made at the end
-    const orderAfter = async (group) => {
+    const orderAfter = async (group, groupEn) => {
       const n = calls.length,
-        res = await addP({ group }),
+        res = await addP({ group, groupEn }),
         t = calls.slice(n).find((c) => c.u === "git/trees")?.body.tree ?? [];
       return [
         res.status,
@@ -336,12 +351,13 @@ const call = (p, body, origin = BASE) =>
         og.length === 3,
       JSON.stringify(og),
     );
-    [st, og] = await orderAfter(" Lab ");
+    [st, og] = await orderAfter(" Lab ", "Lab EN ");
     check(
       "add project: a new group name makes a new group at the end",
       st === 200 &&
         og.length === 4 &&
         og[3].name === "Lab" &&
+        og[3].en === "Lab EN" &&
         og[3].slugs.join() === "yy-prova",
       JSON.stringify(og),
     );

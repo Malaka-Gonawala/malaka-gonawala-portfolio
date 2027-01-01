@@ -15,10 +15,12 @@ const P = (slug, title, cover, source = "built-in") => ({
 const THREE = [
   {
     name: "Lavori selezionati",
+    en: "Selected work",
     projects: [P("bendata", "Bendata", "bendata-d")],
   },
   {
     name: "Altri lavori per clienti",
+    en: "More client work",
     projects: [
       P("shitos-barber", "Shitos Barber", "shitos-d1"),
       P("holo-service", "Holo Service", "holo-d1"),
@@ -26,6 +28,7 @@ const THREE = [
   },
   {
     name: "Scuola ed esperimenti",
+    en: "School and experiments",
     projects: [
       P("forvalue", "ForValue", "forvalue-d1"),
       P("fortheroot", "ForTheRoot", "fortheroot-d1"),
@@ -283,12 +286,24 @@ const check = (name, ok, detail = "") => {
   await p.fill("#pj-nn", "Lab");
   await p.click('[data-nf="new"] [type=submit]');
   check(
+    "missing English name refused, its field focused",
+    (await p.textContent("#pj-ne")) === "Manca: Nome in inglese." &&
+      (await p.evaluate(() => document.activeElement.id)) === "pj-en" &&
+      (await p.getAttribute("#pj-nn", "aria-invalid")) === null,
+  );
+  await p.fill("#pj-en", "Lab");
+  await p.click('[data-nf="new"] [type=submit]');
+  check(
     "group created at the end, empty",
     (await p.textContent(".pj-gsec:last-of-type")).includes(
       "Nessun progetto in questo gruppo.",
     ) && (await live(p)) === "Gruppo «Lab» creato.",
   );
   await p.click(".pj-gsec:last-of-type [data-ren]");
+  check(
+    "rename shows the English name",
+    (await p.inputValue("#pj-en")) === "Lab",
+  );
   await p.fill("#pj-nn", "Lab nuovo");
   await p.keyboard.press("Enter");
   check(
@@ -324,13 +339,15 @@ const check = (name, ok, detail = "") => {
     JSON.stringify(p.posted[0]) ===
       JSON.stringify({
         groups: [
-          { name: "Lavori selezionati", slugs: [] },
+          { name: "Lavori selezionati", en: "Selected work", slugs: [] },
           {
             name: "Altri lavori per clienti",
+            en: "More client work",
             slugs: ["bendata", "shitos-barber", "holo-service"],
           },
           THREE[2] && {
             name: THREE[2].name,
+            en: THREE[2].en,
             slugs: THREE[2].projects.map((x) => x.slug),
           },
         ],
@@ -382,8 +399,17 @@ const check = (name, ok, detail = "") => {
   await p.fill("#grp-n", "Lab");
   await p.click("#grp [data-mk]");
   check(
+    "form: missing English name refused",
+    (await p.textContent("#grp-e")) === "Manca: Nome in inglese.",
+  );
+  await p.fill("#grp-en", "Lab EN");
+  await p.click("#grp [data-mk]");
+  check(
     "new group created and selected",
-    (await p.inputValue("#grp-s")) === "Lab" && !(await p.isVisible("#grp-n")),
+    (await p.inputValue("#grp-s")) === "Lab" &&
+      (await p.$eval("#grp-s", (s) => s.selectedOptions[0].dataset.en)) ===
+        "Lab EN" &&
+      !(await p.isVisible("#grp-n")),
   );
   await p.click('[data-go="proj"]');
   check("back to the projects", await p.isVisible(".pj-row"));

@@ -15,7 +15,7 @@ export default function Page() {
           <div className="pv sq" aria-hidden="true">
             <div className="pv-i" />
             <ul className="pv-rest">
-              <li className="sq">
+              <li className="sq" data-card="c1" data-cursor="view">
                 <img
                   loading="lazy"
                   decoding="async"
@@ -27,7 +27,7 @@ export default function Page() {
                   height="750"
                 />
               </li>
-              <li className="sq">
+              <li className="sq" data-card="c3" data-cursor="view">
                 <img
                   loading="lazy"
                   decoding="async"
@@ -39,7 +39,7 @@ export default function Page() {
                   height="750"
                 />
               </li>
-              <li className="sq">
+              <li className="sq" data-card="c4" data-cursor="view">
                 <img
                   loading="lazy"
                   decoding="async"
@@ -51,7 +51,7 @@ export default function Page() {
                   height="750"
                 />
               </li>
-              <li className="sq">
+              <li className="sq" data-card="c5" data-cursor="view">
                 <img
                   loading="lazy"
                   decoding="async"
@@ -63,7 +63,7 @@ export default function Page() {
                   height="750"
                 />
               </li>
-              <li className="sq">
+              <li className="sq" data-card="c6" data-cursor="view">
                 <img
                   loading="lazy"
                   decoding="async"
@@ -75,7 +75,7 @@ export default function Page() {
                   height="750"
                 />
               </li>
-              <li className="sq">
+              <li className="sq" data-card="c8" data-cursor="view">
                 <img
                   loading="lazy"
                   decoding="async"
@@ -231,7 +231,14 @@ export default function Page() {
           </ol>
         </div>
         <div className="origin">
-          <figure className="origin-i sq" data-cursor="look">
+          <a
+            className="origin-i sq"
+            data-cursor="view"
+            href="https://prettysrilanka.netlify.app/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Pretty Sri Lanka (opens in a new tab)"
+          >
             <img
               src="/img/psl-d.jpg"
               srcSet="/img/psl-d-320.webp 320w, /img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
@@ -241,7 +248,7 @@ export default function Page() {
               width="1200"
               height="750"
             />
-          </figure>{" "}
+          </a>{" "}
           <div className="origin-t">
             <p className="lbl">Pretty Sri Lanka</p>
             <p className="origin-h">Where it all started: my first website.</p>
@@ -258,7 +265,7 @@ export default function Page() {
             Close
           </button>
         </div>{" "}
-        <figure className="card-i sq">
+        <figure className="card-i sq" data-cursor="view">
           <img
             src="/img/cav.jpg"
             srcSet="/img/cav-320.webp 320w, /img/cav-640.webp 640w, /img/cav.webp 1200w"
@@ -403,7 +410,7 @@ export default function Page() {
             Close
           </button>
         </div>{" "}
-        <figure className="card-i sq">
+        <figure className="card-i sq" data-cursor="view">
           <img
             src="/img/leet.jpg"
             srcSet="/img/leet-320.webp 320w, /img/leet-640.webp 640w, /img/leet.webp 1200w"
@@ -470,7 +477,7 @@ export default function Page() {
             Close
           </button>
         </div>{" "}
-        <figure className="card-i sq">
+        <figure className="card-i sq" data-cursor="view">
           <img
             src="/img/man.jpg"
             srcSet="/img/man-320.webp 320w, /img/man-640.webp 640w, /img/man.webp 1200w"
@@ -538,7 +545,7 @@ export default function Page() {
             Close
           </button>
         </div>{" "}
-        <figure className="card-i sq">
+        <figure className="card-i sq" data-cursor="view">
           <img
             src="/img/col.jpg"
             srcSet="/img/col-320.webp 320w, /img/col-640.webp 640w, /img/col.webp 1200w"
@@ -605,7 +612,7 @@ export default function Page() {
             Close
           </button>
         </div>{" "}
-        <figure className="card-i sq">
+        <figure className="card-i sq" data-cursor="view">
           <img
             src="/img/msg.jpg"
             srcSet="/img/msg-320.webp 320w, /img/msg-640.webp 640w, /img/msg.webp 1200w"
@@ -728,7 +735,7 @@ export default function Page() {
             Close
           </button>
         </div>{" "}
-        <figure className="card-i sq">
+        <figure className="card-i sq" data-cursor="view">
           <img
             src="/img/v1.jpg"
             srcSet="/img/v1-320.webp 320w, /img/v1-640.webp 640w, /img/v1.webp 1200w"

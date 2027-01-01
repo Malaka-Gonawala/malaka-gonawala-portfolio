@@ -160,7 +160,7 @@ export default function Page() {
                 It started around the end of 2020 with Pretty Sri Lanka, a
                 course exercise and the first website I ever put online.
               </p>
-              <figure className="gn-i sq">
+              <figure className="gn-i sq" data-cursor="view">
                 <img
                   src="/img/psl-d.jpg"
                   srcSet="/img/psl-d-320.webp 320w, /img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
@@ -229,7 +229,7 @@ export default function Page() {
                 Alongside school I've built websites for clients, including a
                 cleaning and reception company and a barbershop in Milan.
               </p>
-              <figure className="gn-i sq">
+              <figure className="gn-i sq" data-cursor="view">
                 <img
                   src="/img/bendata-d.jpg"
                   srcSet="/img/bendata-d-320.webp 320w, /img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"

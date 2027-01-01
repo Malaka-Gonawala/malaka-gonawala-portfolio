@@ -39,7 +39,7 @@ export default function Page() {
           </div>
         </header>{" "}
         <div className="cover wrap">
-          <figure className="cover-i" data-cursor="look">
+          <figure className="cover-i" data-cursor="view">
             <img
               fetchPriority="high"
               src="/img/pp-d1.jpg"

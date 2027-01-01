@@ -162,7 +162,7 @@ export default function Page() {
                 Tutto è iniziato alla fine del 2020 con Pretty Sri Lanka: un
                 esercizio per un corso, e il primo sito che ho messo online.
               </p>
-              <figure className="gn-i sq">
+              <figure className="gn-i sq" data-cursor="view">
                 <img
                   src="/img/psl-d.jpg"
                   srcSet="/img/psl-d-320.webp 320w, /img/psl-d-640.webp 640w, /img/psl-d.webp 1200w"
@@ -232,7 +232,7 @@ export default function Page() {
                 Oltre alla scuola ho realizzato siti web per clienti, tra cui
                 un'azienda di pulizie e reception e una barberia a Milano.
               </p>
-              <figure className="gn-i sq">
+              <figure className="gn-i sq" data-cursor="view">
                 <img
                   src="/img/bendata-d.jpg"
                   srcSet="/img/bendata-d-320.webp 320w, /img/bendata-d-640.webp 640w, /img/bendata-d.webp 1280w"
