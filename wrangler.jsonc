@@ -46,7 +46,8 @@
     "CHAT_PER_VISITOR": "10",
     "CHAT_DAILY_CAP": "45",
   },
-  // Every day at 00:05 UTC (01:05 or 02:05 in Rome), just after the UTC day that visitor codes belong to has ended: deletes old assistant data.
+  // Every day at 00:05 UTC (01:05 or 02:05 in Rome), just after the UTC day that visitor codes belong to has ended: deletes old assistant data, then saves the finished day's visits and Google's page scores for /admin (src/stats.js).
+  // Secret PAGESPEED_KEY (Google PageSpeed Insights API) via `wrangler secret put`; without it the scores are skipped.
   "triggers": { "crons": ["5 0 * * *"] },
   // AI assistant limits and daily result counts, contact form codes and limits (migrations/).
   "d1_databases": [

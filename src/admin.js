@@ -1,6 +1,7 @@
 // /api/admin/*: only for Malaka, behind Cloudflare Access. Every request must carry a valid Access JWT.
-// Vars: CF_ACCOUNT_ID, CF_SITE_TAG (stats, below), ACCESS_TEAM (e.g. "name.cloudflareaccess.com"), ACCESS_AUD, GH_REPO ("owner/repo"), GH_BRANCH, GH_API (tests only). Secrets: GITHUB_TOKEN, CF_API_TOKEN.
+// Vars: ACCESS_TEAM (e.g. "name.cloudflareaccess.com"), ACCESS_AUD, GH_REPO ("owner/repo"), GH_BRANCH, GH_API (tests only). Secret: GITHUB_TOKEN. The numbers (stats, assistant, speed) are in stats.js.
 import { PROJECTS, BENDATA, groupEn } from "./content/projects.js";
+import { stats, chatStats, speed } from "./stats.js";
 
 const json = (body, status = 200) => Response.json(body, { status });
 const b64url = (s) =>
@@ -8,10 +9,50 @@ const b64url = (s) =>
     c.charCodeAt(0),
   );
 
+/* The login ends with the browser (Malaka 12-31): Cloudflare's own cookie lasts 24 hours, so the panel also needs this one, which has no end date and goes when the browser closes.
+   It is given only right after a login (a token under a minute old). Its value is no secret: the Access token is checked every time. */
+const SESSION = "mg-admin=1; Path=/; HttpOnly; Secure; SameSite=Lax";
+const inSession = (req, who) =>
+  who.dev || /(^|;\s*)mg-admin=1(;|$)/.test(req.headers.get("Cookie") || "");
+// the panel, or a new login when the browser was closed since the last one
+export async function panel(req, env, url, who) {
+  if (!inSession(req, who) && !(who.iat > Date.now() / 1000 - 60)) {
+    const out = "/cdn-cgi/access/logout";
+    return new Response(null, {
+      status: 302,
+      headers: {
+        // back here after logging out, which asks for the login; "?in" = already tried, so it can never go round in circles
+        Location:
+          url.search === "?in"
+            ? out
+            : `${out}?returnTo=${encodeURIComponent(`${url.origin}/admin?in`)}`,
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+  // "?in" never stays in the address bar: opened again after a restart, it would end on Cloudflare's log out page
+  if (url.search === "?in")
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: "/admin",
+        "Set-Cookie": SESSION,
+        "Cache-Control": "no-store",
+      },
+    });
+  const res = await env.ASSETS.fetch(new URL("/admin", url));
+  if (inSession(req, who)) return res;
+  const headers = new Headers(res.headers);
+  headers.append("Set-Cookie", SESSION);
+  return new Response(res.body, { status: res.status, headers });
+}
+
 let certs; // cached per Worker instance
+// the claims of a valid Access token, or false
 export async function verified(req, env, url) {
   // local dev only: DEV_ADMIN=1 in .dev.vars skips Access, and only on localhost
-  if (env.DEV_ADMIN === "1" && url.hostname === "localhost") return true;
+  if (env.DEV_ADMIN === "1" && url.hostname === "localhost")
+    return { dev: true };
   const jwt = req.headers.get("Cf-Access-Jwt-Assertion");
   if (!jwt || !env.ACCESS_TEAM || !env.ACCESS_AUD) return false;
   try {
@@ -40,88 +81,17 @@ export async function verified(req, env, url) {
       false,
       ["verify"],
     );
-    return await crypto.subtle.verify(
-      "RSASSA-PKCS1-v1_5",
-      key,
-      b64url(sig),
-      new TextEncoder().encode(`${h}.${p}`),
+    return (
+      (await crypto.subtle.verify(
+        "RSASSA-PKCS1-v1_5",
+        key,
+        b64url(sig),
+        new TextEncoder().encode(`${h}.${p}`),
+      )) && claims
     );
   } catch {
     return false;
   }
-}
-
-// Visit stats from Cloudflare Web Analytics (GraphQL Analytics API). Secret CF_API_TOKEN (Account Analytics Read), vars CF_ACCOUNT_ID and CF_SITE_TAG.
-// Until those are set the page shows its "not set up yet" state ({ setup: false }).
-const GROUPS = {
-  days: ["date", "date_ASC", 31],
-  pages: ["requestPath", "count_DESC", 10],
-  refs: ["refererHost", "count_DESC", 10],
-  countries: ["countryName", "count_DESC", 10],
-  devices: ["deviceType", "count_DESC", 5],
-};
-async function stats(env, url) {
-  if (!env.CF_API_TOKEN || !env.CF_ACCOUNT_ID || !env.CF_SITE_TAG)
-    return json({ setup: false });
-  const days = url.searchParams.get("days") === "7" ? 7 : 30,
-    day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10),
-    from = day(days - 1);
-  const query = `query ($account: string!, $site: string!, $from: Date!, $to: Date!) { viewer { accounts(filter: { accountTag: $account }) { ${Object.entries(
-    GROUPS,
-  )
-    .map(
-      ([k, [dim, order, limit]]) =>
-        `${k}: rumPageloadEventsAdaptiveGroups(limit: ${limit}, filter: { siteTag: $site, date_geq: $from, date_leq: $to }, orderBy: [${order}]) { count sum { visits } dimensions { ${dim} } }`,
-    )
-    .join(" ")} } } }`;
-  const res = await fetch(
-    env.CF_GRAPHQL_URL || "https://api.cloudflare.com/client/v4/graphql",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.CF_API_TOKEN}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        query,
-        variables: {
-          account: env.CF_ACCOUNT_ID,
-          site: env.CF_SITE_TAG,
-          from,
-          to: day(0),
-        },
-      }),
-    },
-  );
-  const r = res.ok ? await res.json() : {},
-    acc = r.data?.viewer?.accounts?.[0];
-  if (!acc) {
-    console.error("analytics failed", res.status, JSON.stringify(r.errors));
-    return json({ error: "analytics" }, 502);
-  }
-  // Each group becomes [{ key, views, visits }]; the days give the totals.
-  const out = { setup: true, from, days };
-  for (const [k, [dim]] of Object.entries(GROUPS))
-    out[k === "days" ? "daily" : k] = acc[k].map((g) => ({
-      key: g.dimensions[dim] || "",
-      views: g.count,
-      visits: g.sum.visits,
-    }));
-  out.views = out.daily.reduce((t, d) => t + d.views, 0);
-  out.visits = out.daily.reduce((t, d) => t + d.visits, 0);
-  return json(out);
-}
-
-// Assistant results per day, newest first, from chat_log (chat.js).
-async function chatStats(env, url) {
-  const days = url.searchParams.get("days") === "7" ? 7 : 30,
-    from = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
-  const { results } = await env.DB.prepare(
-    "SELECT day, lang, kind, page, n FROM chat_log WHERE day >= ? ORDER BY day DESC, n DESC",
-  )
-    .bind(from)
-    .all();
-  return json({ from, days, rows: results });
 }
 
 const MAX = { full: 600e3, small: 150e3 }; // bytes per webp: full size and 640 px wide
@@ -408,12 +378,14 @@ async function setOrder(req, env) {
 }
 
 export async function admin(req, env, url) {
-  if (!(await verified(req, env, url)))
-    return json({ error: "forbidden" }, 403);
+  const who = await verified(req, env, url);
+  if (!who || !inSession(req, who)) return json({ error: "forbidden" }, 403);
   if (url.pathname === "/api/admin/stats" && req.method === "GET")
     return stats(env, url);
   if (url.pathname === "/api/admin/chat" && req.method === "GET")
     return chatStats(env, url);
+  if (url.pathname === "/api/admin/speed" && req.method === "GET")
+    return speed(env, url);
   if (url.pathname === "/api/admin/projects" && req.method === "GET")
     return projects(env);
   if (req.method === "POST" && req.headers.get("Origin") !== url.origin)
