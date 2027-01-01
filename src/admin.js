@@ -1,6 +1,6 @@
 // /api/admin/*: only for Malaka, behind Cloudflare Access. Every request must carry a valid Access JWT.
 // Vars: CF_ACCOUNT_ID, CF_SITE_TAG (stats, below), ACCESS_TEAM (e.g. "name.cloudflareaccess.com"), ACCESS_AUD, GH_REPO ("owner/repo"), GH_BRANCH, GH_API (tests only). Secrets: GITHUB_TOKEN, CF_API_TOKEN.
-import { PROJECTS, BENDATA } from "./content/projects.js";
+import { PROJECTS, BENDATA, groupEn } from "./content/projects.js";
 
 const json = (body, status = 200) => Response.json(body, { status });
 const b64url = (s) =>
@@ -152,6 +152,7 @@ function check(p) {
     p.slug !== "bendata" &&
     str(p.name, 40) &&
     (p.group === undefined || str(p.group, LIMIT.name)) &&
+    (p.groupEn === undefined || str(p.groupEn, LIMIT.name)) &&
     link(p.live) &&
     (p.code === undefined || link(p.code)) &&
     (p.credit === undefined || (str(p.credit[0], 80) && link(p.credit[1]))) &&
@@ -221,7 +222,12 @@ async function addProject(req, env) {
       if (grp) grp.slugs.push(slug);
       else if (ord.length >= LIMIT.max)
         return json({ error: "too many groups" }, 400);
-      else ord.push({ name: p.group.trim(), slugs: [slug] });
+      else
+        ord.push({
+          name: p.group.trim(),
+          en: p.groupEn?.trim(),
+          slugs: [slug],
+        });
       return {
         message: `Add project ${name} from /admin`,
         files: [...files, [ADDED, enc(added)], [ORDER, enc(ord)]],
@@ -307,7 +313,7 @@ async function commit(env, change) {
 }
 
 /* ---------- project order (groups) ---------- */
-// order.json = [{ name, slugs }]: groups in order, each with its projects in order. Read at the repo head, so a just-added project shows before the redeploy.
+// order.json = [{ name, en, slugs }] (name = Italian): groups in order, each with its projects in order. Read at the repo head, so a just-added project shows before the redeploy.
 const LIMIT = { max: 20, name: 40 };
 const catalogue = (added) =>
   [
@@ -328,6 +334,7 @@ const listed = (added, groups) => {
     seen = groups.flatMap((g) => g.slugs),
     out = groups.map((g) => ({
       name: g.name,
+      en: groupEn(g),
       projects: g.slugs
         .map((s) => all.find((p) => p.slug === s))
         .filter(Boolean),
@@ -368,12 +375,18 @@ async function setOrder(req, env) {
     want.length > LIMIT.max ||
     names.some((n) => !n || n.length > LIMIT.name) ||
     new Set(names.map((n) => n.toLowerCase())).size !== names.length ||
-    !want.every((g) => Array.isArray(g.slugs)) ||
+    !want.every(
+      (g) => Array.isArray(g.slugs) && (!g.en || str(g.en, LIMIT.name)),
+    ) ||
     !slugs.every((s) => typeof s === "string") ||
     new Set(slugs).size !== slugs.length
   )
     return json({ error: "invalid groups" }, 400);
-  const groups = want.map((g, i) => ({ name: names[i], slugs: g.slugs }));
+  const groups = want.map((g, i) => ({
+    name: names[i],
+    en: g.en?.trim() || undefined, // without it the English home shows the Italian name
+    slugs: g.slugs,
+  }));
   try {
     return await commit(env, async (read) => {
       const [added, cur] = await Promise.all([read(ADDED), read(ORDER)]);

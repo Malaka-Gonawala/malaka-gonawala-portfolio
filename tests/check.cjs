@@ -258,7 +258,7 @@ const fail = (ctx, msg) => {
     ); /* a visitor cannot click through the loader */
   await p.goto(BASE + "/lab");
   await ready();
-  await p.click("[data-card=c1]");
+  await p.click("button[data-card=c1]");
   if (!(await p.evaluate(() => document.getElementById("c1").open)))
     fail("lab", "card did not open");
   await p.keyboard.press("Escape");

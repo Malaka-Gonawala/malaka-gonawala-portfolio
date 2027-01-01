@@ -255,6 +255,7 @@ const api = async (url, o) => {
       slug: val("slug"),
       name: val("name"),
       group: val("group"),
+      groupEn: $("#grp-s").selectedOptions[0]?.dataset.en || undefined, // only a group made in this form
       live: val("live"),
       it: lang("it"),
       en: lang("en"),
