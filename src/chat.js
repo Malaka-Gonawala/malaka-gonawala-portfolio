@@ -278,6 +278,7 @@ export async function chat(req, env, url, visitor, ctx) {
 - "he", "his", "him", "lui", "suo" or a missing subject ("Come si chiama?") mean Malaka, never you or the visitor: never decline those. A simple question about him (name, age, school) gets a simple answer, and "page" is ${site.paths.find((p) => /chi-sono|about/.test(p))}.
 - You suggest a package and a project on the pages is for the same kind of business (barber: Shitos Barber): set "package" and set "page" to that project, and name it in the reply.
 - The showcase site has no menu, price list or contact form: never say it does, also for a restaurant or a bar. Someone who asks for one of those gets the full website.
+- A bar, a restaurant, a shop or another local business that hasn't asked for a menu, a price list, a form or more pages gets the showcase site, also in a hurry.
 - Always answer with the JSON object (reply, page, package, open, do, quote), never with plain text.${
                   msgs.length === 1
                     ? "\n- This is the visitor's first message. If it is a question about a website or prices (not a request to see a page) and doesn't name their business, answer it and then end the reply by asking what kind of business they have."

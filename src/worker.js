@@ -34,8 +34,12 @@ async function visitor(req, db) {
    No Accept-Language header (crawlers) or a bot user agent: no redirect, so search engines see every page as it is. */
 const page = async (req, env, url) => {
   const h = req.headers;
-  // the bare address opens in the language chosen last time
-  if (url.pathname === "/" && /(^|;\s*)mg-lang=en/.test(h.get("Cookie") || ""))
+  // the bare address, opened from outside the site, comes up in the language chosen last time
+  if (
+    url.pathname === "/" &&
+    h.get("Sec-Fetch-Site") !== "same-origin" &&
+    /(^|;\s*)mg-lang=en/.test(h.get("Cookie") || "")
+  )
     return new Response(null, {
       status: 302,
       headers: { Location: "/en/" + url.search, Vary: "Cookie" },
