@@ -4,6 +4,7 @@ import { PROJECTS as OTHERS } from "../content/projects.js";
 const SITE = "https://malakagonawala.dev";
 const GH = "https://github.com/Malaka-Gonawala";
 const LI = "https://www.linkedin.com/in/malaka-gonawala-a923813a6/";
+const IG = "https://www.instagram.com/malaka_gonawala/";
 const MAIL = "malaka@malakagonawala.dev";
 
 /* the two hint lines about the time machine (double click on the logo, src/client/time.js) */
@@ -124,12 +125,9 @@ const Arrow = ({ d }) => (
   </span>
 );
 
-const Contacts = ({ t, ...props }) => (
+const Contacts = ({ t, more = [], ...props }) => (
   <ul {...props}>
-    {[
-      [GH, "GitHub"],
-      [LI, "LinkedIn"],
-    ].map(([href, name]) => (
+    {[[GH, "GitHub"], [LI, "LinkedIn"], ...more].map(([href, name]) => (
       <li key={name}>
         <a href={href} target="_blank" rel="noopener">
           {name} <Arrow d="M7 17 17 7M9 7h8v8" />
@@ -331,7 +329,12 @@ function Footer({ lang, alt }) {
               ),
             )}
           </ul>
-          <Contacts t={t} className="ft-col" aria-label={t.reach} />
+          <Contacts
+            t={t}
+            more={[[IG, "Instagram"]]}
+            className="ft-col"
+            aria-label={t.reach}
+          />
           <ul className="ft-col">
             {[t.settings, ...t.legal].map(([href, name]) => (
               <li key={href}>
