@@ -1905,7 +1905,8 @@ addEventListener("load", () => {
     t = d.getElementById("msg"),
     nm = d.getElementById("name"),
     site = d.getElementById("site"),
-    mail = d.getElementById("mail");
+    mail = d.getElementById("mail"),
+    code = d.getElementById("code"); // the 6 digits sent to that address (src/code.js)
   let s = null;
   try {
     s = JSON.parse(h.get("s"));
@@ -1991,7 +1992,7 @@ addEventListener("load", () => {
       "mail",
       "end",
     ].filter(Boolean),
-    field = { name: nm, biz: t, site, mail };
+    field = { name: nm, biz: t, site, mail, code };
   let cur = null,
     busy = 1,
     quiet = 1; // until the visitor answers something
@@ -2014,10 +2015,17 @@ addEventListener("load", () => {
       go ? pv.before(b) : qr.append(b);
     }); /* the send button replaces the empty composer, so it is the one thing to press */
     cmp.disabled = !text;
-    cmp.placeholder = text ? field[n].placeholder || Q.wr : Q.pick;
-    if (text) cmp.maxLength = field[n].maxLength; // the same limits as in worker.js
-    cmp.inputMode = n === "mail" ? "email" : n === "site" ? "url" : "text";
-    cmp.autocomplete = { name: "name", mail: "email", site: "url" }[n] || "off";
+    cmp.placeholder = !text
+      ? Q.pick
+      : n === "code"
+        ? Q.num
+        : field[n].placeholder || Q.wr;
+    if (text) cmp.maxLength = n === "code" ? 20 : field[n].maxLength; // the same limits as in worker.js
+    cmp.inputMode =
+      { mail: "email", site: "url", code: "numeric" }[n] || "text";
+    cmp.autocomplete =
+      { name: "name", mail: "email", site: "url", code: "one-time-code" }[n] ||
+      "off";
     bar.hidden = !(pv.hidden = !f.querySelector(".ct3-go"));
     busy = 0;
     log.setAttribute("aria-busy", "false"); // a busy log is read once Malaka's message lands
@@ -2128,21 +2136,29 @@ addEventListener("load", () => {
           ? M.e_msg
           : n === "mail" && !MAIL.test(v)
             ? M.e_mail
-            : "";
+            : n === "code" && !/^\d{6}$/.test(v)
+              ? M.e_code
+              : "";
     err.hidden = !e;
     err.textContent = e;
     cmp.setAttribute("aria-invalid", String(!!e));
     return !e;
   };
+  // a code pasted as "123 456" counts too
+  const answer = () =>
+    cur === "code" ? cmp.value.replace(/\s/g, "") : cmp.value.trim();
   const send = () => {
     if (busy || cmp.disabled) return;
-    const v = cmp.value.trim();
+    const v = answer();
     if (!ok(cur, v)) return cmp.focus();
     if (!v) return qr.querySelector("button")?.click(); // an empty site answer is a skip
     quiet = 0;
     cmp.value = "";
     cmp.style.height = "";
-    put(cur, v);
+    if (cur !== "code") return put(cur, v);
+    code.value = v;
+    say(v, 1);
+    f.requestSubmit();
   };
   cmp.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
@@ -2153,7 +2169,7 @@ addEventListener("load", () => {
   cmp.addEventListener("input", () => {
     cmp.style.height = "";
     cmp.style.height = cmp.scrollHeight + "px";
-    if (cmp.getAttribute("aria-invalid") === "true") ok(cur, cmp.value.trim());
+    if (cmp.getAttribute("aria-invalid") === "true") ok(cur, answer());
   });
   f.querySelector(".ct3-send").addEventListener("click", send);
   const start = async () => {
@@ -2199,7 +2215,8 @@ addEventListener("load", () => {
       rc.textContent = M.sending;
       log.append(rc);
       end();
-      let good = 0;
+      let good = 0,
+        status = 0;
       try {
         const data = new FormData(f);
         const r = await fetch(f.action, {
@@ -2207,8 +2224,29 @@ addEventListener("load", () => {
           body: data,
           headers: { Accept: "application/json" },
         });
-        good = r.ok;
+        status = r.status;
+        good = status === 200;
       } catch (_) {}
+      if (status === 202 || status === 422) {
+        rc.remove();
+        code.value = "";
+        await type(status === 202 ? Q.code.replace("{m}", mail.value) : M.bad);
+        return set(
+          "code",
+          [
+            [Q.new, () => f.requestSubmit()],
+            [
+              Q.edit,
+              () => {
+                log.querySelector(".ct3-pkt").remove();
+                delete kept.mail;
+                ask("mail");
+              },
+            ],
+          ],
+          1,
+        );
+      }
       rc.textContent = good
         ? `${M.tick} · ${new Date().toTimeString().slice(0, 5)}`
         : M.no;
@@ -2221,7 +2259,7 @@ addEventListener("load", () => {
         } catch (_) {}
       }
       await wait(400);
-      await type(good ? M.sent : M.fail);
+      await type(good ? M.sent : status === 429 ? M.week : M.fail);
       set(
         "end",
         good
@@ -2235,7 +2273,7 @@ addEventListener("load", () => {
               ],
             ]
           : [
-              [M.retry, () => f.requestSubmit()],
+              ...(status === 429 ? [] : [[M.retry, () => f.requestSubmit()]]),
               [
                 Q.again,
                 () => {
@@ -2250,7 +2288,10 @@ addEventListener("load", () => {
     },
     true,
   ); // runs before the plain form's own handler
-  f.addEventListener("reset", () => keep()); // sent, or started again
+  f.addEventListener("reset", () => {
+    keep();
+    code.value = "";
+  }); // sent, or started again
   f.classList.add("js-chat");
   const go = () =>
     d.querySelector(".is-ld .lx, .pt-in") ? setTimeout(go, 100) : start();

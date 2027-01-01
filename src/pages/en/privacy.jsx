@@ -151,6 +151,12 @@ export default function Page() {
                     " page goes through Cloudflare. What you write (name, email, your site address, project type and message) reaches me by email. I use it only to reply to you. Until you send the message, your answers stay in your browser tab, so they're still there if you change language or page. They're normally deleted when you close the tab."
                   }
                 </p>
+                <p>
+                  {`To prevent spam, you get a 6-digit confirmation code by email before the message is sent. Resend, a US company, sends it: to do so it receives your email address, and it keeps the email with the code for 30 days. Your message doesn't go through Resend.`}
+                </p>
+                <p>
+                  {`I accept at most 3 messages in 7 days from each address, and there's also a limit on how many codes can be requested. To count them, a small database keeps two tags, one made from your email address and one from your IP address, but not the addresses themselves. The tags for codes are deleted within 2 days, those for sent messages within 8.`}
+                </p>
               </div>
             </section>
             <section id="s05" className="lgs rl" aria-labelledby="s05-h">

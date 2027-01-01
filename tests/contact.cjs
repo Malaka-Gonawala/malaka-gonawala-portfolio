@@ -28,8 +28,10 @@ const same = (name, got, want) =>
     p.errors = [];
     p.on("pageerror", (e) => p.errors.push(e.message));
     await p.route("**/api/contact", (r) => {
-      p.sent.push(r.request().postData());
-      return r.fulfill({ status: p.down ? 502 : 200, json: {} });
+      const form = r.request().postData();
+      p.sent.push(form);
+      const code = /name="code"\s+\d{6}/.test(form); // no code yet: one goes out (tests/contact-code.cjs)
+      return r.fulfill({ status: p.down ? 502 : code ? 200 : 202, json: {} });
     });
     if (q) {
       await p.goto(BASE + "/privacy");
@@ -115,6 +117,9 @@ const same = (name, got, want) =>
   check("not sent: still kept", (await state(p)).go);
   p.down = false;
   await p.click(".ct3-go");
+  await p.waitForSelector("#cmp[inputmode=numeric]");
+  await p.fill("#cmp", "123456");
+  await p.press("#cmp", "Enter");
   await p.waitForFunction(() => sessionStorage.getItem("mg-form") === "{}");
   check(
     "sent with every answer",

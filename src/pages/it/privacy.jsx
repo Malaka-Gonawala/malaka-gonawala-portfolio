@@ -154,6 +154,12 @@ export default function Page() {
                     " viene inviato tramite Cloudflare. Quello che scrivi (nome, email, indirizzo del tuo sito, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti. Finché non invii il messaggio, le tue risposte restano nella scheda del tuo browser, così le ritrovi se cambi lingua o pagina. Di norma si cancellano quando chiudi la scheda."
                   }
                 </p>
+                <p>
+                  {`Per evitare lo spam, prima dell'invio ricevi per email un codice di conferma di 6 cifre. Lo spedisce Resend, un'azienda statunitense che per farlo riceve il tuo indirizzo email e conserva l'email con il codice per 30 giorni. Il tuo messaggio non passa da Resend.`}
+                </p>
+                <p>
+                  {`Da ogni indirizzo accetto al massimo 3 messaggi in 7 giorni, e anche i codici che si possono chiedere sono limitati. Per contarli, un piccolo database conserva due sigle, una ricavata dal tuo indirizzo email e una dal tuo indirizzo IP, ma non gli indirizzi stessi. Le sigle dei codici vengono cancellate entro 2 giorni, quelle dei messaggi inviati entro 8.`}
+                </p>
               </div>
             </section>
             <section id="s05" className="lgs rl" aria-labelledby="s05-h">

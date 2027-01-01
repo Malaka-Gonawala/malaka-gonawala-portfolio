@@ -35,6 +35,9 @@ export default function Page() {
             <CopyMail lang="en" />
           </p>
         </div>{" "}
+        <noscript>
+          <style>{".ct3-app{display:none}"}</style>
+        </noscript>
         <div className="ct3-app sq">
           <div className="ct3-top">
             <img
@@ -58,10 +61,10 @@ export default function Page() {
               '{"vetrina": ["Showcase site", "from €400", "two instalments · VAT not applied"], "completo": ["Full website", "from €800", "two instalments · VAT not applied"], "shopify": ["Shopify store", "from €1,000", "two instalments · VAT not applied"], "accessibile": ["Make your site accessible", "from €300", "up to 3 pages · VAT not applied"]}'
             }
             data-q={
-              '{"pre": "Nice to meet you, {n}. ", "biz": {"vetrina": "For the Showcase site I need to get to know you: what is your business, and where do customers find you?", "completo": "Tell me about your business and the pages you have in mind: about, services, gallery, contacts…", "shopify": "What do you sell in your store, and what would you like to improve?", "accessibile": "What worries you about your current site? Have you noticed problems, or has someone pointed them out?", "altro": "Go ahead: what do you need?"}, "pre_m": "This is the request you prepared with the assistant. Would you like to add or correct anything?", "skip": "Skip", "pick": "Pick one of the replies above", "wr": "Write a message…", "again": "Start over", "send": "Send the message", "qr": "Quick replies", "end": "Thank you, {n}. I have everything I need: send the message whenever you’re ready and I’ll reply within 24 hours.", "site": {"shopify": "What is the address of your Shopify store?", "accessibile": "What is the address of the site to make accessible?", "altro": "Do you already have a website? If so, leave me the address, or skip this step."}, "mail": "Last thing: which email should I reply to?"}'
+              '{"pre": "Nice to meet you, {n}. ", "biz": {"vetrina": "For the Showcase site I need to get to know you: what is your business, and where do customers find you?", "completo": "Tell me about your business and the pages you have in mind: about, services, gallery, contacts…", "shopify": "What do you sell in your store, and what would you like to improve?", "accessibile": "What worries you about your current site? Have you noticed problems, or has someone pointed them out?", "altro": "Go ahead: what do you need?"}, "pre_m": "This is the request you prepared with the assistant. Would you like to add or correct anything?", "skip": "Skip", "pick": "Pick one of the replies above", "wr": "Write a message…", "again": "Start over", "send": "Send the message", "qr": "Quick replies", "end": "Thank you, {n}. I have everything I need: send the message whenever you’re ready and I’ll reply within 24 hours.", "site": {"shopify": "What is the address of your Shopify store?", "accessibile": "What is the address of the site to make accessible?", "altro": "Do you already have a website? If so, leave me the address, or skip this step."}, "mail": "Last thing: which email should I reply to?", "new": "Send me a new code", "edit": "Change email", "num": "6 digits", "code": "Just a moment: I\'ve sent a 6-digit code to {m}. Type it here and your message goes off. If you don\'t see it, check your spam folder."}'
             }
             data-msgs={
-              '{"err1": "1 field needs fixing.", "errn": "{n} fields need fixing.", "e_name": "Write your name.", "e_msg": "Write a message.", "e_mail": "Enter a valid email.", "sending": "Sending…", "tick": "✓✓ Delivered", "sent": "Message sent. Thanks! I reply within 24 hours.", "fail": "I couldn\'t send your message. Try again, or email me at malaka@malakagonawala.dev.", "again": "Write another message", "no": "Not sent", "retry": "Try again", "out": "Message to Malaka"}'
+              '{"err1": "1 field needs fixing.", "errn": "{n} fields need fixing.", "e_name": "Write your name.", "e_msg": "Write a message.", "e_mail": "Enter a valid email.", "sending": "Sending…", "tick": "✓✓ Delivered", "sent": "Message sent. Thanks! I reply within 24 hours.", "fail": "I couldn\'t send your message. Try again, or email me at malaka@malakagonawala.dev.", "again": "Write another message", "no": "Not sent", "retry": "Try again", "out": "Message to Malaka", "e_code": "The code has 6 digits.", "bad": "That code isn\'t right, or it has expired. Check it again, or ask for a new one.", "week": "I\'ve already had 3 messages from this address in the last 7 days, so this one wasn\'t sent. If there\'s more to say, email me at malaka@malakagonawala.dev."}'
             }
             action="/api/contact"
             method="post"
@@ -347,12 +350,13 @@ export default function Page() {
                   placeholder="name@example.com"
                   aria-describedby="mail-e"
                 />
+                <input id="code" name="code" type="hidden" />
               </div>
               <p className="fe" id="mail-e" hidden />{" "}
               <div className="send">
                 <p className="lbl priv">
                   {
-                    "I use your details only to reply. The form goes through Cloudflare. "
+                    "I use your details only to reply. The form goes through Cloudflare, the confirmation code through Resend. "
                   }
                   <a className="tl" href="/en/privacy">
                     Privacy
@@ -378,7 +382,7 @@ export default function Page() {
               <div className="ct3-qr" role="group" aria-label="Quick replies" />
               <p className="ct3-pv lbl" hidden>
                 {
-                  "I use your details only to reply. The form goes through Cloudflare. "
+                  "I use your details only to reply. The form goes through Cloudflare, the confirmation code through Resend. "
                 }
                 <a className="tl" href="/en/privacy">
                   Privacy
