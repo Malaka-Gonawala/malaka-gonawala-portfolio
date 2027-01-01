@@ -18,7 +18,11 @@ const check = (name, ok, detail = "") => {
   const get = async (p, lang, cookie) => {
     const r = await fetch(BASE + p, {
       redirect: "manual",
-      headers: { "Accept-Language": lang, ...(cookie && { Cookie: cookie }) },
+      headers: {
+        "Sec-Fetch-Site": "none",
+        "Accept-Language": lang,
+        ...(cookie && { Cookie: cookie }),
+      },
     });
     return [r.status, r.headers.get("location")];
   };
@@ -40,6 +44,10 @@ const check = (name, ok, detail = "") => {
       stay.join(" | "),
     );
   }
+  check(
+    "/: a remembered en opens the English home",
+    (await get("/", "it", "mg-lang=en"))[1] === "/en/",
+  );
   console.log(`${fails} failures`);
   process.exit(fails ? 1 : 0);
 })();

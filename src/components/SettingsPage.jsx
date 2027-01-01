@@ -21,7 +21,7 @@ const S = {
       [
         "theme",
         "Tema",
-        "Sfondo scuro o chiaro. Puoi cambiarlo anche dall\u2019icona in alto.",
+        "Sfondo scuro o chiaro. Puoi cambiarlo anche dall'icona in alto.",
         [
           ["dark", "Scuro"],
           ["light", "Chiaro"],
@@ -75,7 +75,7 @@ const S = {
       [
         "noai",
         "Assistente IA",
-        "Mostra o nasconde il pulsante per chiedere all\u2019assistente.",
+        "Mostra o nasconde il pulsante per chiedere all'assistente.",
         [
           ["0", "Mostra"],
           ["1", "Nascondi"],

@@ -270,7 +270,7 @@ export default function Page() {
             <span className="gn-b" aria-hidden="true" />
             <div className="gn-c">
               <p className="gn-m lbl">
-                <code>??</code>
+                <code>Goal</code>
                 <span className="st">Planned</span>
               </p>
               <h3 className="gn-h disp">UNIMI</h3>
@@ -281,7 +281,7 @@ export default function Page() {
             <span className="gn-b" aria-hidden="true" />
             <div className="gn-c">
               <p className="gn-m lbl">
-                <code>??</code>
+                <code>Goal</code>
                 <span className="st">Planned</span>
               </p>
               <h3 className="gn-h disp">CCNA</h3>
@@ -292,7 +292,7 @@ export default function Page() {
             <span className="gn-b" aria-hidden="true" />
             <div className="gn-c">
               <p className="gn-m lbl">
-                <code>??</code>
+                <code>Goal</code>
                 <span className="st">Planned</span>
               </p>
               <h3 className="gn-h disp">Full-stack</h3>

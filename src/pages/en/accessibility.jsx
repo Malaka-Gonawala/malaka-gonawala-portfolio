@@ -3,7 +3,7 @@ export default function Page() {
     <main id="main" tabIndex="-1">
       <section className="wrap legal legal3" aria-labelledby="h1">
         <div className="page-h">
-          <p className="lbl rl">Document · Last updated: 25 December 2026</p>
+          <p className="lbl rl">Document · Last updated: 1 January 2027</p>
           <h1 id="h1" className="disp page-t">
             Accessibility
           </h1>
@@ -96,6 +96,16 @@ export default function Page() {
                     ' The site uses animation: a loading screen, page transitions, a custom cursor and a background that reacts to the pointer. If your device has "reduce motion" turned on, I switch all of it off and the page stays still.'
                   }
                 </p>
+                <p>
+                  <b>Settings.</b>
+                  {
+                    " You can make the text larger, raise the contrast, underline links and stop the animations on the "
+                  }
+                  <a className="tl" href="/en/settings">
+                    Settings
+                  </a>
+                  {" page."}
+                </p>
               </div>
             </section>
             <section id="s03" className="lgs rl" aria-labelledby="s03-h">
@@ -133,7 +143,7 @@ export default function Page() {
                 <h2 id="s05-h" className="h3">
                   Last updated
                 </h2>
-                <p>25 December 2026</p>
+                <p>1 January 2027</p>
               </div>
             </section>
             <section
