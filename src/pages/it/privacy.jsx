@@ -129,7 +129,7 @@ export default function Page() {
                 <p>{`Per sapere quante persone visitano il sito uso due strumenti.`}</p>
                 <p>
                   <strong>Cloudflare Web Analytics</strong>
-                  {` è il servizio di statistiche di Cloudflare, l'azienda che già ospita il sito. Non usa cookie, non ti segue su altri siti e non usa l'impronta del browser (fingerprinting). Registra solo la pagina visitata, il sito da cui arrivi, il browser, il sistema operativo, il tipo di dispositivo, il paese e la velocità di caricamento della pagina. Il tuo indirizzo IP non viene salvato per le statistiche. I totali li vedo solo io, e Cloudflare conserva i dati al massimo per 6 mesi.`}
+                  {` è il servizio di statistiche di Cloudflare, l'azienda che già ospita il sito. Non usa cookie, non ti segue su altri siti e non usa l'impronta del browser (fingerprinting). Registra solo la pagina visitata, il sito da cui arrivi, il browser, il sistema operativo, il tipo di dispositivo, il paese e quanto la pagina è veloce e stabile (tempo di caricamento, tempo di risposta ai clic, spostamenti degli elementi). Il tuo indirizzo IP non viene salvato per le statistiche. Cloudflare conserva i dati al massimo per 6 mesi. Di questi dati io conservo, senza scadenza, solo i totali di ogni giorno (visite, pagine, siti di provenienza, paesi e dispositivi): li vedo solo io e non dicono chi ha visitato il sito.`}
                 </p>
                 <p>
                   <strong>GoatCounter</strong>

@@ -126,7 +126,7 @@ export default function Page() {
                 <p>{`To know how many people visit, I use two tools.`}</p>
                 <p>
                   <strong>Cloudflare Web Analytics</strong>
-                  {` is a tool from Cloudflare, which already hosts the site. It uses no cookies and doesn't follow you across other sites or fingerprint your browser. It records only the page visited, the site you came from, your browser, operating system, device type, country and how fast the page loaded. Your IP address isn't stored for analytics. Only I see the totals, and Cloudflare keeps the data for up to 6 months.`}
+                  {` is a tool from Cloudflare, which already hosts the site. It uses no cookies and doesn't follow you across other sites or fingerprint your browser. It records only the page visited, the site you came from, your browser, operating system, device type, country, and how fast and stable the page is (loading time, response time to clicks, elements moving). Your IP address isn't stored for analytics. Cloudflare keeps the data for up to 6 months. Of that data I keep only daily totals (visits, pages, referring sites, countries and devices), with no time limit: only I can see them, and they don't show who visited the site.`}
                 </p>
                 <p>
                   <strong>GoatCounter</strong>
