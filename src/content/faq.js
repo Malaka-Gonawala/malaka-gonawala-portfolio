@@ -57,11 +57,11 @@ export const FAQ = [
       {
         it: [
           "Cosa può far salire il prezzo di partenza?",
-          "Il numero di pagine e le funzioni in più che ti servono, se non sono già nel pacchetto: per esempio una mappa, un modulo di contatto, un pannello di gestione o un chatbot.",
+          "Il numero di pagine e le funzioni in più che ti servono, se non sono già nel pacchetto: per esempio un modulo di contatto, un pannello di gestione o un chatbot.",
         ],
         en: [
           "What can raise the starting price?",
-          "The number of pages and any extra features you need that aren't already in the package: for example a map, a contact form, an admin panel or a chatbot.",
+          "The number of pages and any extra features you need that aren't already in the package: for example a contact form, an admin panel or a chatbot.",
         ],
       },
       {
@@ -77,7 +77,7 @@ export const FAQ = [
     ],
   },
   {
-    it: "Tempi e come lavoro",
+    it: "Tempi e modo di lavorare",
     en: "Timing and how I work",
     q: [
       {

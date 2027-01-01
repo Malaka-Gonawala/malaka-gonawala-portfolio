@@ -78,7 +78,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     return p;
   };
   const head = (p) => p.$eval(".as-h .rbt", (i) => i.src.split("/ai/")[1]);
-  const answers = (p) => p.$$eval(".as .m.a", (m) => m.length);
+  const answers = (p) => p.$$eval(".as .m.a:not(.w)", (m) => m.length);
 
   /* launcher */
   let p = await page();
@@ -157,7 +157,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   );
   check("Thinking at once", (await head(p)).startsWith("dark-Thinking"));
   await p.waitForFunction(
-    () => document.querySelectorAll(".as .m.a").length === 2,
+    () => document.querySelectorAll(".as .m.a:not(.w)").length === 2,
     null,
     { timeout: 5e3 },
   );
@@ -202,7 +202,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.fill("[name=q]", "altro");
     await p.press("[name=q]", "Enter");
     await p.waitForFunction(
-      (n) => document.querySelectorAll(".as .m.a").length === n + 1,
+      (n) => document.querySelectorAll(".as .m.a:not(.w)").length === n + 1,
       n,
     );
     const dt = Date.now() - t;
@@ -275,7 +275,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   );
   await p.click(".cqs button >> nth=0");
   await p.waitForFunction(
-    () => document.querySelectorAll(".as .m.a").length === 2,
+    () => document.querySelectorAll(".as .m.a:not(.w)").length === 2,
   );
   check(
     "reduced motion: stills only",
@@ -303,9 +303,33 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   );
   await p.click(".cqs button >> nth=0");
   await p.waitForFunction(
-    () => document.querySelectorAll(".as .m.a").length === 2,
+    () => document.querySelectorAll(".as .m.a:not(.w)").length === 2,
   );
   check("EN: request in English", p.sent.lang === "en");
+  await p.context().close();
+
+  /* an answer still on its way: dots, also after closing and opening again; a page change keeps the question */
+  p = await page();
+  await p.unroute("**/api/chat");
+  await p.route("**/api/chat", () => {});
+  await p.click(".as-l");
+  await p.fill(".as-f input", "Quanto costa?");
+  await p.press(".as-f input", "Enter");
+  const dots = (n) =>
+    p
+      .locator(".as .w")
+      .count()
+      .then((c) => c === n);
+  check("waiting: dots", await dots(1));
+  await p.keyboard.press("Escape");
+  await p.click(".as-l");
+  check("waiting: dots after opening again", await dots(1));
+  await p.goto(BASE + "/pacchetti");
+  await p.click(".as-l");
+  check(
+    "page changed while waiting: the question is back in the field",
+    (await p.inputValue(".as-f input")) === "Quanto costa?" && (await dots(0)),
+  );
   await p.context().close();
 
   /* cards, and what the chat does by itself */
@@ -316,7 +340,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.fill("[name=q]", q);
     await p.press("[name=q]", "Enter");
     await p.waitForFunction(
-      (n) => document.querySelectorAll(".as .m.a").length === n + 1,
+      (n) => document.querySelectorAll(".as .m.a:not(.w)").length === n + 1,
       n,
     );
   };
@@ -385,6 +409,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     check(`${at}: the visitor can change the request before sending`, true);
     // a half-written form stays; the button still opens the new request
     await p.fill("#cmp", "Vorrei anche");
+    check(
+      `${at}: the launcher leaves the form's buttons free on phones`,
+      (await p.locator(".as-l").isVisible()) === !phone,
+    );
+    await p.evaluate(() => document.activeElement.blur()); // a tap outside the form
     await send(p, {
       link: { url: "/curriculum", label: "x" },
       open: "/curriculum",

@@ -386,6 +386,16 @@ const check = (name, ok, detail = "") => {
           /what your last answer showed/.test(c[0].content),
         JSON.stringify([r, c.slice(1)]),
       );
+      // the model copies the shape of its earlier answers, and Groq refuses one with a key missing
+      const { required } = calls.at(-1).body.response_format.json_schema.schema;
+      check(
+        `${lang}: earlier answers have every key the AI must return`,
+        [2, 4].every(
+          (i) =>
+            Object.keys(JSON.parse(c[i].content)).join() === required.join(),
+        ),
+        c[2].content + required,
+      );
     }
 
     // 6. Guards
