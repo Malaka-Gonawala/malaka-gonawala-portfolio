@@ -33,8 +33,14 @@ async function visitor(req, db) {
 /* A first visit (no mg-lang cookie) goes to the same page in the language the browser ranks higher of IT and EN; other languages get EN.
    No Accept-Language header (crawlers) or a bot user agent: no redirect, so search engines see every page as it is. */
 const page = async (req, env, url) => {
+  const h = req.headers;
+  // the bare address opens in the language chosen last time
+  if (url.pathname === "/" && /(^|;\s*)mg-lang=en/.test(h.get("Cookie") || ""))
+    return new Response(null, {
+      status: 302,
+      headers: { Location: "/en/" + url.search, Vary: "Cookie" },
+    });
   const res = await env.ASSETS.fetch(req),
-    h = req.headers,
     al = h.get("Accept-Language");
   if (
     res.status !== 200 ||

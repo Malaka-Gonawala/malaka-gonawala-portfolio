@@ -145,7 +145,7 @@ export default [
     alt: "/en/faq",
     page: "faq",
     title: "Domande frequenti · Malaka Gonawala",
-    desc: "Risposte rapide su prezzi, tempi e come lavoro.",
+    desc: "Risposte rapide su prezzi, tempi e modo di lavorare.",
     label: ["08", "FAQ"],
     Page: it_faq,
   },

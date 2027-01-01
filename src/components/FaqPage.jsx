@@ -4,7 +4,7 @@ const T = {
   it: {
     h: "Domande frequenti",
     lede: [
-      "Risposte rapide su prezzi, tempi e come lavoro. Se non trovi la tua domanda, ",
+      "Risposte rapide su prezzi, tempi e modo di lavorare. Se non trovi la tua domanda, ",
       "scrivimi",
       "/contatti",
     ],

@@ -767,7 +767,20 @@ export default function Page() {
           interamente a mano, con un po' di aiuto dell'IA.
         </p>{" "}
         <div className="card-a">
-          <span className="lbl">Online dopo il lancio</span>
+          <a
+            target="_blank"
+            rel="noopener"
+            className="btn btn-p sq"
+            href="/v1/"
+          >
+            {"Apri il sito "}
+            <span className="ar" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </span>
+            <span className="sr">{" (si apre in una nuova scheda)"}</span>
+          </a>
           <a
             target="_blank"
             rel="noopener"

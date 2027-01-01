@@ -2547,7 +2547,12 @@ onLoad(() => {
         },
       },
     );
-  if (wide && scrollY < 60) {
+  const tr = $(".hm-tr").getBoundingClientRect(); // on a low screen the trust line sits where the cue goes: no cue
+  if (
+    wide &&
+    scrollY < 60 &&
+    (tr.top > innerHeight || tr.bottom < innerHeight - 32)
+  ) {
     const c =
       d.createElement(
         "p",
