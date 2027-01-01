@@ -151,8 +151,14 @@ export default function Page() {
                     Contatti
                   </a>
                   {
-                    " viene inviato tramite Cloudflare. Quello che scrivi (nome, email, indirizzo del tuo sito, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti."
+                    " viene inviato tramite Cloudflare. Quello che scrivi (nome, email, indirizzo del tuo sito, tipo di progetto e messaggio) arriva a me per email. Uso questi dati solo per risponderti e per evitare lo spam. Finché non invii il messaggio, le tue risposte restano nella scheda del tuo browser, così le ritrovi se cambi lingua o pagina. Di norma si cancellano quando chiudi la scheda."
                   }
+                </p>
+                <p>
+                  {`Per evitare lo spam, prima dell'invio ricevi per email un codice di conferma di 6 cifre. Lo spedisce Resend, un'azienda statunitense che per farlo riceve il tuo indirizzo email e conserva l'email con il codice per 30 giorni. Il tuo messaggio non passa da Resend.`}
+                </p>
+                <p>
+                  {`Da ogni indirizzo email accetto al massimo 3 messaggi in 7 giorni, e c'è un limite anche ai codici che puoi chiedere. Per contarli, un piccolo database conserva due identificativi, uno ricavato dal tuo indirizzo email e uno dal tuo indirizzo IP, ma non gli indirizzi stessi. Gli identificativi legati ai codici vengono cancellati entro 2 giorni, quelli legati ai messaggi inviati entro 8.`}
                 </p>
               </div>
             </section>

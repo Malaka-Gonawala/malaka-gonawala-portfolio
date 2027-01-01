@@ -67,7 +67,7 @@ const load = async (f) => {
     // what the head script of today's site does with the visitor's settings
     const S = settings();
     for (const k in S) if (S[k]) H.classList.add(k);
-    H.style.fontSize = ["", "112.5%", "125%"][S.z || 0];
+    H.style.setProperty("--z", ["", "1.125", "1.25"][S.z || 0]);
     H.dataset.bg = "contour";
     H.dataset.theme =
       theme() ||

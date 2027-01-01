@@ -85,6 +85,7 @@ export const twice = (a, ms) => {
   let t = 0;
   a.addEventListener("click", (e) => {
     if (!e.detail || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (document.documentElement.classList.contains("noegg")) return; // surprises switched off in Settings
     e.preventDefault();
     e.stopImmediatePropagation();
     if (e.detail > 2) return; // a third quick click still means the double one
