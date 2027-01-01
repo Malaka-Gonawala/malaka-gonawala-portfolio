@@ -70,6 +70,16 @@ const growKF = (x, y, n, a = 1, b = 0) =>
       });
     }),
   );
+  /* "Automatico": the site follows when the device changes between light and dark */
+  matchMedia("(prefers-color-scheme: light)").addEventListener(
+    "change",
+    (e) => {
+      try {
+        if (localStorage.getItem("mg-theme")) return;
+        html.dataset.theme = e.matches ? "light" : "dark";
+      } catch (_) {}
+    },
+  );
   /* mid-transition Chromium sends clicks to the root, so count clicks that land on a toggle by position */
   d.addEventListener(
     "click",
@@ -2892,6 +2902,9 @@ document.addEventListener("click", (e) => {
           ? "light"
           : "dark"
         : t;
+    mark(S);
+  };
+  const mark = (S) =>
     pg.querySelectorAll("[data-k]").forEach((b) => {
       const k = b.dataset.k,
         v =
@@ -2903,8 +2916,11 @@ document.addEventListener("click", (e) => {
       if (b.dataset.on) b.setAttribute("aria-checked", b.dataset.on === v);
       else b.setAttribute("aria-pressed", b.dataset.v === v);
     });
-  };
   apply(get());
+  /* the theme button in the header and the chat change it too */
+  new MutationObserver(() => mark(get())).observe(html, {
+    attributeFilter: ["data-theme"],
+  });
   const cf = pg.querySelector(".stg-cf"),
     ask = pg.querySelector("[data-a=ask]"),
     st = pg.querySelector(".stg-st");
@@ -2957,6 +2973,24 @@ document.addEventListener("click", (e) => {
       localStorage.setItem("mg-set", JSON.stringify(S));
     } catch (_) {}
     apply(S);
+    if (k === "rm") {
+      /* motion starts and stops while a page loads: load again, in the same place */
+      try {
+        sessionStorage.setItem("mg-rm", scrollY);
+        location.reload();
+      } catch (_) {}
+    }
+  });
+  try {
+    const y = sessionStorage.getItem("mg-rm");
+    if (y) {
+      sessionStorage.removeItem("mg-rm");
+      pg.querySelector("[data-k=rm]").focus({ preventScroll: true });
+      onLoad(() => scrollTo({ top: +y, behavior: "instant" }));
+    }
+  } catch (_) {}
+  cf.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") pg.querySelector("[data-a=no]").click();
   });
 })();
 /* ===== measured results roll like an odometer from the old value to the new one, once, as they come into view (Malaka 12-23; prices, labels and dates stay still); reduced motion keeps plain numbers ===== */
