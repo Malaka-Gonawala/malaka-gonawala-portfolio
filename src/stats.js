@@ -74,11 +74,13 @@ async function visits(env, from, to, limit) {
   return Object.fromEntries(
     Object.entries(dims).map(([k, dim]) => [
       k,
-      acc[k].map((g) => ({
-        key: g.dimensions[dim] || "",
-        views: g.count,
-        visits: g.sum.visits,
-      })),
+      acc[k]
+        .map((g) => ({
+          key: g.dimensions[dim] || "",
+          views: g.count,
+          visits: g.sum.visits,
+        }))
+        .filter((x) => k !== "refs" || x.visits), // no visits = a click inside the site, not an arrival
     ]),
   );
 }
@@ -224,7 +226,10 @@ export async function saveScores(env) {
         CATS.forEach((c) => q.append("category", c));
         const res = await fetch(
           `${env.PAGESPEED_URL || "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"}?${q}`,
-          { headers: { "X-Goog-Api-Key": env.PAGESPEED_KEY } },
+          {
+            headers: { "X-Goog-Api-Key": env.PAGESPEED_KEY },
+            signal: AbortSignal.timeout(12e4), // one silent test must not hold back the other nine, nor the visits
+          },
         );
         if (!res.ok) throw new Error(`pagespeed ${page} ${res.status}`);
         const c = (await res.json()).lighthouseResult.categories;

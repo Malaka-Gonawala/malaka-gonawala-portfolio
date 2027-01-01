@@ -96,7 +96,11 @@ const b64 = (x) => Buffer.from(x).toString("base64url");
   r = await get("/admin?in", await token(61));
   same("still the old token after logging out: no loop", r.to, OUT);
   r = await get("/admin?in", await token(2));
-  same("new login: the panel and the cookie", [r.s, !!r.set], [200, true]);
+  same(
+    "new login: the cookie, then the plain address",
+    [r.s, r.to, !!r.set],
+    [302, "/admin", true],
+  );
   r = await get("/admin", await token(61), "xmg-admin=1; mg-admin=10");
   same("another cookie doesn't count", r.s, 302);
 

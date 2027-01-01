@@ -132,6 +132,15 @@ const plot = (() => {
     });
   d.addEventListener("focusin", (e) => open(e.target.closest("[data-i]")));
   d.addEventListener("focusout", () => open());
-  d.addEventListener("scroll", () => open(), { passive: true });
+  d.addEventListener(
+    "scroll",
+    () => {
+      const el = on;
+      open();
+      // Tab scrolls the page to the next row: its box stays, in the new place
+      if (el?.matches(":focus-visible")) open(el);
+    },
+    { passive: true },
+  );
   d.addEventListener("keydown", (e) => e.key === "Escape" && open());
 }

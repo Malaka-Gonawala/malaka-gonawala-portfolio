@@ -340,9 +340,25 @@ li.rowb:hover {
   .a-hd + ul b {
     width: 4.4rem;
   }
+  .a-tabs {
+    flex-wrap: wrap;
+  }
   .a-tabs .a-tab {
     padding: 0 0.65rem;
     font-size: 0.875rem;
+  }
+  .a-hd b {
+    font-size: 0.8125rem;
+  }
+  /* the weekday above its number, so seven dates fit */
+  .ch-x {
+    height: 1.6rem;
+  }
+  .ch-x span {
+    width: min-content;
+    white-space: normal;
+    overflow-wrap: normal;
+    text-align: center;
   }
 }
 @media (min-width: 640px) {

@@ -30,6 +30,16 @@ export async function panel(req, env, url, who) {
       },
     });
   }
+  // "?in" never stays in the address bar: opened again after a restart, it would end on Cloudflare's log out page
+  if (url.search === "?in")
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: "/admin",
+        "Set-Cookie": SESSION,
+        "Cache-Control": "no-store",
+      },
+    });
   const res = await env.ASSETS.fetch(new URL("/admin", url));
   if (inSession(req, who)) return res;
   const headers = new Headers(res.headers);
