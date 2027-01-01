@@ -1,11 +1,23 @@
 [
-  { "name": "Lavori selezionati", "slugs": ["bendata"] },
+  {
+    "name": "Lavori selezionati",
+    "slugs": [
+      "bendata"
+    ]
+  },
   {
     "name": "Altri lavori per clienti",
-    "slugs": ["shitos-barber", "holo-service"]
+    "slugs": [
+      "shitos-barber",
+      "holo-service",
+      "forvalue"
+    ]
   },
   {
     "name": "Scuola ed esperimenti",
-    "slugs": ["forvalue", "fortheroot", "antigravity-bikes"]
+    "slugs": [
+      "fortheroot",
+      "antigravity-bikes"
+    ]
   }
 ]
