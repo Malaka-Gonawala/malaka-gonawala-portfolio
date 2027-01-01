@@ -6397,6 +6397,12 @@ a.tl {
     display: none;
   }
 }
+/* the whole control and its ring, when the chat scrolls to it */
+.ct3-go,
+.ct3-bar textarea,
+.ct3-qr button {
+  scroll-margin: 1.25rem;
+}
 .cue {
   position: fixed;
   z-index: 20;

@@ -2039,13 +2039,18 @@ addEventListener("load", () => {
     busy = 0;
     log.setAttribute("aria-busy", "false"); // a busy log is read once Malaka's message lands
 
-    if (!quiet)
-      (text
+    if (!quiet) {
+      const el = text
         ? cmp
-        : f.querySelector(".ct3-go") || qr.querySelector("button")
-      )?.focus({
+        : f.querySelector(".ct3-go") || qr.querySelector("button");
+      el?.focus({
         preventScroll: true,
       }); /* no focus ring on arrival: a red ring before typing reads as an error */
+      el?.scrollIntoView({
+        block: "nearest",
+        behavior: calm ? "auto" : "smooth",
+      }); // new buttons above can push the field off a phone's screen
+    }
   };
   const ask = async (n) => {
     busy = 1;
@@ -2219,6 +2224,7 @@ addEventListener("load", () => {
         log.lastElementChild.classList.add("ct3-pkt");
       } // the whole message leaves as one sent bubble
       log.querySelector(".ct3-rc")?.remove();
+      log.querySelector(".ct3-fail")?.remove();
       const rc = d.createElement("p");
       rc.className = "ct3-rc lbl";
       rc.textContent = M.sending;
@@ -2275,6 +2281,7 @@ addEventListener("load", () => {
       }
       await wait(400);
       await type(good ? M.sent : status === 429 ? M.week : M.fail);
+      if (!good) log.lastElementChild.classList.add("ct3-fail");
       set(
         "end",
         good

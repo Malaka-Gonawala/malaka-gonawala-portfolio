@@ -316,7 +316,7 @@ export default function Page() {
                   type="text"
                   autoComplete="url"
                   maxLength="300"
-                  placeholder="Site address, or “no”"
+                  placeholder="e.g. yoursite.com"
                 />
               </div>
             </div>{" "}

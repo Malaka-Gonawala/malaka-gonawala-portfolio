@@ -317,7 +317,7 @@ export default function Page() {
                   type="text"
                   autoComplete="url"
                   maxLength="300"
-                  placeholder="Indirizzo del sito, oppure scrivi «no»"
+                  placeholder="Es. iltuosito.it"
                 />
               </div>
             </div>{" "}
