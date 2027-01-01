@@ -85,6 +85,8 @@ let hist = [],
 try {
   hist = JSON.parse(sessionStorage.getItem(KEY)) || [];
 } catch {}
+// the page changed before the answer came: the question goes back in the field
+if (hist.at(-1)?.role === "user") input.value = hist.pop().content;
 const keep = () => {
   try {
     sessionStorage.setItem(KEY, JSON.stringify(hist));
@@ -109,10 +111,19 @@ function say(who, text, { cards = [], link } = {}) {
   );
   if (!hero) scroller.scrollTop = scroller.scrollHeight;
 }
+// three dots while the answer is on its way
+const waiting = () => {
+  log.insertAdjacentHTML(
+    "beforeend",
+    '<p class="m a w sq" aria-hidden="true"><i></i><i></i><i></i></p>',
+  );
+  if (!hero) scroller.scrollTop = scroller.scrollHeight;
+};
 function fill() {
   log.textContent = "";
   say("a", L.greeting);
   hist.forEach((m) => say(m.role === "user" ? "u" : "a", m.content, m));
+  if (busy) waiting();
   if (!hist.length)
     log.insertAdjacentHTML(
       "beforeend",
@@ -143,7 +154,7 @@ function open() {
     head.style.opacity = 0;
     show(hero.firstChild, "Awake");
     card.style.minHeight = card.offsetHeight + "px"; // the card keeps this height when the robot leaves
-  } else show(head, "Awake");
+  } else show(head, busy ? "Thinking" : "Awake");
   input.focus();
 }
 function close() {
@@ -207,7 +218,9 @@ async function ask(q) {
   $(".cqs")?.remove();
   input.value = "";
   hist.push({ role: "user", content: q });
+  keep();
   say("u", q);
+  waiting();
   let t0 = performance.now();
   const flight = hero
     ? fly().then(() => (t0 = performance.now()))
@@ -240,6 +253,7 @@ async function ask(q) {
   const { pkg, cards, link } = r;
   hist.push({ role: "assistant", content: r.reply, pkg, cards, link });
   keep();
+  log.querySelector(".w").remove();
   say("a", r.reply, r);
   show(head, link || cards?.length ? "Pointing" : KIND[r.kind] || "Answering");
   advise();

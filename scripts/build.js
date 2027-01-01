@@ -35,6 +35,7 @@ for (const { path, html } of render(assets)) {
   await writeFile(
     file,
     html
+      .replace(/(\d) €/g, "$1\u00a0€") // a price never breaks across two lines
       .replace(/<link rel="preload"[^>]* as="image"[^>]*\/>/g, "")
       /* every WebP srcset gets an AVIF twin in a <picture>; browsers without AVIF keep the WebP */
       .replace(/<img [^>]*srcSet="([^"]+)"[^>]*>/g, (img, set) => {

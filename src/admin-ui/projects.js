@@ -1,3 +1,4 @@
+/* global api */
 /* /admin Progetti (Malaka 12-24, review lab rounds 13, 15, 16): every project in its groups. U6 = drag handle + arrows, I2 = "Aggiungi gruppo" row at the end,
    DX1 = dragging across a group edge opens a gap where the row will land, GP3 = group select in the add form. The order drives only "Prossimo progetto";
    the groups are Malaka's own. Changes stay a draft (also in sessionStorage) until "Salva modifiche": one commit through /api/admin/order. */
