@@ -199,15 +199,11 @@ const check = (name, ok, detail = "") => {
   /* the average counts from the first day with data */
   p = await open({
     tab: "stats",
-    stats: (x, d) =>
+    stats: (x) =>
       x.fulfill({
         json: {
-          ...visits(d),
-          first: iso(1),
-          daily: visits(d).daily.map((y, i) => ({
-            ...y,
-            visits: i < d - 2 ? 0 : 5,
-          })),
+          ...visits(2), // the site is two days old
+          daily: visits(2).daily.map((y) => ({ ...y, visits: 5 })),
         },
       }),
     chat: (x, d) =>
@@ -222,6 +218,17 @@ const check = (name, ok, detail = "") => {
       await p.getAttribute("#chat .crd", "data-i"),
     ].map((x) => x.match(/al giorno<em>([^<]*)/)[1]),
     ["5,0", "1,5"],
+  );
+  same(
+    "30 giorni cut short: the start date shows",
+    await p.textContent("#stats .a-from"),
+    "Dal 28 dicembre 2026",
+  );
+  p = await open({ tab: "stats" });
+  same(
+    "a full 30 giorni has no start date",
+    await p.$$eval("#stats .a-from", (x) => x.length),
+    0,
   );
 
   /* the first day, with the Italian article */

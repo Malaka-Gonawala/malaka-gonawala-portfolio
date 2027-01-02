@@ -109,7 +109,7 @@ const api = async (url, o) => {
         "Visite",
       ),
       since =
-        days === "all"
+        days === "all" || r.days < days // the period is cut short by the first day counted
           ? `<p class="a-from">${`Dal ${first(it(r.from, { day: "numeric", month: "long", year: "numeric" }))}`.replace(/^Dal (8|11) /, "Dall'$1 ")}</p>`
           : "";
     const more = (x) => [
@@ -121,23 +121,13 @@ const api = async (url, o) => {
     ];
     show(
       `${kpi(
-        [
-          "Visite",
-          n(r.visits),
-          daily2(
-            r.daily.map((x) => [x.key, x.visits]),
-            r.first,
-          ),
-        ],
+        ["Visite", n(r.visits), daily2(r.daily.map((x) => [x.key, x.visits]))],
         [
           "Pagine viste",
           n(r.views),
           [
             ["Pagine per visita", dec(r.views / (r.visits || 1), 1)],
-            ...daily2(
-              r.daily.map((x) => [x.key, x.views]),
-              r.first,
-            ),
+            ...daily2(r.daily.map((x) => [x.key, x.views])),
           ],
         ],
       )}<div class="crd sq">${bars}${since}</div><div class="a-ls">${list("Pagine più viste", r.pages, more)}${list("Da dove arrivano", r.refs, more, (k) => k || "Diretto")}${list("Paese", r.countries, more)}${list("Dispositivo", r.devices, more)}</div>`,
