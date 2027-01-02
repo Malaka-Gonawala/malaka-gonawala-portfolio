@@ -100,7 +100,9 @@ const since = (env) => env.STATS_SINCE || "2027-01-01"; // Release 2: what was m
 // A higher number wins, so saving a day twice changes nothing and a later sample never lowers it. At most 15 days a night (free plan: 50 requests per run).
 export async function saveVisits(env) {
   if (!ready(env)) return;
-  const from = (await lastSaved(env)) || since(env),
+  const last = await lastSaved(env),
+    // over a week old, the last saved day is only a sample: counted in tens, it would win over the real number
+    from = last > day(7) ? last : last ? after(last) : since(env),
     to = day(1);
   if (from > to) return;
   const { daily } = await visits(env, from, to, 1);

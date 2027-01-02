@@ -438,6 +438,17 @@ const same = (name, got, want) =>
         ],
       );
     }
+    /* then a week without visits: the last saved day is now a sample for Cloudflare */
+    for (let i = 1; i <= 8; i++) delete data[day(i)];
+    sql(
+      `DELETE FROM visits WHERE day > '${day(9)}'; DELETE FROM visits_by WHERE day > '${day(9)}'`,
+    );
+    await cron();
+    same(
+      "nightly save: a day older than a week is not replaced by its sample",
+      sql("SELECT day, visits, views FROM visits ORDER BY day DESC LIMIT 1"),
+      [{ day: day(9), visits: 1, views: 2 }],
+    );
   } finally {
     await stop(w);
   }
