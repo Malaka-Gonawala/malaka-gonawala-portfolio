@@ -58,7 +58,7 @@ export default function Page() {
             className="chat-f ct3-f"
             noValidate
             data-pk={
-              '{"vetrina": ["Sito vetrina", "a partire da 400 €", "in due rate · IVA non applicata"], "completo": ["Sito completo", "a partire da 800 €", "in due rate · IVA non applicata"], "shopify": ["Negozio Shopify", "a partire da 1.000 €", "in due rate · IVA non applicata"], "accessibile": ["Rendi accessibile il tuo sito", "a partire da 300 €", "fino a 3 pagine · IVA non applicata"]}'
+              '{"vetrina": ["Sito vetrina express", "a partire da 450 €", "in due rate · IVA non applicata"], "completo": ["Sito aziendale completo", "a partire da 900 €", "in due rate · IVA non applicata"], "shopify": ["Restyling negozio Shopify", "a partire da 1.200 €", "in due rate · IVA non applicata"], "accessibile": ["Accessibilità e velocità", "a partire da 350 €", "fino a 3 pagine · IVA non applicata"]}'
             }
             data-q={
               '{"pre": "Piacere, {n}. ", "biz": {"vetrina": "Per il sito vetrina mi serve conoscerti: che attività hai e dove ti trovano i clienti?", "completo": "Raccontami la tua attività e quali pagine immagini: chi siamo, servizi, galleria, contatti…", "shopify": "Cosa vendi nel tuo negozio e cosa vorresti migliorare?", "accessibile": "Cosa ti preoccupa del sito attuale? Hai notato problemi, o qualcuno te li ha segnalati?", "altro": "Raccontami pure: di cosa hai bisogno?"}, "pre_m": "Questa è la richiesta preparata con l\'assistente. Vuoi aggiungere o correggere qualcosa?", "skip": "Salta", "pick": "Scegli una delle risposte qui sopra", "wr": "Scrivi un messaggio…", "again": "Ricomincia", "send": "Invia il messaggio", "qr": "Risposte rapide", "end": "Grazie, {n}. Ho tutto quello che mi serve: quando vuoi, invia il messaggio e ti rispondo entro 24 ore.", "site": {"shopify": "Qual è l\'indirizzo del tuo negozio Shopify?", "accessibile": "Qual è l\'indirizzo del sito da rendere accessibile?", "altro": "Hai già un sito? Se sì, lasciami l\'indirizzo, altrimenti puoi saltare questo passaggio."}, "mail": "Ultima cosa: a quale email posso risponderti?", "new": "Mandami un nuovo codice", "edit": "Cambia email", "num": "6 cifre", "code": "Manca un passo: il messaggio non è ancora partito. Ti ho mandato un codice di 6 cifre a {m}: scrivilo qui entro 15 minuti e il messaggio mi arriva. Se non vedi il codice, controlla lo spam.", "code2": "Ti ho mandato un nuovo codice. Quello di prima non vale più."}'
@@ -195,33 +195,33 @@ export default function Page() {
                       <input
                         type="radio"
                         name="tipo"
-                        defaultValue="Sito vetrina"
+                        defaultValue="Sito vetrina express"
                       />
-                      <span>Sito vetrina</span>
+                      <span>Sito vetrina express</span>
                     </label>
                     <label className="chip-r sq">
                       <input
                         type="radio"
                         name="tipo"
-                        defaultValue="Sito completo"
+                        defaultValue="Sito aziendale completo"
                       />
-                      <span>Sito completo</span>
+                      <span>Sito aziendale completo</span>
                     </label>
                     <label className="chip-r sq">
                       <input
                         type="radio"
                         name="tipo"
-                        defaultValue="Negozio Shopify"
+                        defaultValue="Restyling negozio Shopify"
                       />
-                      <span>Negozio Shopify</span>
+                      <span>Restyling negozio Shopify</span>
                     </label>
                     <label className="chip-r sq">
                       <input
                         type="radio"
                         name="tipo"
-                        defaultValue="Rendi accessibile il tuo sito"
+                        defaultValue="Accessibilità e velocità"
                       />
-                      <span>Rendi accessibile il tuo sito</span>
+                      <span>Accessibilità e velocità</span>
                     </label>
                     <label className="chip-r sq">
                       <input type="radio" name="tipo" defaultValue="Altro" />

@@ -8,65 +8,66 @@ export default function Page() {
             Servizi e prezzi
           </h1>
           <p className="pk-s">
-            Sai quanto spendi prima di iniziare. Scegli il pacchetto più adatto
-            a te, poi ne parliamo insieme.
+            Sai esattamente quanto spendi prima di iniziare. Ogni sito nuovo
+            include testi scritti da me dopo una chiamata di 15 minuti, design
+            pensato per smartphone e configurazione SEO di base.
           </p>
         </div>{" "}
         <ul className="pk-sum" aria-label="Riepilogo dei prezzi">
           <li>
             <a href="#vetrina">
               <span>
-                <b>Sito vetrina</b>
+                <b>Sito vetrina express</b>
                 <small>1 pagina</small>
               </span>
-              <span className="disp">da 400 €</span>
+              <span className="disp">da 450 €</span>
             </a>
           </li>
           <li>
             <a href="#completo">
               <span>
-                <b>Sito completo</b>
+                <b>Sito aziendale completo</b>
                 <small>fino a 5 pagine</small>
               </span>
-              <span className="disp">da 800 €</span>
+              <span className="disp">da 900 €</span>
             </a>
           </li>
           <li>
             <a href="#shopify">
               <span>
-                <b>Negozio Shopify</b>
-                <small>il tuo negozio, ridisegnato</small>
+                <b>Restyling negozio Shopify</b>
+                <small>negozio ricostruito per smartphone</small>
               </span>
-              <span className="disp">da 1.000 €</span>
+              <span className="disp">da 1.200 €</span>
             </a>
           </li>
           <li>
             <a href="#accessibile">
               <span>
-                <b>Rendi accessibile il tuo sito</b>
+                <b>Accessibilità e velocità</b>
                 <small>fino a 3 pagine</small>
               </span>
-              <span className="disp">da 300 €</span>
+              <span className="disp">da 350 €</span>
             </a>
           </li>
         </ul>{" "}
         <ol className="pk-g">
           <li className="pk-c sq" id="vetrina">
-            <h2 className="pk-n disp">Sito vetrina</h2>
+            <h2 className="pk-n disp">Sito vetrina express</h2>
             <p className="pk-d">
-              Una pagina per presentare la tua attività e farti trovare. Ideale
-              per ristoranti, barbieri e studi.
+              Ideale per barbieri, ristoranti e attività locali che vogliono far
+              trovare subito prezzi, mappa e contatto WhatsApp.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
-              <span className="pk-eur disp">400 €</span>
+              <span className="pk-eur disp">450 €</span>
               <span className="pk-vat">IVA non applicata</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>1 pagina, fatta per il telefono</li>
-              <li>Pronta per Google, la metto online io</li>
+              <li>Testi inclusi, li scrivo io</li>
               <li>2 revisioni incluse</li>
-              <li>Pronto in 2–3 settimane</li>
+              <li>Pronto in 5–7 giorni</li>
             </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -78,7 +79,7 @@ export default function Page() {
                   1 pagina su misura: chi sei, cosa offri, orari e contatti
                 </li>
                 <li>Pensata prima di tutto per lo smartphone</li>
-                <li>Mappa, orari e link a WhatsApp</li>
+                <li>Prezzi, mappa, orari e contatto WhatsApp</li>
                 <li>
                   Facile da usare per tutti, anche con la tastiera o un lettore
                   di schermo
@@ -126,7 +127,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-q sq" href="/contatti?p=vetrina#modulo">
-              {"Richiedi Sito vetrina "}
+              {"Richiedi il sito vetrina "}
               <span className="sr">(si apre il modulo di contatto)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -137,20 +138,22 @@ export default function Page() {
           </li>
           <li className="pk-c sq pk-rec" id="completo">
             <p className="pk-b lbl">Consigliato</p>{" "}
-            <h2 className="pk-n disp">Sito completo</h2>
+            <h2 className="pk-n disp">Sito aziendale completo</h2>
             <p className="pk-d">
-              Per chi ha bisogno di più pagine per raccontare la sua attività.
+              Perfetto per attività strutturate che hanno bisogno di pagine
+              dedicate ai servizi, gallerie fotografiche e moduli per i
+              preventivi.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
-              <span className="pk-eur disp">800 €</span>
+              <span className="pk-eur disp">900 €</span>
               <span className="pk-vat">IVA non applicata</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>Fino a 5 pagine, fatte per il telefono</li>
-              <li>Menu o listino e modulo di contatto</li>
+              <li>Testi inclusi, li scrivo io</li>
               <li>2 revisioni incluse</li>
-              <li>Pronto in 1–1,5 mesi</li>
+              <li>Pronto in 2 settimane</li>
             </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -158,12 +161,15 @@ export default function Page() {
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Tutto ciò che c'è nel Sito vetrina</li>
+                <li>Tutto ciò che c'è nel Sito vetrina express</li>
                 <li>
                   Fino a 5 pagine: home, chi siamo, servizi, galleria, contatti
                 </li>
                 <li>Menu o listino prezzi</li>
-                <li>Modulo di contatto: i messaggi ti arrivano via email</li>
+                <li>
+                  Modulo di contatto o di preventivo: i messaggi ti arrivano via
+                  email
+                </li>
                 <li>
                   Facile da usare per tutti, anche con la tastiera o un lettore
                   di schermo
@@ -210,7 +216,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-p sq" href="/contatti?p=completo#modulo">
-              {"Richiedi Sito completo "}
+              {"Richiedi il sito completo "}
               <span className="sr">(si apre il modulo di contatto)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -220,20 +226,21 @@ export default function Page() {
             </a>
           </li>
           <li className="pk-c sq" id="shopify">
-            <h2 className="pk-n disp">Negozio Shopify</h2>
+            <h2 className="pk-n disp">Restyling negozio Shopify</h2>
             <p className="pk-d">
-              Per chi ha già un negozio Shopify e lo vuole bello e veloce.
+              Per i brand che vendono già su Shopify e vogliono un checkout
+              rapido da telefono.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
-              <span className="pk-eur disp">1.000 €</span>
+              <span className="pk-eur disp">1.200 €</span>
               <span className="pk-vat">IVA non applicata</span>
             </p>{" "}
             <ul className="pk-mn">
-              <li>Il tuo negozio Shopify, ridisegnato</li>
+              <li>Negozio ricostruito per smartphone</li>
               <li>Prodotti e carrello comodi da usare sul telefono</li>
               <li>2 revisioni incluse</li>
-              <li>Pronto in 2–2,5 mesi</li>
+              <li>Pronto in 3–4 settimane</li>
             </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -274,7 +281,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-q sq" href="/contatti?p=shopify#modulo">
-              {"Richiedi Negozio Shopify "}
+              {"Richiedi il restyling Shopify "}
               <span className="sr">(si apre il modulo di contatto)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -284,22 +291,23 @@ export default function Page() {
             </a>
           </li>
           <li className="pk-c sq pk-wide" id="accessibile">
-            <h2 className="pk-n disp">Rendi accessibile il tuo sito</h2>
+            <h2 className="pk-n disp">Accessibilità e velocità</h2>
             <p className="pk-d">
-              Per chi ha già un sito e vuole che tutti possano usarlo. Non è una
-              certificazione legale di tutto il sito.
+              Rendi il tuo sito chiaro per tutti, seguendo lo standard WCAG 2.2,
+              livello AA. Non è una certificazione legale di tutto il sito.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">a partire da</span>
-              <span className="pk-eur disp">300 €</span>
+              <span className="pk-eur disp">350 €</span>
               <span className="pk-vat">IVA non applicata</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>Controllo fino a 3 pagine e correggo i problemi</li>
 
+              <li>Correzioni per contrasto, tastiera e lettore di schermo</li>
               <li>Report prima e dopo, in italiano semplice</li>
               <li>2 revisioni incluse</li>
-              <li>I tempi dipendono da quanto sono gravi i problemi</li>
+              <li>Pronto in 5 giorni</li>
             </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -312,8 +320,9 @@ export default function Page() {
                 </li>
                 <li>
                   Correzioni di base: titoli, lingua, ordine dei contenuti, uso
-                  con la tastiera
+                  con la tastiera, contrasti
                 </li>
+                <li>Controllo e miglioro la velocità di caricamento</li>
                 <li>Report prima e dopo, in italiano semplice</li>
               </ul>
               <div className="pk-exw">
@@ -342,7 +351,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-q sq" href="/contatti?p=accessibile#modulo">
-              {"Rendi accessibile il tuo sito "}
+              {"Richiedi accessibilità e velocità "}
               <span className="sr">(si apre il modulo di contatto)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -390,7 +399,7 @@ export default function Page() {
               <dt>Ci sono costi ogni anno?</dt>
               <dd>
                 Dominio e hosting non sono inclusi: si pagano ogni anno e
-                restano a tuo carico. La manutenzione è facoltativa.
+                restano a tuo carico. I piani di manutenzione sono facoltativi.
               </dd>
             </div>
             <div>

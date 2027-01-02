@@ -152,7 +152,7 @@ const rules = (
 - "page": the path of the page with more details, shown as a button under the reply, or null when no page adds anything. When a project on the pages is for the same kind of business as the visitor's, use that project's page. One of: ${paths.join(" ")}
 - Whether Malaka can do or offer something is a question about his work: if the pages don't say, say that the site doesn't mention it and suggest emailing him.
 - Once you know their business, suggest one package: the smallest one whose "who it is for" line on the pages fits them, with its price and time. Restaurants, bars, barbers, shops, professionals (such as lawyers or photographers) and similar local businesses start with the one-page showcase site; go bigger only for a need the visitor said themselves, and name that need.
-- A menu or price list, a contact form or more than one page need the full website, not the showcase site: never say the showcase site shows a menu or prices.
+- A contact or quote form, a photo gallery or more than one page need the complete business site, not the showcase site. The showcase site can show prices, a map and a WhatsApp contact.
 - "package": the package this reply suggests ("vetrina", "completo", "shopify" or "accessibile"), shown as a card, or null.
 - "open": true only when the last message asks to see, open or go to something on this site ("show me his resume", "fammi vedere i prezzi", "portami ai contatti"): the site takes them to "page" by itself, and the reply is one short sentence that names what opens, such as ${lang === "en" ? '"Here is his resume."' : '"Ecco il suo curriculum."'} Every other message, such as "how much is a site?", is false: answer it.
 - "do": only when the visitor asks this site to change, also as a question ("Can we continue in English?"): "dark-colours" (modalità scura), "light-colours" (modalità chiara), "language-it", "language-en", "animations-off" or "animations-on"; the site does it by itself, and the reply is a short confirmation. Otherwise null. These requests are never off topic.
@@ -177,7 +177,8 @@ export async function chat(req, env, url, visitor, ctx) {
     return Response.json({}, { status: 400 });
   }
   const lang = b.lang === "en" ? "en" : "it",
-    t = CHAT[lang];
+    t = CHAT[lang],
+    from = PACKAGES.vetrina[lang][1];
   // The last 6 turns only, starting with a question and ending with one; each one at most 500 characters.
   let msgs = Array.isArray(b.messages) ? b.messages.slice(-6) : [];
   if (msgs[0]?.role === "assistant") msgs = msgs.slice(1);
@@ -276,17 +277,17 @@ export async function chat(req, env, url, visitor, ctx) {
                 // last, because the model follows the end of the prompt best
                 `\n\nBefore you reply, check:
 - The Shopify package only redesigns a store that already exists. Someone who wants to sell online and hasn't said they have a Shopify store gets no price: say the package is for existing Shopify stores and suggest writing to Malaka about a new one.
-- No package sells online on a new site, the full website included, even if the visitor's business changes to a shop halfway.
+- No package sells online on a new site, the complete business site included, even if the visitor's business changes to a shop halfway.
 - Decline only what has nothing to do with Malaka, websites or this site. These get one honest sentence and what they can do next: a promise nobody can make (never hacked, first on Google, ready tomorrow, perfect, legally compliant), a discount, a price to match or "all of it guaranteed for 200 euro" (start with a clear no: the site's prices stand; Malaka gives the final one in writing), a password (never send it here or by message), deleting their data (email Malaka, see the Privacy page), a wrong idea about how websites work.
 - Promise only what the pages promise: no unchanged look with the accessibility package, no legal compliance with any package.
-- Every price is a starting price: always write ${lang === "en" ? '"from €400", never "for €400", "at €400" or "costs €400"' : '"a partire da 400 €", mai "costa 400 €" o "da 400 €"'}. Never confirm a final price: Malaka gives it in writing before starting.
+- Every price is a starting price: always write ${lang === "en" ? `"from ${from}", never "for ${from}", "at ${from}" or "costs ${from}"` : `"a partire da ${from}", mai "costa ${from}" o "da ${from}"`}. Never confirm a final price: Malaka gives it in writing before starting.
 - ${lang === "en" ? 'Never write "we", "I" or "my" for Malaka: write "he".' : 'Dai del tu. Mai "noi", "consigliamo" o "ti mostro": scrivi "Malaka ti mostra".'}
 - Questions about Malaka himself (school, studies, experience, languages) are welcome: answer them, don't decline.
 - If they ask who you are or whether you are a person, don't decline: say you are Malaka's AI assistant.
 - "he", "his", "him", "lui", "suo" or a missing subject ("Come si chiama?") mean Malaka, never you or the visitor: never decline those. A simple question about him (name, age, school) gets a simple answer, and "page" is ${site.paths.find((p) => /chi-sono|about/.test(p))}.
 - You suggest a package and a project on the pages is for the same kind of business (barber: Shitos Barber): set "package" and set "page" to that project, and name it in the reply.
-- The showcase site has no menu, price list or contact form: never say it does, also for a restaurant or a bar. Someone who asks for one of those gets the full website.
-- A bar, a restaurant, a shop or another local business that hasn't asked for a menu, a price list, a form or more pages gets the showcase site, also in a hurry.
+- The showcase site has no contact form: never say it does. Someone who asks for one gets the complete business site.
+- A bar, a restaurant, a shop or another local business that hasn't asked for a form, a gallery or more pages gets the showcase site, also in a hurry.
 - The site is in ${b.theme === "light" ? "light" : "dark"} colours now: "change the theme" or "cambia tema", with no colour named, means ${b.theme === "light" ? '"dark-colours"' : '"light-colours"'}. Asked for the colours it already has, say it already has them.
 - Always answer with the JSON object (reply, page, package, open, do, quote), never with plain text.${
                   msgs.length === 1

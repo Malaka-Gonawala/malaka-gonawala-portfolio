@@ -88,7 +88,7 @@ export const How = ({ lang }) => {
           </li>
         ))}
       </ol>
-      <Notes lang={lang} n={2} />
+      <Notes lang={lang} n={4} />
       <p>
         <a className="btn btn-p btn-xl sq" href={t.contact}>
           {t.quote} <Go />

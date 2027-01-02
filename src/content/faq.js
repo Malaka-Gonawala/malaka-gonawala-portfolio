@@ -7,31 +7,31 @@ export const FAQ = [
       {
         it: [
           "Quanto costa un sito?",
-          "Dipende dal pacchetto: Sito vetrina da 400 €, Sito completo da 800 €, Negozio Shopify da 1.000 €, «Rendi accessibile il tuo sito» da 300 €. Prima di iniziare ricevi il prezzo definitivo per iscritto. Paghi in due rate: 50% per iniziare, 50% a lavoro finito.",
+          "Si parte da 350 € per l'accessibilità, 450 € per il sito vetrina, 900 € per il sito completo e 1.200 € per Shopify. Ricevi il preventivo fisso per iscritto e paghi metà all'avvio e metà alla consegna.",
         ],
         en: [
           "How much does a website cost?",
-          "It depends on the package: Showcase site from €400, Full website from €800, Shopify store from €1,000, “Make your site accessible” from €300. Before we start, you get the final price in writing. You pay in two parts: 50% to start, 50% when the work is done.",
+          "Packages start at €350 for accessibility fixes, €450 for a one-pager, €900 for a full site and €1,200 for Shopify. You get a fixed written quote upfront and pay 50% to begin and 50% at launch.",
         ],
       },
       {
         it: [
           "Ho già un negozio Shopify: puoi rifarlo?",
-          "Sì, con il pacchetto Negozio Shopify: lo ridisegno su misura, curo le pagine prodotto e il carrello per il telefono e ti spiego come gestire i prodotti.",
+          "Sì, con il pacchetto «Restyling negozio Shopify»: lo ridisegno su misura, curo le pagine prodotto e il carrello per il telefono e ti spiego come gestire i prodotti.",
         ],
         en: [
           "I already have a Shopify store: can you redo it?",
-          "Yes, with the Shopify store package: I redesign it to fit you, make the product pages and cart easy on a phone, and show you how to manage your products.",
+          "Yes, with the Shopify store redesign package: I redesign it to fit you, make the product pages and cart easy on a phone, and show you how to manage your products.",
         ],
       },
       {
         it: [
           "Ci sono altri costi oltre al prezzo?",
-          "Dominio e hosting non sono inclusi: si pagano ogni anno e restano a tuo carico. Per Shopify restano a tuo carico anche il piano, le app, i pagamenti e le spedizioni.",
+          "Dominio e hosting sono intestati a te e il rinnovo annuale resta a tuo carico. Su Shopify sono a tuo carico anche abbonamento, app, commissioni e spedizioni.",
         ],
         en: [
           "Are there other costs besides the price?",
-          "Domain and hosting aren't included: you pay for them every year. For Shopify, the plan, apps, payments and shipping are also yours to pay.",
+          "Annual domain and hosting fees stay in your name and budget, as do Shopify subscription, app, payment and shipping costs.",
         ],
       },
       {
@@ -83,58 +83,61 @@ export const FAQ = [
       {
         it: [
           "Con chi parlo?",
-          "Sempre con me: un solo referente, non un'agenzia. Leggo io ogni messaggio e rispondo entro 24 ore.",
+          "Sempre e solo con me, senza intermediari: rispondo entro 24 ore.",
         ],
         en: [
           "Who will I deal with?",
-          "Always with me: one contact, not an agency. I read every message myself and reply within 24 hours.",
+          "You work directly with me from first message to launch, with replies inside 24 hours.",
         ],
       },
       {
         it: [
           "Quanto ci vuole?",
-          "Sito vetrina: 2–3 settimane; Sito completo: 1–1,5 mesi; Negozio Shopify: 2–2,5 mesi. Per rendere accessibile un sito, i tempi dipendono da quanto sono gravi i problemi. Prima di iniziare fissiamo insieme la data di consegna.",
+          "Un sito vetrina richiede 5–7 giorni, un intervento di accessibilità 5 giorni, un sito completo 2 settimane e un negozio Shopify 3–4 settimane. Concordiamo la data di consegna prima di iniziare.",
         ],
         en: [
           "How long does it take?",
-          "Showcase site: 2–3 weeks; Full website: 1–1.5 months; Shopify store: 2–2.5 months. For making a site accessible, it depends on how serious the problems are. Before we start, we set the delivery date together.",
+          "One-page sites launch within 5–7 days and accessibility fixes within 5 days, full sites take 2 weeks, and Shopify rebuilds take 3–4 weeks. I lock in the exact launch date with you before starting.",
         ],
       },
       {
         it: [
           "Come funziona, dall'inizio alla fine?",
-          "Scegli un pacchetto e scrivimi: rispondo entro 24 ore. Poi facciamo una videochiamata per capire cosa ti serve. Ti mando il contratto: quando lo accetti e paghi l'acconto del 50%, inizio a lavorare. Circa una volta a settimana ci sentiamo in videochiamata e ti mostro i progressi. Alla fine metto il sito online, paghi il restante 50% e ti consegno tutto: dominio, codice e accessi. Hai 2 revisioni incluse; dopo, le modifiche costano 30 € l'ora.",
+          "Scegli un pacchetto e scrivimi: rispondo entro 24 ore. Poi facciamo una videochiamata per capire cosa ti serve. Ti mando il contratto: quando lo accetti e paghi l'acconto del 50%, inizio a lavorare. Entro 48–72 ore ricevi un link di anteprima online per vedere subito il sito prendere forma. Alla fine metto il sito online, paghi il restante 50% e ti consegno tutto: dominio, codice e accessi. Hai 2 revisioni incluse; dopo, le modifiche costano 40 € l'ora.",
         ],
         en: [
           "How does it work, start to finish?",
-          "You pick a package and write to me: I reply within 24 hours. Then we have a video call to work out what you need. I send you the contract: once you accept it and pay the 50% deposit, I start working. About once a week we have a video call and I show you the progress. At the end I put the site online, you pay the remaining 50% and I hand everything over: domain, code and logins. You get 2 rounds of changes; after that, changes cost €30 an hour.",
+          "You pick a package and write to me: I reply within 24 hours. Then we have a video call to work out what you need. I send you the contract: once you accept it and pay the 50% deposit, I start working. Within 48–72 hours you get a live preview link, so you see real progress right away. At the end I put the site online, you pay the remaining 50% and I hand everything over: domain, code and logins. You get 2 rounds of changes; after that, changes cost €40 an hour.",
         ],
       },
       {
         it: [
           "Cosa devo preparare?",
-          "Mi fornisci tu i testi, le foto e, se serve, il menu o il listino prezzi.",
+          "Ti basta inviarmi foto, logo e listino prezzi o menu; ai testi del sito penso io, partendo da una chiacchierata di 15 minuti.",
         ],
         en: [
           "What do I need to prepare?",
-          "You provide the texts, the photos and, if needed, the menu or price list.",
+          "You don't need to write a single paragraph: just send your photos, logo, and price list or menu, and I draft all the site text from a quick 15-minute call.",
         ],
       },
       {
         it: [
           "E se dopo le 2 revisioni voglio altre modifiche?",
-          "Le modifiche in più costano 30 € l'ora.",
+          "Le modifiche extra costano 40 € l'ora.",
         ],
         en: [
           "What if I want more changes after the 2 revisions?",
-          "Extra changes cost €30 an hour.",
+          "Extra changes cost €40 an hour.",
         ],
       },
       {
-        it: ["Crei anche logo, foto o testi?", "No, me li fornisci tu."],
+        it: [
+          "Crei anche logo, foto o testi?",
+          "I testi sì: per i siti nuovi sono inclusi. Logo e foto me li fornisci tu.",
+        ],
         en: [
           "Do you also make logos, photos or copy?",
-          "No, you provide them.",
+          "Copy, yes: it's included with every new site. Logos and photos come from you.",
         ],
       },
       {
@@ -150,21 +153,21 @@ export const FAQ = [
       {
         it: [
           "Il sito è mio?",
-          "Sì. Dopo il saldo ti consegno tutto: dominio, codice e accessi.",
+          "Sì. Dopo il saldo ti consegno file, codice sorgente e tutti gli accessi, senza alcun vincolo.",
         ],
         en: [
           "Do I own the site?",
-          "Yes. After the balance, I hand everything over: domain, code and logins.",
+          "Yes. Once the final balance clears, all source code, credentials and domain access transfer completely to you.",
         ],
       },
       {
         it: [
           "Chi lo aggiorna dopo?",
-          "Se vuoi, c'è la manutenzione facoltativa: 100 € all'anno per aggiornamenti, controlli e una piccola modifica ai contenuti al mese.",
+          "Se vuoi, ci sono due piani di manutenzione facoltativi, che disdici quando vuoi: Piano Base a 39 € al mese, con 1 modifica al mese, e Piano Crescita a 79 € al mese, con un massimo di 3 modifiche al mese.",
         ],
         en: [
           "Who keeps it up to date afterwards?",
-          "If you want, there's optional maintenance: €100 a year for updates, checks and one small content change a month.",
+          "If you want, there are two optional care plans you can cancel anytime: Essential Care at €39 a month, with 1 update a month, and Growth Care at €79 a month, with up to 3 updates a month.",
         ],
       },
       {
@@ -210,11 +213,11 @@ export const FAQ = [
       {
         it: [
           "Ho già un sito: puoi renderlo accessibile?",
-          "Sì. Controllo fino a 3 pagine con uno strumento automatico e a mano, correggo i problemi e ti consegno un report prima e dopo, in italiano semplice. Da 300 €.",
+          "Sì. Controllo fino a 3 pagine con uno strumento automatico e a mano, correggo i problemi e ti consegno un report prima e dopo, in italiano semplice. Da 350 €.",
         ],
         en: [
           "I already have a site: can you make it accessible?",
-          "Yes. I check up to 3 pages with an automatic tool and by hand, fix the problems and give you a before-and-after report in plain language. From €300.",
+          "Yes. I check up to 3 pages with an automatic tool and by hand, fix the problems and give you a before-and-after report in plain language. From €350.",
         ],
       },
     ],

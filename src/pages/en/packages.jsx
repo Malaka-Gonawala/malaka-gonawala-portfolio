@@ -8,65 +8,66 @@ export default function Page() {
             Services and prices
           </h1>
           <p className="pk-s">
-            You know what you pay before we start. Pick the one that fits you
-            best, then we talk.
+            You know what you pay before I start. Every new site includes
+            copywriting based on a 15-minute call, mobile-first design and basic
+            SEO setup.
           </p>
         </div>{" "}
         <ul className="pk-sum" aria-label="Price summary">
           <li>
             <a href="#vetrina">
               <span>
-                <b>Showcase site</b>
+                <b>Express showcase</b>
                 <small>1 page</small>
               </span>
-              <span className="disp">from €400</span>
+              <span className="disp">from €450</span>
             </a>
           </li>
           <li>
             <a href="#completo">
               <span>
-                <b>Full website</b>
+                <b>Complete business site</b>
                 <small>up to 5 pages</small>
               </span>
-              <span className="disp">from €800</span>
+              <span className="disp">from €900</span>
             </a>
           </li>
           <li>
             <a href="#shopify">
               <span>
-                <b>Shopify store</b>
-                <small>your store, redesigned</small>
+                <b>Shopify store redesign</b>
+                <small>mobile-first store rebuild</small>
               </span>
-              <span className="disp">from €1,000</span>
+              <span className="disp">from €1,200</span>
             </a>
           </li>
           <li>
             <a href="#accessibile">
               <span>
-                <b>Make your site accessible</b>
+                <b>Accessibility & speed fix</b>
                 <small>up to 3 pages</small>
               </span>
-              <span className="disp">from €300</span>
+              <span className="disp">from €350</span>
             </a>
           </li>
         </ul>{" "}
         <ol className="pk-g">
           <li className="pk-c sq" id="vetrina">
-            <h2 className="pk-n disp">Showcase site</h2>
+            <h2 className="pk-n disp">Express showcase</h2>
             <p className="pk-d">
-              One page to present your business and be found. Ideal for
-              restaurants, barbers and studios.
+              Best for barbers, restaurants and local services that need
+              customers to find prices, maps and WhatsApp fast.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
-              <span className="pk-eur disp">€400</span>
+              <span className="pk-eur disp">€450</span>
               <span className="pk-vat">VAT not applied</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>1 page, made for phones</li>
-              <li>Ready for Google, and I put it online</li>
+              <li>Copywriting included, I write it</li>
               <li>2 rounds of changes included</li>
-              <li>Ready in 2–3 weeks</li>
+              <li>Ready in 5–7 days</li>
             </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -78,7 +79,7 @@ export default function Page() {
                   1 custom page: who you are, what you offer, hours and contacts
                 </li>
                 <li>Designed for phones first</li>
-                <li>Map, opening hours and WhatsApp link</li>
+                <li>Prices, map, opening hours and WhatsApp link</li>
                 <li>
                   Easy for everyone to use, even with a keyboard or a screen
                   reader
@@ -126,7 +127,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-q sq" href="/en/contact?p=vetrina#modulo">
-              {"Request Showcase site "}
+              {"Request the showcase "}
               <span className="sr">(opens the contact form)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -137,21 +138,21 @@ export default function Page() {
           </li>
           <li className="pk-c sq pk-rec" id="completo">
             <p className="pk-b lbl">Recommended</p>{" "}
-            <h2 className="pk-n disp">Full website</h2>
+            <h2 className="pk-n disp">Complete business site</h2>
             <p className="pk-d">
-              For businesses that want to tell their whole story, not just one
-              page.
+              Best for growing businesses that need dedicated service pages,
+              galleries and lead capture.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
-              <span className="pk-eur disp">€800</span>
+              <span className="pk-eur disp">€900</span>
               <span className="pk-vat">VAT not applied</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>Up to 5 pages, made for phones</li>
-              <li>Menu or price list and a contact form</li>
+              <li>Copywriting included, I write it</li>
               <li>2 rounds of changes included</li>
-              <li>Ready in 1–1.5 months</li>
+              <li>Ready in 2 weeks</li>
             </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -159,10 +160,10 @@ export default function Page() {
                 <span className="pk-pm" aria-hidden="true" />
               </summary>
               <ul className="pk-l">
-                <li>Everything in the Showcase site</li>
+                <li>Everything in the Express showcase</li>
                 <li>Up to 5 pages: home, about, services, gallery, contacts</li>
                 <li>Menu or price list</li>
-                <li>A form that lands in your email</li>
+                <li>A contact or quote form that lands in your email</li>
                 <li>
                   Easy for everyone to use, even with a keyboard or a screen
                   reader
@@ -209,7 +210,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-p sq" href="/en/contact?p=completo#modulo">
-              {"Request Full website "}
+              {"Request the business site "}
               <span className="sr">(opens the contact form)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -219,21 +220,21 @@ export default function Page() {
             </a>
           </li>
           <li className="pk-c sq" id="shopify">
-            <h2 className="pk-n disp">Shopify store</h2>
+            <h2 className="pk-n disp">Shopify store redesign</h2>
             <p className="pk-d">
-              For businesses that already have a Shopify store and want it
-              beautiful and fast.
+              For businesses that already have a Shopify store: built for brands
+              selling drops or catalogs where fast phone checkout matters.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
-              <span className="pk-eur disp">€1,000</span>
+              <span className="pk-eur disp">€1,200</span>
               <span className="pk-vat">VAT not applied</span>
             </p>{" "}
             <ul className="pk-mn">
-              <li>Your Shopify store, redesigned</li>
+              <li>Mobile-first store rebuild</li>
               <li>Products and cart easy to use on a phone</li>
               <li>2 rounds of changes included</li>
-              <li>Ready in 2–2.5 months</li>
+              <li>Ready in 3–4 weeks</li>
             </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -274,7 +275,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-q sq" href="/en/contact?p=shopify#modulo">
-              {"Request Shopify store "}
+              {"Request the redesign "}
               <span className="sr">(opens the contact form)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -284,22 +285,23 @@ export default function Page() {
             </a>
           </li>
           <li className="pk-c sq pk-wide" id="accessibile">
-            <h2 className="pk-n disp">Make your site accessible</h2>
+            <h2 className="pk-n disp">Accessibility & speed fix</h2>
             <p className="pk-d">
-              For businesses that already have a website and want everyone to be
-              able to use it. It is not a legal certification of the whole site.
+              Make your site usable for everyone, following the WCAG 2.2 AA
+              standard. It is not a legal certification of the whole site.
             </p>{" "}
             <p className="pk-pr">
               <span className="lbl pk-from">from</span>
-              <span className="pk-eur disp">€300</span>
+              <span className="pk-eur disp">€350</span>
               <span className="pk-vat">VAT not applied</span>
             </p>{" "}
             <ul className="pk-mn">
               <li>I check up to 3 pages and fix the problems</li>
 
+              <li>Full contrast, keyboard and screen-reader fixes</li>
               <li>Before and after report, in plain English</li>
               <li>2 rounds of changes included</li>
-              <li>Timing depends on how serious the problems are</li>
+              <li>Ready in 5 days</li>
             </ul>{" "}
             <details className="pk-dt">
               <summary className="pk-sm">
@@ -309,8 +311,10 @@ export default function Page() {
               <ul className="pk-l">
                 <li>I check every page, with a program and by hand</li>
                 <li>
-                  Basic fixes: headings, language, structure, visible focus
+                  Basic fixes: headings, language, structure, visible focus,
+                  contrast
                 </li>
+                <li>I check and improve the loading speed</li>
                 <li>Before and after report, in plain English</li>
               </ul>
               <div className="pk-exw">
@@ -339,7 +343,7 @@ export default function Page() {
               </div>
             </details>{" "}
             <a className="btn btn-q sq" href="/en/contact?p=accessibile#modulo">
-              {"Make your site accessible "}
+              {"Request accessibility & speed "}
               <span className="sr">(opens the contact form)</span>
               <span className="ar" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -387,7 +391,7 @@ export default function Page() {
               <dt>Are there yearly costs?</dt>
               <dd>
                 Domain and hosting are not included: they are paid every year
-                and stay with you. Maintenance is optional.
+                and stay with you. Care plans are optional.
               </dd>
             </div>
             <div>

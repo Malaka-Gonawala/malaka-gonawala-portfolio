@@ -220,7 +220,7 @@ const check = (name, ok, detail = "") => {
     );
     check(
       "IT prompt holds the packages copy",
-      /Sito vetrina 1 pagina da 400 €/.test(sysIt) &&
+      /Sito vetrina express 1 pagina da 450 €/.test(sysIt) &&
         /malaka@malakagonawala\.dev/.test(sysIt),
     );
     check(
@@ -303,7 +303,7 @@ const check = (name, ok, detail = "") => {
     check(
       "package and project come back as cards, with the site's own price and picture",
       r.pkg === "vetrina" &&
-        r.cards[0].price === "a partire da 400\u00a0€" &&
+        r.cards[0].price === "a partire da 450\u00a0€" &&
         r.cards[0].url === "/pacchetti#vetrina" &&
         r.cards[1].name === "Shitos Barber" &&
         r.cards[1].line === "Progetto per un cliente" &&
