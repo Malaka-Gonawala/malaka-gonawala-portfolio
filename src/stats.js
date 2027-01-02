@@ -49,7 +49,8 @@ const LISTS = {
   countries: "countryName",
   devices: "deviceType",
 };
-// { daily, pages, refs, countries, devices }, each [{ key, views, visits }]; days without visits are left out
+// { daily, pages, refs, countries, devices }, each [{ key, views, visits }]; days without visits are left out.
+// The last 7 days are asked on their own: Cloudflare keeps them in full and older ones as a sample (10 for 1), which it then uses for the whole answer. So a key can come back twice
 async function visits(env, from, to, limit) {
   const dims = { daily: "date", ...LISTS },
     part = (dim, order, max) => [
@@ -58,23 +59,29 @@ async function visits(env, from, to, limit) {
       max,
       `count sum { visits } dimensions { ${dim} }`,
     ],
-    acc = await cloudflare(
-      env,
-      from,
-      to,
-      Object.fromEntries(
-        Object.entries(dims).map(([k, dim]) => [
-          k,
-          k === "daily"
-            ? part(dim, "date_ASC", 200)
-            : part(dim, "count_DESC", limit),
-        ]),
-      ),
+    parts = Object.fromEntries(
+      Object.entries(dims).map(([k, dim]) => [
+        k,
+        part(
+          dim,
+          ...(k === "daily" ? ["date_ASC", 200] : ["count_DESC", limit]),
+        ),
+      ]),
+    ),
+    week = day(6),
+    accs = await Promise.all(
+      [
+        [from, to < week ? to : day(7)],
+        [from > week ? from : week, to],
+      ]
+        .filter(([a, b]) => a <= b)
+        .map(([a, b]) => cloudflare(env, a, b, parts)),
     );
   return Object.fromEntries(
     Object.entries(dims).map(([k, dim]) => [
       k,
-      acc[k]
+      accs
+        .flatMap((acc) => acc[k])
         .map((g) => ({
           key: g.dimensions[dim] || "",
           views: g.count,
@@ -137,7 +144,7 @@ const failed = (e) => {
   return json({ error: "analytics" }, 502);
 };
 
-// ?days=7, 30 or all: the saved days from D1, and only the days after them from Cloudflare, which answers a long period from a sample (10 for 1). No period starts before since().
+// ?days=7, 30 or all: the saved days from D1, and only the days after them from Cloudflare. No period starts before since().
 export async function stats(env, url) {
   if (!ready(env)) return json({ setup: false }); // the page shows its "not set up yet" state
   const max = (...d) => d.sort().at(-1),

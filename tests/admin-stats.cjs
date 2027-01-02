@@ -63,7 +63,7 @@ const api = http.createServer((req, res) => {
     const days = Object.keys(data)
         .filter((d) => d >= from && d <= to)
         .sort(),
-      by = tens && Date.parse(to) - Date.parse(from) > 7 * 864e5 ? 10 : 1, // like the real one: a long period is counted in tens
+      by = tens && from < day(6) ? 10 : 1, // like the real one: a period with days older than a week is counted in tens
       group = (dim, key, L) => ({
         count: L.reduce((t, x) => t + x[0], 0) * by,
         sum: { visits: L.reduce((t, x) => t + x[1], 0) * by },
@@ -194,24 +194,32 @@ const same = (name, got, want) =>
   w = await start(vars);
   try {
     let r = await get("stats");
-    const c = calls.at(-1);
+    const c = calls[0],
+      asked = () =>
+        calls
+          .splice(0)
+          .map((x) => [x.variables.from, x.variables.to])
+          .sort();
     same(
       "30 days by default, never before the first counted day",
       [r.setup, r.days, r.from],
       [true, 21, day(20)],
     );
     check(
-      "token, account, site and dates sent",
+      "token, account and site sent",
       heads.at(-1).authorization === "Bearer test-token" &&
         JSON.stringify(c.variables) ===
           JSON.stringify({
+            ...c.variables,
             account: "acc123",
             site: "site456",
-            from: day(20),
-            to: day(0),
           }),
       JSON.stringify(c.variables),
     );
+    same("the last 7 days asked on their own", asked(), [
+      [day(20), day(7)],
+      [day(6), day(0)],
+    ]);
     check(
       "all five groups asked, bots left out",
       ["date", ...DIM.map((x) => x[1])].every((x) =>
@@ -231,6 +239,7 @@ const same = (name, got, want) =>
     same("top page", r.pages[0], { key: "/", views: 18, visits: 8 });
     r = await get("stats?days=7");
     same("7 days", [r.days, r.from, r.views], [7, day(6), 10]);
+    same("7 days: one question", asked(), [[day(6), day(0)]]);
     r = await get("stats?days=999");
     same("any other range falls back to 30", r.days, 21);
 
@@ -238,9 +247,21 @@ const same = (name, got, want) =>
     r = await get("stats?days=all");
     same(
       "all, nothing saved: all from Cloudflare",
-      [r.from, r.days, r.views, calls.at(-1).variables.from],
-      [day(20), 21, 27, day(20)],
+      [r.from, r.days, r.views],
+      [day(20), 21, 27],
     );
+    const old = { 9: data[day(9)], 8: data[day(8)] };
+    put(9, {});
+    put(8, {});
+    tens = true;
+    r = await get("stats");
+    same(
+      "nothing saved, no visits for over a week, then some: still exact",
+      [r.views, r.visits, r.pages.map((x) => x.views)],
+      [10, 3, [7, 3]],
+    );
+    tens = false;
+    for (const n in old) put(n, old[n]);
 
     /* nightly save: a failing day stops there, the next night fills what is missing */
     sql(`INSERT INTO chat_use VALUES ('2000-01-01', 'x', 1)`);
