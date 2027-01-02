@@ -3,50 +3,50 @@
 export const PACKAGES = {
   vetrina: {
     it: [
-      "Sito vetrina",
-      "400\u00a0€",
-      "1 pagina · 2 revisioni · pronto in 2–3 settimane",
+      "Sito vetrina express",
+      "450\u00a0€",
+      "1 pagina · testi inclusi · 2 revisioni · pronto in 5–7 giorni",
     ],
     en: [
-      "Showcase site",
-      "€400",
-      "1 page · 2 rounds of changes · ready in 2–3 weeks",
+      "Express showcase",
+      "€450",
+      "1 page · copywriting included · 2 rounds of changes · ready in 5–7 days",
     ],
   },
   completo: {
     it: [
-      "Sito completo",
-      "800\u00a0€",
-      "Fino a 5 pagine · 2 revisioni · pronto in 1–1,5 mesi",
+      "Sito aziendale completo",
+      "900\u00a0€",
+      "Fino a 5 pagine · testi inclusi · 2 revisioni · pronto in 2 settimane",
     ],
     en: [
-      "Full website",
-      "€800",
-      "Up to 5 pages · 2 rounds of changes · ready in 1–1.5 months",
+      "Complete business site",
+      "€900",
+      "Up to 5 pages · copywriting included · 2 rounds of changes · ready in 2 weeks",
     ],
   },
   shopify: {
     it: [
-      "Negozio Shopify",
-      "1.000\u00a0€",
-      "Il tuo negozio ridisegnato · 2 revisioni · pronto in 2–2,5 mesi",
+      "Restyling negozio Shopify",
+      "1.200\u00a0€",
+      "Negozio ricostruito per smartphone · 2 revisioni · pronto in 3–4 settimane",
     ],
     en: [
-      "Shopify store",
-      "€1,000",
-      "Your store redesigned · 2 rounds of changes · ready in 2–2.5 months",
+      "Shopify store redesign",
+      "€1,200",
+      "Mobile-first store rebuild · 2 rounds of changes · ready in 3–4 weeks",
     ],
   },
   accessibile: {
     it: [
-      "Rendi accessibile il tuo sito",
-      "300\u00a0€",
-      "Fino a 3 pagine · controllo e correzioni · tempi in base ai problemi da correggere",
+      "Accessibilità e velocità",
+      "350\u00a0€",
+      "Fino a 3 pagine · correzioni per contrasto, tastiera e lettore di schermo · pronto in 5 giorni",
     ],
     en: [
-      "Make your site accessible",
-      "€300",
-      "Up to 3 pages · check and fixes · timing depends on the problems",
+      "Accessibility & speed fix",
+      "€350",
+      "Up to 3 pages · full contrast, keyboard and screen-reader fixes · ready in 5 days",
     ],
   },
 };

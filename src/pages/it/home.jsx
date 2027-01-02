@@ -21,7 +21,7 @@ export default function Page() {
           <span className="w2">Gonawala</span>
         </h1>{" "}
         <p className="hero-price">
-          Siti web a partire da <b>400 €</b> · pensati per il telefono
+          Siti web a partire da <b>450 €</b> · pensati per il telefono
         </p>{" "}
         <div className="hero-foot">
           <p className="lede">
@@ -78,18 +78,19 @@ export default function Page() {
         </div>{" "}
         <div className="wrap">
           <p className="pkm-s">
-            Sai quanto spendi prima di iniziare. Scegli il pacchetto più adatto
-            a te, poi ne parliamo insieme.
+            Sai esattamente quanto spendi prima di iniziare. Ogni sito nuovo
+            include testi scritti da me dopo una chiamata di 15 minuti, design
+            pensato per smartphone e configurazione SEO di base.
           </p>
           <ol className="pkm-g">
             <li>
               <a className="pkm-c sq" href="/pacchetti#vetrina">
                 <span className="lbl">01</span>
-                <b className="pkm-n">Sito vetrina</b>
+                <b className="pkm-n">Sito vetrina express</b>
                 <span className="lbl pk-from">a partire da</span>
-                <span className="pkm-p disp">400 €</span>
+                <span className="pkm-p disp">450 €</span>
                 <span className="pkm-m">
-                  1 pagina · 2 revisioni · pronto in 2–3 settimane
+                  1 pagina · testi inclusi · 2 revisioni · pronto in 5–7 giorni
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -103,11 +104,12 @@ export default function Page() {
             <li>
               <a className="pkm-c sq pkm-rec" href="/pacchetti#completo">
                 <span className="lbl">Consigliato</span>
-                <b className="pkm-n">Sito completo</b>
+                <b className="pkm-n">Sito aziendale completo</b>
                 <span className="lbl pk-from">a partire da</span>
-                <span className="pkm-p disp">800 €</span>
+                <span className="pkm-p disp">900 €</span>
                 <span className="pkm-m">
-                  Fino a 5 pagine · 2 revisioni · pronto in 1–1,5 mesi
+                  Fino a 5 pagine · testi inclusi · 2 revisioni · pronto in 2
+                  settimane
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -121,12 +123,12 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/pacchetti#shopify">
                 <span className="lbl">03</span>
-                <b className="pkm-n">Negozio Shopify</b>
+                <b className="pkm-n">Restyling negozio Shopify</b>
                 <span className="lbl pk-from">a partire da</span>
-                <span className="pkm-p disp">1.000 €</span>
+                <span className="pkm-p disp">1.200 €</span>
                 <span className="pkm-m">
-                  Il tuo negozio ridisegnato · 2 revisioni · pronto in 2–2,5
-                  mesi
+                  Negozio ricostruito per smartphone · 2 revisioni · pronto in
+                  3–4 settimane
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -140,12 +142,12 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/pacchetti#accessibile">
                 <span className="lbl">04</span>
-                <b className="pkm-n">Rendi accessibile il tuo sito</b>
+                <b className="pkm-n">Accessibilità e velocità</b>
                 <span className="lbl pk-from">a partire da</span>
-                <span className="pkm-p disp">300 €</span>
+                <span className="pkm-p disp">350 €</span>
                 <span className="pkm-m">
-                  Fino a 3 pagine · controllo e correzioni · tempi in base ai
-                  problemi da correggere
+                  Fino a 3 pagine · correzioni per contrasto, tastiera e lettore
+                  di schermo · pronto in 5 giorni
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">

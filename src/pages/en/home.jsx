@@ -21,7 +21,7 @@ export default function Page() {
           <span className="w2">Gonawala</span>
         </h1>{" "}
         <p className="hero-price">
-          Websites from <b>€400</b> · made for the phone
+          Websites from <b>€450</b> · made for the phone
         </p>{" "}
         <div className="hero-foot">
           <p className="lede">
@@ -78,18 +78,20 @@ export default function Page() {
         </div>{" "}
         <div className="wrap">
           <p className="pkm-s">
-            You know what you pay before we start. Pick the one that fits you
-            best, then we talk.
+            You know what you pay before I start. Every new site includes
+            copywriting based on a 15-minute call, mobile-first design and basic
+            SEO setup.
           </p>
           <ol className="pkm-g">
             <li>
               <a className="pkm-c sq" href="/en/packages#vetrina">
                 <span className="lbl">01</span>
-                <b className="pkm-n">Showcase site</b>
+                <b className="pkm-n">Express showcase</b>
                 <span className="lbl pk-from">from</span>
-                <span className="pkm-p disp">€400</span>
+                <span className="pkm-p disp">€450</span>
                 <span className="pkm-m">
-                  1 page · 2 rounds of changes · ready in 2–3 weeks
+                  1 page · copywriting included · 2 rounds of changes · ready in
+                  5–7 days
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -103,11 +105,12 @@ export default function Page() {
             <li>
               <a className="pkm-c sq pkm-rec" href="/en/packages#completo">
                 <span className="lbl">Recommended</span>
-                <b className="pkm-n">Full website</b>
+                <b className="pkm-n">Complete business site</b>
                 <span className="lbl pk-from">from</span>
-                <span className="pkm-p disp">€800</span>
+                <span className="pkm-p disp">€900</span>
                 <span className="pkm-m">
-                  Up to 5 pages · 2 rounds of changes · ready in 1–1.5 months
+                  Up to 5 pages · copywriting included · 2 rounds of changes ·
+                  ready in 2 weeks
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -121,12 +124,12 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/en/packages#shopify">
                 <span className="lbl">03</span>
-                <b className="pkm-n">Shopify store</b>
+                <b className="pkm-n">Shopify store redesign</b>
                 <span className="lbl pk-from">from</span>
-                <span className="pkm-p disp">€1,000</span>
+                <span className="pkm-p disp">€1,200</span>
                 <span className="pkm-m">
-                  Your store redesigned · 2 rounds of changes · ready in 2–2.5
-                  months
+                  Mobile-first store rebuild · 2 rounds of changes · ready in
+                  3–4 weeks
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">
@@ -140,12 +143,12 @@ export default function Page() {
             <li>
               <a className="pkm-c sq" href="/en/packages#accessibile">
                 <span className="lbl">04</span>
-                <b className="pkm-n">Make your site accessible</b>
+                <b className="pkm-n">Accessibility & speed fix</b>
                 <span className="lbl pk-from">from</span>
-                <span className="pkm-p disp">€300</span>
+                <span className="pkm-p disp">€350</span>
                 <span className="pkm-m">
-                  Up to 3 pages · check and fixes · timing depends on the
-                  problems
+                  Up to 3 pages · full contrast, keyboard and screen-reader
+                  fixes · ready in 5 days
                 </span>
                 <span className="pkm-go" aria-hidden="true">
                   <span className="ar" aria-hidden="true">

@@ -5384,7 +5384,11 @@ a.tl {
 }
 .pk-c .btn {
   align-self: stretch;
+  padding-inline: 0.75rem;
 }
+.pk-c .btn .ar {
+  flex: none;
+} /* a long label never squeezes the arrow */
 @media (max-width: 53.75em) {
   .pk-g {
     grid-template-columns: minmax(0, 1fr);

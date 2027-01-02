@@ -5,34 +5,50 @@ export const STEPS = {
     "Rispondo entro 24 ore",
     "Videochiamata per capire cosa ti serve",
     "Contratto e acconto del 50%, poi inizio",
-    "Una videochiamata a settimana sui progressi",
-    "Sito online, saldo e consegna di tutto: dominio, codice e accessi",
+    "Link di anteprima online entro 48–72 ore: vedi subito il sito prendere forma",
+    "Pubblicazione, saldo e consegna completa di dominio, codice e accessi",
   ],
   en: [
     "Pick a package and write to me",
     "I reply within 24 hours",
     "Video call to work out what you need",
     "Contract and 50% deposit, then I start",
-    "A weekly video call on progress",
-    "Site online, balance paid, and everything handed over: domain, code and logins",
+    "Live preview link in 48–72 hours, so you see real progress right away",
+    "Site online, balance paid, and full handover: domain, code and logins",
   ],
 };
 /* a note is a string, or [bold start, rest] */
 export const NOTES = {
   it: [
     [
-      "Manutenzione, facoltativa:",
-      " 100 € all'anno. Aggiornamenti, controlli e una piccola modifica ai contenuti al mese. Dominio e hosting restano a tuo carico.",
+      "Piani di manutenzione, facoltativi:",
+      " li disdici quando vuoi. Dominio e hosting restano a tuo carico.",
     ],
-    "Dopo le due revisioni incluse, le modifiche costano 30 € l'ora.",
+    [
+      "Piano Base, 39 € al mese:",
+      " monitoraggio automatico, aggiornamenti di sicurezza, backup e 1 modifica di testi o prezzi al mese.",
+    ],
+    [
+      "Piano Crescita, 79 € al mese:",
+      " tutto il Piano Base, ma con un massimo di 3 modifiche al mese, più controllo mensile di velocità e accessibilità e supporto rapido su WhatsApp.",
+    ],
+    "Dopo le due revisioni incluse, le modifiche extra costano 40 € l'ora.",
     "Pagine in più o altre personalizzazioni? Ne parliamo insieme dopo la tua richiesta.",
   ],
   en: [
     [
-      "Maintenance, optional:",
-      " €100 a year. Updates, checks and one small content change a month. Domain and hosting stay with you.",
+      "Care plans, optional:",
+      " cancel anytime. Domain and hosting stay with you.",
     ],
-    "After the two included rounds, changes cost €30 an hour.",
+    [
+      "Essential Care, €39 a month:",
+      " uptime monitoring, security updates, backups and 1 content or price update a month.",
+    ],
+    [
+      "Growth Care, €79 a month:",
+      " everything in Essential, plus up to 3 content updates a month, monthly speed and accessibility checks, and priority WhatsApp support.",
+    ],
+    "After the two included rounds, extra changes cost €40 an hour.",
     "Extra pages or other changes? We talk them through after your request.",
   ],
 };
@@ -46,7 +62,7 @@ export const Steps = ({ lang, className }) => (
     ))}
   </ol>
 );
-export const Notes = ({ lang, n = 3 }) => (
+export const Notes = ({ lang, n = 5 }) => (
   <ul className="pk-add">
     {NOTES[lang].slice(0, n).map((a, i) => (
       <li key={i}>
