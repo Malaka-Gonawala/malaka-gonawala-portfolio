@@ -87,10 +87,7 @@ async function visits(env, from, to, limit) {
 
 const lastSaved = async (env) =>
   (await env.DB.prepare("SELECT max(day) d FROM visits").first()).d;
-// the first day of all, so the averages leave out the days before the launch
-const firstDay = async (env, table) =>
-  (await env.DB.prepare(`SELECT min(day) d FROM ${table}`).first()).d;
-const since = (env) => env.STATS_SINCE || "2027-01-01"; // Release 2, when Web Analytics is switched on
+const since = (env) => env.STATS_SINCE || "2027-01-01"; // Release 2: what was measured before the launch is not counted
 
 // Nightly: saves every finished day that is missing, oldest first, and the last saved day again (a few of its visits can arrive after midnight).
 // A higher number wins, so saving a day twice changes nothing and a later sample never lowers it. At most 15 days a night (free plan: 50 requests per run).
@@ -140,44 +137,38 @@ const failed = (e) => {
   return json({ error: "analytics" }, 502);
 };
 
-// ?days=7, 30 (Cloudflare) or all (D1, plus the days not saved yet from Cloudflare)
+// ?days=7, 30 or all: the saved days from D1, and only the days after them from Cloudflare, which answers a long period from a sample (10 for 1). No period starts before since().
 export async function stats(env, url) {
   if (!ready(env)) return json({ setup: false }); // the page shows its "not set up yet" state
-  const all = url.searchParams.get("days") === "all";
+  const max = (...d) => d.sort().at(-1),
+    from =
+      url.searchParams.get("days") === "all"
+        ? since(env)
+        : max(since(env), day(range(url) - 1));
   try {
-    const last = all && (await lastSaved(env)),
-      start = all ? (last ? after(last) : since(env)) : day(range(url) - 1),
-      r = await visits(env, start, day(0), all ? 100 : 10);
-    let from = start;
-    if (all) {
-      const [days, lists] = await env.DB.batch(
+    const last = await lastSaved(env),
+      r = await visits(env, last ? max(from, after(last)) : from, day(0), 100),
+      [days, lists] = await env.DB.batch(
         [
-          "SELECT day key, visits, views FROM visits ORDER BY day",
-          "SELECT kind, key, sum(visits) visits, sum(views) views FROM visits_by GROUP BY kind, key",
-        ].map((q) => env.DB.prepare(q)),
+          "SELECT day key, visits, views FROM visits WHERE day >= ?",
+          "SELECT kind, key, sum(visits) visits, sum(views) views FROM visits_by WHERE day >= ? GROUP BY kind, key",
+        ].map((q) => env.DB.prepare(q).bind(from)),
       );
-      r.daily.unshift(...days.results);
-      from = r.daily[0]?.key || day(0);
-      for (const k of Object.keys(LISTS)) {
-        const sum = new Map();
-        for (const x of [...lists.results.filter((x) => x.kind === k), ...r[k]])
-          sum.set(x.key, {
-            key: x.key,
-            views: x.views + (sum.get(x.key)?.views || 0),
-            visits: x.visits + (sum.get(x.key)?.visits || 0),
-          });
-        r[k] = [...sum.values()].sort((a, b) => b.views - a.views).slice(0, 10);
-      }
+    for (const k of Object.keys(LISTS)) {
+      const sum = new Map();
+      for (const x of [...lists.results.filter((x) => x.kind === k), ...r[k]])
+        sum.set(x.key, {
+          key: x.key,
+          views: x.views + (sum.get(x.key)?.views || 0),
+          visits: x.visits + (sum.get(x.key)?.visits || 0),
+        });
+      r[k] = [...sum.values()].sort((a, b) => b.views - a.views).slice(0, 10);
     }
-    const first = all
-      ? from
-      : (await firstDay(env, "visits")) || r.daily[0]?.key;
-    r.daily = filled(from, r.daily);
+    r.daily = filled(from, [...days.results, ...r.daily]);
     const total = (k) => r.daily.reduce((t, d) => t + d[k], 0);
     return json({
       setup: true,
       from,
-      first,
       days: r.daily.length,
       views: total("views"),
       visits: total("visits"),
@@ -202,7 +193,7 @@ export async function chatStats(env, url) {
     .all();
   return json({
     from,
-    first: await firstDay(env, "chat_log"),
+    first: (await env.DB.prepare("SELECT min(day) d FROM chat_log").first()).d, // the averages leave out the days before it
     days: (Date.parse(day(0)) - Date.parse(from)) / 864e5 + 1,
     rows: results,
   });

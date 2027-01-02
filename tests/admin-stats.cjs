@@ -18,6 +18,7 @@ let calls = [], // GraphQL request bodies
   heads = [],
   google = [],
   fail = "", // GraphQL: "all", or one day that fails
+  tens = false,
   vitals = {},
   badPage = "";
 const DIM = [
@@ -62,9 +63,10 @@ const api = http.createServer((req, res) => {
     const days = Object.keys(data)
         .filter((d) => d >= from && d <= to)
         .sort(),
+      by = tens && Date.parse(to) - Date.parse(from) > 7 * 864e5 ? 10 : 1, // like the real one: a long period is counted in tens
       group = (dim, key, L) => ({
-        count: L.reduce((t, x) => t + x[0], 0),
-        sum: { visits: L.reduce((t, x) => t + x[1], 0) },
+        count: L.reduce((t, x) => t + x[0], 0) * by,
+        sum: { visits: L.reduce((t, x) => t + x[1], 0) * by },
         dimensions: { [dim]: key },
       }),
       acc = {
@@ -193,7 +195,11 @@ const same = (name, got, want) =>
   try {
     let r = await get("stats");
     const c = calls.at(-1);
-    same("30 days by default", [r.setup, r.days, r.from], [true, 30, day(29)]);
+    same(
+      "30 days by default, never before the first counted day",
+      [r.setup, r.days, r.from],
+      [true, 21, day(20)],
+    );
     check(
       "token, account, site and dates sent",
       heads.at(-1).authorization === "Bearer test-token" &&
@@ -201,7 +207,7 @@ const same = (name, got, want) =>
           JSON.stringify({
             account: "acc123",
             site: "site456",
-            from: day(29),
+            from: day(20),
             to: day(0),
           }),
       JSON.stringify(c.variables),
@@ -217,24 +223,23 @@ const same = (name, got, want) =>
       "every day listed, 0 without visits",
       [r.daily.length, r.daily.at(-1), r.daily.at(-2)],
       [
-        30,
+        21,
         { key: day(0), views: 3, visits: 1 },
         { key: day(1), views: 0, visits: 0 },
       ],
     );
-    same("averages start on the first day with visits", r.first, day(9));
     same("top page", r.pages[0], { key: "/", views: 18, visits: 8 });
     r = await get("stats?days=7");
     same("7 days", [r.days, r.from, r.views], [7, day(6), 10]);
     r = await get("stats?days=999");
-    same("any other range falls back to 30", r.days, 30);
+    same("any other range falls back to 30", r.days, 21);
 
     /* all time before the first save */
     r = await get("stats?days=all");
     same(
-      "all, nothing saved: all from Cloudflare, from the first day with visits",
+      "all, nothing saved: all from Cloudflare",
       [r.from, r.days, r.views, calls.at(-1).variables.from],
-      [day(9), 10, 27, day(20)],
+      [day(20), 21, 27, day(20)],
     );
 
     /* nightly save: a failing day stops there, the next night fills what is missing */
@@ -297,15 +302,32 @@ const same = (name, got, want) =>
     same(
       "all: saved days plus the newer ones from Cloudflare",
       [r.from, r.days, r.views, r.visits, calls.at(-1).variables.from],
-      [day(9), 10, 28, 12, day(5)],
+      [day(20), 21, 28, 12, day(5)],
     );
-    same("all: lists added up", r.pages, [
+    const everything = r;
+    tens = true;
+    r = await get("stats");
+    same("30 days = all while the site is younger", r, everything);
+    r = await get("stats?days=7");
+    same(
+      "7 days: saved days and lists from its first day only",
+      [r.from, r.days, r.views, r.pages],
+      [
+        day(6),
+        7,
+        11,
+        [
+          { key: "/pacchetti", views: 8, visits: 3 },
+          { key: "/", views: 3, visits: 1 },
+        ],
+      ],
+    );
+    tens = false;
+    same("all: lists added up", everything.pages, [
       { key: "/", views: 18, visits: 8 },
       { key: "/pacchetti", views: 8, visits: 3 },
       { key: "/faq", views: 2, visits: 1 },
     ]);
-    r = await get("stats?days=7");
-    same("7 days: the first day comes from the database", r.first, day(9));
     fail = "all";
     for (const q of ["stats", "stats?days=all", "speed"]) {
       r = await get(q);
@@ -362,6 +384,39 @@ const same = (name, got, want) =>
     r = await get("chat");
     same("assistant: first day", r.first, day(3));
     same("assistant, 30 days", [r.from, r.days], [day(29), 30]);
+  } finally {
+    await stop(w);
+  }
+
+  /* 2b. an older site: 40 saved days plus today, Cloudflare counting in tens */
+  sql(
+    `DELETE FROM visits; DELETE FROM visits_by; ${Array.from(
+      { length: 40 },
+      (_, i) =>
+        `INSERT INTO visits VALUES ('${day(i + 1)}', 1, 2); INSERT INTO visits_by VALUES ('${day(i + 1)}', 'pages', '/', 1, 2);`,
+    ).join(" ")}`,
+  );
+  for (let i = 1; i <= 40; i++) put(i, { "/||Italy|mobile": [2, 1] });
+  tens = true;
+  w = await start([...vars.slice(0, -1), `STATS_SINCE:${day(40)}`]);
+  try {
+    for (const [q, days, n] of [
+      ["30", 30, 29],
+      ["7", 7, 6],
+      ["all", 41, 40],
+    ]) {
+      const r = await get(`stats?days=${q}`);
+      same(
+        `${q}: the saved days of the period and today, never the sample`,
+        [r.days, r.visits, r.views, r.pages],
+        [
+          days,
+          n + 1,
+          n * 2 + 3,
+          [{ key: "/", views: n * 2 + 3, visits: n + 1 }],
+        ],
+      );
+    }
   } finally {
     await stop(w);
   }
